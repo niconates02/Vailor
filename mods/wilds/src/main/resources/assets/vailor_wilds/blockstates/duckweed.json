@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_wilds:block/duckweed"
+			},
+			{
+				"model": "vailor_wilds:block/duckweed",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/duckweed",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/duckweed",
+				"y": 270
+			}
+		]
+	}
+}

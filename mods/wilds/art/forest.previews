@@ -1,0 +1,17 @@
+# name  model  layer method  texture
+bear forest.BearModel createLayer bear saddled young=0.5
+bear_black forest.BearModel createLayer bear_black young=0.5
+deer forest.DeerModel createLayer deer young=0.5:deer_fawn
+deer_doe forest.DeerModel createLayer deer_doe variant=1 young=0.5:deer_fawn
+boar forest.BoarModel createLayer boar young=0.45:boar_piglet
+raccoon forest.RaccoonModel createLayer raccoon
+owl forest.OwlModel createLayer owl
+owl_snowy forest.OwlModel createLayer owl_snowy variant=1
+moose forest.MooseModel createLayer moose saddled young=0.5:moose_calf
+moose_cow forest.MooseModel createLayer moose_cow variant=1 saddled young=0.5:moose_calf
+eagle forest.EagleModel createLayer eagle young=0.5:eagle_young
+skunk forest.SkunkModel createLayer skunk
+snake forest.SnakeModel createLayer snake
+snake_adder forest.SnakeModel createLayer snake_adder
+duck forest.DuckModel createLayer duck young=0.5:duckling
+duck_hen forest.DuckModel createLayer duck_hen variant=1 young=0.5:duckling

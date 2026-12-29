@@ -1,0 +1,148 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "vailor_kingdom:block/charter",
+		"page": "vailor_kingdom:block/charter",
+		"rod": "vailor_kingdom:block/boundary_stake",
+		"seal": "vailor_kingdom:block/charter_seal"
+	},
+	"elements": [
+		{
+			"from": [
+				2,
+				1,
+				15
+			],
+			"to": [
+				14,
+				15,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#page",
+					"uv": [
+						2,
+						1,
+						14,
+						15
+					]
+				},
+				"south": {
+					"texture": "#page",
+					"uv": [
+						2,
+						1,
+						14,
+						15
+					]
+				},
+				"east": {
+					"texture": "#page",
+					"uv": [
+						13,
+						1,
+						14,
+						15
+					]
+				},
+				"west": {
+					"texture": "#page",
+					"uv": [
+						2,
+						1,
+						3,
+						15
+					]
+				},
+				"up": {
+					"texture": "#page",
+					"uv": [
+						2,
+						1,
+						14,
+						2
+					]
+				},
+				"down": {
+					"texture": "#page",
+					"uv": [
+						2,
+						14,
+						14,
+						15
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				14,
+				14
+			],
+			"to": [
+				15,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#rod",
+					"uv": [
+						1,
+						0,
+						15,
+						2
+					]
+				},
+				"south": {
+					"texture": "#rod",
+					"uv": [
+						1,
+						0,
+						15,
+						2
+					]
+				},
+				"up": {
+					"texture": "#rod",
+					"uv": [
+						1,
+						0,
+						15,
+						2
+					]
+				},
+				"down": {
+					"texture": "#rod",
+					"uv": [
+						1,
+						2,
+						15,
+						4
+					]
+				},
+				"east": {
+					"texture": "#rod",
+					"uv": [
+						0,
+						0,
+						2,
+						2
+					]
+				},
+				"west": {
+					"texture": "#rod",
+					"uv": [
+						0,
+						0,
+						2,
+						2
+					]
+				}
+			}
+		}
+	]
+}

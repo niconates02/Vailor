@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_core",
+	"version": "${version}",
+	"name": "Vailor: Core",
+	"description": "Shared kernel for the Vailor mods.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.core.CoreMod"] },
+	"mixins": ["vailor_core.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

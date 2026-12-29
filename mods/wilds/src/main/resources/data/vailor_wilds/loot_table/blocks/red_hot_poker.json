@@ -1,0 +1,25 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_wilds:red_hot_poker",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "vailor_wilds:red_hot_poker",
+						"state": {
+							"half": "lower"
+						}
+					}
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "vailor_wilds:blocks/red_hot_poker"
+}

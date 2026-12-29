@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_household",
+	"version": "${version}",
+	"name": "Vailor: Household",
+	"description": "Small folk who live in a cupboard, work for their supper and keep a home running.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.household.HouseholdMod"], "client": ["com.vailor.household.client.HouseholdClient"] },
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*", "vailor_core": "*"
+	}
+}

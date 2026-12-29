@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#c:mushrooms",
+		"#c:mushrooms",
+		"minecraft:potato",
+		"#c:buckets/milk"
+	],
+	"result": {
+		"id": "vailor_harvest:woodland_stew"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

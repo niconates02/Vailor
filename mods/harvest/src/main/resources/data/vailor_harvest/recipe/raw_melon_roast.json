@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#vailor_harvest:ingredients/meat",
+		"minecraft:melon_slice",
+		"minecraft:melon_slice",
+		"minecraft:sugar"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_melon_roast"
+	}
+}

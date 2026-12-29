@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#c:eggs",
+		"#c:eggs",
+		"#vailor_harvest:ingredients/cheese",
+		"#vailor_harvest:ingredients/onion"
+	],
+	"result": {
+		"id": "vailor_harvest:omelette_mix"
+	}
+}

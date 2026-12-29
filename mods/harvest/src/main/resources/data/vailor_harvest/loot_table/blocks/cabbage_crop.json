@@ -1,0 +1,58 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "vailor_harvest:cabbage_crop",
+				"state": {
+					"age": "3"
+				}
+			},
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:cabbage",
+					"modifier": [
+						{
+							"type": "vailor_harvest:soil_yield",
+							"part": "produce",
+							"crop": "cabbage"
+						},
+						{
+							"type": "minecraft:explosion_decay"
+						}
+					]
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:cabbage_seeds",
+					"modifier": [
+						{
+							"type": "vailor_harvest:soil_yield",
+							"part": "seeds",
+							"crop": "cabbage",
+							"condition": {
+								"type": "minecraft:match_block",
+								"blocks": "vailor_harvest:cabbage_crop",
+								"state": {
+									"age": "3"
+								}
+							}
+						},
+						{
+							"type": "minecraft:explosion_decay"
+						}
+					]
+				}
+			]
+		}
+	],
+	"random_sequence": "vailor_harvest:blocks/cabbage_crop"
+}

@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"sway=still": {
+			"model": "vailor_dread:block/bone_chime_still"
+		},
+		"sway=left": {
+			"model": "vailor_dread:block/bone_chime_left"
+		},
+		"sway=right": {
+			"model": "vailor_dread:block/bone_chime_right"
+		},
+		"sway=trembling": {
+			"model": "vailor_dread:block/bone_chime_trembling"
+		}
+	}
+}

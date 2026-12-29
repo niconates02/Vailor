@@ -1,0 +1,78 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"rope": "vailor_machina:block/rope",
+		"particle": "vailor_machina:block/rope"
+	},
+	"elements": [
+		{
+			"from": [
+				7.25,
+				0,
+				7.25
+			],
+			"to": [
+				8.75,
+				16,
+				8.75
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						16
+					],
+					"texture": "#rope"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						16
+					],
+					"texture": "#rope"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						16
+					],
+					"texture": "#rope"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						16
+					],
+					"texture": "#rope"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					],
+					"texture": "#rope"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					],
+					"texture": "#rope"
+				}
+			}
+		}
+	]
+}

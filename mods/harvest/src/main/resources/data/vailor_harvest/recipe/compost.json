@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"ingredients": [
+		"minecraft:dirt",
+		"minecraft:bone_meal",
+		"#minecraft:leaves"
+	],
+	"result": {
+		"id": "vailor_harvest:compost",
+		"count": 2
+	}
+}

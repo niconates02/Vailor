@@ -1,0 +1,12 @@
+{
+	"occasion": "make_up_reply",
+	"lines": [
+		{"text": "Let us forget it.", "when": ["voice.plain"]},
+		{"text": "I could never stay cross with you.", "when": ["voice.warm"]},
+		{"text": "Took you long enough.", "when": ["voice.gruff"]},
+		{"text": "Then it is buried, and we shall never dig it up!", "when": ["voice.grand"]},
+		{"text": "Oh, good. I hated it.", "when": ["voice.shy"]},
+		{"text": "Water under the bridge.", "when": ["trait.forgiving"]},
+		{"text": "I will let it go. This once.", "when": ["trait.grudge_keeper"]}
+	]
+}

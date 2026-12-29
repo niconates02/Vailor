@@ -1,0 +1,70 @@
+// Dev-only: `gradlew :pack:runClient` starts the game with every mod loaded.
+def ALL = ['core', 'dread', 'machina', 'wilds', 'arcana', 'harvest', 'kingdom', 'encore', 'household', 'guide']
+ALL.each { evaluationDependsOn(":$it") }
+
+// Leaves mods out of the running game, though the tests still compile against them:
+// `./gradlew :pack:runGameTest --rerun -Pwithout=arcana,kingdom`.
+def LEFT_OUT = (project.findProperty('without') ?: '').toString().split(',').findAll { it }
+def PLAYED = ALL - LEFT_OUT
+
+// `-Pinstalled=<folder>` runs the client photographs with the jars in that folder, as a player has them, instead of the
+// code in this checkout. tools/installer writes such a folder.
+def INSTALLED = findProperty('installed')
+
+dependencies {
+	ALL.each { add(INSTALLED || LEFT_OUT.contains(it) ? 'gametestCompileOnly' : 'implementation', project(":$it")) }
+}
+
+tasks.matching { INSTALLED && it.name == 'runClientGameTest' }.configureEach { jvmArgs "-Dfabric.addMods=${INSTALLED}" }
+
+loom {
+	mods {
+		(INSTALLED ? [] : PLAYED).each { m ->
+			"vailor_$m" {
+				sourceSet project(":$m").sourceSets.main
+				sourceSet project(":$m").sourceSets.client
+			}
+		}
+	}
+}
+
+// Collects the shippable jars into build/modpack/mods, and only them: a jar of an older version there would break the game.
+tasks.register('assemblePack', Sync) {
+	group = 'build'
+	description = 'Collects every mod jar into build/modpack/mods.'
+	ALL.each { from project(":$it").tasks.named('jar') }
+	into layout.buildDirectory.dir('modpack/mods')
+}
+
+// Runs only some in-game tests: `./gradlew :pack:runGameTest --rerun -Ptests='together_*'`.
+tasks.matching { it.name == 'runGameTest' }.configureEach {
+	if (project.hasProperty('tests')) {
+		jvmArgs "-Dfabric-api.gametest.filter=vailor_pack_test:${project.property('tests')}"
+	}
+}
+
+// Without a mod, the test classes that import it stay out too.
+tasks.named('processGametestResources') {
+	inputs.property 'without', LEFT_OUT.join(',')
+	// The long runs, each asked for by name, are played in a generated Overworld. All other tests need it flat.
+	def GENERATED_LAND = (project.findProperty('tests') ?: '').toString() ==~ /(load|walk|census|restart)_game_test.*/
+	inputs.property 'generatedLand', GENERATED_LAND
+	doLast {
+		if (GENERATED_LAND) {
+			def file = new File(destinationDir, 'data/minecraft/worldgen/world_preset/flat_all_dimensions.json')
+			def json = new groovy.json.JsonSlurper().parse(file)
+			json.dimensions['minecraft:overworld'].generator = json.dimensions['vailor_pack_test:real'].generator
+			file.text = groovy.json.JsonOutput.toJson(json)
+		}
+		if (LEFT_OUT) {
+			def file = new File(destinationDir, 'fabric.mod.json')
+			def json = new groovy.json.JsonSlurper().parse(file)
+			json.depends.keySet().removeAll(LEFT_OUT.collect { "vailor_$it".toString() })
+			json.entrypoints['fabric-gametest'].removeAll { name ->
+				def source = new File(projectDir, "src/gametest/java/${name.replace('.', '/')}.java").text
+				LEFT_OUT.any { source =~ /import (static )?com\.vailor\.$it\./ }
+			}
+			file.text = groovy.json.JsonOutput.toJson(json)
+		}
+	}
+}

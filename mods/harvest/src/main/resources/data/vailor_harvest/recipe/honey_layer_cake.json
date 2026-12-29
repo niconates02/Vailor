@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:pancakes",
+		"vailor_harvest:pancakes",
+		"vailor_harvest:pancakes",
+		"vailor_harvest:pancakes",
+		"minecraft:honey_bottle",
+		"minecraft:honey_bottle",
+		"#vailor_harvest:ingredients/butter"
+	],
+	"result": {
+		"id": "vailor_harvest:honey_layer_cake"
+	}
+}

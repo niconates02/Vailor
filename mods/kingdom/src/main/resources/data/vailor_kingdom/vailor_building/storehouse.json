@@ -1,0 +1,45 @@
+{
+	"setting": "enclosed",
+	"priority": 40,
+	"goods": "shared",
+	"requirements": [
+		{
+			"what": "floor",
+			"amount": 9
+		},
+		{
+			"what": "storage",
+			"amount": 3
+		},
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "light",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "hauler",
+			"places": 1,
+			"from": 7,
+			"until": 18,
+			"sleep": 21.5,
+			"wake": 6.5,
+			"suits": [
+				"hard_working",
+				"brisk",
+				"restless"
+			],
+			"unsuited": [
+				"idle",
+				"unhurried"
+			],
+			"work": {
+				"way": "haul"
+			}
+		}
+	]
+}

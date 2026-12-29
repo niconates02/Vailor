@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "vailor_wilds:block/lotus",
+		"layer1": "vailor_wilds:block/lotus_bloom"
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_encore",
+	"version": "${version}",
+	"name": "Vailor: Encore",
+	"description": "The creatures of the Minecraft votes that never made it into the game.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.encore.EncoreMod"], "client": ["com.vailor.encore.client.EncoreClient"] },
+	"mixins": ["vailor_encore.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*", "vailor_core": "*"
+	},
+	"breaks": { "vailor_wilds": "<0.2.0" }
+}

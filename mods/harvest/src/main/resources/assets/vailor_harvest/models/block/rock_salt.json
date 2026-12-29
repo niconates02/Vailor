@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cube_all",
+	"textures": {
+		"all": "vailor_harvest:block/rock_salt"
+	}
+}

@@ -1,0 +1,79 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"shaft": "vailor_machina:block/shaft",
+		"end": "vailor_machina:block/shaft_end",
+		"particle": "vailor_machina:block/gear_wood"
+	},
+	"elements": [
+		{
+			"from": [
+				6,
+				8,
+				6
+			],
+			"to": [
+				10,
+				16,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						8
+					],
+					"texture": "#shaft"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						12,
+						8
+					],
+					"texture": "#shaft"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						8,
+						8
+					],
+					"texture": "#shaft"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						16,
+						8
+					],
+					"texture": "#shaft"
+				},
+				"up": {
+					"uv": [
+						6,
+						6,
+						10,
+						10
+					],
+					"texture": "#end"
+				},
+				"down": {
+					"uv": [
+						6,
+						6,
+						10,
+						10
+					],
+					"texture": "#end"
+				}
+			}
+		}
+	]
+}

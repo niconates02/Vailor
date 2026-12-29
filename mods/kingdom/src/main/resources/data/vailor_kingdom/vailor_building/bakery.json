@@ -1,0 +1,140 @@
+{
+	"setting": "enclosed",
+	"priority": 30,
+	"goods": "sent",
+	"requirements": [
+		{
+			"what": "floor",
+			"amount": 9
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		},
+		{
+			"what": "workstation",
+			"amount": 1
+		},
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "light",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "baker",
+			"places": 1,
+			"from": 5,
+			"until": 14,
+			"sleep": 20,
+			"wake": 4.5,
+			"suits": [
+				"early_riser",
+				"gluttonous",
+				"hard_working"
+			],
+			"unsuited": [
+				"sleepyhead",
+				"night_owl"
+			],
+			"work": {
+				"way": "make",
+				"uses": [
+					"minecraft:wheat",
+					"#c:flours",
+					"#c:foods/dough"
+				],
+				"crafts": [
+					{
+						"recipes": "minecraft:crafting",
+						"stations": [
+							"minecraft:crafting_table"
+						],
+						"makes": [
+							"#c:foods/bread"
+						],
+						"on_request": [
+							"#c:foods/cookie",
+							"#c:foods/pie",
+							"#c:foods/cake",
+							"minecraft:cake",
+							"minecraft:pumpkin_pie",
+							"minecraft:cookie"
+						],
+						"keep": 24,
+						"ticks": 50,
+						"together": true,
+						"sound": "minecraft:block.wool.hit",
+						"asks": "wheat"
+					},
+					{
+						"recipes": "vailor_machina:milling",
+						"stations": [
+							"vailor_machina:millstone"
+						],
+						"makes": [
+							"#c:flours"
+						],
+						"keep": 16,
+						"ticks": 60,
+						"together": true,
+						"sound": "minecraft:block.grindstone.use",
+						"asks": "grain"
+					},
+					{
+						"recipes": "minecraft:crafting",
+						"stations": [
+							"minecraft:crafting_table"
+						],
+						"makes": [
+							"#c:flours",
+							"#c:foods/dough"
+						],
+						"keep": 8,
+						"ticks": 40,
+						"sound": "minecraft:block.wool.hit",
+						"asks": "wheat"
+					},
+					{
+						"recipes": "minecraft:smelting",
+						"stations": [
+							"minecraft:furnace",
+							"minecraft:smoker"
+						],
+						"makes": [
+							"#c:foods/bread"
+						],
+						"keep": 24,
+						"ticks": 80,
+						"together": true,
+						"fuel": true,
+						"sound": "minecraft:block.furnace.fire_crackle",
+						"asks": "dough"
+					},
+					{
+						"recipes": "vailor_harvest:baking",
+						"stations": [
+							"vailor_harvest:clay_oven"
+						],
+						"makes": [
+							"#c:foods/bread"
+						],
+						"on_request": [
+							"*"
+						],
+						"keep": 24,
+						"ticks": 80,
+						"together": true,
+						"fuel": true,
+						"sound": "minecraft:block.furnace.fire_crackle",
+						"asks": "dough"
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"pattern": [
+		"WWW",
+		"SSS"
+	],
+	"key": {
+		"W": "minecraft:wheat",
+		"S": "minecraft:stick"
+	},
+	"result": {
+		"id": "vailor_kingdom:thatch",
+		"count": 6
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:pie_crust",
+		"minecraft:chicken",
+		"minecraft:carrot",
+		"#vailor_harvest:ingredients/butter"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_chicken_pie"
+	}
+}

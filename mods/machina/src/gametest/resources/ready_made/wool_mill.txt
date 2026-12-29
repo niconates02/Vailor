@@ -1,0 +1,28 @@
+# Nothing but wool, four arms. Written by art/make_mill_commands.py. Needs open sky.
+fill ~ ~ ~-2 ~ ~7 ~-2 minecraft:oak_log
+setblock ~ ~7 ~-1 vailor_machina:shaft[axis=z]
+setblock ~ ~8 ~ minecraft:white_wool
+setblock ~ ~9 ~ minecraft:white_wool
+setblock ~ ~10 ~ minecraft:white_wool
+setblock ~ ~11 ~ minecraft:white_wool
+setblock ~ ~12 ~ minecraft:white_wool
+setblock ~ ~13 ~ minecraft:white_wool
+setblock ~1 ~7 ~ minecraft:white_wool
+setblock ~2 ~7 ~ minecraft:white_wool
+setblock ~3 ~7 ~ minecraft:white_wool
+setblock ~4 ~7 ~ minecraft:white_wool
+setblock ~5 ~7 ~ minecraft:white_wool
+setblock ~6 ~7 ~ minecraft:white_wool
+setblock ~ ~6 ~ minecraft:white_wool
+setblock ~ ~5 ~ minecraft:white_wool
+setblock ~ ~4 ~ minecraft:white_wool
+setblock ~ ~3 ~ minecraft:white_wool
+setblock ~ ~2 ~ minecraft:white_wool
+setblock ~ ~1 ~ minecraft:white_wool
+setblock ~-1 ~7 ~ minecraft:white_wool
+setblock ~-2 ~7 ~ minecraft:white_wool
+setblock ~-3 ~7 ~ minecraft:white_wool
+setblock ~-4 ~7 ~ minecraft:white_wool
+setblock ~-5 ~7 ~ minecraft:white_wool
+setblock ~-6 ~7 ~ minecraft:white_wool
+setblock ~ ~7 ~ vailor_machina:mill_hub[facing=south]{start:1b}

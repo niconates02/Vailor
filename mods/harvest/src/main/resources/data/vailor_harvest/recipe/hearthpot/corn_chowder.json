@@ -1,0 +1,18 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:ingredients/corn",
+		"#vailor_harvest:ingredients/corn",
+		"minecraft:potato",
+		"#vailor_harvest:ingredients/onion",
+		"#c:buckets/milk"
+	],
+	"result": {
+		"id": "vailor_harvest:corn_chowder"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

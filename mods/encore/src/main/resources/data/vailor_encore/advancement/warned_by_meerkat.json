@@ -1,0 +1,19 @@
+{
+	"parent": "minecraft:husbandry/root",
+	"display": {
+		"icon": {
+			"id": "vailor_encore:meerkat_spawn_egg"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.warned_by_meerkat.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.warned_by_meerkat.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

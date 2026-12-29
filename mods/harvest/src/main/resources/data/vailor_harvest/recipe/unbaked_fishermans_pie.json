@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:pie_crust",
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		"minecraft:potato"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_fishermans_pie"
+	}
+}

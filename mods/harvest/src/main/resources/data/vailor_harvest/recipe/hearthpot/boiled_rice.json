@@ -1,0 +1,16 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"vailor_harvest:rice",
+		"vailor_harvest:rice",
+		"#vailor_harvest:ingredients/salt"
+	],
+	"result": {
+		"id": "vailor_harvest:boiled_rice"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

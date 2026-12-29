@@ -1,0 +1,10 @@
+{
+	"occasion": "struck",
+	"lines": [
+		{"text": "Ow! What was that for?", "when": ["!ruler.disliked"]},
+		{"text": "Do that again and see what happens.", "when": ["voice.gruff"]},
+		{"text": "You will not get away with that.", "when": ["trait.grudge_keeper"]},
+		{"text": "It is all right. I am sure you did not mean it.", "when": ["trait.forgiving"]},
+		{"text": "Please do not.", "when": ["voice.shy"]}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"E": "vailor_dread:amber_eye",
+		"C": "minecraft:copper_ingot",
+		"S": "minecraft:stick"
+	},
+	"pattern": [
+		" C ",
+		"CEC",
+		" S "
+	],
+	"result": {
+		"id": "vailor_dread:watching_lens"
+	}
+}

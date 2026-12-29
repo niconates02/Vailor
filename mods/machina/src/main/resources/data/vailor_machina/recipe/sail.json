@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"key": {
+		"T": "minecraft:stick",
+		"W": "#minecraft:wool"
+	},
+	"pattern": [
+		"TWT",
+		"TWT",
+		"TWT"
+	],
+	"result": {
+		"id": "vailor_machina:sail",
+		"count": 4
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:fried_egg",
+		"vailor_harvest:fried_bacon",
+		"vailor_harvest:hash_browns",
+		"#c:foods/bread",
+		"minecraft:bowl"
+	],
+	"result": {
+		"id": "vailor_harvest:full_breakfast"
+	}
+}

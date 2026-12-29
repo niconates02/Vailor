@@ -1,0 +1,172 @@
+# Commands that set up the pets for photographs, in the form ScreenshotTour runs them.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player, by day, with no other mobs about.
+
+gamemode creative @s
+time set 2000
+weather clear
+
+# -- Four breeds of dog side by side (camera: tp @s 1000.5 -60 4.5 0 15, facing south)
+tp @s 1000.5 -60 4.5 0 15
+summon vailor_wilds:sheepdog 997.5 -60 9.5 {NoAI:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:hound 999.5 -60 9.5 {NoAI:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:terrier 1001.5 -60 9.5 {NoAI:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:mountain_dog 1003.5 -60 9.5 {NoAI:1b,Rotation:[150f,0f],Variant:0}
+
+# -- Every coat, one breed to a row (camera: tp @s 1030.5 -60 4.5 0 30, facing south)
+tp @s 1030.5 -60 4.5 0 30
+summon vailor_wilds:sheepdog 1028.5 -60 8.5 {NoAI:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:sheepdog 1030.5 -60 8.5 {NoAI:1b,Rotation:[150f,0f],Variant:1}
+summon vailor_wilds:sheepdog 1032.5 -60 8.5 {NoAI:1b,Rotation:[150f,0f],Variant:2}
+summon vailor_wilds:hound 1028.5 -60 11.0 {NoAI:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:hound 1030.5 -60 11.0 {NoAI:1b,Rotation:[150f,0f],Variant:1}
+summon vailor_wilds:hound 1032.5 -60 11.0 {NoAI:1b,Rotation:[150f,0f],Variant:2}
+summon vailor_wilds:terrier 1028.5 -60 13.5 {NoAI:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:terrier 1030.5 -60 13.5 {NoAI:1b,Rotation:[150f,0f],Variant:1}
+summon vailor_wilds:terrier 1032.5 -60 13.5 {NoAI:1b,Rotation:[150f,0f],Variant:2}
+summon vailor_wilds:mountain_dog 1028.5 -60 16.0 {NoAI:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:mountain_dog 1030.5 -60 16.0 {NoAI:1b,Rotation:[150f,0f],Variant:1}
+summon vailor_wilds:mountain_dog 1032.5 -60 16.0 {NoAI:1b,Rotation:[150f,0f],Variant:2}
+
+# -- Puppies (camera: tp @s 1060.5 -60 4.5 0 30, facing south)
+tp @s 1060.5 -60 4.5 0 30
+summon vailor_wilds:sheepdog 1058.0 -60 7.5 {NoAI:1b,Rotation:[150f,0f],Age:-24000}
+summon vailor_wilds:hound 1059.5 -60 7.5 {NoAI:1b,Rotation:[150f,0f],Age:-24000}
+summon vailor_wilds:terrier 1061.0 -60 7.5 {NoAI:1b,Rotation:[150f,0f],Age:-24000}
+summon vailor_wilds:mountain_dog 1062.5 -60 7.5 {NoAI:1b,Rotation:[150f,0f],Age:-24000}
+
+# -- Pet beds in sixteen colours (camera: tp @s 1090.5 -60 4.5 0 30, facing south)
+tp @s 1090.5 -60 4.5 0 30
+setblock 1086 -60 8 vailor_wilds:pet_bed[color=white]
+setblock 1087 -60 8 vailor_wilds:pet_bed[color=orange]
+setblock 1088 -60 8 vailor_wilds:pet_bed[color=magenta]
+setblock 1089 -60 8 vailor_wilds:pet_bed[color=light_blue]
+setblock 1090 -60 8 vailor_wilds:pet_bed[color=yellow]
+setblock 1091 -60 8 vailor_wilds:pet_bed[color=lime]
+setblock 1092 -60 8 vailor_wilds:pet_bed[color=pink]
+setblock 1093 -60 8 vailor_wilds:pet_bed[color=gray]
+setblock 1086 -60 10 vailor_wilds:pet_bed[color=light_gray]
+setblock 1087 -60 10 vailor_wilds:pet_bed[color=cyan]
+setblock 1088 -60 10 vailor_wilds:pet_bed[color=purple]
+setblock 1089 -60 10 vailor_wilds:pet_bed[color=blue]
+setblock 1090 -60 10 vailor_wilds:pet_bed[color=brown]
+setblock 1091 -60 10 vailor_wilds:pet_bed[color=green]
+setblock 1092 -60 10 vailor_wilds:pet_bed[color=red]
+setblock 1093 -60 10 vailor_wilds:pet_bed[color=black]
+
+# -- Ferrets, four coats (camera: tp @s 1120.5 -60 4.5 0 30, facing south)
+tp @s 1120.5 -60 4.5 0 30
+summon vailor_wilds:ferret 1118.0 -60 7 {NoAI:1b,Rotation:[120f,0f],Variant:0}
+summon vailor_wilds:ferret 1119.3 -60 7 {NoAI:1b,Rotation:[120f,0f],Variant:1}
+summon vailor_wilds:ferret 1120.6 -60 7 {NoAI:1b,Rotation:[120f,0f],Variant:2}
+summon vailor_wilds:ferret 1121.9 -60 7 {NoAI:1b,Rotation:[120f,0f],Variant:3}
+
+# -- Hedgehogs, three coats (camera: tp @s 1150.5 -60 4.5 0 30, facing south)
+tp @s 1150.5 -60 4.5 0 30
+summon vailor_wilds:hedgehog 1149.0 -60 7 {NoAI:1b,Rotation:[130f,0f],Variant:0}
+summon vailor_wilds:hedgehog 1150.3 -60 7 {NoAI:1b,Rotation:[130f,0f],Variant:1}
+summon vailor_wilds:hedgehog 1151.6 -60 7 {NoAI:1b,Rotation:[130f,0f],Variant:2}
+
+# -- A hedgehog rolls up before a husk (camera: tp @s 1180.5 -60 4.5 0 30). Photograph after 20 to 200 ticks.
+tp @s 1180.5 -60 4.5 0 30
+summon vailor_wilds:hedgehog 1180.5 -60 7.5
+summon minecraft:husk 1183.5 -60 8.5 {NoAI:1b,Silent:1b}
+
+# -- Red pandas, three coats (camera: tp @s 1210.5 -60 4.5 0 30)
+tp @s 1210.5 -60 4.5 0 30
+summon vailor_wilds:red_panda 1209.1 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:0}
+summon vailor_wilds:red_panda 1210.5 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:1}
+summon vailor_wilds:red_panda 1211.9 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:2}
+
+# -- A red panda stands up to a husk behind glass. Photograph after 40 to 150 ticks. (camera: tp @s 1240.5 -60 4.5 0 30)
+tp @s 1240.5 -60 4.5 0 30
+summon vailor_wilds:red_panda 1239.5 -60 7.5
+fill 1242 -60 6 1242 -59 9 minecraft:glass
+summon minecraft:husk 1244.5 -60 8.5 {NoAI:1b,Silent:1b}
+
+# -- Fennecs, three coats (camera: tp @s 1270.5 -60 4.5 0 30)
+tp @s 1270.5 -60 4.5 0 30
+fill 1265 -61 5 1275 -61 12 minecraft:sand
+summon vailor_wilds:fennec 1269.1 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:0}
+summon vailor_wilds:fennec 1270.5 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:1}
+summon vailor_wilds:fennec 1271.9 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:2}
+
+# -- Tortoises, three shells (camera: tp @s 1300.5 -60 4.5 0 30)
+tp @s 1300.5 -60 4.5 0 30
+summon vailor_wilds:tortoise 1298.6 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:0}
+summon vailor_wilds:tortoise 1300.5 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:1}
+summon vailor_wilds:tortoise 1302.4 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:2}
+
+# -- A tortoise in its shell. Photograph after 40 ticks. (camera: tp @s 1330.5 -60 4.5 0 30)
+tp @s 1330.5 -60 4.5 0 30
+summon vailor_wilds:tortoise 1330.5 -60 7.5
+summon minecraft:husk 1333.5 -60 8.5 {NoAI:1b,Silent:1b}
+
+# -- Chameleons on four colours. Photograph after 200 ticks. (camera: tp @s 1360.5 -60 4.5 0 30)
+tp @s 1360.5 -60 4.5 0 30
+setblock 1358 -60 8 minecraft:lime_wool
+setblock 1360 -60 8 minecraft:orange_wool
+setblock 1362 -60 8 minecraft:light_blue_wool
+setblock 1364 -60 8 minecraft:yellow_wool
+fill 1357 -60 9 1357 -59 9 minecraft:glass
+fill 1359 -60 9 1359 -59 9 minecraft:glass
+fill 1361 -60 9 1361 -59 9 minecraft:glass
+fill 1363 -60 9 1363 -59 9 minecraft:glass
+fill 1365 -60 9 1365 -59 9 minecraft:glass
+summon vailor_wilds:chameleon 1358.5 -59 8.5 {Rotation:[130f,0f],Sitting:1b}
+summon vailor_wilds:chameleon 1360.5 -59 8.5 {Rotation:[130f,0f],Sitting:1b}
+summon vailor_wilds:chameleon 1362.5 -59 8.5 {Rotation:[130f,0f],Sitting:1b}
+summon vailor_wilds:chameleon 1364.5 -59 8.5 {Rotation:[130f,0f],Sitting:1b}
+
+# -- Geckos, four skins (camera: tp @s 1390.5 -60 4.5 0 40)
+tp @s 1390.5 -60 4.5 0 40
+summon vailor_wilds:gecko 1388.8 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:0}
+summon vailor_wilds:gecko 1389.9 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:1}
+summon vailor_wilds:gecko 1391.0 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:2}
+summon vailor_wilds:gecko 1392.1 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:3}
+
+# -- Geckos on the walls of a house. Photograph after 600 to 1500 ticks, at night. (camera: tp @s 1420.5 -60 4.5 0 -5)
+tp @s 1420.5 -60 4.5 0 -5
+fill 1416 -61 6 1424 -56 14 minecraft:smooth_sandstone
+fill 1417 -60 5 1423 -57 13 minecraft:air
+summon vailor_wilds:gecko 1418.5 -60 9.5 {Variant:0,PersistenceRequired:1b}
+summon vailor_wilds:gecko 1419.5 -60 9.5 {Variant:1,PersistenceRequired:1b}
+summon vailor_wilds:gecko 1420.5 -60 9.5 {Variant:2,PersistenceRequired:1b}
+summon vailor_wilds:gecko 1421.5 -60 9.5 {Variant:3,PersistenceRequired:1b}
+summon vailor_wilds:gecko 1422.5 -60 9.5 {Variant:0,PersistenceRequired:1b}
+summon vailor_wilds:gecko 1423.5 -60 9.5 {Variant:1,PersistenceRequired:1b}
+
+# -- Guinea pigs, four coats (camera: tp @s 1450.5 -60 4.5 0 40)
+tp @s 1450.5 -60 4.5 0 40
+summon vailor_wilds:guinea_pig 1448.8 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:0}
+summon vailor_wilds:guinea_pig 1449.9 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:1}
+summon vailor_wilds:guinea_pig 1451.0 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:2}
+summon vailor_wilds:guinea_pig 1452.1 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:3}
+
+# -- Hamsters, three coats (camera: tp @s 1480.5 -60 4.5 0 45)
+tp @s 1480.5 -60 4.5 0 45
+summon vailor_wilds:hamster 1479.5 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:0}
+summon vailor_wilds:hamster 1480.5 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:1}
+summon vailor_wilds:hamster 1481.5 -60 7.5 {NoAI:1b,Rotation:[130f,0f],Variant:2}
+
+# -- Hutch and wheels, one turning (camera: tp @s 1510.5 -60 4.5 0 30)
+tp @s 1510.5 -60 4.5 0 30
+setblock 1509 -60 7 vailor_wilds:pet_hutch[facing=north]
+setblock 1511 -60 7 vailor_wilds:hamster_wheel[facing=north]
+setblock 1513 -60 7 vailor_wilds:hamster_wheel[facing=west]
+
+# -- Collars, the pack, and pets asleep in their beds need an owner, so they are set up by hand:
+#    feed each one until hearts appear, then use dye on it; a chest on the mountain dog; click until it stays home.
+
+# What to do by hand, one line for each pet
+# sheepdog: crouch and use wheat on it with sheep and cows about; it gathers them to you.
+# hound: crouch and use a porkchop on it with a pig within 48 blocks; follow it until it points.
+# terrier: crouch and use a stick on it above buried suspicious sand; it digs the find free.
+# mountain_dog: use a chest on it, then crouch and use an empty hand to open the pack; stand by it in powder snow.
+# ferret: carry an emerald in the hotbar, not in hand; use an empty hand on the ferret to get it back.
+# red_panda: stand it beside a wall with a monster behind the wall.
+# fennec: at night, stand it above a cave; it turns and points its nose at whatever walks there.
+# tortoise: use an empty hand to sit on it, crouch and use one to give it orders; in a snowy place it digs in, food wakes it.
+# chameleon: crouch and use an empty hand to take it on your shoulder, then wear dyed leather.
+# gecko: tame one, shut it in a house at night with a silverfish.
+# guinea_pig: hold a carrot; place a hutch and tell four of them to stay home.
+# hamster: drop seeds and wait; crouch and use an empty hand to get them back; at night place a wheel.

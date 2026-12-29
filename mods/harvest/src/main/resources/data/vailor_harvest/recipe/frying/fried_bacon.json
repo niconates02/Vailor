@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "vailor_harvest:raw_bacon",
+	"result": {
+		"id": "vailor_harvest:fried_bacon"
+	},
+	"cooking_time": 100
+}

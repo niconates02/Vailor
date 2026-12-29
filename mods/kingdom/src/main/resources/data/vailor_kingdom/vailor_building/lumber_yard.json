@@ -1,0 +1,43 @@
+{
+	"setting": "staked",
+	"priority": 34,
+	"goods": "sent",
+	"requirements": [
+		{
+			"what": "stake",
+			"amount": 3
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "lumberjack",
+			"places": 1,
+			"from": 7,
+			"until": 17.5,
+			"sleep": 21,
+			"wake": 6,
+			"suits": [
+				"hard_working",
+				"solitary",
+				"loves_rain"
+			],
+			"unsuited": [
+				"afraid_of_dark",
+				"idle"
+			],
+			"work": {
+				"way": "fell",
+				"tool": "#minecraft:axes",
+				"tool_name": "an axe",
+				"needs_tool": true,
+				"uses": [
+					"#minecraft:saplings"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/inner_stairs",
+	"textures": {
+		"bottom": "vailor_kingdom:block/thatch",
+		"top": "vailor_kingdom:block/thatch_slope",
+		"side": "vailor_kingdom:block/thatch"
+	}
+}

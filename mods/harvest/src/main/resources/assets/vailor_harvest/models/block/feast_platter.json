@@ -1,0 +1,41 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"platter": "vailor_harvest:block/feast_platter",
+		"particle": "vailor_harvest:block/feast_platter"
+	},
+	"elements": [
+		{
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				15,
+				1,
+				15
+			],
+			"faces": {
+				"north": {
+					"texture": "#platter"
+				},
+				"south": {
+					"texture": "#platter"
+				},
+				"east": {
+					"texture": "#platter"
+				},
+				"west": {
+					"texture": "#platter"
+				},
+				"up": {
+					"texture": "#platter"
+				},
+				"down": {
+					"texture": "#platter"
+				}
+			}
+		}
+	]
+}

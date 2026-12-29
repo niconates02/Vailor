@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"group": "wooden_door",
+	"key": {
+		"#": "vailor_wilds:baobab_planks"
+	},
+	"pattern": [
+		"##",
+		"##",
+		"##"
+	],
+	"result": {
+		"count": 3,
+		"id": "vailor_wilds:baobab_door"
+	}
+}

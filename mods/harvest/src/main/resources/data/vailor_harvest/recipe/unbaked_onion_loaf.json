@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#vailor_harvest:ingredients/dough",
+		"#vailor_harvest:ingredients/onion",
+		"#vailor_harvest:ingredients/butter"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_onion_loaf"
+	}
+}

@@ -1,0 +1,20 @@
+{
+	"fabric:load_conditions": [
+		{
+			"condition": "fabric:tags_populated",
+			"registry": "minecraft:item",
+			"values": ["vailor_harvest:golden_milk"]
+		}
+	],
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:golden_milk",
+		"#vailor_harvest:golden_milk",
+		"#vailor_harvest:ingredients/salt"
+	],
+	"result": {
+		"id": "vailor_harvest:golden_cheese"
+	},
+	"portions": 2,
+	"cooking_time": 400
+}

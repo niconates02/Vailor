@@ -1,0 +1,180 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"bottle": "vailor_encore:block/firefly_bottle",
+		"particle": "vailor_encore:block/firefly_bottle"
+	},
+	"elements": [
+		{
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				11,
+				7,
+				11
+			],
+			"light_emission": 10,
+			"faces": {
+				"north": {
+					"texture": "#bottle",
+					"uv": [
+						0,
+						0,
+						6,
+						7
+					]
+				},
+				"south": {
+					"texture": "#bottle",
+					"uv": [
+						0,
+						0,
+						6,
+						7
+					]
+				},
+				"east": {
+					"texture": "#bottle",
+					"uv": [
+						0,
+						0,
+						6,
+						7
+					]
+				},
+				"west": {
+					"texture": "#bottle",
+					"uv": [
+						0,
+						0,
+						6,
+						7
+					]
+				},
+				"up": {
+					"texture": "#bottle",
+					"uv": [
+						6,
+						0,
+						12,
+						6
+					]
+				},
+				"down": {
+					"texture": "#bottle",
+					"uv": [
+						6,
+						0,
+						12,
+						6
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				7,
+				7
+			],
+			"to": [
+				9,
+				9,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#bottle",
+					"uv": [
+						0,
+						8,
+						2,
+						10
+					]
+				},
+				"south": {
+					"texture": "#bottle",
+					"uv": [
+						0,
+						8,
+						2,
+						10
+					]
+				},
+				"east": {
+					"texture": "#bottle",
+					"uv": [
+						0,
+						8,
+						2,
+						10
+					]
+				},
+				"west": {
+					"texture": "#bottle",
+					"uv": [
+						0,
+						8,
+						2,
+						10
+					]
+				},
+				"up": {
+					"texture": "#bottle",
+					"uv": [
+						2,
+						8,
+						4,
+						10
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				5,
+				1,
+				8
+			],
+			"to": [
+				11,
+				7,
+				8
+			],
+			"light_emission": 15,
+			"rotation": {
+				"origin": [
+					8,
+					0,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"texture": "#bottle",
+					"uv": [
+						8,
+						8,
+						14,
+						14
+					]
+				},
+				"south": {
+					"texture": "#bottle",
+					"uv": [
+						8,
+						8,
+						14,
+						14
+					]
+				}
+			}
+		}
+	]
+}

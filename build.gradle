@@ -1,0 +1,91 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+}
+
+def CONTEXTS = ['dread', 'machina', 'wilds', 'arcana', 'harvest', 'kingdom', 'encore', 'household', 'guide']
+
+subprojects {
+	apply plugin: 'net.fabricmc.fabric-loom'
+
+	version = rootProject.version
+	group = rootProject.group
+	base { archivesName = "vailor-${project.name}" }
+
+	loom {
+		splitEnvironmentSourceSets()
+	}
+
+	dependencies {
+		minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+		implementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+		implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+
+		testImplementation platform("org.junit:junit-bom:${rootProject.junit_version}")
+		testImplementation 'org.junit.jupiter:junit-jupiter'
+		testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	}
+
+	// In-game tests: src/gametest, run by `gradlew :<context>:runGameTest`.
+	fabricApi.configureTests {
+		createSourceSet = true
+		modId = "vailor_${project.name}_test"
+		// Runs the real game (its window stays hidden), so only the pack has one: `gradlew :pack:runClientGameTest`.
+		enableClientGameTests = project.name == 'pack'
+	}
+
+	test { useJUnitPlatform() }
+
+	processResources {
+		def v = project.version
+		inputs.property 'version', v
+		filesMatching('fabric.mod.json') { expand 'version': v }
+	}
+
+	tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
+	java {
+		toolchain { languageVersion = JavaLanguageVersion.of(25) }
+	}
+
+	// Every bounded context sees the shared kernel and nothing else.
+	if (CONTEXTS.contains(project.name)) {
+		dependencies { implementation project(':core') }
+		loom {
+			mods {
+				"vailor_${project.name}" {
+					sourceSet sourceSets.main
+					sourceSet sourceSets.client
+				}
+			}
+		}
+	}
+
+	// DDD guard rails, run by `check`.
+	tasks.register('checkArchitecture') {
+		group = 'verification'
+		description = 'Domain layer stays pure Java; no context imports another context.'
+		def srcDirs = fileTree('src') { include '**/*.java' }
+		def ctx = project.name
+		inputs.files(srcDirs)
+		doLast {
+			def problems = []
+			srcDirs.each { f ->
+				def path = f.path.replace('\\', '/')
+				f.readLines().eachWithIndex { line, i ->
+					if (!line.startsWith('import ')) return
+					if (path.contains('/domain/') && line =~ /import (static )?(net\.minecraft|net\.fabricmc|com\.mojang)\./) {
+						problems << "${path}:${i + 1} domain imports the game: ${line.trim()}"
+					}
+					def m = line =~ /import (?:static )?com\.vailor\.(\w+)\./
+					if (m.find()) {
+						def other = m.group(1)
+						if (ctx != 'pack' && other != ctx && other != 'core') {
+							problems << "${path}:${i + 1} '${ctx}' reaches into context '${other}': ${line.trim()}"
+						}
+					}
+				}
+			}
+			if (problems) throw new GradleException("Architecture rules broken:\n" + problems.join('\n'))
+		}
+	}
+	tasks.named('check') { dependsOn 'checkArchitecture' }
+}

@@ -1,0 +1,9 @@
+{
+	"values": [
+		"#c:is_plains",
+		"#c:is_swamp",
+		"#c:is_dark_forest",
+		"#c:is_mushroom",
+		"minecraft:forest"
+	]
+}

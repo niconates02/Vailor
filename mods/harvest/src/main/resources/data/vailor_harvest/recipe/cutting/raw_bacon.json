@@ -1,0 +1,10 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": "minecraft:porkchop",
+	"results": [
+		{
+			"id": "vailor_harvest:raw_bacon",
+			"count": 2
+		}
+	]
+}

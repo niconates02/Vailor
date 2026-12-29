@@ -1,0 +1,11 @@
+{
+	"occasion": "stranger",
+	"lines": [
+		{"text": "You are not from {realm}, are you? Welcome, all the same.", "when": ["voice.warm"]},
+		{"text": "You will want {ruler}. This is their place.", "when": ["voice.plain"]},
+		{"text": "Keep your hands where I can see them.", "when": ["post.guard"]},
+		{"text": "Hello. I do not know you.", "when": ["voice.shy"]},
+		{"text": "Looking for someone?", "when": ["voice.gruff"]},
+		{"text": "A visitor! {realm} is honoured.", "when": ["voice.grand"]}
+	]
+}

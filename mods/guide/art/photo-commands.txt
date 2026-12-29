@@ -1,0 +1,71 @@
+# Scenes of Vailor's Guide for photographs, in the form ScreenshotTour runs them. Flat world, ground level y=-60.
+# Commands run as the player, who has cheats only for the first scene. /guide opens the screen at a chapter; the right arrow
+# key turns a page. "wide" is a window with room for two pages, "narrow" one for a single page: at GUI scale 4, 1720x1130 is
+# wide and 1000x1130 is narrow. The screen does not pause the game. Close it with Escape between scenes.
+# "last step": click the small arrow at the right of "Step 1 of n" until it stops.
+
+gamemode creative @s
+time set 6000
+weather clear
+
+# -- The closed book, in a frame, lying and in the hand (camera: tp @s 1700.5 -60 1702.5 0 10)
+tp @s 1700.5 -60 1702.5 0 10
+setblock 1700 -59 1706 minecraft:oak_planks
+summon minecraft:item_frame 1700 -59 1705 {Facing:2b,Item:{id:"vailor_guide:guide",count:1}}
+summon minecraft:item 1702.5 -60 1704.5 {Item:{id:"vailor_guide:guide",count:1},PickupDelay:32767}
+item replace entity @s weapon.mainhand with vailor_guide:guide
+
+# -- Contents, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Use the book in the hand, then the Home key.
+
+# -- Opening page and list of a chapter, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 0 times, narrow 0 times. Page 126.
+guide household
+
+# -- Text with items, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 6 times, narrow 12 times. Page 138.
+guide household
+
+# -- Recipe in a grid, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 4 times, narrow 8 times. Page 134.
+guide household
+
+# -- Recipe in the hearthpot, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 4 times, narrow 8 times. Page 58.
+guide harvest
+
+# -- Creature, slowly turning: photograph twice, two seconds apart, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 12 times, narrow 23 times. Page 33.
+guide wilds
+
+# -- Tall creature, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 10 times, narrow 20 times. Page 30.
+guide wilds
+
+# -- Creature of Encore, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 11 times, narrow 21 times. Page 125.
+guide encore
+
+# -- Building plan, first step, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 3 times, narrow 6 times. Page 79.
+guide machina
+
+# -- Building plan with water, last step, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 8 times, narrow 16 times. Page 89. Last step.
+guide machina
+
+# -- Windmill from the front, last step, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 10 times, narrow 20 times. Page 93. Last step.
+guide machina
+
+# -- Gears that mesh, last step, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 4 times, narrow 9 times. Page 82. Last step.
+guide machina
+
+# -- Hints and no pictures, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 3 times, narrow 5 times. Page 151.
+guide dread
+
+# -- Chain through several mods, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 1 times, narrow 3 times. Page 168.
+guide together

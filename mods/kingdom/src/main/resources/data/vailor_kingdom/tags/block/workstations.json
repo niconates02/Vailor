@@ -1,0 +1,45 @@
+{
+	"values": [
+		"minecraft:crafting_table",
+		"#minecraft:anvil",
+		"minecraft:furnace",
+		"minecraft:blast_furnace",
+		"minecraft:smoker",
+		"minecraft:smithing_table",
+		"minecraft:loom",
+		"minecraft:stonecutter",
+		"minecraft:grindstone",
+		"minecraft:cartography_table",
+		"minecraft:fletching_table",
+		"minecraft:brewing_stand",
+		"minecraft:composter",
+		"#minecraft:cauldrons",
+		"minecraft:lectern",
+		"minecraft:enchanting_table",
+		"#minecraft:campfires",
+		{
+			"id": "vailor_harvest:clay_oven",
+			"required": false
+		},
+		{
+			"id": "vailor_harvest:hearthpot",
+			"required": false
+		},
+		{
+			"id": "vailor_harvest:skillet",
+			"required": false
+		},
+		{
+			"id": "vailor_harvest:cutting_board",
+			"required": false
+		},
+		{
+			"id": "vailor_machina:millstone",
+			"required": false
+		},
+		{
+			"id": "vailor_machina:gristjaw",
+			"required": false
+		}
+	]
+}

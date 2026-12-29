@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "vailor_wilds:block/baobab_wall_sign",
+			"y": 180
+		},
+		"facing=east": {
+			"model": "vailor_wilds:block/baobab_wall_sign",
+			"y": 270
+		},
+		"facing=south": {
+			"model": "vailor_wilds:block/baobab_wall_sign"
+		},
+		"facing=west": {
+			"model": "vailor_wilds:block/baobab_wall_sign",
+			"y": 90
+		}
+	}
+}

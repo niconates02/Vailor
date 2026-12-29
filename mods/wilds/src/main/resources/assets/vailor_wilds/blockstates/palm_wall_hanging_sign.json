@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "vailor_wilds:block/palm_wall_hanging_sign",
+			"y": 180
+		},
+		"facing=east": {
+			"model": "vailor_wilds:block/palm_wall_hanging_sign",
+			"y": 270
+		},
+		"facing=south": {
+			"model": "vailor_wilds:block/palm_wall_hanging_sign"
+		},
+		"facing=west": {
+			"model": "vailor_wilds:block/palm_wall_hanging_sign",
+			"y": 90
+		}
+	}
+}

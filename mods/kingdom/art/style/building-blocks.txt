@@ -1,0 +1,128 @@
+# Every building block, facing south. Flat world, grass at y=-61. Run as a player within 8 chunks.
+# Camera: tp @s 727.5 -57 727 180 5 for the walls, tp @s 742 -57 727 180 5 for the windows, tp @s 760 -54 727 180 20 for the roofs.
+tp @s 742 -60 727 180 5
+fill 755 -60 710 760 -60 710 vailor_kingdom:thatch_stairs[facing=south]
+fill 762 -60 710 767 -60 710 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 769 -60 710 774 -60 710 vailor_kingdom:weathered_shingles_stairs[facing=south]
+fill 755 -60 711 760 -60 715 vailor_kingdom:thatch
+fill 762 -60 711 767 -60 715 vailor_kingdom:dark_shingles
+fill 769 -60 711 774 -60 715 vailor_kingdom:weathered_shingles
+setblock 777 -60 713 minecraft:bricks
+setblock 776 -60 714 minecraft:bricks
+setblock 778 -60 714 minecraft:bricks
+fill 720 -60 716 720 -58 716 minecraft:oak_log[axis=y]
+fill 721 -60 716 721 -58 716 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+fill 722 -60 716 722 -58 716 vailor_kingdom:oak_braced_daub[axis=z,brace=upright]
+fill 723 -60 716 723 -58 716 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+fill 724 -60 716 724 -58 716 minecraft:oak_log[axis=y]
+fill 725 -60 716 725 -58 716 minecraft:spruce_log[axis=y]
+setblock 726 -60 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=rising]
+setblock 727 -60 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=falling]
+setblock 728 -60 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=rising]
+fill 729 -60 716 729 -58 716 minecraft:spruce_log[axis=y]
+fill 730 -60 716 730 -58 716 minecraft:dark_oak_log[axis=y]
+setblock 731 -60 716 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=rising]
+fill 732 -60 716 733 -60 716 vailor_kingdom:faded_red_daub
+fill 734 -60 716 734 -58 716 minecraft:dark_oak_log[axis=y]
+fill 736 -60 716 753 -60 716 minecraft:cobblestone
+fill 755 -60 716 760 -60 716 vailor_kingdom:thatch_stairs[facing=north]
+fill 762 -60 716 767 -60 716 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 769 -60 716 774 -60 716 vailor_kingdom:weathered_shingles_stairs[facing=north]
+fill 755 -59 711 760 -59 711 vailor_kingdom:thatch_stairs[facing=south]
+fill 762 -59 711 767 -59 711 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 769 -59 711 774 -59 711 vailor_kingdom:weathered_shingles_stairs[facing=south]
+fill 755 -59 712 760 -59 714 vailor_kingdom:thatch
+fill 762 -59 712 767 -59 714 vailor_kingdom:dark_shingles
+fill 769 -59 712 774 -59 714 vailor_kingdom:weathered_shingles
+fill 777 -59 714 777 -56 714 minecraft:bricks
+fill 755 -59 715 760 -59 715 vailor_kingdom:thatch_stairs[facing=north]
+fill 762 -59 715 767 -59 715 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 769 -59 715 774 -59 715 vailor_kingdom:weathered_shingles_stairs[facing=north]
+fill 726 -59 716 728 -59 716 vailor_kingdom:ochre_daub
+fill 731 -59 716 731 -58 716 vailor_kingdom:faded_red_daub
+setblock 732 -59 716 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=rising]
+setblock 733 -59 716 vailor_kingdom:faded_red_daub
+fill 736 -59 716 741 -59 716 vailor_kingdom:daub
+fill 742 -59 716 747 -59 716 vailor_kingdom:ochre_daub
+fill 748 -59 716 753 -59 716 vailor_kingdom:faded_red_daub
+fill 755 -58 712 760 -58 712 vailor_kingdom:thatch_stairs[facing=south]
+fill 762 -58 712 767 -58 712 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 769 -58 712 774 -58 712 vailor_kingdom:weathered_shingles_stairs[facing=south]
+fill 755 -58 713 760 -58 713 vailor_kingdom:thatch
+fill 762 -58 713 767 -58 713 vailor_kingdom:dark_shingles
+fill 769 -58 713 774 -58 713 vailor_kingdom:weathered_shingles
+fill 755 -58 714 760 -58 714 vailor_kingdom:thatch_stairs[facing=north]
+fill 762 -58 714 767 -58 714 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 769 -58 714 774 -58 714 vailor_kingdom:weathered_shingles_stairs[facing=north]
+fill 726 -58 716 728 -58 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=cross]
+setblock 732 -58 716 vailor_kingdom:faded_red_daub
+setblock 733 -58 716 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=rising]
+fill 736 -58 716 737 -56 716 vailor_kingdom:daub
+fill 739 -58 716 741 -56 716 vailor_kingdom:daub
+fill 742 -58 716 743 -56 716 vailor_kingdom:ochre_daub
+fill 746 -58 716 747 -56 716 vailor_kingdom:ochre_daub
+fill 748 -58 716 749 -56 716 vailor_kingdom:faded_red_daub
+fill 751 -58 716 753 -56 716 vailor_kingdom:faded_red_daub
+fill 755 -57 713 760 -57 713 vailor_kingdom:thatch_slab
+fill 762 -57 713 767 -57 713 vailor_kingdom:dark_shingles_slab
+fill 769 -57 713 774 -57 713 vailor_kingdom:weathered_shingles_slab
+fill 720 -57 716 724 -57 716 minecraft:oak_log[axis=x]
+fill 725 -57 716 729 -57 716 minecraft:spruce_log[axis=x]
+fill 730 -57 716 734 -57 716 minecraft:dark_oak_log[axis=x]
+fill 720 -56 716 720 -54 716 minecraft:oak_log[axis=y]
+setblock 721 -56 716 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+setblock 722 -56 716 vailor_kingdom:daub
+setblock 723 -56 716 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+fill 724 -56 716 724 -54 716 minecraft:oak_log[axis=y]
+fill 725 -56 716 725 -54 716 minecraft:spruce_log[axis=y]
+setblock 726 -56 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=falling]
+setblock 727 -56 716 vailor_kingdom:ochre_daub
+setblock 728 -56 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=rising]
+fill 729 -56 716 729 -54 716 minecraft:spruce_log[axis=y]
+fill 730 -56 716 730 -54 716 minecraft:dark_oak_log[axis=y]
+fill 731 -56 716 732 -56 716 vailor_kingdom:faded_red_daub
+setblock 733 -56 716 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=cross]
+fill 734 -56 716 734 -54 716 minecraft:dark_oak_log[axis=y]
+setblock 738 -56 716 vailor_kingdom:daub
+fill 744 -56 716 745 -56 716 vailor_kingdom:ochre_daub
+setblock 750 -56 716 vailor_kingdom:faded_red_daub
+setblock 777 -55 714 vailor_kingdom:chimney_pot
+setblock 721 -55 716 vailor_kingdom:daub
+setblock 722 -55 716 vailor_kingdom:oak_braced_daub[axis=z,brace=cross]
+setblock 723 -55 716 vailor_kingdom:daub
+setblock 726 -55 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=upright]
+setblock 727 -55 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=cross]
+setblock 728 -55 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=upright]
+setblock 731 -55 716 vailor_kingdom:faded_red_daub
+setblock 732 -55 716 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=falling]
+fill 733 -55 716 733 -54 716 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=upright]
+fill 736 -55 716 753 -55 716 minecraft:spruce_planks
+fill 736 -55 717 753 -55 717 minecraft:spruce_log[axis=x]
+setblock 721 -54 716 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+setblock 722 -54 716 vailor_kingdom:daub
+setblock 723 -54 716 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+setblock 726 -54 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=rising]
+setblock 727 -54 716 vailor_kingdom:ochre_daub
+setblock 728 -54 716 vailor_kingdom:spruce_braced_ochre_daub[axis=z,brace=falling]
+setblock 731 -54 716 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=falling]
+setblock 732 -54 716 vailor_kingdom:faded_red_daub
+fill 720 -53 716 724 -53 716 minecraft:oak_log[axis=x]
+fill 725 -53 716 729 -53 716 minecraft:spruce_log[axis=x]
+fill 730 -53 716 734 -53 716 minecraft:dark_oak_log[axis=x]
+setblock 777 -60 714 minecraft:campfire
+setblock 738 -59 717 vailor_kingdom:flower_box[facing=south,plants=poppies]
+setblock 744 -59 717 vailor_kingdom:flower_box[facing=south,plants=cornflowers]
+setblock 745 -59 717 vailor_kingdom:flower_box[facing=south,plants=dandelions]
+setblock 750 -59 717 vailor_kingdom:flower_box[facing=south,plants=daisies]
+fill 738 -58 716 738 -57 716 vailor_kingdom:leaded_glass_pane
+fill 744 -58 716 745 -57 716 vailor_kingdom:leaded_glass_pane
+fill 750 -58 716 750 -57 716 vailor_kingdom:leaded_glass_pane
+fill 738 -58 717 738 -57 717 vailor_kingdom:dark_oak_shutter[facing=south,open=true]
+fill 744 -58 717 745 -57 717 vailor_kingdom:spruce_shutter[facing=south,open=true]
+fill 750 -58 717 750 -57 717 vailor_kingdom:oak_shutter[facing=south,open=false]
+setblock 736 -56 717 vailor_kingdom:dark_oak_bracket[facing=south]
+setblock 741 -56 717 vailor_kingdom:dark_oak_bracket[facing=south]
+setblock 742 -56 717 vailor_kingdom:spruce_bracket[facing=south]
+setblock 747 -56 717 vailor_kingdom:spruce_bracket[facing=south]
+setblock 748 -56 717 vailor_kingdom:oak_bracket[facing=south]
+setblock 753 -56 717 vailor_kingdom:oak_bracket[facing=south]

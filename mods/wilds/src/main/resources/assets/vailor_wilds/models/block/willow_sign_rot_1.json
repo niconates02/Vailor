@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/template_sign_rot_1",
+	"textures": {
+		"all": "vailor_wilds:block/willow_sign",
+		"particle": "vailor_wilds:block/willow_planks"
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"parent": "vailor_machina:machina/mill_hub",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "minecraft:white_wool"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.own_windmill.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.own_windmill.description"
+		},
+		"frame": "goal"
+	}
+}

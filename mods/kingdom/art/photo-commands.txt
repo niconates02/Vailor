@@ -1,0 +1,295 @@
+# Commands that set up a small town and a varied group of people for photographs, in the form ScreenshotTour runs them.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player standing within 8 blocks of what each command names.
+# Houses are filled from y=-61, so that their floor is level with the ground and the door. A test runs the first two parts of this file as they are.
+# Every realm command needs its player to be online. Wait 40 ticks after the charters and 600 after the invitation.
+
+# -- A small town (camera: tp @s 624.5 -50 588 0 35, facing south)
+gamemode creative @s
+time set 2000
+weather clear
+tp @s 620.5 -60 604.5
+setblock 624 -60 604 vailor_kingdom:hearthstone
+realm found 624 -60 604 Alderrest
+fill 610 -61 610 616 -57 615 minecraft:oak_planks hollow
+setblock 613 -60 610 minecraft:oak_door[facing=south,half=lower]
+setblock 613 -59 610 minecraft:oak_door[facing=south,half=upper]
+setblock 611 -60 614 minecraft:red_bed[facing=south,part=head]
+setblock 611 -60 613 minecraft:red_bed[facing=south,part=foot]
+setblock 613 -60 614 minecraft:blue_bed[facing=south,part=head]
+setblock 613 -60 613 minecraft:blue_bed[facing=south,part=foot]
+setblock 615 -60 611 minecraft:torch
+tp @s 613.5 -60 611.5
+setblock 611 -59 611 vailor_kingdom:charter[facing=east]
+realm charter 611 -59 611 home
+fill 632 -61 610 638 -57 615 minecraft:stone_bricks hollow
+setblock 635 -60 610 minecraft:oak_door[facing=south,half=lower]
+setblock 635 -59 610 minecraft:oak_door[facing=south,half=upper]
+setblock 633 -60 614 minecraft:barrel
+setblock 637 -60 611 minecraft:torch
+tp @s 635.5 -60 612.5
+setblock 633 -59 611 vailor_kingdom:charter[facing=east]
+realm charter 633 -59 611 guard_post
+fill 621 -61 614 627 -61 619 minecraft:farmland[moisture=7]
+fill 621 -60 614 627 -60 619 minecraft:wheat[age=7]
+setblock 619 -60 612 vailor_kingdom:boundary_stake
+setblock 629 -60 612 vailor_kingdom:boundary_stake
+setblock 619 -60 622 vailor_kingdom:boundary_stake
+setblock 629 -60 622 vailor_kingdom:boundary_stake
+setblock 624 -60 621 minecraft:barrel
+tp @s 621.5 -60 613.5
+setblock 619 -60 613 vailor_kingdom:charter[facing=south]
+realm charter 619 -60 613 farm
+realm invite 6
+
+# -- A working town (slice 2). Run after the small town, in the same realm, then wait 40 ticks and invite. Each building must be chartered
+#    from within 10 blocks, which the tp lines see to. Best at 03:00 to 08:00 on the clock (time set 3000). Give people 600 ticks to take posts.
+time set 3000
+fill 600 -61 588 606 -57 593 minecraft:oak_planks hollow
+setblock 603 -60 588 minecraft:oak_door[facing=south,half=lower]
+setblock 603 -59 588 minecraft:oak_door[facing=south,half=upper]
+setblock 605 -60 589 minecraft:torch
+setblock 601 -60 592 minecraft:barrel
+setblock 602 -60 592 minecraft:barrel
+setblock 603 -60 592 minecraft:barrel
+item replace block 601 -60 592 container.0 with minecraft:wheat 64
+item replace block 601 -60 592 container.1 with minecraft:raw_iron 32
+item replace block 601 -60 592 container.2 with minecraft:coal 32
+item replace block 601 -60 592 container.3 with minecraft:beef 32
+item replace block 601 -60 592 container.4 with minecraft:iron_axe
+item replace block 601 -60 592 container.5 with minecraft:iron_pickaxe
+item replace block 601 -60 592 container.6 with minecraft:shears
+item replace block 601 -60 592 container.7 with minecraft:fishing_rod
+item replace block 601 -60 592 container.8 with minecraft:oak_log 32
+item replace block 601 -60 592 container.9 with minecraft:emerald 8
+item replace block 601 -60 592 container.10 with minecraft:bread 12
+tp @s 603.5 -60 590.5
+setblock 601 -59 589 vailor_kingdom:charter[facing=east]
+realm charter 601 -59 589 storehouse
+fill 609 -61 588 615 -57 593 minecraft:oak_planks hollow
+setblock 612 -60 588 minecraft:oak_door[facing=south,half=lower]
+setblock 612 -59 588 minecraft:oak_door[facing=south,half=upper]
+setblock 614 -60 589 minecraft:torch
+setblock 610 -60 592 minecraft:barrel
+setblock 611 -60 592 minecraft:crafting_table
+tp @s 612.5 -60 590.5
+setblock 610 -59 589 vailor_kingdom:charter[facing=east]
+realm charter 610 -59 589 bakery
+fill 632 -61 588 638 -57 593 minecraft:oak_planks hollow
+setblock 635 -60 588 minecraft:oak_door[facing=south,half=lower]
+setblock 635 -59 588 minecraft:oak_door[facing=south,half=upper]
+setblock 637 -60 589 minecraft:torch
+setblock 633 -60 592 minecraft:barrel
+setblock 634 -60 592 minecraft:smoker
+setblock 635 -60 592 minecraft:crafting_table
+tp @s 635.5 -60 590.5
+setblock 633 -59 589 vailor_kingdom:charter[facing=east]
+realm charter 633 -59 589 kitchen
+fill 641 -61 588 647 -57 593 minecraft:oak_planks hollow
+setblock 644 -60 588 minecraft:oak_door[facing=south,half=lower]
+setblock 644 -59 588 minecraft:oak_door[facing=south,half=upper]
+setblock 646 -60 589 minecraft:torch
+setblock 642 -60 592 minecraft:barrel
+setblock 643 -60 592 minecraft:furnace
+setblock 644 -60 592 minecraft:crafting_table
+setblock 645 -60 592 minecraft:anvil
+tp @s 644.5 -60 590.5
+setblock 642 -59 589 vailor_kingdom:charter[facing=east]
+realm charter 642 -59 589 smithy
+fill 641 -61 598 647 -57 603 minecraft:oak_planks hollow
+setblock 644 -60 598 minecraft:oak_door[facing=south,half=lower]
+setblock 644 -59 598 minecraft:oak_door[facing=south,half=upper]
+setblock 646 -60 599 minecraft:torch
+setblock 642 -60 602 minecraft:barrel
+setblock 643 -60 602 minecraft:crafting_table
+tp @s 644.5 -60 600.5
+setblock 642 -59 599 vailor_kingdom:charter[facing=east]
+realm charter 642 -59 599 builders_yard
+fill 600 -61 598 606 -57 603 minecraft:oak_planks hollow
+setblock 603 -60 598 minecraft:oak_door[facing=south,half=lower]
+setblock 603 -59 598 minecraft:oak_door[facing=south,half=upper]
+setblock 605 -60 599 minecraft:torch
+setblock 601 -60 602 minecraft:barrel
+tp @s 603.5 -60 600.5
+setblock 601 -59 599 vailor_kingdom:charter[facing=east]
+realm charter 601 -59 599 shop
+setblock 642 -60 610 vailor_kingdom:boundary_stake
+setblock 642 -60 618 vailor_kingdom:boundary_stake
+setblock 650 -60 610 vailor_kingdom:boundary_stake
+setblock 650 -60 618 vailor_kingdom:boundary_stake
+setblock 646 -60 611 minecraft:barrel
+place feature minecraft:oak 645 -60 614
+place feature minecraft:oak 648 -60 616
+tp @s 644.5 -60 609.5
+setblock 643 -60 610 vailor_kingdom:charter[facing=north]
+realm charter 643 -60 610 lumber_yard
+setblock 598 -60 610 vailor_kingdom:boundary_stake
+setblock 598 -60 618 vailor_kingdom:boundary_stake
+setblock 606 -60 610 vailor_kingdom:boundary_stake
+setblock 606 -60 618 vailor_kingdom:boundary_stake
+setblock 602 -60 614 minecraft:barrel
+fill 600 -60 610 605 -60 610 minecraft:oak_fence
+fill 598 -60 611 598 -60 617 minecraft:oak_fence
+fill 606 -60 611 606 -60 617 minecraft:oak_fence
+fill 599 -60 618 605 -60 618 minecraft:oak_fence
+setblock 599 -60 611 minecraft:oak_fence
+setblock 605 -60 611 minecraft:oak_fence
+setblock 599 -60 617 minecraft:oak_fence
+setblock 605 -60 617 minecraft:oak_fence
+setblock 603 -60 610 minecraft:oak_fence_gate
+summon minecraft:sheep 601.5 -60 615.5
+summon minecraft:sheep 603.5 -60 615.5
+summon minecraft:sheep 604.5 -60 615.5
+tp @s 600.5 -60 609.5
+setblock 599 -60 610 vailor_kingdom:charter[facing=north]
+realm charter 599 -60 610 pasture
+setblock 598 -60 622 vailor_kingdom:boundary_stake
+setblock 598 -60 630 vailor_kingdom:boundary_stake
+setblock 606 -60 622 vailor_kingdom:boundary_stake
+setblock 606 -60 630 vailor_kingdom:boundary_stake
+setblock 602 -60 623 minecraft:barrel
+fill 600 -61 626 605 -61 629 minecraft:water
+tp @s 600.5 -60 621.5
+setblock 599 -60 622 vailor_kingdom:charter[facing=north]
+realm charter 599 -60 622 fishing_spot
+setblock 642 -60 622 vailor_kingdom:boundary_stake
+setblock 642 -60 630 vailor_kingdom:boundary_stake
+setblock 650 -60 622 vailor_kingdom:boundary_stake
+setblock 650 -60 630 vailor_kingdom:boundary_stake
+setblock 646 -60 623 minecraft:barrel
+fill 643 -63 623 649 -61 629 minecraft:stone
+tp @s 644.5 -60 621.5
+setblock 643 -60 622 vailor_kingdom:charter[facing=north]
+realm charter 643 -60 622 quarry
+tp @s 624.5 -60 600.5
+realm invite 10
+realm keep minecraft:wheat 32
+realm keep minecraft:iron_ingot 16
+
+# The quarry stands on stone put there for it: a flat world has none.
+# Work clothes: each post has its own (hauler, baker, cook, smith, lumberjack, fisher, herder, miner, builder, shopkeeper; art/trades_preview.png).
+# Look at: tools and goods in hand, the baker at the table, the smith at furnace and anvil, the miner in the pit, the gap where a tree was with a sapling in it.
+
+# -- A guarded town (slice 3). Run after the working town, in the same realm. For the watch: time set 14000, and give them 1200 ticks.
+fill 609 -61 624 615 -57 629 minecraft:stone_bricks hollow
+setblock 612 -60 624 minecraft:oak_door[facing=south,half=lower]
+setblock 612 -59 624 minecraft:oak_door[facing=south,half=upper]
+setblock 610 -60 628 minecraft:gray_bed[facing=south,part=head]
+setblock 610 -60 627 minecraft:gray_bed[facing=south,part=foot]
+setblock 611 -60 628 minecraft:gray_bed[facing=south,part=head]
+setblock 611 -60 627 minecraft:gray_bed[facing=south,part=foot]
+setblock 612 -60 628 minecraft:gray_bed[facing=south,part=head]
+setblock 612 -60 627 minecraft:gray_bed[facing=south,part=foot]
+setblock 614 -60 628 minecraft:barrel
+setblock 614 -60 625 minecraft:torch
+item replace block 614 -60 628 container.0 with minecraft:iron_sword
+item replace block 614 -60 628 container.1 with minecraft:iron_sword
+item replace block 614 -60 628 container.2 with minecraft:shield
+item replace block 614 -60 628 container.3 with minecraft:iron_helmet
+item replace block 614 -60 628 container.4 with minecraft:iron_chestplate
+item replace block 614 -60 628 container.5 with minecraft:chainmail_chestplate
+item replace block 614 -60 628 container.6 with minecraft:leather_boots
+item replace block 614 -60 628 container.7 with minecraft:bow
+item replace block 614 -60 628 container.8 with minecraft:arrow 32
+tp @s 612.5 -60 626.5
+setblock 610 -59 625 vailor_kingdom:charter[facing=east]
+realm charter 610 -59 625 barracks
+fill 633 -60 622 636 -52 625 minecraft:cobblestone
+fill 634 -52 623 635 -52 624 minecraft:air
+setblock 634 -52 625 minecraft:air
+fill 634 -60 625 634 -53 625 minecraft:ladder[facing=south]
+tp @s 634.5 -52 624.5
+setblock 634 -52 623 vailor_kingdom:charter[facing=south]
+realm charter 634 -52 623 watchtower
+tp @s 624.5 -60 600.5
+setblock 620 -60 602 minecraft:bell[facing=north,attachment=floor]
+realm invite 4
+
+# -- The watch in action. 600 ticks after the guarded town, when the new people have taken up their posts.
+# Barracks: camera tp @s 612.5 -58.5 619 0 15. Its screen: realm building 610 -59 625, standing within 10 blocks of it.
+# Four posts of one route around the barracks, and every guard walks it.
+realm patrol 617 -60 622 2
+realm patrol 617 -60 631 2
+realm patrol 607 -60 631 2
+realm patrol 607 -60 622 2
+# Recruit, guard, sergeant and captain in turn: bars, a sash, a cloak. All of them close up: art/ranks_preview.png.
+realm veterans
+# The archer, at night: time set 14000, wait 1200 ticks, camera tp @s 640.5 -51 631 145 5
+#   In action: summon minecraft:husk 645.5 -60 612.5
+#   Within 40 ticks the archer steps to the near wall and shoots about every 40 ticks; a beginner misses many. The white board beside them is the tower's charter, not their legs.
+# The alarm: tp @s 620.5 -60 600.5, realm bell. Everyone goes in and the guards come, and stand in a circle around the bell looking outwards (200 ticks after it). The same again ends it.
+# A fight: after the alarm, summon minecraft:husk 628.5 -60 598.5
+# A guard's screen shows rank and service: sneak and use one, or see below how to look one up.
+
+# -- A living town (slice 4). Run after the working town, in the same realm, with its people about. The guarded town is not needed, but guards show the banner best.
+# The throne hall. A lime banner with a pattern, so that it can be told from the realm's colour.
+fill 618 -61 586 626 -57 592 minecraft:stone_bricks hollow
+fill 618 -61 586 626 -61 592 minecraft:spruce_planks
+setblock 622 -60 592 minecraft:oak_door[facing=north,half=lower]
+setblock 622 -59 592 minecraft:oak_door[facing=north,half=upper]
+setblock 622 -60 587 minecraft:dark_oak_stairs[facing=north]
+setblock 621 -59 587 minecraft:lime_wall_banner[facing=south]{patterns:[{pattern:"minecraft:cross",color:"black"}]}
+setblock 624 -60 587 minecraft:barrel
+setblock 620 -60 587 minecraft:lantern
+setblock 624 -60 591 minecraft:lantern
+setblock 620 -60 591 minecraft:lantern
+tp @s 622.5 -60 589.5
+setblock 619 -59 591 vailor_kingdom:charter[facing=east]
+realm charter 619 -59 591 throne_hall
+# The hall (camera: tp @s 622.5 -59 591 180 5). 40 ticks later everyone wears an armband in the realm's colour, and guards carry the banner on their backs.
+#   A guard from behind shows best whether pole and cloth sit right and whether they are too large.
+# Decrees, standing in the hall. The first opens the screen. The same decree again repeals it.
+realm decree
+realm decree shared_meals
+realm decree taxes
+#   Shared meals: time set 6100 (noon), wait 400 ticks, camera at the hearth: tp @s 624.5 -57 597 0 20
+#   Early curfew: realm decree taxes, realm decree curfew, time set 12600, wait 300 ticks: only guards are out.
+# A feast. It needs three people, two meals for each and an hour between 10 and 20. Once in four days.
+#   time set 8000, tp @s 624.5 -60 600.5, realm feast. Then the camera: tp @s 624.5 -56 596 0 25
+#   500 ticks later they gather in a ring, after 900 they eat, from 1700 to 2800 they dance (take several frames 5 ticks apart), then they tell stories until 3900.
+# Bonds, after work, when people talk. Both take the two people nearest to you who are no guards: stand within a few blocks of two of them first.
+time set 12500
+realm friends
+realm quarrel
+#   They fall out at once: the first of them says so, both fume, and from then on they keep apart. Talk to both, one after the other, to settle it.
+# A wish, from the nearest person who has one: a line of speech, a note over their head, and a line in their screen.
+realm wish
+# Contentment: the realm's screen and a person's screen (sneak and use) name it with its reasons.
+# Torches in the quarry: item replace block <the quarry's barrel> container.8 with minecraft:torch 32, wait 6000 ticks by day, look down its stair.
+
+# -- Speech (camera: tp @s 624.5 -58.5 597 0 12). With the group at the hearth, lines must be narrow, wrapped, and not over each other.
+# Shoot several frames 60 ticks apart in the evening (time set 12500), when people gather.
+
+# -- Screens of slice 2. None of our screens may show the yellow triangle beside its title. A dialog of the game itself still must:
+#   compare: dialog show @s {type:"minecraft:notice",title:"Not ours"}
+realm
+realm stores
+realm keep
+# With an empty hand the last one shows a hint. For the real one, first: item replace entity @s weapon.mainhand with minecraft:wheat
+# The building screen of a damaged place has the repair list. Damage one first: fill 611 -58 588 613 -58 588 minecraft:air
+#   and wait 100 ticks. Two commands open what is hard to click. The first works within 10 blocks of the charter, the second within 8 of an open shopkeeper:
+#   tp @s 612.5 -60 590.5
+#   realm building 610 -59 589
+#   tp @s 603.5 -60 600.5
+#   realm shop
+
+# -- A varied group (camera: tp @s 700.5 -58.5 700 0 10). Strangers, so nothing changes their looks. Each is different every time.
+tp @s 700.5 -60 700.5
+summon vailor_kingdom:settler 696.5 -60 706.5 {Rotation:[180f,0f]}
+summon vailor_kingdom:settler 698.5 -60 706.5 {Rotation:[180f,0f]}
+summon vailor_kingdom:settler 700.5 -60 706.5 {Rotation:[180f,0f]}
+summon vailor_kingdom:settler 702.5 -60 706.5 {Rotation:[180f,0f]}
+summon vailor_kingdom:settler 704.5 -60 706.5 {Rotation:[180f,0f]}
+summon vailor_kingdom:settler 697.5 -60 708.5 {Rotation:[180f,0f]}
+summon vailor_kingdom:settler 699.5 -60 708.5 {Rotation:[180f,0f]}
+summon vailor_kingdom:settler 701.5 -60 708.5 {Rotation:[180f,0f]}
+summon vailor_kingdom:settler 703.5 -60 708.5 {Rotation:[180f,0f]}
+
+# -- Screens. Each command opens one.
+realm
+realm rename
+realm colour
+# Naming a realm and choosing what a place is for: use a new hearthstone, and a new charter.
+# A building's screen: use its charter. A person's screen: sneak and use the person, or look up their id with
+#   data get entity @e[type=vailor_kingdom:settler,limit=1,sort=nearest] subject
+# The realm book: realm book, then use it. Page 1 is the realm, 2 the buildings, 3 the people, then one page each.
+realm book

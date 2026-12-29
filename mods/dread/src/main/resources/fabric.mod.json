@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_dread",
+	"version": "${version}",
+	"name": "Vailor: Dread",
+	"description": "Skinwalkers, stalkers and things in the swamp.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.dread.DreadMod"], "client": ["com.vailor.dread.client.DreadClient"] },
+	"mixins": ["vailor_dread.mixins.json", { "config": "vailor_dread.client.mixins.json", "environment": "client" }],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*", "vailor_core": "*"
+	}
+}

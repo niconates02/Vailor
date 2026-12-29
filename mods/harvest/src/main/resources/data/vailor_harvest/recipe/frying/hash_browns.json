@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "vailor_harvest:grated_potato",
+	"result": {
+		"id": "vailor_harvest:hash_browns"
+	},
+	"cooking_time": 100
+}

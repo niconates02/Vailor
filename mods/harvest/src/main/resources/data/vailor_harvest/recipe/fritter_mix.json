@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#vailor_harvest:ingredients/corn",
+		"#vailor_harvest:ingredients/corn",
+		"#c:eggs",
+		"#c:flours/wheat"
+	],
+	"result": {
+		"id": "vailor_harvest:fritter_mix"
+	}
+}

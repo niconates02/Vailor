@@ -1,0 +1,175 @@
+# Commands that set up the trophies, protections and signs for photographs, in the form ScreenshotTour runs them.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player with no other mobs about.
+
+gamemode creative @s
+time set 6000
+weather clear
+
+# -- Every item in frames on a wall (camera: tp @s 1500.5 -60 1502.5 0 0, facing south)
+tp @s 1500.5 -60 1502.5 0 0
+fill 1495 -60 1507 1506 -57 1507 minecraft:smooth_stone
+summon minecraft:item_frame 1496 -58 1506 {Facing:2b,Item:{id:"vailor_dread:amber_eye",count:1}}
+summon minecraft:item_frame 1497 -58 1506 {Facing:2b,Item:{id:"vailor_dread:watching_lens",count:1}}
+summon minecraft:item_frame 1498 -58 1506 {Facing:2b,Item:{id:"vailor_dread:borrowed_hide",count:1}}
+summon minecraft:item_frame 1499 -58 1506 {Facing:2b,Item:{id:"vailor_dread:borrowed_cloak",count:1}}
+summon minecraft:item_frame 1500 -58 1506 {Facing:2b,Item:{id:"vailor_dread:mire_heart",count:1}}
+summon minecraft:item_frame 1501 -58 1506 {Facing:2b,Item:{id:"vailor_dread:hushed_boots",count:1}}
+summon minecraft:item_frame 1502 -58 1506 {Facing:2b,Item:{id:"vailor_dread:worn_latch",count:1}}
+summon minecraft:item_frame 1503 -58 1506 {Facing:2b,Item:{id:"vailor_dread:cold_wick",count:1}}
+summon minecraft:item_frame 1504 -58 1506 {Facing:2b,Item:{id:"vailor_dread:hearth_salt",count:1}}
+summon minecraft:item_frame 1505 -58 1506 {Facing:2b,Item:{id:"vailor_dread:bone_chime",count:1}}
+
+# -- Cloak and boots, front and back (camera: tp @s 1530.5 -60 1503.5 0 5)
+tp @s 1530.5 -60 1503.5 0 5
+summon minecraft:armor_stand 1529.5 -60 1507.5 {ShowArms:1b,Rotation:[180f,0f],equipment:{chest:{id:"vailor_dread:borrowed_cloak",count:1},feet:{id:"vailor_dread:hushed_boots",count:1}}}
+summon minecraft:armor_stand 1531.5 -60 1507.5 {ShowArms:1b,Rotation:[0f,0f],equipment:{chest:{id:"vailor_dread:borrowed_cloak",count:1},feet:{id:"vailor_dread:hushed_boots",count:1}}}
+
+# -- Chime in its four positions, and the Cortege's lantern standing and hanging (camera: tp @s 1560.5 -60 1503.5 0 -10)
+#    The chimes start to listen half a second after they are placed: photograph within 5 ticks for left, right and trembling.
+tp @s 1560.5 -60 1503.5 0 -10
+fill 1555 -57 1507 1566 -57 1507 minecraft:spruce_planks
+setblock 1556 -58 1507 vailor_dread:bone_chime
+setblock 1558 -58 1507 vailor_dread:bone_chime[sway=left]
+setblock 1560 -58 1507 vailor_dread:bone_chime[sway=right]
+setblock 1562 -58 1507 vailor_dread:bone_chime[sway=trembling]
+setblock 1564 -58 1507 vailor_dread:cortege_lantern[hanging=true]
+setblock 1565 -60 1507 vailor_dread:cortege_lantern
+
+# -- Salt: a ring, whole, worn and nearly gone from left to right, on dark planks (camera: tp @s 1590.5 -57 1501.5 0 45)
+#    fill joins the dust up by itself. The last command lays a step.
+tp @s 1590.5 -57 1501.5 0 45
+fill 1583 -61 1503 1598 -61 1510 minecraft:dark_oak_planks
+fill 1584 -60 1504 1587 -60 1507 vailor_dread:hearth_salt outline
+fill 1585 -60 1505 1586 -60 1506 minecraft:air
+fill 1589 -60 1505 1592 -60 1505 vailor_dread:hearth_salt[wear=1]
+fill 1594 -60 1505 1597 -60 1505 vailor_dread:hearth_salt[wear=2]
+setblock 1590 -60 1508 minecraft:dark_oak_planks
+setblock 1589 -60 1508 vailor_dread:hearth_salt
+setblock 1590 -59 1508 vailor_dread:hearth_salt
+
+# -- The traces on the ground: holes in mud and on thin snow, footprints on grass and stone, trail on mud, each fresh, faded and nearly gone
+#    from left to right (camera: tp @s 1650.5 -56 1502.5 0 50, on a barrier)
+tp @s 1650.5 -56 1502.5 0 50
+setblock 1650 -57 1502 minecraft:barrier
+tp @s 1650.5 -56 1502.5 0 50
+fill 1643 -61 1503 1646 -61 1510 minecraft:mud
+fill 1647 -60 1503 1650 -60 1510 minecraft:snow
+fill 1655 -61 1503 1658 -61 1510 minecraft:stone
+setblock 1643 -60 1506 vailor_dread:stilt_holes[facing=south,fade=0]
+setblock 1644 -60 1506 vailor_dread:stilt_holes[facing=south,fade=1]
+setblock 1645 -60 1506 vailor_dread:stilt_holes[facing=south,fade=2]
+setblock 1643 -60 1508 vailor_dread:wet_trail[facing=east,fade=0]
+setblock 1644 -60 1508 vailor_dread:wet_trail[facing=east,fade=1]
+setblock 1645 -60 1508 vailor_dread:wet_trail[facing=east,fade=2]
+setblock 1648 -59 1506 vailor_dread:stilt_holes[facing=south,fade=0,on_snow=true]
+setblock 1649 -59 1506 vailor_dread:stilt_holes[facing=south,fade=1,on_snow=true]
+setblock 1648 -59 1508 vailor_dread:pale_footprints[facing=south,fade=0,on_snow=true]
+setblock 1652 -60 1505 vailor_dread:pale_footprints[facing=south,fade=0]
+setblock 1652 -60 1506 vailor_dread:pale_footprints[facing=south,fade=0]
+setblock 1652 -60 1507 vailor_dread:pale_footprints[facing=south,fade=1]
+setblock 1652 -60 1508 vailor_dread:pale_footprints[facing=south,fade=2]
+setblock 1656 -60 1505 vailor_dread:pale_footprints[facing=east,fade=0]
+setblock 1657 -60 1505 vailor_dread:pale_footprints[facing=east,fade=0]
+
+# -- The traces on walls, and the hide (camera: tp @s 1680.5 -60 1502.5 0 -8)
+#    Scratches beside a door on planks and on stone, wax on both, and hides under leaves, fresh to nearly gone.
+tp @s 1680.5 -60 1502.5 0 -8
+fill 1674 -60 1508 1678 -57 1508 minecraft:oak_planks
+fill 1679 -60 1508 1683 -57 1508 minecraft:stone_bricks
+setblock 1676 -60 1508 minecraft:oak_door[half=lower,facing=south]
+setblock 1676 -59 1508 minecraft:oak_door[half=upper,facing=south]
+setblock 1675 -59 1507 vailor_dread:door_scratches[facing=north,fade=0]
+setblock 1677 -59 1507 vailor_dread:door_scratches[facing=north,fade=1]
+setblock 1678 -59 1507 vailor_dread:dripped_wax[facing=north,fade=0]
+setblock 1679 -59 1507 vailor_dread:door_scratches[facing=north,fade=2]
+setblock 1680 -59 1507 vailor_dread:dripped_wax[facing=north,fade=0]
+setblock 1681 -59 1507 vailor_dread:dripped_wax[facing=north,fade=1]
+setblock 1682 -59 1507 vailor_dread:dripped_wax[facing=north,fade=2]
+fill 1684 -57 1507 1688 -56 1509 minecraft:oak_leaves[persistent=true]
+setblock 1684 -58 1507 vailor_dread:hanging_hide[facing=north,fade=0]
+setblock 1686 -58 1507 vailor_dread:hanging_hide[facing=north,fade=1]
+setblock 1688 -58 1507 vailor_dread:hanging_hide[facing=north,fade=2]
+#    The hide once more from close by and from the side (camera: tp @s 1682.5 -60 1505.0 -45 -15)
+
+# -- The three ruins. A template placed by command is fresh; the moss and cracks come only when the world makes one.
+#    Camp outside (camera: tp @s 1713.5 -58 1489.5 0 8, on the barrier)
+tp @s 1713.5 -58 1489.5 0 8
+setblock 1713 -59 1489 minecraft:barrier
+place template vailor_dread:watchers_camp 1708 -61 1498 none none 1.0 0 strict
+#    Camp inside, from the fire to the bed and the barrel (camera: tp @s 1712.5 -60 1501.5 -20 12)
+#    Shrine outside (camera: tp @s 1752.5 -60 1496.5 -23 -5)
+tp @s 1752.5 -60 1496.5 -23 -5
+place template vailor_dread:lantern_shrine 1752 -61 1500 none none 1.0 0 strict
+#    Shrine inside, candles, barrel and the dead lantern (camera: tp @s 1755.5 -60 1500.5 0 5)
+#    Cellar outside. The flat world is too thin for it, so it stands on the ground here and shows its walls; in the overworld only
+#    the hut on top is above the ground. (camera: tp @s 1790.5 -52 1490.5 0 22, on the barrier)
+tp @s 1790.5 -52 1490.5 0 22
+setblock 1790 -53 1490 minecraft:barrier
+place template vailor_dread:barred_cellar 1786 -60 1498 none none 1.0 0 strict
+#    Cellar inside, with night vision. Foot of the ladder, towards the door: tp @s 1787.5 -59 1499.5 -50 8
+#    The room, towards the bed: tp @s 1791.5 -59 1503.5 70 18    The room, towards the barrel: tp @s 1788.5 -59 1503.5 -68 15
+effect give @s minecraft:night_vision 600 0 true
+
+# -- The pages and the book (camera: tp @s 1830.5 -60 1502.5 0 0)
+#    Close: torn page tp @s 1829.5 -60 1504.5 0 -5, book closed tp @s 1831.5 -60 1504.5 0 -5
+#    For the book open: use it with the main hand and photograph the screen; turn pages with its arrow. Leaf 2 to 4 are filled ones. The words must stay on their leaf.
+tp @s 1830.5 -60 1502.5 0 0
+fill 1828 -60 1507 1833 -57 1507 minecraft:smooth_stone
+summon minecraft:item_frame 1829 -58 1506 {Facing:2b,Item:{id:"vailor_dread:torn_page",count:1}}
+summon minecraft:item_frame 1831 -58 1506 {Facing:2b,Item:{id:"vailor_dread:night_book",count:1}}
+item replace entity @s weapon.mainhand with vailor_dread:night_book[vailor_dread:night_notes={pages:["tarrier_1","tarrier_2","tarrier_3","semblant_1","semblant_2","semblant_3","undermire_1","undermire_2","undermire_3","latchwight_1","latchwight_2","latchwight_3","snuffwick_1","snuffwick_2","snuffwick_3","cortege_1","cortege_2","cortege_3"],outlived:{tarrier:14L,undermire:31L}}]
+
+# -- The door bar, from inside (camera: tp @s 1871.5 -60 1503.5 0 12)
+#    Three doors in a wall, each with a bar: the left one stands at the far edge of its block, the middle one at the near edge, the right one is open.
+#    The beam must lie against the left and the middle door and not float before them; at the open door it stands upright beside the way.
+#    From outside (camera: tp @s 1871.5 -60 1513.5 180 12) no beam may come through a shut door.
+tp @s 1871.5 -60 1503.5 0 12
+time set 6000
+fill 1866 -61 1500 1877 -61 1516 minecraft:spruce_planks
+fill 1867 -60 1508 1876 -57 1508 minecraft:stone_bricks
+setblock 1874 -60 1508 minecraft:spruce_door[half=lower,facing=north]
+setblock 1874 -59 1508 minecraft:spruce_door[half=upper,facing=north]
+setblock 1871 -60 1508 minecraft:spruce_door[half=lower,facing=south]
+setblock 1871 -59 1508 minecraft:spruce_door[half=upper,facing=south]
+setblock 1868 -60 1508 minecraft:spruce_door[half=lower,facing=north,open=true]
+setblock 1868 -59 1508 minecraft:spruce_door[half=upper,facing=north,open=true]
+setblock 1874 -59 1507 vailor_dread:door_bar[facing=south,deep=true]
+setblock 1871 -59 1507 vailor_dread:door_bar[facing=south]
+setblock 1868 -59 1507 vailor_dread:door_bar[facing=south,lifted=true]
+
+# -- The steadfast candle, at night (camera: tp @s 1901.5 -60 1503.5 0 20). Left on a block, right under water behind glass, still burning; an ordinary candle between them for size.
+tp @s 1901.5 -60 1503.5 0 20
+time set 18000
+fill 1897 -61 1500 1906 -61 1512 minecraft:deepslate_tiles
+setblock 1903 -60 1507 minecraft:deepslate_bricks
+setblock 1903 -59 1507 vailor_dread:steadfast_candle
+setblock 1901 -60 1507 minecraft:candle[lit=true]
+fill 1898 -60 1506 1900 -58 1508 minecraft:glass
+setblock 1899 -60 1507 vailor_dread:steadfast_candle[waterlogged=true]
+setblock 1899 -59 1507 minecraft:water
+
+# -- The feeling: dark edges, frost from the rim, a white breath. Client code that no test has loaded.
+#    Survival, on dark ground, looking at a Tarrier that cannot move. Dread rises by about 2.75 a second: photograph after 0, 25 and 60 seconds.
+#    The middle stays clear; at 40 the frost is a dim line at the rim, from 75 on it is seen at once and longest in the corners. By day the darkening shows more.
+#    Breath: a small thin puff between the crosshair and the hearts. It starts at the tick dread reaches 50 and lasts 15 ticks, then again every 100, to the other side each time.
+#    Photograph 6 ticks after dread reaches 50; after 12 it is nearly gone.
+#    The heartbeat and the sounds that are not there can only be heard.
+#    The setting: Options, Accessibility Settings, last line, "Feeling Dread: Full". Photograph it there, then once more after 60 seconds with "Off": nothing at the edges.
+tp @s 1931.5 -60 1501.5 0 0
+time set 18000
+gamemode survival @s
+summon vailor_dread:tarrier 1931.5 -60 1511.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+
+# -- The lens. The outline is client code that no test has loaded. Survival, so that the Tarrier takes notice; press and hold use.
+#    Wait 40 ticks facing away, hold use for 20 ticks, keep holding, then turn to it and photograph within 60 ticks: a dull amber outline.
+#    In use, the lens is not in the hand: a thin copper rim round the edge of the screen, a slight amber tint, the middle free.
+#    Also one from outside, still holding use (third person, front): the lens is raised to the eye.
+#    (camera away: tp @s 1620.5 -60 1500.5 180 0, then towards it: tp @s 1620.5 -60 1500.5 0 0)
+time set 18000
+gamemode survival @s
+item replace entity @s weapon.mainhand with vailor_dread:watching_lens
+tp @s 1620.5 -60 1500.5 180 0
+effect give @s minecraft:night_vision 600 0 true
+summon vailor_dread:tarrier 1620.5 -60 1518.5
+summon minecraft:cow 1616.5 -60 1510.5 {NoAI:1b,Rotation:[180f,0f]}
+summon minecraft:cow 1624.5 -60 1510.5 {NoAI:1b,Rotation:[0f,0f]}

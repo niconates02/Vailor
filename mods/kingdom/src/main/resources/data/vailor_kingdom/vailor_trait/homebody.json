@@ -1,0 +1,14 @@
+{
+	"leanings": [
+		{
+			"toward": "shelter",
+			"when": "always",
+			"pull": 0.35
+		},
+		{
+			"toward": "wander",
+			"when": "always",
+			"pull": -0.1
+		}
+	]
+}

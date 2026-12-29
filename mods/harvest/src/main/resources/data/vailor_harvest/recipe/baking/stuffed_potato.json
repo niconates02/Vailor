@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:raw_stuffed_potato",
+	"result": {
+		"id": "vailor_harvest:stuffed_potato"
+	},
+	"cooking_time": 200
+}

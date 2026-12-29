@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=east": {
+			"model": "vailor_dread:block/unlit_wall_torch"
+		},
+		"facing=north": {
+			"model": "vailor_dread:block/unlit_wall_torch",
+			"y": 270
+		},
+		"facing=south": {
+			"model": "vailor_dread:block/unlit_wall_torch",
+			"y": 90
+		},
+		"facing=west": {
+			"model": "vailor_dread:block/unlit_wall_torch",
+			"y": 180
+		}
+	}
+}

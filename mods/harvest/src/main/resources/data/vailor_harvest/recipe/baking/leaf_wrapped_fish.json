@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:raw_leaf_wrapped_fish",
+	"result": {
+		"id": "vailor_harvest:leaf_wrapped_fish"
+	},
+	"cooking_time": 200
+}

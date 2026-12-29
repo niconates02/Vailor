@@ -1,0 +1,26 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		"#vailor_harvest:ingredients/tomato",
+		"#vailor_harvest:ingredients/onion",
+		"#vailor_harvest:ingredients/butter"
+	],
+	"result": {
+		"id": "vailor_harvest:seafood_stew"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

@@ -1,0 +1,137 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_encore:block/ostrich_egg_2",
+		"egg": "vailor_encore:block/ostrich_egg_2"
+	},
+	"elements": [
+		{
+			"from": [
+				5.5,
+				0,
+				5.5
+			],
+			"to": [
+				10.5,
+				6,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#egg",
+					"uv": [
+						0,
+						2,
+						5,
+						8
+					]
+				},
+				"south": {
+					"texture": "#egg",
+					"uv": [
+						0,
+						2,
+						5,
+						8
+					]
+				},
+				"east": {
+					"texture": "#egg",
+					"uv": [
+						0,
+						2,
+						5,
+						8
+					]
+				},
+				"west": {
+					"texture": "#egg",
+					"uv": [
+						0,
+						2,
+						5,
+						8
+					]
+				},
+				"up": {
+					"texture": "#egg",
+					"uv": [
+						0,
+						0,
+						5,
+						5
+					]
+				},
+				"down": {
+					"texture": "#egg",
+					"uv": [
+						0,
+						0,
+						5,
+						5
+					],
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"from": [
+				6.5,
+				6,
+				6.5
+			],
+			"to": [
+				9.5,
+				7,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#egg",
+					"uv": [
+						1,
+						1,
+						4,
+						2
+					]
+				},
+				"south": {
+					"texture": "#egg",
+					"uv": [
+						1,
+						1,
+						4,
+						2
+					]
+				},
+				"east": {
+					"texture": "#egg",
+					"uv": [
+						1,
+						1,
+						4,
+						2
+					]
+				},
+				"west": {
+					"texture": "#egg",
+					"uv": [
+						1,
+						1,
+						4,
+						2
+					]
+				},
+				"up": {
+					"texture": "#egg",
+					"uv": [
+						1,
+						1,
+						4,
+						4
+					]
+				}
+			}
+		}
+	]
+}

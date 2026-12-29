@@ -1,0 +1,217 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"platter": "vailor_harvest:block/feast_platter",
+		"side": "vailor_harvest:block/harvest_roast_side",
+		"top": "vailor_harvest:block/harvest_roast_top",
+		"particle": "vailor_harvest:block/harvest_roast_top"
+	},
+	"elements": [
+		{
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				15,
+				1,
+				15
+			],
+			"faces": {
+				"north": {
+					"texture": "#platter"
+				},
+				"south": {
+					"texture": "#platter"
+				},
+				"east": {
+					"texture": "#platter"
+				},
+				"west": {
+					"texture": "#platter"
+				},
+				"up": {
+					"texture": "#platter"
+				},
+				"down": {
+					"texture": "#platter"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				1,
+				2
+			],
+			"to": [
+				6,
+				6,
+				8
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				1,
+				2
+			],
+			"to": [
+				10,
+				5,
+				8
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"from": [
+				10,
+				1,
+				2
+			],
+			"to": [
+				14,
+				6,
+				8
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				1,
+				8
+			],
+			"to": [
+				6,
+				5,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				1,
+				8
+			],
+			"to": [
+				10,
+				6,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"from": [
+				10,
+				1,
+				8
+			],
+			"to": [
+				14,
+				5,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#top"
+				}
+			}
+		}
+	]
+}

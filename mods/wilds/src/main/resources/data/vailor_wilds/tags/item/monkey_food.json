@@ -1,0 +1,11 @@
+{
+	"values": [
+		"minecraft:melon_slice",
+		"minecraft:sweet_berries",
+		"minecraft:glow_berries",
+		"minecraft:apple",
+		"minecraft:cocoa_beans",
+		{"id": "vailor_harvest:corn", "required": false},
+		{"id": "vailor_harvest:tomato", "required": false}
+	]
+}

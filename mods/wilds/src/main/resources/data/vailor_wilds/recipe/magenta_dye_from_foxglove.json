@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "magenta_dye",
+	"ingredients": [
+		"vailor_wilds:foxglove"
+	],
+	"result": {
+		"count": 2,
+		"id": "minecraft:magenta_dye"
+	}
+}

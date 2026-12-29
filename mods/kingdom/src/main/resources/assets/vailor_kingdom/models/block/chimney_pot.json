@@ -1,0 +1,228 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_kingdom:block/chimney_pot",
+		"clay": "vailor_kingdom:block/chimney_pot",
+		"soot": "vailor_kingdom:block/chimney_pot_soot"
+	},
+	"elements": [
+		{
+			"from": [
+				3,
+				0,
+				3
+			],
+			"to": [
+				13,
+				2,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						14,
+						13,
+						16
+					],
+					"texture": "#clay"
+				},
+				"south": {
+					"uv": [
+						3,
+						14,
+						13,
+						16
+					],
+					"texture": "#clay"
+				},
+				"west": {
+					"uv": [
+						3,
+						14,
+						13,
+						16
+					],
+					"texture": "#clay"
+				},
+				"east": {
+					"uv": [
+						3,
+						14,
+						13,
+						16
+					],
+					"texture": "#clay"
+				},
+				"up": {
+					"uv": [
+						3,
+						3,
+						13,
+						13
+					],
+					"texture": "#clay"
+				},
+				"down": {
+					"uv": [
+						3,
+						3,
+						13,
+						13
+					],
+					"texture": "#clay"
+				}
+			}
+		},
+		{
+			"from": [
+				4,
+				2,
+				4
+			],
+			"to": [
+				12,
+				11,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						5,
+						12,
+						14
+					],
+					"texture": "#clay"
+				},
+				"south": {
+					"uv": [
+						4,
+						5,
+						12,
+						14
+					],
+					"texture": "#clay"
+				},
+				"west": {
+					"uv": [
+						4,
+						5,
+						12,
+						14
+					],
+					"texture": "#clay"
+				},
+				"east": {
+					"uv": [
+						4,
+						5,
+						12,
+						14
+					],
+					"texture": "#clay"
+				},
+				"up": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#clay"
+				}
+			}
+		},
+		{
+			"from": [
+				3,
+				11,
+				3
+			],
+			"to": [
+				13,
+				14,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						2,
+						13,
+						5
+					],
+					"texture": "#clay"
+				},
+				"south": {
+					"uv": [
+						3,
+						2,
+						13,
+						5
+					],
+					"texture": "#clay"
+				},
+				"west": {
+					"uv": [
+						3,
+						2,
+						13,
+						5
+					],
+					"texture": "#clay"
+				},
+				"east": {
+					"uv": [
+						3,
+						2,
+						13,
+						5
+					],
+					"texture": "#clay"
+				},
+				"up": {
+					"uv": [
+						3,
+						3,
+						13,
+						13
+					],
+					"texture": "#clay"
+				},
+				"down": {
+					"uv": [
+						3,
+						3,
+						13,
+						13
+					],
+					"texture": "#clay"
+				}
+			}
+		},
+		{
+			"from": [
+				5,
+				14,
+				5
+			],
+			"to": [
+				11,
+				14.02,
+				11
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						5,
+						5,
+						11,
+						11
+					],
+					"texture": "#soot"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"P": "#minecraft:planks",
+		"S": "vailor_machina:shaft",
+		"I": "minecraft:iron_ingot",
+		"R": "minecraft:redstone"
+	},
+	"pattern": [
+		"PRP",
+		"SIS",
+		"PPP"
+	],
+	"result": {
+		"id": "vailor_machina:clutch"
+	}
+}

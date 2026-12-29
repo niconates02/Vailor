@@ -1,0 +1,14 @@
+{
+	"values": [
+		"#minecraft:base_stone_overworld",
+		"minecraft:calcite",
+		"minecraft:dripstone_block",
+		"minecraft:sandstone",
+		"minecraft:red_sandstone",
+		"minecraft:netherrack",
+		"minecraft:basalt",
+		"minecraft:blackstone",
+		"minecraft:end_stone",
+		"#c:ores"
+	]
+}

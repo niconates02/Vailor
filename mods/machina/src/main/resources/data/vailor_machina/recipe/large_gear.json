@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"P": "#minecraft:planks",
+		"S": "vailor_machina:shaft"
+	},
+	"pattern": [
+		"PPP",
+		"PSP",
+		"PPP"
+	],
+	"result": {
+		"id": "vailor_machina:large_gear"
+	}
+}

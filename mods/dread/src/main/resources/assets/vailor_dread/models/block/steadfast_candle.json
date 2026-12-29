@@ -1,0 +1,163 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"t": "vailor_dread:block/steadfast_candle",
+		"particle": "vailor_dread:block/steadfast_candle"
+	},
+	"elements": [
+		{
+			"from": [
+				5.5,
+				0,
+				5.5
+			],
+			"to": [
+				10.5,
+				8,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5,
+						8
+					],
+					"texture": "#t"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						5,
+						8
+					],
+					"texture": "#t"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						8
+					],
+					"texture": "#t"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						5,
+						8
+					],
+					"texture": "#t"
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						5,
+						14
+					],
+					"texture": "#t"
+				},
+				"down": {
+					"uv": [
+						0,
+						9,
+						5,
+						14
+					],
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				5.5,
+				7,
+				8
+			],
+			"to": [
+				10.5,
+				14,
+				8
+			],
+			"shade": false,
+			"light_emission": 15,
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						13,
+						7
+					],
+					"texture": "#t"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						13,
+						7
+					],
+					"texture": "#t"
+				}
+			}
+		},
+		{
+			"from": [
+				8,
+				7,
+				5.5
+			],
+			"to": [
+				8,
+				14,
+				10.5
+			],
+			"shade": false,
+			"light_emission": 15,
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						0,
+						13,
+						7
+					],
+					"texture": "#t"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						13,
+						7
+					],
+					"texture": "#t"
+				}
+			}
+		}
+	]
+}

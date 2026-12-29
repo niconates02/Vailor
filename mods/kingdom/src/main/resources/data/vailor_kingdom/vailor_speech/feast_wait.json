@@ -1,0 +1,14 @@
+{
+	"occasion": "feast_wait",
+	"lines": [
+		{"text": "Is it time yet? I can smell it from here.", "when": ["doing.feast", "trait.gluttonous"]},
+		{"text": "I came as fast as I could. Did I miss anything?", "when": ["doing.feast", "voice.plain"]},
+		{"text": "Everyone at one fire. Look at us!", "when": ["doing.feast", "voice.warm"]},
+		{"text": "Hm. Good fire.", "when": ["doing.feast", "voice.gruff"]},
+		{"text": "A feast worthy of {realm}!", "when": ["doing.feast", "voice.grand"]},
+		{"text": "There are so many of us now.", "when": ["doing.feast", "voice.shy"]},
+		{"text": "My work can wait a day. For once.", "when": ["doing.feast", "trait.hard_working"]},
+		{"text": "It could rain fish and I would still stay.", "when": ["doing.feast", "raining"]},
+		{"text": "I will stay near the edge, if that is all right.", "when": ["doing.feast", "trait.solitary"]}
+	]
+}

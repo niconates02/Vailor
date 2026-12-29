@@ -1,0 +1,22 @@
+{
+	"needs": {
+		"company": 0.35
+	},
+	"leanings": [
+		{
+			"toward": "talk",
+			"when": "crowd",
+			"pull": -0.4
+		},
+		{
+			"toward": "talk",
+			"when": "always",
+			"pull": -0.1
+		},
+		{
+			"toward": "wander",
+			"when": "alone",
+			"pull": 0.1
+		}
+	]
+}

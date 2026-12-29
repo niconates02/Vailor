@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"route=1": {
+			"model": "vailor_kingdom:block/patrol_post_1"
+		},
+		"route=2": {
+			"model": "vailor_kingdom:block/patrol_post_2"
+		},
+		"route=3": {
+			"model": "vailor_kingdom:block/patrol_post_3"
+		},
+		"route=4": {
+			"model": "vailor_kingdom:block/patrol_post_4"
+		}
+	}
+}

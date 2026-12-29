@@ -1,0 +1,20 @@
+{
+	"parent": "minecraft:nether/find_fortress",
+	"display": {
+		"icon": {
+			"id": "vailor_encore:ember_heart"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.defeat_wildfire.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.defeat_wildfire.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

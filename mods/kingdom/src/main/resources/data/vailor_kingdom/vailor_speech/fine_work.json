@@ -1,0 +1,35 @@
+{
+	"occasion": "fine_work",
+	"lines": [
+		{
+			"text": "That one came out better than most.",
+			"when": [
+				"voice.plain"
+			]
+		},
+		{
+			"text": "Hm. Not bad.",
+			"when": [
+				"voice.gruff"
+			]
+		},
+		{
+			"text": "Look at that! Somebody will be glad of it.",
+			"when": [
+				"voice.warm"
+			]
+		},
+		{
+			"text": "My masterpiece! Until tomorrow.",
+			"when": [
+				"voice.grand"
+			]
+		},
+		{
+			"text": "I think this one is good. Is it good?",
+			"when": [
+				"voice.shy"
+			]
+		}
+	]
+}

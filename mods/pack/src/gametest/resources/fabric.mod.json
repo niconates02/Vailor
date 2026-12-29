@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_pack_test",
+	"version": "1.0.0",
+	"name": "Vailor: Pack tests",
+	"environment": "*",
+	"entrypoints": { "fabric-gametest": ["com.vailor.pack.gametest.PackGameTest", "com.vailor.pack.gametest.ElvesAtMachinesGameTest", "com.vailor.pack.gametest.PlansGameTest", "com.vailor.pack.gametest.GoldenMilkChainGameTest",
+			"com.vailor.pack.gametest.AnyPackGameTest",
+			"com.vailor.pack.gametest.TogetherGameTest",
+			"com.vailor.pack.gametest.CensusGameTest",
+			"com.vailor.pack.gametest.LoadGameTest",
+			"com.vailor.pack.gametest.WalkGameTest",
+			"com.vailor.pack.gametest.RestartGameTest",
+			"com.vailor.pack.gametest.WardGameTest"],
+		"fabric-client-gametest": ["com.vailor.pack.gametest.ScreenshotTour"] },
+	"mixins": ["vailor_pack_test.mixins.json", { "config": "vailor_pack_test.client.mixins.json", "environment": "client" }],
+	"depends": {
+		"vailor_core": "*", "vailor_dread": "*", "vailor_machina": "*",
+		"vailor_wilds": "*", "vailor_harvest": "*",
+		"vailor_household": "*"
+	}
+}

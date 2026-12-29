@@ -1,0 +1,35 @@
+{
+	"occasion": "store_full",
+	"lines": [
+		{
+			"text": "Every chest is full. I do not know where to put this.",
+			"when": [
+				"voice.plain"
+			]
+		},
+		{
+			"text": "Full. All of it. I am not a shelf.",
+			"when": [
+				"voice.gruff"
+			]
+		},
+		{
+			"text": "We have more than we have room for. Lovely, but could you build another chest?",
+			"when": [
+				"voice.warm"
+			]
+		},
+		{
+			"text": "Our riches overflow! And so do my arms.",
+			"when": [
+				"voice.grand"
+			]
+		},
+		{
+			"text": "Um. I cannot fit this in anywhere.",
+			"when": [
+				"voice.shy"
+			]
+		}
+	]
+}

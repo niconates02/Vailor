@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		"#c:crops/beetroot",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_fish_skewers"
+	}
+}

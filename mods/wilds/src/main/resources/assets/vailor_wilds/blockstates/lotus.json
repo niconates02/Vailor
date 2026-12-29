@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_wilds:block/lotus"
+			},
+			{
+				"model": "vailor_wilds:block/lotus",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/lotus",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/lotus",
+				"y": 270
+			}
+		]
+	}
+}

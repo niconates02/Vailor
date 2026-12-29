@@ -1,0 +1,8 @@
+{
+	"values": [
+		"minecraft:meadow",
+		"minecraft:stony_peaks",
+		"minecraft:snowy_slopes",
+		"#c:is_windswept"
+	]
+}

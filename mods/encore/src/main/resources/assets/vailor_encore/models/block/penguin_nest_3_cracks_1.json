@@ -1,0 +1,6 @@
+{
+	"parent": "vailor_encore:block/penguin_nest_3",
+	"textures": {
+		"eggs": "vailor_encore:block/penguin_eggs_1"
+	}
+}

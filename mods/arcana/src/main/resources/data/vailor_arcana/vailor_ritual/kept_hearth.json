@@ -1,0 +1,70 @@
+{
+  "tier": 1,
+  "pedestals": [
+    [
+      0,
+      0,
+      -3
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3
+    ],
+    [
+      -3,
+      0,
+      0
+    ]
+  ],
+  "blocks": [
+    {
+      "at": [
+        2,
+        0,
+        -2
+      ],
+      "block": "#vailor_arcana:hearth_lights"
+    },
+    {
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "block": "#vailor_arcana:hearth_lights"
+    },
+    {
+      "at": [
+        -2,
+        0,
+        2
+      ],
+      "block": "#vailor_arcana:hearth_lights"
+    },
+    {
+      "at": [
+        -2,
+        0,
+        -2
+      ],
+      "block": "#vailor_arcana:hearth_lights"
+    }
+  ],
+  "offerings": [
+    "minecraft:bread",
+    "#vailor_arcana:offering/candle",
+    "#vailor_arcana:offering/ember",
+    "#vailor_arcana:offering/wool"
+  ],
+  "effect": {
+    "type": "vailor_arcana:raise_ward",
+    "radius": 12,
+    "duration_ticks": 12000
+  }
+}

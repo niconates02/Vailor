@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "vailor_kingdom:block/dark_shingles_slab"
+		},
+		"type=top": {
+			"model": "vailor_kingdom:block/dark_shingles_slab_top"
+		},
+		"type=double": {
+			"model": "vailor_kingdom:block/dark_shingles"
+		}
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"values": [
+		"minecraft:forest",
+		"#c:is_birch_forest",
+		"#c:is_taiga",
+		"minecraft:dappled_forest"
+	]
+}

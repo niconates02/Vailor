@@ -1,0 +1,9 @@
+{
+	"values": [
+		"#minecraft:dirt",
+		"#minecraft:mud",
+		"minecraft:farmland",
+		"minecraft:grass_block",
+		"minecraft:clay"
+	]
+}

@@ -1,0 +1,79 @@
+{
+	"variants": {
+		"facing=north,plants=empty": {
+			"model": "vailor_kingdom:block/flower_box_empty"
+		},
+		"facing=north,plants=poppies": {
+			"model": "vailor_kingdom:block/flower_box_poppies"
+		},
+		"facing=north,plants=cornflowers": {
+			"model": "vailor_kingdom:block/flower_box_cornflowers"
+		},
+		"facing=north,plants=daisies": {
+			"model": "vailor_kingdom:block/flower_box_daisies"
+		},
+		"facing=north,plants=dandelions": {
+			"model": "vailor_kingdom:block/flower_box_dandelions"
+		},
+		"facing=east,plants=empty": {
+			"model": "vailor_kingdom:block/flower_box_empty",
+			"y": 90
+		},
+		"facing=east,plants=poppies": {
+			"model": "vailor_kingdom:block/flower_box_poppies",
+			"y": 90
+		},
+		"facing=east,plants=cornflowers": {
+			"model": "vailor_kingdom:block/flower_box_cornflowers",
+			"y": 90
+		},
+		"facing=east,plants=daisies": {
+			"model": "vailor_kingdom:block/flower_box_daisies",
+			"y": 90
+		},
+		"facing=east,plants=dandelions": {
+			"model": "vailor_kingdom:block/flower_box_dandelions",
+			"y": 90
+		},
+		"facing=south,plants=empty": {
+			"model": "vailor_kingdom:block/flower_box_empty",
+			"y": 180
+		},
+		"facing=south,plants=poppies": {
+			"model": "vailor_kingdom:block/flower_box_poppies",
+			"y": 180
+		},
+		"facing=south,plants=cornflowers": {
+			"model": "vailor_kingdom:block/flower_box_cornflowers",
+			"y": 180
+		},
+		"facing=south,plants=daisies": {
+			"model": "vailor_kingdom:block/flower_box_daisies",
+			"y": 180
+		},
+		"facing=south,plants=dandelions": {
+			"model": "vailor_kingdom:block/flower_box_dandelions",
+			"y": 180
+		},
+		"facing=west,plants=empty": {
+			"model": "vailor_kingdom:block/flower_box_empty",
+			"y": 270
+		},
+		"facing=west,plants=poppies": {
+			"model": "vailor_kingdom:block/flower_box_poppies",
+			"y": 270
+		},
+		"facing=west,plants=cornflowers": {
+			"model": "vailor_kingdom:block/flower_box_cornflowers",
+			"y": 270
+		},
+		"facing=west,plants=daisies": {
+			"model": "vailor_kingdom:block/flower_box_daisies",
+			"y": 270
+		},
+		"facing=west,plants=dandelions": {
+			"model": "vailor_kingdom:block/flower_box_dandelions",
+			"y": 270
+		}
+	}
+}

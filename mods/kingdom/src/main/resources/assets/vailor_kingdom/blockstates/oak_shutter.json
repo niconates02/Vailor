@@ -1,0 +1,94 @@
+{
+	"variants": {
+		"facing=north,leaves=single,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_single_open"
+		},
+		"facing=north,leaves=single,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_single_shut"
+		},
+		"facing=north,leaves=left,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_left_open"
+		},
+		"facing=north,leaves=left,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_left_shut"
+		},
+		"facing=north,leaves=right,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_right_open"
+		},
+		"facing=north,leaves=right,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_right_shut"
+		},
+		"facing=east,leaves=single,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_single_open",
+			"y": 90
+		},
+		"facing=east,leaves=single,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_single_shut",
+			"y": 90
+		},
+		"facing=east,leaves=left,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_left_open",
+			"y": 90
+		},
+		"facing=east,leaves=left,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_left_shut",
+			"y": 90
+		},
+		"facing=east,leaves=right,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_right_open",
+			"y": 90
+		},
+		"facing=east,leaves=right,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_right_shut",
+			"y": 90
+		},
+		"facing=south,leaves=single,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_single_open",
+			"y": 180
+		},
+		"facing=south,leaves=single,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_single_shut",
+			"y": 180
+		},
+		"facing=south,leaves=left,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_left_open",
+			"y": 180
+		},
+		"facing=south,leaves=left,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_left_shut",
+			"y": 180
+		},
+		"facing=south,leaves=right,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_right_open",
+			"y": 180
+		},
+		"facing=south,leaves=right,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_right_shut",
+			"y": 180
+		},
+		"facing=west,leaves=single,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_single_open",
+			"y": 270
+		},
+		"facing=west,leaves=single,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_single_shut",
+			"y": 270
+		},
+		"facing=west,leaves=left,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_left_open",
+			"y": 270
+		},
+		"facing=west,leaves=left,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_left_shut",
+			"y": 270
+		},
+		"facing=west,leaves=right,open=true": {
+			"model": "vailor_kingdom:block/oak_shutter_right_open",
+			"y": 270
+		},
+		"facing=west,leaves=right,open=false": {
+			"model": "vailor_kingdom:block/oak_shutter_right_shut",
+			"y": 270
+		}
+	}
+}

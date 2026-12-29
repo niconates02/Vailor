@@ -1,0 +1,194 @@
+# Commands that set up the wild animals and pets for photographs, in the form ScreenshotTour runs them.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player, by day, with no other mobs about.
+# With NoAI a bird never lands: the execute line in its group tells it that it stands on the ground.
+# Riders are mannequins, so the player stays behind the camera.
+
+gamemode creative @s
+time set 2000
+weather clear
+
+# -- Bears and a cub (camera: tp @s 7000.5 -60 0.5 0 12, facing south)
+tp @s 7000.5 -60 0.5 0 12
+summon vailor_wilds:bear 7003.5 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:bear 6997.5 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Variant:1}
+summon vailor_wilds:bear 7000.5 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[190f,0f],Variant:0,Age:-24000}
+
+# -- Bear and moose with riders (camera: tp @s 7060.5 -60 0.5 0 5, facing south)
+tp @s 7060.5 -60 0.5 0 5
+summon vailor_wilds:bear 7063.0 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[120f,0f],Variant:0,Owner:[I;0,0,0,1],equipment:{saddle:{id:"minecraft:saddle",count:1}},Passengers:[{id:"minecraft:mannequin",hide_description:1b}]}
+summon vailor_wilds:moose 7058.0 -60 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[235f,0f],Variant:0,Owner:[I;0,0,0,1],equipment:{saddle:{id:"minecraft:saddle",count:1}},Passengers:[{id:"minecraft:mannequin",hide_description:1b}]}
+
+# -- Bear and moose, saddles without riders (camera: tp @s 7120.5 -60 0.5 0 5, facing south)
+tp @s 7120.5 -60 0.5 0 5
+summon vailor_wilds:bear 7123.0 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[120f,0f],Variant:0,Owner:[I;0,0,0,1],equipment:{saddle:{id:"minecraft:saddle",count:1}}}
+summon vailor_wilds:moose 7118.0 -60 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[235f,0f],Variant:0,Owner:[I;0,0,0,1],equipment:{saddle:{id:"minecraft:saddle",count:1}}}
+
+# -- Moose bull, cow and calf (camera: tp @s 7180.5 -60 0.5 0 5, facing south)
+tp @s 7180.5 -60 0.5 0 5
+summon vailor_wilds:moose 7183.5 -60 8.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[140f,0f],Variant:0}
+summon vailor_wilds:moose 7177.5 -60 8.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[220f,0f],Variant:1}
+summon vailor_wilds:moose 7180.5 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[190f,0f],Variant:0,Age:-24000}
+
+# -- Deer and boar (camera: tp @s 7240.5 -60 0.5 0 10, facing south)
+tp @s 7240.5 -60 0.5 0 10
+summon vailor_wilds:deer 7244.0 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[140f,0f],Variant:0}
+summon vailor_wilds:deer 7241.7 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f],Variant:1}
+summon vailor_wilds:deer 7240.5 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[170f,0f],Variant:0,Age:-24000}
+summon vailor_wilds:boar 7238.5 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Variant:0}
+summon vailor_wilds:boar 7236.5 -60 5.0 {NoAI:1b,PersistenceRequired:1b,Rotation:[230f,0f],Variant:0,Age:-24000}
+
+# -- Raccoon, skunk and snakes (camera: tp @s 7300.5 -60 0.5 0 25, facing south)
+tp @s 7300.5 -60 0.5 0 25
+summon vailor_wilds:raccoon 7302.5 -60 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[140f,0f]}
+summon vailor_wilds:skunk 7301.1 -60 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[205f,0f]}
+summon vailor_wilds:snake 7299.9 -60 4.6 {NoAI:1b,PersistenceRequired:1b,Rotation:[120f,0f],Variant:0}
+summon vailor_wilds:snake 7298.0 -60 3.0 {NoAI:1b,PersistenceRequired:1b,Rotation:[240f,0f],Variant:1}
+
+# -- Owls, eagle and ducks (camera: tp @s 7360.5 -60 0.5 0 20, facing south)
+tp @s 7360.5 -60 0.5 0 20
+summon vailor_wilds:owl 7362.9 -60 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:owl 7361.8 -60 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f],Variant:1}
+summon vailor_wilds:eagle 7360.5 -60 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[140f,0f]}
+summon vailor_wilds:duck 7359.2 -60 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Variant:0}
+summon vailor_wilds:duck 7358.1 -60 3.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[120f,0f],Variant:1}
+summon vailor_wilds:duck 7358.7 -60 2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[190f,0f],Variant:0,Age:-24000}
+execute as @e[type=!minecraft:player,distance=..14] at @s run tp @s ~ ~ ~
+
+# -- Pride of lions (camera: tp @s 7420.5 -60 0.5 0 12, facing south)
+tp @s 7420.5 -60 0.5 0 12
+summon vailor_wilds:lion 7422.7 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[140f,0f],Variant:0}
+summon vailor_wilds:lion 7419.3 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Variant:1}
+summon vailor_wilds:lion 7417.5 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[230f,0f],Variant:0,Age:-24000}
+
+# -- Zebras, one with a rider (camera: tp @s 7480.5 -60 0.5 0 10, facing south)
+tp @s 7480.5 -60 0.5 0 10
+summon vailor_wilds:zebra 7483.3 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
+summon vailor_wilds:zebra 7480.3 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f]}
+summon vailor_wilds:zebra 7477.1 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[240f,0f],Owner:[I;0,0,0,1],equipment:{saddle:{id:"minecraft:saddle",count:1}},Passengers:[{id:"minecraft:mannequin",hide_description:1b}]}
+
+# -- Hyenas (camera: tp @s 7540.5 -60 0.5 0 15, facing south)
+tp @s 7540.5 -60 0.5 0 15
+summon vailor_wilds:hyena 7542.3 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
+summon vailor_wilds:hyena 7540.3 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[185f,0f]}
+summon vailor_wilds:hyena 7538.3 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[240f,0f]}
+
+# -- Rhino and calf (camera: tp @s 7600.5 -60 0.5 0 10, facing south)
+tp @s 7600.5 -60 0.5 0 10
+summon vailor_wilds:rhino 7602.0 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
+summon vailor_wilds:rhino 7598.5 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Age:-24000}
+
+# -- Elephant, matriarch and calf (camera: tp @s 7660.5 -60 0.5 0 0, facing south)
+tp @s 7660.5 -60 0.5 0 0
+summon vailor_wilds:elephant 7665.0 -60 12.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[140f,0f],Variant:0}
+summon vailor_wilds:elephant 7656.5 -60 12.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Variant:1}
+summon vailor_wilds:elephant 7661.0 -60 8.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],Age:-24000}
+
+# -- Elephant with rider and chests (camera: tp @s 7720.5 -60 0.5 0 0, facing south)
+tp @s 7720.5 -60 0.5 0 0
+summon vailor_wilds:elephant 7720.5 -60 10.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f],Variant:0,Chest:1b,Owner:[I;0,0,0,1],equipment:{saddle:{id:"minecraft:saddle",count:1}},Passengers:[{id:"minecraft:mannequin",hide_description:1b}]}
+
+# -- Hippo and calf (camera: tp @s 7780.5 -60 0.5 0 8, facing south)
+tp @s 7780.5 -60 0.5 0 8
+summon vailor_wilds:hippo 7782.5 -60 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
+summon vailor_wilds:hippo 7778.0 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Age:-24000}
+
+# -- Capybaras, otter and snapping turtle (camera: tp @s 7840.5 -60 0.5 0 20, facing south)
+tp @s 7840.5 -60 0.5 0 20
+summon vailor_wilds:capybara 7842.7 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
+summon vailor_wilds:capybara 7841.0 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[195f,0f],Age:-24000}
+summon vailor_wilds:otter 7839.5 -60 3.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
+summon vailor_wilds:snapping_turtle 7837.9 -60 4.2 {NoAI:1b,PersistenceRequired:1b,Rotation:[220f,0f]}
+
+# -- Piranhas (camera: tp @s 7900.5 -60 0.5 0 20, facing south)
+tp @s 7900.5 -60 0.5 0 20
+summon vailor_wilds:piranha 7901.3 -60 2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f],Invulnerable:1b}
+summon vailor_wilds:piranha 7899.9 -60 2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[225f,0f],Invulnerable:1b}
+
+# -- Roadrunner and rattlesnake (camera: tp @s 7960.5 -60 0.5 0 22, facing south)
+tp @s 7960.5 -60 0.5 0 22
+summon vailor_wilds:roadrunner 7961.3 -60 3.2 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
+summon vailor_wilds:roadrunner 7960.3 -60 3.4 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f]}
+summon vailor_wilds:rattlesnake 7958.8 -60 3.4 {NoAI:1b,PersistenceRequired:1b,Rotation:[230f,0f]}
+execute as @e[type=!minecraft:player,distance=..14] at @s run tp @s ~ ~ ~
+
+# -- Snails and beetles (camera: tp @s 8020.5 -60 0.5 0 35, facing south)
+tp @s 8020.5 -60 0.5 0 35
+summon vailor_wilds:snail 8021.4 -60 2.2 {NoAI:1b,PersistenceRequired:1b,Rotation:[120f,0f],Variant:0}
+summon vailor_wilds:snail 8020.9 -60 2.2 {NoAI:1b,PersistenceRequired:1b,Rotation:[235f,0f],Variant:1}
+summon vailor_wilds:beetle 8020.4 -60 2.2 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f],Variant:0}
+summon vailor_wilds:beetle 8020.0 -60 2.2 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Variant:1}
+summon vailor_wilds:beetle 8019.5 -60 2.2 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f],Variant:3}
+execute as @e[type=!minecraft:player,distance=..14] at @s run tp @s ~ ~ ~
+
+# -- Tigers (camera: tp @s 8080.5 -60 0.5 0 12, facing south)
+tp @s 8080.5 -60 0.5 0 12
+summon vailor_wilds:tiger 8082.5 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f],Variant:0}
+summon vailor_wilds:tiger 8078.9 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[220f,0f],Variant:1}
+summon vailor_wilds:tiger 8080.7 -60 4 {NoAI:1b,PersistenceRequired:1b,Rotation:[190f,0f],Variant:0,Age:-24000}
+
+# -- Gorillas (camera: tp @s 8140.5 -60 0.5 0 10, facing south)
+tp @s 8140.5 -60 0.5 0 10
+summon vailor_wilds:gorilla 8142.3 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[140f,0f],Variant:1}
+summon vailor_wilds:gorilla 8139.1 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Variant:0}
+summon vailor_wilds:gorilla 8140.7 -60 4 {NoAI:1b,PersistenceRequired:1b,Rotation:[185f,0f],Variant:0,Age:-24000}
+
+# -- Monkeys (camera: tp @s 8200.5 -60 0.5 0 18, facing south)
+tp @s 8200.5 -60 0.5 0 18
+summon vailor_wilds:monkey 8201.7 -60 3.4 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f],Variant:0}
+summon vailor_wilds:monkey 8200.5 -60 3.4 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f],Variant:1}
+summon vailor_wilds:monkey 8199.2 -60 3.4 {NoAI:1b,PersistenceRequired:1b,Rotation:[235f,0f],Variant:2}
+
+# -- Great white shark, out of the water to be seen (camera: tp @s 8260.5 -60 0.5 0 0, facing south)
+tp @s 8260.5 -60 0.5 0 0
+summon vailor_wilds:great_white_shark 8260.5 -60 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[125f,0f],Invulnerable:1b}
+
+# -- Orcas, out of the water to be seen (camera: tp @s 8320.5 -60 0.5 0 0, facing south)
+tp @s 8320.5 -60 0.5 0 0
+summon vailor_wilds:orca 8324.0 -60 9.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[125f,0f],Variant:1,Invulnerable:1b}
+summon vailor_wilds:orca 8317.0 -60 9.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[225f,0f],Variant:0,Invulnerable:1b}
+
+# -- Humpback, out of the water to be seen (camera: tp @s 8380.5 -60 0.5 0 -5, facing south)
+tp @s 8380.5 -60 0.5 0 -5
+summon vailor_wilds:whale 8380.5 -60 16.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[120f,0f],Invulnerable:1b}
+
+# -- Seals and pup (camera: tp @s 8440.5 -60 0.5 0 18, facing south)
+tp @s 8440.5 -60 0.5 0 18
+summon vailor_wilds:seal 8442.3 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f],Variant:0,Invulnerable:1b}
+summon vailor_wilds:seal 8440.3 -60 4.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f],Variant:1,Invulnerable:1b}
+summon vailor_wilds:seal 8438.6 -60 4 {NoAI:1b,PersistenceRequired:1b,Rotation:[230f,0f],Variant:0,Age:-24000,Invulnerable:1b}
+
+# -- Walrus and calf (camera: tp @s 8500.5 -60 0.5 0 10, facing south)
+tp @s 8500.5 -60 0.5 0 10
+summon vailor_wilds:walrus 8502.1 -60 6 {NoAI:1b,PersistenceRequired:1b,Rotation:[135f,0f],Variant:0,Invulnerable:1b}
+summon vailor_wilds:walrus 8498.7 -60 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[220f,0f],Variant:0,Age:-24000,Invulnerable:1b}
+
+# -- Dogs (camera: tp @s 8560.5 -60 0.5 0 15, facing south)
+tp @s 8560.5 -60 0.5 0 15
+summon vailor_wilds:sheepdog 8562.9 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[135f,0f]}
+summon vailor_wilds:hound 8561.4 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f]}
+summon vailor_wilds:terrier 8559.9 -60 4 {NoAI:1b,PersistenceRequired:1b,Rotation:[205f,0f]}
+summon vailor_wilds:mountain_dog 8558.2 -60 4.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[220f,0f]}
+
+# -- Fennec, ferret, hedgehog and hamster (camera: tp @s 8620.5 -60 0.5 0 28, facing south)
+tp @s 8620.5 -60 0.5 0 28
+summon vailor_wilds:fennec 8621.8 -60 2.9 {NoAI:1b,PersistenceRequired:1b,Rotation:[135f,0f]}
+summon vailor_wilds:ferret 8620.8 -60 2.8 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
+summon vailor_wilds:hedgehog 8619.9 -60 2.7 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f]}
+summon vailor_wilds:hamster 8619.1 -60 2.4 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f]}
+
+# -- Thrumhorns (camera: tp @s 8680.5 -60 0.5 0 10, facing south)
+tp @s 8680.5 -60 0.5 0 10
+summon vailor_wilds:thrumhorn 8682.1 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
+summon vailor_wilds:thrumhorn 8679.1 -60 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Age:-24000}
+
+# -- Hammerhead shark, out of the water to be seen (camera: tp @s 8740.5 -60 0.5 0 5, facing south)
+tp @s 8740.5 -60 0.5 0 5
+summon vailor_wilds:hammerhead_shark 8742.7 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[135f,0f],Invulnerable:1b}
+summon vailor_wilds:hammerhead_shark 8738.3 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[210f,0f],Invulnerable:1b}
+
+# -- Late changes: capybara from behind, snapping turtle, ladybird (camera: tp @s 8800.5 -60 0.5 0 28, facing south)
+tp @s 8800.5 -60 0.5 0 28
+summon vailor_wilds:capybara 8802.3 -60 3.8 {NoAI:1b,PersistenceRequired:1b,Rotation:[50f,0f]}
+summon vailor_wilds:snapping_turtle 8800.2 -60 3.0 {NoAI:1b,PersistenceRequired:1b,Rotation:[140f,0f]}
+summon vailor_wilds:beetle 8799.2 -60 2.0 {NoAI:1b,PersistenceRequired:1b,Rotation:[150f,0f],Variant:0}
+execute as @e[type=!minecraft:player,distance=..14] at @s run tp @s ~ ~ ~

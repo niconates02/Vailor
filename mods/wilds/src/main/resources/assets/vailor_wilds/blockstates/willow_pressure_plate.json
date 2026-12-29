@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"powered=false": {
+			"model": "vailor_wilds:block/willow_pressure_plate"
+		},
+		"powered=true": {
+			"model": "vailor_wilds:block/willow_pressure_plate_down"
+		}
+	}
+}

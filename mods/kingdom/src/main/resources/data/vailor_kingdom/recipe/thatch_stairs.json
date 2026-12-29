@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"pattern": [
+		"#  ",
+		"## ",
+		"###"
+	],
+	"key": {
+		"#": "vailor_kingdom:thatch"
+	},
+	"result": {
+		"id": "vailor_kingdom:thatch_stairs",
+		"count": 4
+	}
+}

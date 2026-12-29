@@ -1,0 +1,1809 @@
+package com.vailor.pack.gametest;
+
+import com.vailor.household.domain.elf.Wish;
+import com.vailor.household.infrastructure.elf.Elf;
+import com.vailor.wilds.infrastructure.kit.WildAnimal;
+import com.vailor.wilds.domain.pets.Order;
+import com.vailor.arcana.infrastructure.ward.Wards;
+import com.vailor.wilds.infrastructure.ocean.Orca;
+import com.vailor.wilds.infrastructure.river.Alligator;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.LinkedHashMap;
+import java.util.stream.Collectors;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.InactivityFpsLimit;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.phys.AABB;
+
+/** Photographs everything Vailor adds, for a person to look at. The camera faces south (+z). */
+public final class ScreenshotTour implements FabricClientGameTest {
+	private static final int GROUND = -60;
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		context.runOnClient(client -> requireNames());
+		// Nobody touches the keyboard here, and Minecraft would drop to 10 frames (so 10 ticks) a second.
+		// WindowMixin keeps the window out of sight. It should not be heard either.
+		context.runOnClient(client -> client.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.0));
+		context.runOnClient(client -> client.options.inactivityFpsLimit().set(InactivityFpsLimit.MINIMIZED));
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			var tour = new Tour(context, world);
+			context.getInput().resizeWindow(1280, 720);
+			tour.run("gamemode creative @a", "time set 6000", "weather clear");
+			world.getConnection().waitForChunksRender();
+			var scenes = new LinkedHashMap<String, Consumer<Tour>>();
+			scenes.put("blocks", ScreenshotTour::blocks);
+			scenes.put("crops", ScreenshotTour::crops);
+			scenes.put("thrumhorns", ScreenshotTour::thrumhorns);
+			scenes.put("tarrier", ScreenshotTour::tarrier);
+			scenes.put("ritual", ScreenshotTour::ritual);
+			scenes.put("menus", ScreenshotTour::menus);
+			scenes.put("horrors", ScreenshotTour::horrors);
+			scenes.put("kitchen", ScreenshotTour::kitchen);
+			scenes.put("fields", ScreenshotTour::fields);
+			scenes.put("machinery", ScreenshotTour::machinery);
+			scenes.put("plants", ScreenshotTour::plants);
+			scenes.put("waterAnimals", ScreenshotTour::waterAnimals);
+			scenes.put("encore", ScreenshotTour::encore);
+			scenes.put("encoreTricks", ScreenshotTour::encoreTricks);
+			scenes.put("encoreGiants", ScreenshotTour::encoreGiants);
+			scenes.put("encoreSmall", ScreenshotTour::encoreSmall);
+			scenes.put("builtMills", ScreenshotTour::builtMills);
+			scenes.put("elfWeights", ScreenshotTour::elfWeights);
+			scenes.put("goldenMilk", ScreenshotTour::goldenMilk);
+			scenes.put("riverLooks", ScreenshotTour::riverLooks);
+			scenes.put("elfPlaces", ScreenshotTour::elfPlaces);
+			scenes.put("elfForests", ScreenshotTour::elfForests);
+			scenes.put("guide", ScreenshotTour::guide);
+			scenes.put("guidePlans", ScreenshotTour::guidePlans);
+			scenes.put("guideElves", ScreenshotTour::guideElves);
+			scenes.put("goldenCheese", ScreenshotTour::goldenCheese);
+			scenes.put("guideHands", ScreenshotTour::guideHands);
+			scenes.put("petBeds", ScreenshotTour::petBeds);
+			scenes.put("petJourneys", ScreenshotTour::petJourneys);
+			scenes.put("elfJourneys", ScreenshotTour::elfJourneys);
+			scenes.put("elfEnd", ScreenshotTour::elfEnd);
+			scenes.put("lateLooks", ScreenshotTour::lateLooks);
+			scenes.put("dreadFeeling", ScreenshotTour::dreadFeeling);
+			scenes.put("cortege", ScreenshotTour::cortege);
+			scenes.put("dreadRuins", ScreenshotTour::dreadRuins);
+			scenes.put("snuffwick", ScreenshotTour::snuffwick);
+			scenes.put("jungleLooks", ScreenshotTour::jungleLooks);
+			scenes.put("latchwight", ScreenshotTour::latchwight);
+			scenes.put("dreadGoods", ScreenshotTour::dreadGoods);
+			scenes.put("hiddenHungers", ScreenshotTour::hiddenHungers);
+			scenes.put("wildsLooks", ScreenshotTour::wildsLooks);
+			scenes.put("moved", ScreenshotTour::moved);
+			scenes.put("encoreFixes", ScreenshotTour::encoreFixes);
+			scenes.put("forestLooks", ScreenshotTour::forestLooks);
+			scenes.put("houseElves", ScreenshotTour::houseElves);
+			scenes.put("wildfire", ScreenshotTour::wildfire);
+			scenes.put("pets", ScreenshotTour::pets);
+			scenes.put("homePets", ScreenshotTour::homePets);
+			scenes.put("oceanAnimals", ScreenshotTour::oceanAnimals);
+			scenes.put("deathRoll", ScreenshotTour::deathRoll);
+			scenes.put("riverAnimals", ScreenshotTour::riverAnimals);
+			scenes.put("forestAnimals", ScreenshotTour::forestAnimals);
+			scenes.put("jungleAnimals", ScreenshotTour::jungleAnimals);
+			scenes.put("desertAnimals", ScreenshotTour::desertAnimals);
+			scenes.put("shoulderPets", ScreenshotTour::shoulderPets);
+			scenes.put("savanna", ScreenshotTour::savanna);
+			scenes.put("kingdom", ScreenshotTour::kingdom);
+			scenes.put("medieval", ScreenshotTour::medieval);
+			scenes.put("works", ScreenshotTour::works);
+			scenes.put("shelves", ScreenshotTour::shelves);
+			scenes.put("readyMade", ScreenshotTour::readyMade);
+			// TOUR=kingdom,medieval photographs only those scenes.
+			String wanted = System.getenv("TOUR");
+			if (wanted != null && wanted.contains("medievalTown")) {
+				// Stands on the same plots as the plain town, so the two are never in one run.
+				scenes.remove("kingdom");
+				scenes.put("medievalTown", ScreenshotTour::medievalTown);
+			}
+			if (wanted != null && !wanted.isBlank()) {
+				List<String> chosen = List.of(wanted.split(","));
+				if (!scenes.keySet().containsAll(chosen)) {
+					throw new IllegalArgumentException("TOUR names a scene that is not one of " + scenes.keySet());
+				}
+				scenes.keySet().retainAll(chosen);
+			}
+			scenes.values().forEach(scene -> scene.accept(tour));
+		}
+	}
+
+	private static void blocks(Tour tour) {
+		String[] states = {"vailor_machina:cinderwheel[facing=north,lit=false]", "vailor_machina:cinderwheel[facing=north,lit=true]",
+				"vailor_machina:gristjaw[facing=north,lit=false]", "vailor_machina:gristjaw[facing=north,lit=true]",
+				"vailor_arcana:ritual_altar[lit=false]", "vailor_arcana:ritual_altar[lit=true]", "vailor_arcana:offering_pedestal"};
+		tour.stand(0, 1.2, 0, 0, 20);
+		for (int i = 0; i < states.length; i++) {
+			tour.run("setblock %d %d 5 %s".formatted(6 - i * 2, GROUND, states[i]));
+		}
+		tour.shoot("blocks", 8);
+	}
+
+	private static void crops(Tour tour) {
+		tour.stand(100, 0.6, 0, 0, 25);
+		for (int i = 0; i < 4; i++) {
+			int x = 103 - i * 2;
+			tour.run("setblock %d %d 4 minecraft:farmland[moisture=7]".formatted(x, GROUND - 1),
+					"setblock %d %d 4 vailor_harvest:wickroot_crop[age=%d]".formatted(x, GROUND, i));
+		}
+		tour.shoot("wickroot_stages", 10);
+	}
+
+	private static void thrumhorns(Tour tour) {
+		tour.stand(200, 0.4, 0, 0, 10);
+		tour.run("summon vailor_wilds:thrumhorn 202.5 %d 5 {NoAI:1b,Rotation:[180f,0f]}".formatted(GROUND),
+				"summon vailor_wilds:thrumhorn 199.5 %d 5 {NoAI:1b,Rotation:[90f,0f]}".formatted(GROUND),
+				"summon vailor_wilds:thrumhorn 197 %d 4 {NoAI:1b,Age:-20000,Rotation:[135f,0f]}".formatted(GROUND));
+		tour.shoot("thrumhorns", 20);
+	}
+
+	private static void tarrier(Tour tour) {
+		tour.stand(300, 0.2, 0, 0, 5);
+		tour.run("summon vailor_dread:tarrier 301.5 %d 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}".formatted(GROUND),
+				"summon vailor_dread:tarrier 298.5 %d 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[90f,0f]}".formatted(GROUND));
+		tour.shoot("tarrier_day", 20);
+		tour.run("time set 18000");
+		tour.shoot("tarrier_night", 20);
+	}
+
+	private static void ritual(Tour tour) {
+		tour.stand(400, 4, -6, 0, 35);
+		String[] offerings = {"bread", "candle", "coal", "white_wool"};
+		int[][] pedestals = {{0, -3}, {3, 0}, {0, 3}, {-3, 0}};
+		tour.run("setblock 400 %d 0 vailor_arcana:ritual_altar".formatted(GROUND));
+		for (int i = 0; i < 4; i++) {
+			int x = 400 + pedestals[i][0];
+			int z = pedestals[i][1];
+			tour.run("setblock %d %d %d vailor_arcana:offering_pedestal{offering:{id:\"minecraft:%s\",count:1}}"
+					.formatted(x, GROUND, z, offerings[i]));
+		}
+		for (int[] light : new int[][] {{2, -2}, {2, 2}, {-2, 2}, {-2, -2}}) {
+			tour.run("setblock %d %d %d minecraft:lantern".formatted(400 + light[0], GROUND, light[1]));
+		}
+		tour.shoot("ritual_ready", 20);
+		tour.world.getServer().runOnServer(server ->
+				Wards.raise(server.overworld(), new BlockPos(400, GROUND, 0), 12, 12000));
+		tour.stand(400, 0, -22, 0, 0);
+		tour.shoot("ward_from_outside", 40);
+		tour.stand(400, 0, -5, 180, 0);
+		tour.shoot("ward_from_inside", 40);
+	}
+
+	private static void menus(Tour tour) {
+		tour.run("time set 6000");
+		tour.stand(500, 0, 0, 0, 0);
+		tour.run("setblock 500 %d 3 vailor_machina:cinderwheel".formatted(GROUND),
+				"setblock 501 %d 3 vailor_machina:gristjaw".formatted(GROUND),
+				"item replace block 500 %d 3 container.0 with minecraft:coal 32".formatted(GROUND),
+				"item replace block 501 %d 3 container.0 with minecraft:raw_iron 16".formatted(GROUND));
+		tour.context.waitTicks(320);
+		tour.open(new BlockPos(500, GROUND, 3));
+		tour.shoot("menu_cinderwheel", 10);
+		tour.open(new BlockPos(501, GROUND, 3));
+		tour.shoot("menu_gristjaw", 10);
+
+		tour.run("setblock 503 %d 3 minecraft:chest".formatted(GROUND));
+		List<String> items = BuiltInRegistries.ITEM.keySet().stream()
+				.filter(id -> id.getNamespace().startsWith("vailor_")).map(Object::toString).sorted().toList();
+		for (int i = 0; i < items.size(); i++) {
+			tour.run("item replace block 503 %d 3 container.%d with %s".formatted(GROUND, i, items.get(i)));
+		}
+		tour.open(new BlockPos(503, GROUND, 3));
+		tour.shoot("item_icons", 10);
+		tour.context.setScreen(() -> null);
+	}
+
+	private static void horrors(Tour tour) {
+		tour.run("time set 6000");
+		tour.stand(600, 0.4, 0, 0, 8);
+		String semblant = "summon vailor_dread:semblant %s %d %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String[] shapes = {"cow", "pig", "sheep"};
+		for (int i = 0; i < shapes.length; i++) {
+			tour.run(semblant.formatted(605.5 - i * 2.5, GROUND, "6", 200, ",shape:{type:\"minecraft:" + shapes[i] + "\"}"));
+		}
+		tour.run(semblant.formatted("598", GROUND, "6", 200, ",shape:{type:\"minecraft:cow\"},disguise_stage:\"SHEDDING\",disguise_time:1.0d"));
+		tour.run(semblant.formatted("595", GROUND, "5", 200, ",disguise_stage:\"HUNTING\""));
+		tour.shoot("semblant_shapes", 20);
+		tour.stand(700, 1, -2, 0, 12);
+		tour.run("fill 692 %d 1 708 %d 9 minecraft:water".formatted(GROUND - 2, GROUND - 1));
+		String undermire = "summon vailor_dread:undermire %s -61.0 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]%s}";
+		tour.run(undermire.formatted("705.5", ""),
+				undermire.formatted("700.5", ",lurk_stage:\"RISING\",lurk_time:0.1d,lurk_certainty:80d,lurk_target:[700.5d,-61d,2.5d]"),
+				undermire.formatted("695.5", ",lurk_stage:\"SPENT\",lurk_time:2.0d"));
+		tour.shoot("undermire", 20);
+	}
+
+	private static void kitchen(Tour tour) {
+		tour.stand(800, 1.6, 0, 0, 30);
+		String[] stations = {"hearthpot[contents=raw]", "hearthpot[contents=cooked]", "skillet", "clay_oven[facing=north,lit=true]"};
+		for (int i = 0; i < stations.length; i++) {
+			int x = 803 - i * 2;
+			tour.run("setblock %d %d 4 minecraft:campfire".formatted(x, GROUND), "setblock %d %d 4 vailor_harvest:%s".formatted(x, GROUND + 1, stations[i]));
+		}
+		tour.run("setblock 805 %d 3 vailor_harvest:cutting_board".formatted(GROUND));
+		String[] feasts = {"harvest_roast", "stuffed_pumpkin", "fishers_platter", "honey_layer_cake"};
+		for (int i = 0; i < feasts.length; i++) {
+			tour.run("setblock %d %d 2 vailor_harvest:%s[taken=%d]".formatted(803 - i * 2, GROUND, feasts[i], i));
+		}
+		tour.shoot("kitchen", 20);
+	}
+
+	private static void fields(Tour tour) {
+		tour.stand(900, 2, -1, 0, 30);
+		String[] crops = {"onion", "cabbage", "tomato", "chilli", "corn"};
+		for (int row = 0; row < crops.length; row++) {
+			for (int age = 0; age < 4; age++) {
+				int x = 904 - row * 2;
+				tour.run("setblock %d %d %d minecraft:farmland[moisture=7]".formatted(x, GROUND - 1, 2 + age),
+						"setblock %d %d %d vailor_harvest:%s_crop[age=%d]".formatted(x, GROUND, 2 + age, crops[row], age));
+			}
+		}
+		tour.shoot("crops", 10);
+	}
+
+	private static void machinery(Tour tour) {
+		tour.stand(1000, 2.5, -3, 0, 10);
+		String m = "vailor_machina:";
+		tour.run("setblock 1000 %d 9 %smill_hub[facing=north]".formatted(GROUND + 5, m),
+				"setblock 1000 %d 10 %sshaft[axis=z]".formatted(GROUND + 5, m),
+				"fill 1000 %d 9 1000 %d 9 %ssail[axis=z,upright=true]".formatted(GROUND + 6, GROUND + 9, m),
+				"fill 1000 %d 9 1000 %d 9 %ssail[axis=z,upright=true]".formatted(GROUND + 1, GROUND + 4, m),
+				"fill 1001 %d 9 1004 %d 9 %ssail[axis=z,upright=false]".formatted(GROUND + 5, GROUND + 5, m),
+				"fill 996 %d 9 999 %d 9 %ssail[axis=z,upright=false]".formatted(GROUND + 5, GROUND + 5, m));
+		tour.shoot("windmill", 60);
+		tour.stand(1100, 1.2, 0, 0, 18);
+		tour.run("setblock 1103 %d 4 %scinderwheel".formatted(GROUND, m),
+				"item replace block 1103 %d 4 container.0 with minecraft:coal 8".formatted(GROUND),
+				"setblock 1102 %d 4 %sclutch[axis=x]".formatted(GROUND, m),
+				"setblock 1101 %d 4 %ssmall_gear[axis=x]".formatted(GROUND, m),
+				"setblock 1100 %d 4 %sshaft[axis=x]".formatted(GROUND, m),
+				"setblock 1099 %d 4 %sgristjaw".formatted(GROUND, m),
+				"item replace block 1099 %d 4 container.0 with minecraft:raw_iron 8".formatted(GROUND),
+				"setblock 1101 %d 5 %slarge_gear[axis=x]".formatted(GROUND + 1, m),
+				"setblock 1100 %d 5 %sshaft[axis=x]".formatted(GROUND + 1, m),
+				"setblock 1096 %d 4 %smillstone".formatted(GROUND, m),
+				"setblock 1096 %d 4 %sshaft[axis=y]".formatted(GROUND + 1, m),
+				"setblock 1096 %d 4 %shand_crank[facing=up]".formatted(GROUND + 2, m));
+		tour.shoot("gears", 60);
+	}
+
+	private static void plants(Tour tour) {
+		String[] small = {"lavender", "bluebell", "heather", "snowdrop", "edelweiss", "moth_orchid", "tiger_orchid", "clover", "bracken",
+				"moss_campion", "gorse", "dog_rose", "hydrangea", "fly_agaric", "ink_cap", "ghost_pipe"};
+		tour.stand(1200, 1.4, -1, 0, 25);
+		for (int i = 0; i < small.length; i++) {
+			tour.run("setblock %d %d %d vailor_wilds:%s".formatted(1204 - i % 8, GROUND, 2 + i / 8 * 2, small[i]));
+		}
+		String[] tall = {"foxglove", "fireweed", "red_hot_poker", "bird_of_paradise"};
+		for (int i = 0; i < tall.length; i++) {
+			tour.run("setblock %d %d 6 vailor_wilds:%s[half=lower]".formatted(1203 - i * 2, GROUND, tall[i]),
+					"setblock %d %d 6 vailor_wilds:%s[half=upper]".formatted(1203 - i * 2, GROUND + 1, tall[i]));
+		}
+		tour.shoot("plants", 10);
+		String[] trees = {"willow", "palm", "baobab"};
+		for (int i = 0; i < trees.length; i++) {
+			int x = 1300 + i * 100;
+			tour.stand(x, 5, -14, 0, 0);
+			tour.run("fill %d %d -2 %d %d 2 %s".formatted(x - 2, GROUND - 1, x + 2, GROUND - 1, i == 1 ? "minecraft:sand" : "minecraft:grass_block"),
+					"place feature vailor_wilds:%s %d %d 0".formatted(trees[i], x, GROUND));
+			tour.shoot("tree_" + trees[i], 20);
+		}
+	}
+
+	private static void waterAnimals(Tour tour) {
+		tour.stand(1700, 1.5, -2, 0, 20);
+		tour.run("fill 1690 %d 4 1710 %d 14 minecraft:water".formatted(GROUND - 3, GROUND - 1),
+				"summon vailor_wilds:alligator 1702.5 %d 2.5 {NoAI:1b,Rotation:[120f,0f]}".formatted(GROUND),
+				"summon vailor_wilds:alligator 1697 -60.6 6 {NoAI:1b,Rotation:[160f,0f]}");
+		tour.shoot("alligators", 20);
+		tour.run("fill 1790 -63 0 1810 -52 14 minecraft:glass", "fill 1791 -62 0 1809 -53 13 minecraft:water");
+		tour.stand(1800, 2.5, 2, 0, 0);
+		tour.run("summon vailor_wilds:great_white_shark 1803 -58 8 {NoAI:1b,Rotation:[120f,0f]}",
+				"summon vailor_wilds:hammerhead_shark 1797 -57 8 {NoAI:1b,Rotation:[220f,0f]}");
+		tour.shoot("sharks", 20);
+	}
+
+	private static void wildfire(Tour tour) {
+		Path file = Path.of("../../../../encore/art/photo-commands.txt");
+		tour.run("time set 2000", "weather clear");
+		tour.runAsPlayer(section(file, "# -- Wildfires at rest"));
+		tour.shoot("wildfires", 40);
+		tour.runAsPlayer(section(file, "# -- Wildfire, its wave"));
+		tour.shoot("wildfire_wave_1", 65);
+		for (int i = 2; i <= 9; i++) {
+			tour.shoot("wildfire_wave_" + i, 4);
+		}
+		tour.runAsPlayer(section(file, "# -- Wildfire, its volley"));
+		tour.shoot("wildfire_volley_1", 70);
+		for (int i = 2; i <= 5; i++) {
+			tour.shoot("wildfire_volley_" + i, 8);
+		}
+	}
+
+	private static void encoreGiants(Tour tour) {
+		Path file = Path.of("../../../../encore/art/photo-commands.txt");
+		tour.run("time set 2000", "weather clear");
+		tour.runAsPlayer(section(file, "# -- Barnacle at rest"));
+		tour.shoot("barnacle", 60);
+		tour.runAsPlayer(section(file, "# -- Barnacle, its trick"));
+		tour.shoot("barnacle_pull_1", 20);
+		for (int i = 2; i <= 6; i++) {
+			tour.shoot("barnacle_pull_" + i, 12);
+		}
+		tour.run("gamemode creative @a", "effect clear @a");
+		tour.runAsPlayer(section(file, "# -- Great Hungers"));
+		tour.shoot("great_hungers", 40);
+		tour.runAsPlayer(section(file, "# -- Great Hunger, its trick"));
+		for (int i = 1; i <= 5; i++) {
+			tour.shoot("great_hunger_bite_" + i, 9);
+		}
+		wildfire(tour);
+	}
+
+	private static void encoreFixes(Tour tour) {
+		Path file = Path.of("../../../../encore/art/photo-commands.txt");
+		tour.run("time set 2000", "weather clear");
+		String[][] scenes = {{"hidden_hungers", "# -- Great Hungers hidden in five"}, {"great_hungers", "# -- Great Hungers"}, {"rascals", "# -- Rascals: hiding"},
+				{"rascal_points", "# -- Rascal, its trick"}, {"wildfires", "# -- Wildfires at rest"}, {"iceologer", "# -- Iceologer at rest"},
+				{"glare", "# -- Glare, content"}, {"barnacle", "# -- Barnacle at rest"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], scene[0].equals("rascal_points") ? 20 : 60);
+		}
+		Path mills = Path.of("../../../../machina/art/photo-commands-mills.txt");
+		tour.runAsPlayer(section(mills, "# -- Log stocks"));
+		tour.shoot("mill_tower", 60);
+		tour.runAsPlayer(section(mills, "# -- Half built"));
+		tour.shoot("mill_fault", 60);
+	}
+
+	private static void wildsLooks(Tour tour) {
+		Path file = Path.of("../../../../wilds/art/photo-commands-looks.txt");
+		tour.run("time set 2000", "weather clear");
+		String[][] scenes = {{"look_bears", "# -- Bears and a cub"},
+				{"look_riders", "# -- Bear and moose with riders"},
+				{"look_moose", "# -- Moose bull"},
+				{"look_deer_boar", "# -- Deer and boar"},
+				{"look_small", "# -- Raccoon, skunk"},
+				{"look_birds", "# -- Owls, eagle"},
+				{"look_lions", "# -- Pride of lions"},
+				{"look_zebras", "# -- Zebras"},
+				{"look_hyenas", "# -- Hyenas"},
+				{"look_rhinos", "# -- Rhino and calf"},
+				{"look_elephants", "# -- Elephant, matriarch"},
+				{"look_elephant_rider", "# -- Elephant with rider"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], 40);
+		}
+	}
+
+	private static void goldenMilk(Tour tour) {
+		tour.run("time set 6000", "weather clear");
+		tour.runAsPlayer(section(Path.of("../../../../encore/art/photo-commands.txt"), "# -- Moobloom after the visit"));
+		tour.shoot("golden_milk", 100);
+	}
+
+	private static void jungleLooks(Tour tour) {
+		Path file = Path.of("../../../../wilds/art/photo-commands-looks.txt");
+		tour.run("time set 2000", "weather clear");
+		String[][] scenes = {{"look_tigers", "# -- Tigers"}, {"look_gorillas", "# -- Gorillas"}, {"look_monkeys", "# -- Monkeys"},
+				{"look_shark", "# -- Great white"}, {"look_orcas", "# -- Orcas"}, {"look_humpback", "# -- Humpback"}, {"look_seals", "# -- Seals"},
+				{"look_walrus", "# -- Walrus"}, {"look_dogs", "# -- Dogs"}, {"look_small_pets", "# -- Fennec"}, {"look_thrumhorns", "# -- Thrumhorns"},
+				{"look_owls", "# -- Owls, eagle"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], 40);
+		}
+	}
+
+	private static void riverLooks(Tour tour) {
+		Path file = Path.of("../../../../wilds/art/photo-commands-looks.txt");
+		tour.run("time set 2000", "weather clear");
+		String[][] scenes = {{"look_hippo", "# -- Hippo and calf"}, {"look_capybara", "# -- Capybaras, otter"}, {"look_piranha", "# -- Piranhas"},
+				{"look_roadrunner", "# -- Roadrunner and"}, {"look_snails", "# -- Snails and beetles"}, {"look_small", "# -- Raccoon, skunk"},
+				{"look_birds", "# -- Owls, eagle"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], 40);
+		}
+	}
+
+	private static void moved(Tour tour) {
+		Path file = Path.of("../../../../encore/art/photo-commands-moved.txt");
+		tour.run("time set 2000", "weather clear");
+		String[][] scenes = {{"penguins", "# -- Penguins on ice"},
+				{"ostriches", "# -- Ostriches"},
+				{"ostrich_seat", "# -- The seat"},
+				{"vultures", "# -- Vultures"},
+				{"vulture_above", "# -- A vulture above"},
+				{"crabs", "# -- Crabs"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], scene[0].equals("vulture_above") ? 420 : 40);
+		}
+	}
+
+	private static void dreadGoods(Tour tour) {
+		Path file = Path.of("../../../../dread/art/photo-commands-signs.txt");
+		tour.run("time set 6000", "weather clear");
+		String[][] scenes = {{"dread_items", "# -- Every item in frames"}, {"dread_worn", "# -- Cloak and boots"},
+				{"dread_chimes", "# -- Chime in its four"}, {"dread_salt", "# -- Salt: a ring"},
+				{"dread_traces", "# -- The traces on the ground"}, {"dread_traces_wall", "# -- The traces on walls"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], scene[0].equals("dread_chimes") ? 2 : 40);
+		}
+		tour.runAsPlayer(section(file, "# -- The lens"));
+		tour.context.waitTicks(40);
+		tour.context.getInput().holdKey(options -> options.keyUse);
+		tour.shoot("dread_lens_raised", 20);
+		tour.run("tp @a 1620.5 -60 1500.5 0 0");
+		tour.shoot("dread_lens_1", 6);
+		tour.shoot("dread_lens_2", 30);
+		tour.context.getInput().releaseKey(options -> options.keyUse);
+		tour.run("kill @e[type=vailor_dread:tarrier]", "gamemode creative @a", "clear @a", "effect clear @a", "time set 6000");
+	}
+
+	private static void latchwight(Tour tour) {
+		Path file = Path.of("../../../../dread/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "tp @a 807.5 -60 612.5");
+		tour.context.waitTicks(20);
+		tour.runAsPlayer(section(file, "# -- Latchwight waiting"));
+		view(tour, "latchwight_street", "807.5 -59 612 150 5");
+		view(tour, "latchwight_face", "802.5 -59 608 -90 0");
+		tour.run("kill @e[type=vailor_dread:latchwight]");
+		tour.runAsPlayer(section(file, "# -- Latchwight let in"));
+		view(tour, "latchwight_inside", "809.5 -58.5 602 115 5");
+		tour.runAsPlayer(section(file, "# -- Latchwight in plain daylight"));
+		view(tour, "latchwight_front", "826.5 -59 610 180 0");
+		view(tour, "latchwight_side", "832 -59 604.5 90 0");
+		tour.run("kill @e[type=vailor_dread:latchwight]");
+	}
+
+	private static void snuffwick(Tour tour) {
+		Path file = Path.of("../../../../dread/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "tp @a 845.5 -59 610.5 180 0");
+		tour.context.waitTicks(20);
+		tour.runAsPlayer(section(file, "# -- Snuffwick: three"));
+		view(tour, "snuffwick_hall", "845.5 -59 610.5 180 0");
+		view(tour, "snuffwick_near", "845.5 -59.6 603.8 180 12");
+		tour.runAsPlayer(section(file, "# -- Snuffwick by its embers"));
+		view(tour, "snuffwick_embers", "845.5 -59.4 607.5 180 -5");
+		tour.runAsPlayer(section(file, "# -- Snuffwick drawing"));
+		view(tour, "snuffwick_day", "866.5 -59.3 606 180 8");
+		tour.runAsPlayer(section(file, "# -- Lights before"));
+		view(tour, "snuffwick_lights", "885.5 -58.6 606 180 0");
+		tour.run("kill @e[type=vailor_dread:snuffwick]", "time set 6000");
+	}
+
+	private static void dreadRuins(Tour tour) {
+		Path file = Path.of("../../../../dread/art/photo-commands-signs.txt");
+		tour.run("gamemode creative @a", "time set 6000", "weather clear", "tp @a 1750.5 -58 1489.5 0 8");
+		tour.context.waitTicks(40);
+		tour.runAsPlayer(section(file, "# -- The three ruins"));
+		view(tour, "ruin_camp", "1713.5 -58 1489.5 0 8");
+		view(tour, "ruin_camp_inside", "1712.5 -60 1501.5 -20 12");
+		view(tour, "ruin_shrine", "1752.5 -60 1496.5 -23 -5");
+		view(tour, "ruin_shrine_inside", "1755.5 -60 1500.5 0 5");
+		view(tour, "ruin_shrine_behind", "1755.5 -58 1507.5 180 25");
+		view(tour, "ruin_cellar", "1790.5 -52 1490.5 0 22");
+		view(tour, "ruin_cellar_door", "1787.5 -59 1499.5 -50 8");
+		view(tour, "ruin_cellar_bed", "1791.5 -59 1503.5 70 18");
+		view(tour, "ruin_cellar_barrel", "1788.5 -59 1503.5 -68 15");
+		tour.run("effect clear @a");
+		tour.runAsPlayer(section(file, "# -- The pages and the book"));
+		view(tour, "book_items", "1830.5 -60 1503.5 0 -5");
+		tour.run("tp @a 1830.5 -60 1502.5 180 -30");
+		tour.context.waitTicks(10);
+		tour.context.getInput().pressKey(options -> options.keyUse);
+		tour.shoot("book_open_1", 20);
+		tour.context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_PAGEDOWN);
+		tour.shoot("book_open_2", 10);
+		tour.context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_PAGEDOWN);
+		tour.shoot("book_open_3", 10);
+		tour.context.setScreen(() -> null);
+		tour.run("clear @a", "time set 6000");
+	}
+
+	private static void cortege(Tour tour) {
+		Path file = Path.of("../../../../dread/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "tp @a 912.5 -59 606 180 5");
+		tour.context.waitTicks(20);
+		tour.runAsPlayer(section(file, "# -- Cortege: seven"));
+		view(tour, "cortege_line", "912.5 -59 606 180 5");
+		view(tour, "cortege_along", "920.5 -59.4 603.5 125 5");
+		tour.runAsPlayer(section(file, "# -- Cortege by their lanterns"));
+		view(tour, "cortege_lanterns", "912.5 -59 609 180 3");
+		tour.runAsPlayer(section(file, "# -- Cortege, one passing"));
+		view(tour, "cortege_day", "936.5 -59 605 180 5");
+		tour.run("kill @e[type=vailor_dread:cortege]", "time set 6000");
+	}
+
+	private static void dreadFeeling(Tour tour) {
+		Path file = Path.of("../../../../dread/art/photo-commands-signs.txt");
+		tour.run("gamemode creative @a", "weather clear");
+		tour.runAsPlayer(section(file, "# -- The door bar"));
+		view(tour, "bar_inside", "1871.5 -60 1503.5 0 12");
+		view(tour, "bar_outside", "1871.5 -60 1513.5 180 12");
+		tour.runAsPlayer(section(file, "# -- The steadfast candle"));
+		view(tour, "candle_steadfast", "1901.5 -60 1503.5 0 20");
+		tour.context.setScreen(() -> new net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen(null, net.minecraft.client.Minecraft.getInstance().options));
+		tour.context.getInput().setCursorPos(640, 360);
+		tour.context.getInput().scroll(-200);
+		tour.shoot("feeling_setting", 20);
+		tour.context.setScreen(() -> null);
+		tour.runAsPlayer(section(file, "# -- The feeling"));
+		tour.shoot("feeling_0", 10);
+		tellDread(tour, "0");
+		for (int dread : new int[] {40, 50, 75, 100}) {
+			tour.context.waitFor(client -> dread(client) >= dread, 2400);
+			// At 50 the first breath stands before the eyes after six ticks; the edges need longer to follow.
+			tour.shoot("feeling_" + dread, dread == 50 ? 6 : 40);
+			tellDread(tour, "" + dread);
+		}
+		tour.run("time set 6000");
+		tour.shoot("feeling_day", 40);
+		tour.run("time set 18000");
+		feel(tour, "OFF");
+		tour.shoot("feeling_off", 200);
+		tellDread(tour, "off");
+		feel(tour, "FULL");
+		tour.shoot("feeling_full_again", 200);
+		tour.run("gamemode creative @a", "kill @e[type=vailor_dread:tarrier]", "time set 6000");
+	}
+
+	private static double dread(net.minecraft.client.Minecraft client) {
+		try {
+			Object dread = Class.forName("com.vailor.dread.infrastructure.PlayerDread").getMethod("of", net.minecraft.world.entity.player.Player.class).invoke(null, client.player);
+			return (double) dread.getClass().getMethod("value").invoke(dread);
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException(e);
+		}
+	}
+
+	private static void tellDread(Tour tour, String when) {
+		tour.context.runOnClient(client -> {
+			try {
+				Object dread = Class.forName("com.vailor.dread.infrastructure.PlayerDread").getMethod("of", net.minecraft.world.entity.player.Player.class).invoke(null, client.player);
+				var edges = Class.forName("com.vailor.dread.client.FeltDread").getDeclaredField("edges");
+				edges.setAccessible(true);
+				System.out.println("DREAD at " + when + ": " + dread + ", edges " + edges.get(null) + ", difficulty " + client.level.getDifficulty()
+						+ ", mode " + client.gameMode.getPlayerMode());
+			} catch (ReflectiveOperationException e) {
+				throw new IllegalStateException(e);
+			}
+		});
+	}
+
+	/** By name, so that the pack's tests need none of Dread's client code to compile. */
+	private static void feel(Tour tour, String how) {
+		tour.context.runOnClient(client -> {
+			try {
+				Object feeling = Enum.valueOf(Class.forName("com.vailor.dread.domain.Feeling").asSubclass(Enum.class), how);
+				@SuppressWarnings("unchecked")
+				var button = (net.minecraft.client.OptionInstance<Object>) Class.forName("com.vailor.dread.client.FeelingOption").getField("BUTTON").get(null);
+				button.set(feeling);
+			} catch (ReflectiveOperationException e) {
+				throw new IllegalStateException(e);
+			}
+		});
+	}
+
+	private static void lateLooks(Tour tour) {
+		Path file = Path.of("../../../../wilds/art/photo-commands-looks.txt");
+		tour.run("gamemode creative @a", "time set 2000", "weather clear");
+		tour.runAsPlayer(section(file, "# -- Hammerhead shark, out of the water to be seen"));
+		tour.shoot("look_hammerhead", 60);
+		tour.runAsPlayer(section(file, "# -- Late changes"));
+		tour.shoot("look_late", 40);
+	}
+
+	private static void guidePlans(Tour tour) {
+		tour.run("gamemode creative @a", "time set 6000", "weather clear", "tp @a 1700.5 -60 1702.5 0 10");
+		tour.context.waitTicks(40);
+		tour.context.getInput().resizeWindow(1720, 1130);
+		page(tour, "plan_hand", "machina", 3, 745);
+		page(tour, "plan_water", "machina", 8, 745);
+		page(tour, "plan_sails", "machina", 9, 1335);
+		page(tour, "plan_windmill", "machina", 10, 745);
+		page(tour, "plan_gears", "machina", 4, 1335);
+		for (int turns = 5; turns < 20; turns++) {
+			page(tour, "wilds_" + turns, "wilds", turns, 0);
+		}
+		for (int turns = 1; turns < 12; turns++) {
+			page(tour, "encore_" + turns, "encore", turns, 0);
+		}
+		tour.context.setScreen(() -> null);
+		tour.context.getInput().resizeWindow(1280, 720);
+	}
+
+	private static void guide(Tour tour) {
+		tour.run("gamemode creative @a", "time set 6000", "weather clear", "tp @a 1700.5 -60 1702.5 0 10");
+		tour.context.waitTicks(40);
+		tour.runAsPlayer(section(Path.of("../../../../guide/art/photo-commands.txt"), "# -- The closed book"));
+		tour.shoot("guide_closed", 25);
+		tour.context.getInput().pressKey(options -> options.keyUse);
+		tour.context.waitTicks(10);
+		tour.context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_HOME);
+		tour.shoot("guide_small_window", 10);
+		tour.context.getInput().resizeWindow(1720, 1130);
+		tour.context.waitTicks(5);
+		tour.shoot("guide_contents", 10);
+		page(tour, "guide_household", "household", 0, 0);
+		page(tour, "guide_shackles", "household", 3, 0);
+		page(tour, "guide_hearthpot", "harvest", 4, 0);
+		page(tour, "guide_creature", "wilds", 12, 0);
+		tour.shoot("guide_creature_turned", 40);
+		page(tour, "guide_tall", "wilds", 10, 0);
+		page(tour, "guide_encore", "encore", 11, 0);
+		page(tour, "guide_plan_first", "machina", 3, 0);
+		page(tour, "guide_plan_water", "machina", 8, 745);
+		page(tour, "guide_plan_windmill", "machina", 10, 745);
+		page(tour, "guide_plan_gears", "machina", 4, 1335);
+		page(tour, "guide_dread", "dread", 2, 0);
+		page(tour, "guide_together", "together", 2, 0);
+		tour.context.setScreen(() -> null);
+		tour.context.getInput().resizeWindow(1280, 720);
+	}
+
+	/** Opens a chapter, turns pages, and clicks the small arrow of a plan until its last step stands there. */
+	private static void page(Tour tour, String name, String chapter, int turns, int arrow) {
+		tour.context.setScreen(() -> null);
+		tour.runAsPlayer("guide " + chapter);
+		tour.context.waitTicks(10);
+		for (int turn = 0; turn < turns; turn++) {
+			tour.context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT);
+			tour.context.waitTicks(1);
+		}
+		for (int step = 0; arrow > 0 && step < 3; step++) {
+			tour.context.getInput().setCursorPos(arrow, 622);
+			tour.context.waitTicks(1);
+			tour.context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
+			tour.context.waitTicks(2);
+		}
+		tour.context.getInput().setCursorPos(5, 5);
+		tour.shoot(name, 15);
+	}
+
+	/** Pages of the book that changed after the great photo run: all about elves, and the gears. */
+	private static void guideElves(Tour tour) {
+		tour.run("gamemode creative @a", "time set 6000", "weather clear", "tp @a 1700.5 -60 1702.5 0 10");
+		tour.context.waitTicks(40);
+		tour.context.getInput().resizeWindow(1720, 1130);
+		page(tour, "gears_first", "machina", 4, 0);
+		page(tour, "gears_last", "machina", 4, 1335);
+		for (int turns = 0; turns < 12; turns++) {
+			page(tour, "household_" + turns, "household", turns, 0);
+		}
+		tour.context.setScreen(() -> null);
+		tour.context.getInput().resizeWindow(1280, 720);
+	}
+
+	/** The book as a hand uses it: tooltips, links, tabs, wheel, the page it remembers, and every GUI scale. */
+	private static void guideHands(Tour tour) {
+		int left = com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT;
+		tour.run("gamemode creative @a", "time set 6000", "weather clear", "tp @a 1700.5 -60 1702.5 0 10");
+		tour.context.waitTicks(40);
+		tour.runAsPlayer("item replace entity @s weapon.mainhand with vailor_guide:guide");
+		tour.context.getInput().resizeWindow(1720, 1130);
+		page(tour, "hands_shackles", "household", 4, 0);
+		tour.context.getInput().setCursorPos(518, 346);
+		tour.shoot("hands_tooltip_part", 5);
+		tour.context.getInput().setCursorPos(1313, 346);
+		tour.shoot("hands_tooltip_result", 5);
+		page(tour, "hands_list", "household", 1, 0);
+		tour.context.getInput().setCursorPos(368, 441);
+		tour.shoot("hands_link_pointed", 5);
+		tour.context.getInput().pressMouse(left);
+		tour.shoot("hands_link_followed", 5);
+		tour.context.getInput().scroll(-1);
+		tour.shoot("hands_wheel_on", 5);
+		tour.context.getInput().scroll(1);
+		tour.context.waitTicks(2);
+		tour.context.getInput().scroll(1);
+		tour.shoot("hands_wheel_back", 5);
+		tour.context.setScreen(() -> null);
+		tour.context.waitTicks(10);
+		tour.context.getInput().pressKey(options -> options.keyUse);
+		tour.shoot("hands_remembered", 15);
+		tour.context.getInput().setCursorPos(1489, 790);
+		tour.shoot("hands_tab_pointed", 5);
+		tour.context.getInput().pressMouse(left);
+		tour.shoot("hands_tab_followed", 5);
+		tour.context.setScreen(() -> null);
+		for (int[] size : new int[][] {{1280, 720, 1}, {1280, 720, 2}, {1280, 720, 3}, {1920, 1080, 4}, {854, 480, 2}}) {
+			tour.context.getInput().resizeWindow(size[0], size[1]);
+			tour.context.runOnClient(client -> client.options.guiScale().set(size[2]));
+			page(tour, "scale_" + size[0] + "_" + size[2], "household", 7, 0);
+		}
+		tour.context.setScreen(() -> null);
+		tour.context.runOnClient(client -> client.options.guiScale().set(0));
+		tour.context.getInput().resizeWindow(1280, 720);
+	}
+
+	private static void goldenCheese(Tour tour) {
+		Path file = Path.of("../../../../harvest/art/photo-commands-golden.txt");
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "tp @a 9200.5 -60 2.5 0 -5");
+		tour.context.waitTicks(40);
+		tour.runAsPlayer(section(file, "# -- Golden cheese beside"));
+		tour.shoot("cheese_frames", 25);
+		tour.run("tp @a 9230.5 -59 1.5 0 30");
+		tour.context.waitTicks(40);
+		tour.runAsPlayer(section(file, "# -- Hearthpot with golden milk"));
+		tour.shoot("cheese_pot", 25);
+		tour.shoot("cheese_pot_done", 420);
+		tour.run("tp @a 9260.5 -60 0.5 0 0");
+		tour.context.waitTicks(40);
+		tour.runAsPlayer(section(file, "# -- A first taste"));
+		tour.context.waitTicks(5);
+		tour.context.getInput().holdKeyFor(options -> options.keyUse, 45);
+		tour.shoot("cheese_learned", 5);
+		tour.runAsPlayer(section(file, "# -- Cookbook"));
+		tour.context.waitTicks(5);
+		tour.context.getInput().pressKey(options -> options.keyUse);
+		tour.context.waitTicks(10);
+		for (int turn = 0; turn < 90; turn++) {
+			tour.context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_PAGEDOWN);
+			tour.context.waitTicks(1);
+			if (turn == 1) {
+				tour.shoot("cookbook_soups", 5);
+			}
+		}
+		tour.shoot("cookbook_golden", 10);
+		tour.context.setScreen(() -> null);
+	}
+
+	private static void elfForests(Tour tour) {
+		Path file = Path.of("../../../../household/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "weather clear", "tp @a 850.5 -58 775 180 10");
+		tour.context.waitTicks(60);
+		tour.runAsPlayer(section(file, "# -- A band in a Pale Garden"));
+		tour.shoot("elves_pale", 40);
+		tour.runAsPlayer(section(file, "# -- A band in a Dappled Forest"));
+		tour.shoot("elves_dappled", 40);
+		tour.runAsPlayer(section(file, "# -- Three kinds of elves"));
+		tour.shoot("elves_three", 40);
+	}
+
+	private static void elfEnd(Tour tour) {
+		tour.run("gamemode creative @a", "weather clear", "tp @a 849.5 -57 744.8 180 10");
+		tour.context.waitTicks(40);
+		tour.runAsPlayer(section(Path.of("../../../../household/art/photo-commands.txt"), "# -- A band on an End island"));
+		tour.run("setblock 849 -57 745 minecraft:barrier");
+		view(tour, "elves_end", "849.5 -56 745.5 180 14");
+	}
+
+	private static void elfPlaces(Tour tour) {
+		Path file = Path.of("../../../../household/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "time set 6000", "weather clear", "tp @a 849.5 -58 680 180 0");
+		tour.context.waitTicks(40);
+		String[][] scenes = {{"elves_cave", "# -- A band in a cave"}, {"elves_nether", "# -- A band in the Nether"},
+				{"elves_geode", "# -- A band in a geode"}, {"elves_end", "# -- A band on an End island"}, {"shackles_item", "# -- Shackles in a frame"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], 25);
+		}
+		// The camera hangs beside the island, so it has to fly.
+		tour.runAsPlayer(section(file, "# -- A band on an End island"));
+		view(tour, "elves_end_flying", "849.5 -57 744.8 180 10");
+		tour.run("time set 6000", "weather clear");
+		tour.runAsPlayer(section(file, "# -- Shackles, walking"));
+		tour.shoot("shackles_walk", 25);
+	}
+
+	private static void view(Tour tour, String name, String camera) {
+		tour.run("tp @a " + camera);
+		tour.context.runOnClient(client -> client.player.getAbilities().flying = true);
+		tour.shoot(name, 25);
+	}
+
+	private static void elfWeights(Tour tour) {
+		Path file = Path.of("../../../../household/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "time set 6000", "weather clear");
+		String[][] scenes = {{"shackles", "# -- Shackles, from the front"}, {"shackles_close", "# -- Shackles, close up"},
+				{"shackles_wild", "# -- A house elf and a wild one"}, {"shackles_walk", "# -- Shackles, walking"}, {"shackles_item", "# -- Shackles in a frame"}, {"elf_young", "# -- A young elf"},
+				{"elf_band", "# -- A band on the way"}, {"elf_camp", "# -- A camp at night"}, {"elf_cold_fire", "# -- A cold fireplace"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], 25);
+		}
+		tour.run("effect clear @a", "time set 6000");
+	}
+
+	private static void hiddenHungers(Tour tour) {
+		Path file = Path.of("../../../../encore/art/photo-commands.txt");
+		tour.run("time set 2000", "weather clear", "tp @a 1146.5 -57 632.5 0 35");
+		tour.context.waitTicks(20);
+		tour.runAsPlayer(section(file, "# -- Great Hungers hidden in five"));
+		tour.shoot("hidden_hungers", 40);
+	}
+
+	private static void forestLooks(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s -60 %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]}";
+		tour.run("time set 2000", "weather clear");
+		String[][] groups = {{"bear", "deer", "boar", "moose"}, {"raccoon", "owl", "skunk", "eagle", "duck", "snake"}};
+		for (int g = 0; g < groups.length; g++) {
+			int x = 5000 + g * 80;
+			double step = g == 0 ? 3 : 1.2;
+			tour.stand(x, 0, 0, 0, 12);
+			for (int i = 0; i < groups[g].length; i++) {
+				double at = x + (i - (groups[g].length - 1) / 2.0) * step;
+				tour.run(animal.formatted(groups[g][i], at, g == 0 ? 6 : 3, i % 2 == 0 ? 215 : 150));
+			}
+			tour.shoot("forest_" + (g + 1), 40);
+		}
+	}
+
+	private static void builtMills(Tour tour) {
+		Path file = Path.of("../../../../machina/art/photo-commands-mills.txt");
+		tour.runAsPlayer(section(file, "# -- Nothing but wool, four arms"));
+		tour.shoot("mill_four_1", 60);
+		tour.shoot("mill_four_2", 15);
+		tour.run("tp @a 3024.5 -52 16.5 125 0");
+		tour.shoot("mill_four_side", 20);
+		tour.run("data remove block 3000 -53 0 built_arms", "tp @a 3000.5 -57 20.5 180 -8");
+		tour.shoot("mill_four_rest", 30);
+		String[][] scenes = {{"mill_1", "# -- Two arms"}, {"mill_2", "# -- Coloured wool"}, {"mill_3", "# -- Half built: it must stand still, with the block at fault outlined in red once a second"}, {"mill_4", "# -- Log stocks, broad blades and a tower"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], 60);
+		}
+	}
+
+	private static void pets(Tour tour) {
+		Path file = Path.of("../../../../wilds/art/pets-photo-commands.txt");
+		tour.run("time set 2000", "weather clear");
+		String[][] scenes = {{"dogs", "# -- Four breeds"}, {"dog_coats", "# -- Every coat"}, {"puppies", "# -- Puppies"}, {"pet_beds", "# -- Pet beds"},
+				{"ferrets", "# -- Ferrets"}, {"hedgehogs", "# -- Hedgehogs"}, {"hedgehog_rolls_up", "# -- A hedgehog rolls"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], 60);
+		}
+		tour.run("kill @e[type=minecraft:husk]");
+		collarsAndBeds(tour, "pets", 1540, "sheepdog", "hound", "terrier", "mountain_dog", "ferret", "monkey", "raccoon", "otter");
+	}
+
+	private static void homePets(Tour tour) {
+		Path file = Path.of("../../../../wilds/art/pets-photo-commands.txt");
+		tour.run("time set 2000", "weather clear");
+		String[][] scenes = {{"red_pandas", "# -- Red pandas", "60"}, {"red_panda_stands", "# -- A red panda stands", "60"}, {"fennecs", "# -- Fennecs", "60"},
+				{"tortoises", "# -- Tortoises", "60"}, {"tortoise_shell", "# -- A tortoise in its shell", "50"}, {"chameleons", "# -- Chameleons", "220"},
+				{"geckos", "# -- Geckos, four", "60"}, {"guinea_pigs", "# -- Guinea pigs", "60"}, {"hamsters", "# -- Hamsters", "60"}, {"hutch_and_wheels", "# -- Hutch", "80"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], Integer.parseInt(scene[2]));
+		}
+		tour.run("kill @e[type=minecraft:husk]");
+		collarsAndBeds(tour, "home_pets", 1580, "red_panda", "fennec", "tortoise", "chameleon", "gecko", "guinea_pig", "hamster", "hedgehog");
+		tour.run("time set 14500", "effect give @a minecraft:night_vision 600 0 true");
+		tour.runAsPlayer(section(file, "# -- Geckos on the walls"));
+		for (int i = 1; i <= 3; i++) {
+			tour.shoot("geckos_walls_" + i, 500);
+		}
+		tour.run("time set 2000", "effect clear @a");
+	}
+
+	private static void collarsAndBeds(Tour tour, String name, int x, String... owned) {
+		// Each has an owner here, so it wears a collar and knows its bed.
+		tour.stand(x + 10, 1, 3, 0, 20);
+		for (int i = 0; i < owned.length; i++) {
+			tour.run("summon vailor_wilds:%s %s %s 7.5 {Rotation:[180f,0f]}".formatted(owned[i], x + 5.5 + i * 1.5, GROUND));
+		}
+		tour.world.getServer().runOnServer(server -> {
+			var player = server.getPlayerList().getPlayers().getFirst();
+			DyeColor[] colours = {DyeColor.RED, DyeColor.LIGHT_BLUE, DyeColor.YELLOW, DyeColor.LIME, DyeColor.PINK, DyeColor.ORANGE, DyeColor.CYAN, DyeColor.WHITE};
+			for (WildAnimal pet : server.overworld().getEntitiesOfClass(WildAnimal.class, new AABB(x, -64, 0, x + 22, -50, 16))) {
+				pet.tame(player);
+				pet.keeping().order(Order.SIT);
+				if (pet.collar() != null) {
+					pet.setCollar(colours[Math.floorMod((int) pet.getX(), colours.length)]);
+				}
+			}
+		});
+		tour.shoot(name + "_with_collars", 40);
+		for (int i = 0; i < owned.length; i++) {
+			tour.run("setblock %d %s 10 vailor_wilds:pet_bed[color=%s]".formatted(x + 4 + i * 2, GROUND, List.of("red", "light_blue", "yellow", "lime", "pink", "orange", "cyan", "white").get(i)));
+		}
+		tour.run("time set 14500", "effect give @a minecraft:night_vision 600 0 true");
+		tour.world.getServer().runOnServer(server -> server.overworld().getEntitiesOfClass(WildAnimal.class, new AABB(x, -64, 0, x + 22, -50, 16))
+				.forEach(pet -> pet.keeping().order(Order.STAY_HOME)));
+		tour.stand(x + 10, 2, 5, 0, 30);
+		tour.shoot(name + "_in_bed", 400);
+		tour.run("time set 2000", "effect clear @a");
+	}
+
+	/** Who sleeps where: the day's animals by night, the night's animals by day. */
+	private static void petBeds(Tour tour) {
+		String[] owned = {"red_panda", "fennec", "tortoise", "chameleon", "gecko", "guinea_pig", "hamster", "hedgehog"};
+		int x = 1880;
+		tour.run("gamemode spectator @a", "time set 14500", "weather clear");
+		tour.stand(x + 11, 2, 5, 0, 32);
+		tour.context.waitTicks(40);
+		for (int i = 0; i < owned.length; i++) {
+			tour.run("setblock %d %s 10 %s".formatted(x + 4 + i * 2, GROUND, i == 5 || i == 6 ? "vailor_wilds:pet_hutch" : "vailor_wilds:pet_bed[color=%s]"
+					.formatted(List.of("red", "light_blue", "yellow", "lime", "pink", "orange", "cyan", "white").get(i))));
+			tour.run("summon vailor_wilds:%s %s %s 7.5 {Rotation:[180f,0f]}".formatted(owned[i], x + 4.5 + i * 2, GROUND));
+		}
+		tour.world.getServer().runOnServer(server -> {
+			var player = server.getPlayerList().getPlayers().getFirst();
+			for (WildAnimal pet : server.overworld().getEntitiesOfClass(WildAnimal.class, new AABB(x, -64, 0, x + 24, -50, 16))) {
+				pet.tame(player);
+				pet.keeping().order(Order.STAY_HOME);
+			}
+		});
+		tour.run("time set 16000", "effect give @a minecraft:night_vision 600 0 true");
+		tour.shoot("beds_night", 1200);
+		tour.run("time set 5500", "effect clear @a");
+		tour.shoot("beds_day", 1200);
+		tour.stand(x + 6, 1, 7, 0, 32);
+		tour.shoot("beds_day_left", 10);
+		tour.stand(x + 16, 1, 7, 0, 32);
+		tour.shoot("beds_day_right", 10);
+		tour.run("gamemode creative @a", "time set 2000");
+		tour.runAsPlayer(section(Path.of("../../../../wilds/art/photo-commands-looks.txt"), "# -- Capybaras, otter"));
+		tour.shoot("capybara", 40);
+	}
+
+	private static void petJourneys(Tour tour) {
+		String[] owned = {"sheepdog", "hound", "red_panda", "fennec", "ferret", "otter"};
+		DyeColor[] colours = {DyeColor.RED, DyeColor.LIGHT_BLUE, DyeColor.YELLOW, DyeColor.LIME, DyeColor.PINK, DyeColor.ORANGE};
+		int x = 8000;
+		journeys(tour, "journey", x, () -> {
+			for (int i = 0; i < owned.length; i++) {
+				tour.run("summon vailor_wilds:%s %s %d %s {Rotation:[0f,0f]}".formatted(owned[i], x - 3 + i * 1.4, GROUND, i % 2 == 0 ? 1.5 : 2.7));
+			}
+			tour.world.getServer().runOnServer(server -> {
+				var player = server.getPlayerList().getPlayers().getFirst();
+				int i = 0;
+				for (WildAnimal pet : server.overworld().getEntitiesOfClass(WildAnimal.class, new AABB(x - 8, -64, -4, x + 10, -50, 8))) {
+					pet.tame(player);
+					pet.keeping().order(Order.FOLLOW);
+					if (pet.collar() != null) {
+						pet.setCollar(colours[i++ % colours.length]);
+					}
+				}
+			});
+		});
+	}
+
+	private static void elfJourneys(Tour tour) {
+		String[] names = {"Hob", "Marl", "Tansy", "Bodkin"};
+		int[] looks = {131592, 263172, 197379, 65793};
+		int x = 8400;
+		// Pets of an earlier scene would come along too.
+		tour.run("kill @e[type=!minecraft:player]");
+		journeys(tour, "elf_journey", x, () -> {
+			for (int i = 0; i < names.length; i++) {
+				tour.run("summon vailor_household:elf %s %d 2 {looks:%d,CustomName:\"%s\",Tags:[\"traveler\"],owner:[I;0,0,0,900],owner_name:\"householder\",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],nook:[I;%d,-60,%d],nook_world:\"minecraft:overworld\",housed:1b,comfort:[1b,1b,1b]}"
+						.formatted(x - 2 + i * 1.4, GROUND, looks[i], names[i], x + 3000, i * 3));
+			}
+			tour.run("execute as @e[tag=traveler] run data modify entity @s owner set from entity @p UUID");
+			tour.world.getServer().runOnServer(server -> server.overworld().getEntitiesOfClass(Elf.class, new AABB(x - 8, -64, -4, x + 10, -50, 8))
+					.forEach(elf -> elf.wish(Wish.FOLLOW)));
+		});
+	}
+
+	/** Real journeys: into the Nether through a portal, home again, and a new life far from where the last one ended. */
+	private static void journeys(Tour tour, String who, int x, Runnable company) {
+		int there = x / 8;
+		String nether = "execute in minecraft:the_nether run ";
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "attribute @p minecraft:camera_distance base set 5.5");
+		tour.stand(x - 3, 0, 0, 0, 20);
+		tour.run(nether + "forceload add %d -20 %d 20".formatted(there - 20, there + 20));
+		tour.context.waitTicks(200);
+		tour.run(nether + "fill %d 69 -15 %d 69 15 minecraft:crimson_nylium".formatted(there - 15, there + 15),
+				nether + "fill %d 70 -15 %d 80 15 minecraft:air".formatted(there - 15, there + 15));
+		for (int side = -6; side <= 6; side += 4) {
+			tour.run(nether + "setblock %d 69 8 minecraft:shroomlight".formatted(there + side), nether + "setblock %d 69 3 minecraft:shroomlight".formatted(there + side));
+		}
+		portal(tour, nether, there, 70, 0);
+		portal(tour, "", x, GROUND, 5);
+		company.run();
+		tour.context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.shoot(who + "_1_before", 10);
+		tour.run("tp @a %s %d 5.5 0 0".formatted(x + 1, GROUND));
+		arrived(tour, who + "_2_nether", there + 1, 70, 4.5);
+		tour.run(nether + "tp @a %d 70 0.5 0 0".formatted(there + 1));
+		arrived(tour, who + "_3_home", x + 1, GROUND, 9.5);
+		// Sixty blocks off is a leap, not a walk.
+		tour.run("spawnpoint @a %d %d 60".formatted(x, GROUND), "kill @a");
+		tour.context.waitTicks(30);
+		tour.context.runOnClient(client -> client.player.respawn());
+		tour.context.waitTicks(20);
+		tour.context.setScreen(() -> null);
+		tour.run("attribute @p minecraft:camera_distance base set 5.5");
+		arrived(tour, who + "_4_new_life", x + 0.5, GROUND, 60.5);
+		tour.context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run(nether + "forceload remove all", "attribute @p minecraft:camera_distance base reset");
+	}
+
+	/** A lit portal that faces north and south, two wide and three high, its lower left opening at x. */
+	private static void portal(Tour tour, String where, int x, int y, int z) {
+		tour.run(where + "fill %d %d %d %d %d %d minecraft:obsidian".formatted(x - 1, y - 1, z, x + 2, y + 3, z),
+				where + "fill %d %d %d %d %d %d minecraft:nether_portal[axis=x]".formatted(x, y, z, x + 1, y + 2, z));
+	}
+
+	/** Waits for the land, then steps out in front and looks back at who came along. Moves only the owner. */
+	private static void arrived(Tour tour, String name, double x, int y, double z) {
+		tour.context.waitTicks(60);
+		tour.world.getConnection().waitForChunksDownload();
+		tour.world.getConnection().waitForChunksRender();
+		tour.world.getServer().runOnServer(server -> {
+			var player = server.getPlayerList().getPlayers().getFirst();
+			List<Mob> company = company(player);
+			System.out.println("JOURNEY " + name + " in " + player.level().dimension() + " at " + player.position() + ": " + company.size() + " came: " + company.stream()
+					.map(one -> one.getName().getString()).collect(Collectors.joining(", ")));
+		});
+		tour.run("execute as @p at @s run tp @s %s %d %s 0 -18".formatted(x, y, z));
+		tour.context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+		tour.shoot(name + "_free", 40);
+		// They have come by themselves and were counted. For the picture they sit down in a row, then follow again.
+		sitInARow(tour, x, y, z, true);
+		tour.shoot(name, 40);
+		sitInARow(tour, x, y, z, false);
+	}
+
+	private static List<Mob> company(ServerPlayer owner) {
+		return owner.level().getEntitiesOfClass(Mob.class, owner.getBoundingBox().inflate(16), one -> one instanceof WildAnimal pet && pet.isOwnedBy(owner)
+				|| one instanceof Elf elf && elf.isOwnedBy(owner)).stream().sorted(Comparator.comparing(one -> one.getName().getString())).toList();
+	}
+
+	private static void sitInARow(Tour tour, double x, int y, double z, boolean sit) {
+		tour.world.getServer().runOnServer(server -> {
+			var player = server.getPlayerList().getPlayers().getFirst();
+			List<Mob> company = company(player);
+			for (int i = 0; i < company.size(); i++) {
+				Mob one = company.get(i);
+				if (one instanceof WildAnimal pet) {
+					pet.keeping().order(sit ? Order.SIT : Order.FOLLOW);
+				} else {
+					one.setNoAi(sit);
+				}
+				if (sit) {
+					double side = (i - (company.size() - 1) / 2.0) * 1.1;
+					one.getNavigation().stop();
+					one.snapTo(x + side, y, z + 1.6 - Math.abs(side) * 0.3, 0, 0);
+					one.setYHeadRot(0);
+					one.setYBodyRot(0);
+				}
+			}
+		});
+	}
+
+	private static void houseElves(Tour tour) {
+		Path file = Path.of("../../../../household/art/photo-commands.txt");
+		tour.runAsPlayer(section(file, "# -- Ten elves"));
+		tour.run("tp @a 703.5 -60 606.5 180 12");
+		tour.shoot("elves", 40);
+		tour.run("tp @a 701.5 -60.6 603.9 180 8");
+		tour.shoot("elf_close", 10);
+		tour.run("tp @a 717 -60 606 180 12");
+		tour.shoot("elves_pale", 10);
+		tour.run("tp @a 717 -60.6 603.9 180 8");
+		tour.shoot("elf_pale_close", 10);
+		tour.run("tp @a 711.9 -60 606 180 12");
+		tour.shoot("elf_moods", 10);
+		tour.runAsPlayer(section(file, "# -- Nooks"));
+		tour.run("tp @a 722.5 -60 605 180 20");
+		tour.shoot("elf_nooks", 40);
+		tour.runAsPlayer(section(file, "# -- A yard at work"));
+		tour.stand(748, 6, 621, 180, 35);
+		tour.run("effect give @a minecraft:night_vision infinite 0 true");
+		tour.shoot("elf_yard_1", 100);
+		for (int i = 2; i <= 6; i++) {
+			tour.shoot("elf_yard_" + i, 100);
+		}
+		tour.runAsPlayer(section(file, "# -- A slip in the hand"));
+		tour.shoot("elf_slip", 20);
+		tour.context.getInput().pressKey(options -> options.keyUse);
+		tour.shoot("elf_slip_screen", 10);
+		tour.context.setScreen(() -> null);
+		tour.run("clear @a", "effect clear @a", "time set 6000");
+	}
+
+	private static void encoreSmall(Tour tour) {
+		Path file = Path.of("../../../../encore/art/photo-commands.txt");
+		tour.run("time set 2000", "weather clear");
+		tour.runAsPlayer(section(file, "# -- Great Hungers"));
+		tour.shoot("great_hunger_tuft", 40);
+		tour.runAsPlayer(section(file, "# -- Great Hunger, its trick"));
+		tour.shoot("great_hunger_rise_1", 1);
+		for (int i = 2; i <= 5; i++) {
+			tour.shoot("great_hunger_rise_" + i, 13);
+		}
+		tour.runAsPlayer(section(file, "# -- Termites:"));
+		tour.shoot("termites", 40);
+		tour.runAsPlayer(section(file, "# -- Termites, their trick"));
+		tour.shoot("termites_work_1", 300);
+		for (int i = 2; i <= 4; i++) {
+			tour.shoot("termites_work_" + i, 200);
+		}
+		tour.runAsPlayer(section(file, "# -- A mound as the world makes it"));
+		tour.shoot("termite_mound", 60);
+		tour.runAsPlayer(section(file, "# -- Fireflies by night"));
+		for (int i = 1; i <= 3; i++) {
+			tour.shoot("fireflies_" + i, i == 1 ? 40 : 30);
+		}
+		tour.runAsPlayer(section(file, "# -- Fireflies, their trick"));
+		tour.shoot("fireflies_frog", 60);
+		tour.run("time set 2000");
+	}
+
+	private static void encoreTricks(Tour tour) {
+		Path file = Path.of("../../../../encore/art/photo-commands.txt");
+		tour.run("time set 2000", "weather clear");
+		tour.runAsPlayer(section(file, "# -- Rascals: hiding"));
+		tour.shoot("rascals", 40);
+		tour.runAsPlayer(section(file, "# -- Rascal, its trick"));
+		tour.shoot("rascal_points", 20);
+		tour.shoot("rascal_runs_1", 35);
+		tour.shoot("rascal_runs_2", 20);
+		tour.runAsPlayer(section(file, "# -- Meerkats: one"));
+		tour.shoot("meerkats", 200);
+		tour.runAsPlayer(section(file, "# -- Meerkats, their"));
+		tour.shoot("meerkat_alarm_1", 40);
+		tour.shoot("meerkat_alarm_2", 40);
+		tour.runAsPlayer(section(file, "# -- Iceologer at rest"));
+		tour.shoot("iceologer", 40);
+		tour.runAsPlayer(section(file, "# -- Iceologer, its trick"));
+		for (int i = 1; i <= 10; i++) {
+			tour.shoot("iceologer_ice_" + i, 15);
+		}
+		tour.runAsPlayer(section(file, "# -- The camp"));
+		tour.shoot("iceologer_camp", 60);
+	}
+
+	private static void encore(Tour tour) {
+		Path file = Path.of("../../../../encore/art/photo-commands.txt");
+		tour.run("time set 2000", "weather clear");
+		tour.runAsPlayer(section(file, "# -- Tuff golems as statues"));
+		tour.shoot("encore_golems", 40);
+		tour.runAsPlayer(section(file, "# -- Its walk"));
+		for (int i = 1; i <= 3; i++) {
+			tour.shoot("encore_golem_walk_" + i, 50);
+		}
+		tour.runAsPlayer(section(file, "# -- Glare, content"));
+		tour.shoot("encore_glare", 40);
+		tour.runAsPlayer(section(file, "# -- Glare, grumpy"));
+		tour.shoot("encore_glare_grumpy", 200);
+		tour.runAsPlayer(section(file, "# -- Moobloom"));
+		tour.shoot("encore_moobloom_1", 60);
+		tour.shoot("encore_moobloom_2", 500);
+	}
+
+	private static void oceanAnimals(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		tour.stand(4000, 8, 0, 0, 10);
+		tour.run("effect give @a minecraft:night_vision 600 0 true", "effect give @a minecraft:conduit_power 600 0 true",
+				"fill 3980 -62 0 4020 -46 0 minecraft:glass", "fill 3980 -62 30 4020 -46 30 minecraft:glass",
+				"fill 3980 -62 0 3980 -46 30 minecraft:glass", "fill 4020 -62 0 4020 -46 30 minecraft:glass",
+				"fill 3981 -62 1 4019 -62 29 minecraft:sand", "fill 3981 -61 1 4019 -47 29 minecraft:water",
+				animal.formatted("whale", "4004", "-56", "18", 100, ""),
+				animal.formatted("orca", "4006", "-54", "11", 130, ",Variant:1"),
+				animal.formatted("orca", "3996", "-55", "10", 230, ",Variant:0"),
+				animal.formatted("orca", "3999.5", "-51", "9", 200, ",Age:-24000"),
+				animal.formatted("stingray", "4001.5", "-58", "6", 160, ""),
+				animal.formatted("seal", "3998", "-57", "6", 220, ""));
+		tour.stand(4000, 4, 2, 0, 0);
+		tour.shoot("ocean_animals", 200);
+		tour.stand(4100, 0.6, -1, 0, 12);
+		tour.run("fill 4088 -61 -4 4100 -61 16 minecraft:snow_block", "fill 4101 -61 -4 4112 -61 16 minecraft:sand",
+				animal.formatted("walrus", "4097", "-60", "7.5", 200, ""),
+				animal.formatted("walrus", "4093.5", "-60", "8.5", 220, ",Variant:1"),
+				animal.formatted("penguin", "4099.6", "-60", "3.2", 190, "").replace("vailor_wilds", "vailor_encore"),
+				animal.formatted("penguin", "4098.4", "-60", "3.6", 210, "").replace("vailor_wilds", "vailor_encore"),
+				animal.formatted("penguin", "4099", "-60", "2.6", 200, ",Age:-24000").replace("vailor_wilds", "vailor_encore"),
+				animal.formatted("seal", "4102.5", "-60", "6", 150, ""),
+				animal.formatted("seal", "4105", "-60", "7.5", 140, ",Variant:1"),
+				animal.formatted("crab", "4101.4", "-60", "2.2", 170, "").replace("vailor_wilds", "vailor_encore"),
+				animal.formatted("crab", "4102.4", "-60", "2.6", 150, "").replace("vailor_wilds", "vailor_encore"),
+				animal.formatted("crab", "4103.4", "-60", "3.2", 140, "").replace("vailor_wilds", "vailor_encore"));
+		tour.shoot("cold_coast", 20);
+		tour.run("kill @e[type=!player,x=4000,y=-55,z=15,distance=..60]", "summon vailor_wilds:orca 4000 -56 15");
+		tour.stand(4000, 14.5, 1, 0, 0);
+		tour.context.waitTicks(40);
+		tour.world.getServer().runOnServer(server ->
+				server.overworld().getEntitiesOfClass(Orca.class, new AABB(3980, -64, 0, 4020, -40, 30)).forEach(Orca::leap));
+		for (int i = 1; i <= 12; i++) {
+			tour.shoot("orca_leap_" + i, 9);
+		}
+		tour.run("effect clear @a");
+	}
+
+	private static void deathRoll(Tour tour) {
+		tour.stand(4200, -2.6, 2.4, 0, 5);
+		tour.run("effect give @a minecraft:night_vision 600 0 true", "effect give @a minecraft:conduit_power 600 0 true",
+				"fill 4192 -63 1 4208 -61 15 minecraft:water",
+				"summon vailor_wilds:alligator 4200.5 -61.2 6 {NoAI:1b,Rotation:[90f,0f]}");
+		tour.stand(4199, -2.6, 2, 0, 5);
+		tour.context.waitTicks(100);
+		// The pig comes last and is the only one: a dying one would end the roll at once.
+		tour.run("summon minecraft:pig 4199 -61.6 6");
+		tour.world.getServer().runOnServer(server -> {
+			var pool = new AABB(4190, -64, 0, 4210, -55, 16);
+			var pig = server.overworld().getEntitiesOfClass(Pig.class, pool).getFirst();
+			server.overworld().getEntitiesOfClass(Alligator.class, pool).getFirst().deathRoll(pig);
+		});
+		for (int i = 1; i <= 6; i++) {
+			tour.shoot("death_roll_" + i, 6);
+		}
+		tour.run("effect clear @a");
+	}
+
+	private static void riverAnimals(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		tour.stand(2700, 1.8, -3, 0, 12);
+		tour.run("fill 2688 %d 6 2712 %d 16 minecraft:water".formatted(GROUND - 3, GROUND - 1),
+				animal.formatted("hippo", "2705", GROUND, "4", 140, ""),
+				animal.formatted("hippo", "2702.3", GROUND, "3", 160, ",Age:-24000"),
+				animal.formatted("hippo", "2701", "-61.4", "9", 180, ""),
+				animal.formatted("otter", "2700.5", GROUND, "1.5", 150, ""),
+				animal.formatted("capybara", "2698.5", GROUND, "3", 210, ""),
+				animal.formatted("heron", "2696.5", GROUND, "3", 220, ""),
+				animal.formatted("heron", "2695", GROUND, "4", 220, ",Variant:1"),
+				animal.formatted("snapping_turtle", "2698.8", GROUND, "0.8", 200, ""));
+		tour.shoot("river_animals", 20);
+		tour.run("fill 2790 -63 0 2810 -52 14 minecraft:glass", "fill 2791 -62 0 2809 -53 13 minecraft:water");
+		tour.stand(2800, 2.5, 1, 0, 5);
+		tour.run(animal.formatted("catfish", "2803", "-59.5", "7", 110, ",Variant:1"),
+				animal.formatted("catfish", "2798.5", "-59", "4", 230, ""),
+				animal.formatted("piranha", "2797.5", "-57.5", "4.5", 230, ""),
+				animal.formatted("piranha", "2799", "-57", "5", 250, ""),
+				animal.formatted("piranha", "2800.5", "-57.3", "4", 110, ""));
+		tour.shoot("river_fish", 20);
+		tour.stand(2900, 0, 0, 0, 5);
+		tour.run("fill 2894 %d 6 2906 %d 14 minecraft:water".formatted(GROUND - 3, GROUND - 1),
+				"gamemode survival @a", "summon vailor_wilds:hippo 2900.5 -60 5 {Rotation:[180f,0f]}");
+		tour.shoot("hippo_warning_1", 25);
+		tour.shoot("hippo_warning_2", 15);
+		tour.shoot("hippo_warning_3", 15);
+		tour.run("gamemode creative @a", "kill @e[type=vailor_wilds:hippo]");
+	}
+
+	private static void desertAnimals(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s -60 %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f],Variant:%d}";
+		tour.stand(3600, 0, 0, 0, 25);
+		tour.run("fill 3585 -61 -5 3615 -61 20 minecraft:sand",
+				animal.formatted("scorpion", "3602.3", "2.6", 150, 0),
+				animal.formatted("scorpion", "3601.2", "3", 170, 1),
+				animal.formatted("rattlesnake", "3599.9", "3.4", 200, 0),
+				animal.formatted("lizard", "3598.8", "2.8", 220, 0),
+				animal.formatted("lizard", "3598", "3.4", 220, 1),
+				animal.formatted("lizard", "3602.6", "4", 130, 2),
+				animal.formatted("roadrunner", "3599", "5.5", 220, 0));
+		tour.shoot("desert_animals", 20);
+		tour.stand(3650, 0, 0, 0, 40);
+		for (int kind = 0; kind < 5; kind++) {
+			tour.run(animal.formatted("beetle", 3651.7 - kind * 0.6, "2", 160 + kind * 10, kind));
+		}
+		for (int kind = 0; kind < 3; kind++) {
+			tour.run(animal.formatted("snail", 3651.4 - kind * 0.8, "2.9", 120 + kind * 30, kind));
+		}
+		tour.shoot("beetles_snails", 20);
+		tour.stand(3700, 0, 0, 0, 20);
+		tour.run("fill 3690 -61 -5 3710 -61 15 minecraft:sand", "gamemode survival @a",
+				"summon vailor_wilds:rattlesnake 3700.5 -60 3.5 {Rotation:[180f,0f]}");
+		tour.shoot("rattlesnake_warning_1", 15);
+		tour.shoot("rattlesnake_warning_2", 15);
+		tour.run("gamemode creative @a", "time set midnight");
+		tour.stand(3750, 0, 0, 0, 25);
+		tour.run(animal.formatted("scorpion", "3751.2", "2.5", 150, 0), animal.formatted("scorpion", "3749.8", "2.8", 200, 1));
+		tour.shoot("scorpion_glow", 40);
+		tour.run("time set 6000");
+	}
+
+	private static void forestAnimals(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %d %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String saddled = ",Owner:[I;0,0,0,1],equipment:{saddle:{id:\"minecraft:saddle\",count:1}}";
+		tour.stand(3000, 1.8, -3, 0, 10);
+		tour.run(animal.formatted("bear", "3005", GROUND, "4", 145, saddled),
+				animal.formatted("bear", "3002.7", GROUND, "3", 160, ",Variant:1,Age:-24000"),
+				animal.formatted("moose", "3002.5", GROUND, "8", 160, ",Variant:0"),
+				animal.formatted("moose", "2999", GROUND, "9", 200, ",Variant:1" + saddled),
+				animal.formatted("deer", "3000.5", GROUND, "4", 190, ",Variant:0"),
+				animal.formatted("deer", "2998", GROUND, "4", 210, ",Variant:1"),
+				animal.formatted("boar", "2995.5", GROUND, "4", 220, ""));
+		tour.shoot("forest_large", 20);
+		tour.stand(3100, 1.2, 0, 0, 18);
+		tour.run("fill 3103 %d 5 3103 %d 5 minecraft:oak_log".formatted(GROUND, GROUND),
+				animal.formatted("owl", "3103.5", GROUND + 1, "5.5", 160, ",Variant:0"),
+				animal.formatted("owl", "3102.2", GROUND, "4", 160, ",Variant:1"),
+				animal.formatted("raccoon", "3101", GROUND, "3", 165, ""),
+				animal.formatted("skunk", "3100", GROUND, "3", 150, ""),
+				animal.formatted("snake", "3099", GROUND, "3", 200, ",Variant:0"),
+				animal.formatted("snake", "3098", GROUND, "3.5", 215, ",Variant:1"),
+				animal.formatted("duck", "3100.5", GROUND, "5", 170, ",Variant:0"),
+				animal.formatted("duck", "3099", GROUND, "5", 200, ",Variant:1"),
+				animal.formatted("duck", "3099.8", GROUND, "4.3", 190, ",Age:-24000"),
+				animal.formatted("eagle", "3097", GROUND, "5", 220, ""));
+		tour.shoot("forest_small", 20);
+		tour.stand(3200, 0, 0, 0, 5);
+		tour.run("gamemode survival @a", "summon vailor_wilds:bear 3200.5 %d 4 {Rotation:[180f,0f]}".formatted(GROUND));
+		tour.shoot("bear_warning_1", 20);
+		tour.shoot("bear_warning_2", 15);
+		tour.run("kill @e[type=vailor_wilds:bear]", "gamemode creative @a", "time set 15000");
+		tour.stand(3300, 0, 0, 0, 15);
+		tour.run("effect give @a minecraft:night_vision 30 0 true", "gamemode survival @a",
+				"summon vailor_wilds:skunk 3300.5 %d 2.8 {Rotation:[180f,0f]}".formatted(GROUND));
+		tour.shoot("skunk_warning_1", 25);
+		tour.shoot("skunk_warning_2", 15);
+		tour.shoot("skunk_spray", 14);
+		tour.run("kill @e[type=vailor_wilds:skunk]", "effect clear @a", "gamemode creative @a", "time set 6000");
+	}
+
+	private static void jungleAnimals(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %d %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f],Variant:%d}";
+		tour.stand(3500, 1.6, -2, 0, 12);
+		tour.run(animal.formatted("gorilla", "3504.5", GROUND, "5", 145, 1),
+				animal.formatted("gorilla", "3502.8", GROUND, "4", 160, 0),
+				animal.formatted("tiger", "3500.5", GROUND, "6", 150, 0),
+				animal.formatted("tiger", "3498", GROUND, "7", 210, 1),
+				animal.formatted("anaconda", "3500.5", GROUND, "2.5", 120, 0),
+				animal.formatted("monkey", "3498.8", GROUND, "3", 200, 0),
+				animal.formatted("monkey", "3497.8", GROUND, "3.5", 210, 1),
+				animal.formatted("monkey", "3496.8", GROUND, "4", 220, 2));
+		tour.shoot("jungle_animals", 20);
+		tour.stand(3600, 0, 0, 0, 0);
+		for (int look = 0; look < 8; look++) {
+			tour.run(animal.formatted("butterfly", 3603.4 - look * 0.8, GROUND + 2, "4", 180, look));
+			if (look < 4) {
+				tour.run(animal.formatted("macaw", 3602.5 - look * 1.1, GROUND, "4", 180, look));
+			}
+		}
+		tour.run(animal.formatted("toucan", "3598", GROUND, "4", 190, 0));
+		tour.shoot("jungle_birds", 20);
+		tour.stand(3700, 0, 0, 0, 5);
+		tour.run("gamemode survival @a", "summon vailor_wilds:gorilla 3700.5 %d 4 {Variant:1,Rotation:[180f,0f]}".formatted(GROUND));
+		tour.shoot("gorilla_warning_1", 25);
+		tour.shoot("gorilla_warning_2", 20);
+		tour.run("kill @e[type=vailor_wilds:gorilla]", "gamemode creative @a");
+	}
+
+	private static void shoulderPets(Tour tour) {
+		String[][] pairs = {{"monkey", "macaw"}, {"owl", "raccoon"}};
+		for (int i = 0; i < pairs.length; i++) {
+			int x = 3800 + i * 100;
+			tour.stand(x, 0, 0, 0, 0);
+			tour.run("gamemode survival @a");
+			for (String pet : pairs[i]) {
+				tour.run("summon vailor_wilds:%s %s %d 1.5 {Owner:[I;0,0,0,1]}".formatted(pet, x + 0.5, GROUND),
+						"execute as @p run data modify entity @e[type=vailor_wilds:%s,limit=1,sort=nearest] Owner set from entity @s UUID".formatted(pet));
+				tour.context.waitTicks(2);
+				tour.takeUp("vailor_wilds:" + pet);
+				tour.context.waitTicks(5);
+			}
+			tour.context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+			tour.shoot("shoulder_" + pairs[i][0] + "_" + pairs[i][1], 20);
+			tour.context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
+			tour.run("gamemode creative @a");
+		}
+		tour.stand(4000, 0, 0, 0, 10);
+		tour.context.waitTicks(10);
+		tour.run("kill @e[type=vailor_wilds:owl]", "kill @e[type=vailor_wilds:raccoon]");
+		tour.run("summon vailor_wilds:raccoon 4000.5 %d 2.5 {NoAI:1b,Rotation:[150f,0f],equipment:{mainhand:{id:\"minecraft:bread\",count:1}}}".formatted(GROUND),
+				"summon vailor_wilds:monkey 3999.3 %d 2.5 {NoAI:1b,Rotation:[200f,0f],equipment:{mainhand:{id:\"minecraft:apple\",count:1}}}".formatted(GROUND));
+		tour.shoot("pets_carrying", 20);
+	}
+
+	private static void savanna(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %d %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String saddled = ",Owner:[I;0,0,0,1],equipment:{saddle:{id:\"minecraft:saddle\",count:1}}";
+		tour.stand(1900, 2, -3, 0, 5);
+		tour.run(animal.formatted("elephant", "1905", GROUND, "8", 150, ",Variant:1"),
+				animal.formatted("elephant", "1901.5", GROUND, "5", 160, ",Age:-24000"),
+				animal.formatted("elephant", "1897.5", GROUND, "7", 215, ",Chest:1b" + saddled),
+				animal.formatted("giraffe", "1893", GROUND, "11", 215, ""),
+				animal.formatted("giraffe", "1910", GROUND, "11", 150, ",Age:-24000"));
+		tour.shoot("elephants_giraffes", 20);
+		tour.stand(2000, 1.6, -1, 0, 12);
+		tour.run(animal.formatted("lion", "2004", GROUND, "5", 150, ",Variant:0"),
+				animal.formatted("lion", "2001.5", GROUND, "4", 160, ",Variant:1"),
+				animal.formatted("hyena", "1999", GROUND, "4", 200, ""),
+				animal.formatted("vulture", "1997", GROUND, "4", 210, "").replace("vailor_wilds", "vailor_encore"),
+				animal.formatted("rhino", "1995", GROUND, "7", 220, ""),
+				animal.formatted("zebra", "2005", GROUND, "9", 150, saddled),
+				animal.formatted("zebra", "2001.5", GROUND, "9", 160, ""),
+				animal.formatted("ostrich", "1998.5", GROUND, "8", 200, saddled).replace("vailor_wilds", "vailor_encore"));
+		tour.shoot("savanna_animals", 20);
+	}
+
+	/** The towns to photograph: the same commands that Kingdom tests. Relative to the folder the game runs in. */
+	private static final Path TOWN = Path.of("../../../../kingdom/art/photo-commands.txt");
+
+	private static void kingdom(Tour tour) {
+		tour.stand(620, 0, 604, 0, 0);
+		tour.runAsPlayer(section(TOWN, "# -- A small town"));
+		tour.context.waitTicks(600);
+		tour.context.setScreen(() -> null);
+		tour.stand(624, 10, 588, 0, 35);
+		tour.shoot("town", 20);
+		tour.stand(624, 1.5, 600, 0, 10);
+		tour.shoot("town_hearth", 20);
+		tour.runAsPlayer("realm");
+		tour.shoot("town_screen", 10);
+		tour.context.setScreen(() -> null);
+		tour.runAsPlayer("realm book");
+		tour.context.waitTicks(10);
+		tour.context.getInput().pressKey(options -> options.keyUse);
+		tour.shoot("town_book", 10);
+		tour.context.setScreen(() -> null);
+		tour.runAsPlayer("clear @s");
+		workingTown(tour);
+		guardedTown(tour);
+		livingTown(tour);
+		tour.stand(700, 1.5, 700, 0, 10);
+		tour.runAsPlayer("""
+				tp @s 700.5 -60 700.5
+				summon vailor_kingdom:settler 696.5 -60 706.5 {Rotation:[180f,0f]}
+				summon vailor_kingdom:settler 698.5 -60 706.5 {Rotation:[180f,0f]}
+				summon vailor_kingdom:settler 700.5 -60 706.5 {Rotation:[180f,0f]}
+				summon vailor_kingdom:settler 702.5 -60 706.5 {Rotation:[180f,0f]}
+				summon vailor_kingdom:settler 704.5 -60 706.5 {Rotation:[180f,0f]}
+				summon vailor_kingdom:settler 697.5 -60 708.5 {Rotation:[180f,0f]}
+				summon vailor_kingdom:settler 699.5 -60 708.5 {Rotation:[180f,0f]}
+				summon vailor_kingdom:settler 701.5 -60 708.5 {Rotation:[180f,0f]}
+				summon vailor_kingdom:settler 703.5 -60 708.5 {Rotation:[180f,0f]}
+				""");
+		tour.stand(700, 1.5, 701, 0, 10);
+		tour.shoot("townspeople", 20);
+	}
+
+	private static void works(Tour tour) {
+		String coal = "{Items:[{Slot:0b,id:\"minecraft:coal\",count:64}]}";
+		tour.stand(2100, 2, -2, 0, 15);
+		for (int i = 0; i < 4; i++) {
+			tour.run("setblock %d %d 3 vailor_machina:sawmill[facing=north,cut=%s]".formatted(2094 + i, GROUND, List.of("planks", "slabs", "stairs", "sticks").get(i)));
+		}
+		tour.run("setblock 2099 %d 3 vailor_machina:cinderwheel%s".formatted(GROUND, coal),
+				"setblock 2100 %d 3 vailor_machina:bellows[facing=north]".formatted(GROUND),
+				"setblock 2100 %d 2 furnace{Items:[{Slot:0b,id:\"minecraft:raw_iron\",count:64},{Slot:1b,id:\"minecraft:coal\",count:64}]}".formatted(GROUND),
+				"setblock 2097 %d 7 chest{Items:[{Slot:0b,id:\"minecraft:apple\",count:64}]}".formatted(GROUND),
+				"setblock 2098 %d 7 vailor_machina:belt[facing=east,rising=false]".formatted(GROUND),
+				"setblock 2099 %d 7 vailor_machina:belt[facing=east,rising=true]".formatted(GROUND),
+				"setblock 2100 %d 7 vailor_machina:belt[facing=east,rising=false]".formatted(GROUND + 1),
+				"setblock 2101 %d 7 vailor_machina:belt[facing=west,rising=true]".formatted(GROUND),
+				"setblock 2102 %d 7 vailor_machina:belt[facing=east,rising=false]".formatted(GROUND),
+				"setblock 2103 %d 7 chest".formatted(GROUND),
+				"setblock 2098 %d 8 vailor_machina:cinderwheel[facing=west]%s".formatted(GROUND, coal),
+				"fill 2105 %d 7 2107 %d 7 spruce_fence".formatted(GROUND, GROUND + 2),
+				"setblock 2106 %d 7 vailor_machina:windlass[axis=x]".formatted(GROUND + 6),
+				"setblock 2105 %d 7 vailor_machina:cinderwheel%s".formatted(GROUND + 6, coal));
+		tour.shoot("works", 60);
+	}
+
+	private static void shelves(Tour tour) {
+		String[] woods = {"willow", "palm", "baobab"};
+		tour.stand(2200, 0.6, 0, 0, 5);
+		for (int i = 0; i < woods.length; i++) {
+			int x = 2202 - i * 2;
+			tour.run("setblock %d %d 4 vailor_wilds:%s_planks".formatted(x, GROUND, woods[i]),
+					"setblock %d %d 4 vailor_wilds:%s_planks".formatted(x, GROUND + 1, woods[i]),
+					"setblock %d %d 3 vailor_wilds:%s_shelf[facing=north]{Items:[{Slot:0b,id:\"minecraft:apple\",count:1},{Slot:1b,id:\"minecraft:clock\",count:1},{Slot:2b,id:\"minecraft:bread\",count:1}]}"
+							.formatted(x, GROUND + 1, woods[i]));
+		}
+		tour.shoot("shelves", 10);
+	}
+
+	/** Every trade at its post, an evening at the hearth, and the realm's screens. */
+	private static void livingTown(Tour tour) {
+		// Only the hall and the start of the feast come from the list: each of the rest needs its own moment.
+		String all = section(TOWN, "# -- A living town");
+		tour.run("time set 6000");
+		tour.stand(622, 0, 589, 0, 0);
+		tour.runAsPlayer(all.substring(0, all.indexOf("realm decree")));
+		tour.context.waitTicks(60);
+		tour.stand(622, 1, 591, 180, 5);
+		tour.shoot("life_throne", 20);
+		tour.runAsPlayer("realm decree");
+		tour.shoot("life_decree_screen", 10);
+		tour.context.setScreen(() -> null);
+		tour.stand(624, 1.5, 597, 0, 12);
+		tour.shoot("life_banners", 60);
+		// Only those of the watch have a weapon of their own. One is picked, and the camera keeps right behind them.
+		String watch = "@e[type=vailor_kingdom:settler,tag=photo,limit=1]";
+		tour.run("execute as @e[type=vailor_kingdom:settler] if data entity @s weapon run tag @s add photo");
+		for (int i = 1; i <= 4; i++) {
+			tour.context.waitTicks(60);
+			tour.run("execute at " + watch + " rotated ~ 0 run tp @a ^" + (i % 2 == 0 ? "1.5" : "0.4") + " ^0.4 ^-2.6 facing entity " + watch + " eyes");
+			tour.shoot("life_guard_banner_" + i, 2);
+		}
+		tour.run("time set 8000");
+		tour.stand(624, 0, 600, 0, 0);
+		tour.runAsPlayer("realm feast");
+		tour.stand(624, 4, 595, 0, 25);
+		tour.shoot("life_feast_gather", 600);
+		tour.shoot("life_feast_eat", 500);
+		tour.context.waitTicks(800);
+		for (int i = 1; i <= 6; i++) {
+			tour.shoot("life_feast_dance_" + i, 5);
+		}
+		tour.shoot("life_feast_stories", 1300);
+		tour.run("time set 12500");
+		tour.stand(624, 1.5, 597, 0, 12);
+		tour.context.waitTicks(200);
+		tour.runAsPlayer("realm quarrel");
+		tour.shoot("life_quarrel", 40);
+		tour.runAsPlayer("realm wish");
+		tour.shoot("life_wish", 20);
+		tour.runAsPlayer("realm");
+		tour.shoot("life_town_screen", 10);
+		tour.context.setScreen(() -> null);
+	}
+
+	private static void guardedTown(Tour tour) {
+		tour.stand(612, 1.5, 619, 0, 15);
+		tour.runAsPlayer(section(TOWN, "# -- A guarded town"));
+		tour.context.waitTicks(600);
+		tour.context.setScreen(() -> null);
+		tour.stand(612, 1.5, 619, 0, 15);
+		tour.runAsPlayer(section(TOWN, "# -- The watch in action"));
+		tour.shoot("watch_barracks", 60);
+		tour.stand(617, 0, 620, 0, 10);
+		tour.runAsPlayer("realm building 610 -59 625");
+		tour.shoot("watch_barracks_screen", 10);
+		tour.context.setScreen(() -> null);
+		tour.shoot("watch_patrol_1", 100);
+		tour.shoot("watch_patrol_2", 200);
+		tour.stand(620, 0, 600, 0, 0);
+		tour.runAsPlayer("realm bell");
+		tour.stand(624, 10, 588, 0, 35);
+		tour.shoot("watch_alarm", 200);
+		tour.run("summon minecraft:husk 628.5 -60 598.5");
+		tour.stand(624, 3, 592, -15, 15);
+		for (int i = 1; i <= 5; i++) {
+			tour.shoot("watch_fight_" + i, 30);
+		}
+		tour.stand(620, 0, 600, 0, 0);
+		tour.runAsPlayer("realm bell");
+		tour.run("time set 14000");
+		tour.context.waitTicks(1200);
+		tour.stand(640, 9, 631, 145, 5);
+		tour.run("effect give @a minecraft:night_vision infinite 0 true");
+		tour.shoot("watch_archer", 20);
+		tour.run("summon minecraft:husk 645.5 -60 612.5");
+		for (int i = 1; i <= 4; i++) {
+			tour.shoot("watch_archer_shot_" + i, 25);
+		}
+		tour.run("time set 6000", "kill @e[type=minecraft:husk]", "effect clear @a minecraft:night_vision");
+	}
+
+	private static void workingTown(Tour tour) {
+		tour.runAsPlayer(section(TOWN, "# -- A working town"));
+		tour.context.waitTicks(1200);
+		tour.context.setScreen(() -> null);
+		tour.stand(624, 26, 580, 0, 45);
+		tour.shoot("town_starting", 20);
+		tour.context.waitTicks(3800);
+		tour.stand(624, 26, 580, 0, 45);
+		tour.shoot("town_working", 20);
+		tour.stand(646, 4, 606, 0, 25);
+		tour.shoot("town_lumber_yard", 20);
+		tour.stand(646, 6, 619, 0, 40);
+		tour.shoot("town_quarry", 20);
+		tour.stand(602, 5, 606, 0, 25);
+		tour.shoot("town_pasture", 20);
+		tour.stand(645, 1, 589, 25, 20);
+		tour.shoot("town_smithy", 60);
+		tour.stand(614, 1, 589, 40, 20);
+		tour.shoot("town_bakery", 20);
+		tour.runAsPlayer("realm stores");
+		tour.shoot("town_stores_screen", 10);
+		tour.runAsPlayer("realm keep");
+		tour.shoot("town_keep_screen", 10);
+		tour.context.setScreen(() -> null);
+		tour.runAsPlayer("fill 611 -58 588 613 -58 588 minecraft:air");
+		tour.context.waitTicks(100);
+		tour.stand(612, 0, 590, 90, 3);
+		tour.runAsPlayer("realm building 610 -59 589");
+		tour.shoot("town_repair_screen", 10);
+		tour.context.setScreen(() -> null);
+		tour.stand(603, 0, 600, 0, 0);
+		// The shopkeeper goes to the store for wares now and then, so ask until they are at the counter.
+		for (int i = 0; i < 30 && !tour.context.computeOnClient(client -> client.player.hasContainerOpen()); i++) {
+			tour.context.waitTicks(40);
+			tour.runAsPlayer("realm shop");
+		}
+		tour.shoot("town_shop", 10);
+		tour.context.setScreen(() -> null);
+		tour.runAsPlayer("dialog show @s {type:\"minecraft:notice\",title:\"Not ours\"}");
+		tour.shoot("town_foreign_dialog", 10);
+		tour.context.setScreen(() -> null);
+		tour.run("time set 12500");
+		tour.stand(624, 1.5, 597, 0, 12);
+		tour.shoot("town_evening_1", 500);
+		tour.shoot("town_evening_2", 60);
+		tour.shoot("town_evening_3", 60);
+		tour.run("time set 6000");
+	}
+
+	private static void medievalTown(Tour tour) {
+		Path town = Path.of("../../../../kingdom/art/medieval-town.txt");
+		tour.stand(620, 0, 604, 0, 0);
+		tour.runAsPlayer(section(town, "# -- A small town"));
+		tour.context.waitTicks(100);
+		tour.runAsPlayer(section(town, "# -- A working town"));
+		tour.context.waitTicks(40);
+		tour.runAsPlayer(section(town, "# -- A guarded town"));
+		tour.run("clear @a");
+		tour.context.waitTicks(1500);
+		tour.context.setScreen(() -> null);
+		// The file lists its own cameras, one a line: "#   tp @s x y z yaw pitch what it shows".
+		try {
+			for (String line : Files.readAllLines(town)) {
+				if (line.startsWith("#   tp @s ")) {
+					String[] camera = line.substring("#   tp @s ".length()).split(" ", 6);
+					tour.run("tp @a " + String.join(" ", List.of(camera).subList(0, 5)));
+					tour.shoot("mtown_" + camera[5].replaceAll("[^a-z]+", "_"), 40);
+				}
+			}
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		tour.run("time set 14000");
+		tour.stand(624, 10, 583, 0, 25);
+		tour.shoot("mtown_night", 600);
+	}
+
+	private static void medieval(Tour tour) {
+		tour.stand(742, 3, 727, 180, 5);
+		tour.runAsPlayer(section(Path.of("../../../../kingdom/art/style/building-blocks.txt"), "# Every building block"));
+		tour.stand(727, 3, 725, 180, 5);
+		tour.shoot("medieval_walls", 40);
+		tour.stand(744, 3, 725, 180, 5);
+		tour.shoot("medieval_windows", 20);
+		tour.stand(764, 7, 727, 180, 20);
+		tour.shoot("medieval_roofs", 20);
+		tour.stand(774, 3, 722, 200, 5);
+		tour.shoot("medieval_chimney", 200);
+	}
+
+	/** The commands under one heading of a list, up to the next heading. */
+	private static String section(Path list, String heading) {
+		try {
+			return Files.readAllLines(list).stream().dropWhile(line -> !line.startsWith(heading)).skip(1)
+					.takeWhile(line -> !line.startsWith("# -- ")).filter(line -> !line.isBlank() && !line.startsWith("#"))
+					.collect(Collectors.joining("\n"));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	/** Machina's own lists of commands, which its tests run too. */
+	private static void readyMade(Tour tour) {
+		String[] builds = {"mill", "mixed_gate", "belt_ride", "sails"};
+		int[] ticks = {400, 160, 60, 60};
+		for (int i = 0; i < builds.length; i++) {
+			int x = 2300 + i * 100;
+			tour.stand(x, 0, 0, 0, 0);
+			tour.runAsPlayer(readyMade(builds[i]));
+			tour.stand(x + 3, 3, i == 3 ? -9 : -6, 0, 8);
+			tour.shoot("machina_" + builds[i], ticks[i]);
+		}
+	}
+
+	private static String readyMade(String build) {
+		try {
+			Path lists = Path.of("../../../../machina/src/gametest/resources/ready_made");
+			return Files.readAllLines(lists.resolve(build + ".txt")).stream()
+					.filter(line -> !line.isBlank() && !line.startsWith("#")).collect(Collectors.joining("\n"));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	private static void requireNames() {
+		List<String> missing = new ArrayList<>();
+		BuiltInRegistries.ITEM.entrySet().stream().filter(e -> isOurs(e.getKey().identifier().getNamespace()))
+				.forEach(e -> requireName(e.getValue().getDescriptionId(), missing));
+		BuiltInRegistries.BLOCK.entrySet().stream().filter(e -> isOurs(e.getKey().identifier().getNamespace()))
+				.forEach(e -> requireName(e.getValue().getDescriptionId(), missing));
+		BuiltInRegistries.ENTITY_TYPE.entrySet().stream().filter(e -> isOurs(e.getKey().identifier().getNamespace()))
+				.forEach(e -> requireName(e.getValue().getDescriptionId(), missing));
+		if (!missing.isEmpty()) {
+			throw new AssertionError("No English name for " + missing);
+		}
+	}
+
+	private static boolean isOurs(String namespace) {
+		return namespace.startsWith("vailor_");
+	}
+
+	private static void requireName(String key, List<String> missing) {
+		if (!Language.getInstance().has(key)) {
+			missing.add(key);
+		}
+	}
+
+	private record Tour(ClientGameTestContext context, TestSingleplayerContext world) {
+		void run(String... commands) {
+			for (String command : commands) {
+				world.getServer().runCommand(command);
+			}
+		}
+
+		/** One command a line, each run where the player stands, with a moment for a teleport to take hold. */
+		void runAsPlayer(String commands) {
+			for (String command : commands.strip().split("\n")) {
+				run("execute as @p at @s run " + command.strip());
+				context.waitTicks(command.contains("tp ") || command.contains("realm ") ? 10 : 1);
+			}
+		}
+
+		void stand(double x, double height, double z, int yaw, int pitch) {
+			run("tp @a %s %s %s %d %d".formatted(x + 0.5, GROUND + height, z + 0.5, yaw, pitch));
+			world.getServer().runOnServer(server -> {
+				var player = server.getPlayerList().getPlayers().getFirst();
+				player.getAbilities().flying = true;
+				player.onUpdateAbilities();
+			});
+			context.waitTicks(5);
+			world.getConnection().waitForChunksDownload();
+			world.getConnection().waitForChunksRender();
+		}
+
+		void open(BlockPos pos) {
+			world.getServer().runOnServer(server -> {
+				var player = server.getPlayerList().getPlayers().getFirst();
+				var state = server.overworld().getBlockState(pos);
+				MenuProvider menu = state.getMenuProvider(server.overworld(), pos);
+				player.openMenu(menu);
+			});
+		}
+
+		/** Uses the nearest creature of a kind with an empty hand, as a click would. */
+		void useNearest(String kind) {
+			useNearest(kind, false);
+		}
+
+		/** The same while crouching, which puts a pet on a shoulder. */
+		void takeUp(String kind) {
+			useNearest(kind, true);
+		}
+
+		private void useNearest(String kind, boolean crouching) {
+			world.getServer().runOnServer(server -> {
+				var player = server.getPlayerList().getPlayers().getFirst();
+				server.overworld().getEntities(player, player.getBoundingBox().inflate(4)).stream()
+						.filter(entity -> BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals(kind))
+						.min(Comparator.comparingDouble(player::distanceToSqr))
+						.ifPresent(entity -> {
+							player.setShiftKeyDown(crouching);
+							player.interactOn(entity, InteractionHand.MAIN_HAND, entity.position());
+							player.setShiftKeyDown(false);
+						});
+			});
+		}
+
+		void shoot(String name, int afterTicks) {
+			context.waitTicks(afterTicks);
+			context.runOnClient(client -> client.gui.hud.getChat().clearMessages(false));
+			context.takeScreenshot(TestScreenshotOptions.of(name));
+		}
+	}
+}

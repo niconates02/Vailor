@@ -1,0 +1,10 @@
+{
+	"values": [
+		"minecraft:apple",
+		"minecraft:wheat",
+		"minecraft:carrot",
+		{"id": "vailor_harvest:corn", "required": false},
+		{"id": "vailor_harvest:cabbage", "required": false},
+		{"id": "vailor_harvest:cabbage_leaves", "required": false}
+	]
+}

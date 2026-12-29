@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "purple_dye",
+	"ingredients": [
+		"vailor_wilds:lavender"
+	],
+	"result": {
+		"count": 1,
+		"id": "minecraft:purple_dye"
+	}
+}

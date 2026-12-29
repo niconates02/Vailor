@@ -1,0 +1,19 @@
+{
+	"parent": "minecraft:adventure/root",
+	"display": {
+		"icon": {
+			"id": "vailor_encore:firefly_bottle"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.bottle_fireflies.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.bottle_fireflies.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

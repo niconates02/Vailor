@@ -1,0 +1,10 @@
+{"order": 8, "needs": [], "icon": "minecraft:cake", "pages": [
+	{"id": "start"},
+	{"id": "bread", "needs": ["vailor_harvest", "vailor_machina"]},
+	{"id": "cheese", "needs": ["vailor_encore", "vailor_harvest", "vailor_household"]},
+	{"id": "elf_mill", "needs": ["vailor_machina", "vailor_household"]},
+	{"id": "elf_kitchen", "needs": ["vailor_harvest", "vailor_household"]},
+	{"id": "quiet_mill", "needs": ["vailor_machina", "vailor_dread"]},
+	{"id": "brave_supper", "needs": ["vailor_harvest", "vailor_dread"]},
+	{"id": "pets_night", "needs": ["vailor_wilds", "vailor_dread"]}
+]}

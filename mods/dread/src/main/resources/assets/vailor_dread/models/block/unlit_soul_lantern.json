@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/template_lantern",
+	"textures": {
+		"lantern": "vailor_dread:block/unlit_soul_lantern"
+	}
+}

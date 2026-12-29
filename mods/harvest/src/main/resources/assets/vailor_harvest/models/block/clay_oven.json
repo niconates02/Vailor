@@ -1,0 +1,148 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"side": "vailor_harvest:block/clay_oven_side",
+		"top": "vailor_harvest:block/clay_oven_top",
+		"front": "vailor_harvest:block/clay_oven_front",
+		"inside": "vailor_harvest:block/clay_oven_front_inside",
+		"particle": "vailor_harvest:block/clay_oven_side"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				3,
+				16
+			],
+			"faces": {
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#front"
+				},
+				"up": {
+					"texture": "#inside"
+				},
+				"down": {
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				11,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#front"
+				},
+				"up": {
+					"texture": "#top"
+				},
+				"down": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				3,
+				0
+			],
+			"to": [
+				2,
+				11,
+				16
+			],
+			"faces": {
+				"west": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#front"
+				},
+				"east": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"from": [
+				14,
+				3,
+				0
+			],
+			"to": [
+				16,
+				11,
+				16
+			],
+			"faces": {
+				"east": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#front"
+				},
+				"west": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				3,
+				14
+			],
+			"to": [
+				14,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#inside"
+				}
+			}
+		}
+	]
+}

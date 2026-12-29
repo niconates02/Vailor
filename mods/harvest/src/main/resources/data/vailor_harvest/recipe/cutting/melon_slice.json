@@ -1,0 +1,10 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": "minecraft:melon",
+	"results": [
+		{
+			"id": "minecraft:melon_slice",
+			"count": 9
+		}
+	]
+}

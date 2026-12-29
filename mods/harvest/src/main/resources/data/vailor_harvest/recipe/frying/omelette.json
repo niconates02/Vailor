@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "vailor_harvest:omelette_mix",
+	"result": {
+		"id": "vailor_harvest:omelette"
+	},
+	"cooking_time": 100
+}

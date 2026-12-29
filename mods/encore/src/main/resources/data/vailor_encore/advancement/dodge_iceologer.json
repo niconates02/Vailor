@@ -1,0 +1,19 @@
+{
+	"parent": "minecraft:adventure/root",
+	"display": {
+		"icon": {
+			"id": "minecraft:packed_ice"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.dodge_iceologer.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.dodge_iceologer.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

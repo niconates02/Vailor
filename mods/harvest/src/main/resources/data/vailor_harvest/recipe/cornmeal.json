@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:corn_kernels",
+		"vailor_harvest:corn_kernels"
+	],
+	"result": {
+		"id": "vailor_harvest:cornmeal"
+	}
+}

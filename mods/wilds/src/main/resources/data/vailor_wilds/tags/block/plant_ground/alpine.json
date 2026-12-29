@@ -1,0 +1,9 @@
+{
+	"values": [
+		"#minecraft:supports_vegetation",
+		"#minecraft:base_stone_overworld",
+		"minecraft:gravel",
+		"minecraft:calcite",
+		"minecraft:snow_block"
+	]
+}

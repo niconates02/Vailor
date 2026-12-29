@@ -1,0 +1,9 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:unbaked_hardtack",
+	"result": {
+		"id": "vailor_harvest:hardtack",
+		"count": 2
+	},
+	"cooking_time": 200
+}

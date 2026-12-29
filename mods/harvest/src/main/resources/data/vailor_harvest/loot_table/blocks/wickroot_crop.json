@@ -1,0 +1,49 @@
+{
+	"type": "minecraft:block",
+	"modifier": {
+		"type": "minecraft:explosion_decay"
+	},
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "vailor_harvest:wickroot_crop",
+				"state": {
+					"age": "3"
+				}
+			},
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:wickroot",
+					"modifier": {
+						"type": "vailor_harvest:soil_yield",
+						"part": "produce"
+					}
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:wickroot_seeds",
+					"modifier": {
+						"type": "vailor_harvest:soil_yield",
+						"part": "seeds",
+						"condition": {
+							"type": "minecraft:match_block",
+							"blocks": "vailor_harvest:wickroot_crop",
+							"state": {
+								"age": "3"
+							}
+						}
+					}
+				}
+			]
+		}
+	],
+	"random_sequence": "vailor_harvest:blocks/wickroot_crop"
+}

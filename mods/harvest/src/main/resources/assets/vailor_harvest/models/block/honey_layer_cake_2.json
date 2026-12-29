@@ -1,0 +1,39 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"side": "vailor_harvest:block/honey_layer_cake_side",
+		"top": "vailor_harvest:block/honey_layer_cake_top",
+		"particle": "vailor_harvest:block/honey_layer_cake_top"
+	},
+	"elements": [
+		{
+			"from": [
+				10,
+				1,
+				2
+			],
+			"to": [
+				14,
+				8,
+				8
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#top"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,10 @@
+{
+	"occasion": "armed",
+	"lines": [
+		{"text": "This has a good weight to it.", "when": ["voice.plain"]},
+		{"text": "Now I feel dressed.", "when": ["voice.gruff"]},
+		{"text": "I will bring it back in one piece, and me with it.", "when": ["voice.warm"]},
+		{"text": "A blade worthy of {realm}!", "when": ["voice.grand"]},
+		{"text": "I will be careful with it. I promise.", "when": ["voice.shy"]}
+	]
+}

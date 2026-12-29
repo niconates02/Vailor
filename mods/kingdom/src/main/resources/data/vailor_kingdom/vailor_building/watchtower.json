@@ -1,0 +1,47 @@
+{
+	"setting": "tower",
+	"priority": 25,
+	"requirements": [
+		{
+			"what": "floor",
+			"amount": 4
+		},
+		{
+			"what": "height",
+			"amount": 6
+		},
+		{
+			"what": "way_up",
+			"amount": 1
+		},
+		{
+			"what": "view",
+			"amount": 6
+		}
+	],
+	"posts": [
+		{
+			"id": "archer",
+			"places": 1,
+			"from": 17.5,
+			"until": 6.5,
+			"sleep": 8,
+			"wake": 16,
+			"fights": true,
+			"suits": [
+				"wary",
+				"night_owl",
+				"stargazer",
+				"solitary"
+			],
+			"unsuited": [
+				"afraid_of_dark",
+				"restless",
+				"sleepyhead"
+			],
+			"work": {
+				"way": "shoot"
+			}
+		}
+	]
+}

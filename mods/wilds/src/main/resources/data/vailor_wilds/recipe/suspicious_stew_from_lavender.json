@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "suspicious_stew",
+	"ingredients": [
+		"minecraft:bowl",
+		"#minecraft:mushrooms",
+		"#minecraft:mushrooms",
+		"vailor_wilds:lavender"
+	],
+	"result": {
+		"id": "minecraft:suspicious_stew",
+		"components": {
+			"minecraft:suspicious_stew_effects": [
+				{
+					"duration": 100,
+					"id": "minecraft:regeneration"
+				}
+			]
+		}
+	}
+}

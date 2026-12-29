@@ -1,0 +1,10 @@
+{
+	"occasion": "all_clear",
+	"lines": [
+		{"text": "It is over. You can come out.", "when": ["voice.warm"]},
+		{"text": "All clear. Back to bed.", "when": ["voice.gruff"]},
+		{"text": "The danger has passed! {realm} stands!", "when": ["voice.grand"]},
+		{"text": "I looked twice. It is quiet now.", "when": ["voice.shy"]},
+		{"text": "All clear.", "when": ["voice.plain"]}
+	]
+}

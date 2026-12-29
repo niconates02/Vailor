@@ -1,0 +1,47 @@
+{
+	"setting": "enclosed",
+	"priority": 20,
+	"requirements": [
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "floor",
+			"amount": 4
+		},
+		{
+			"what": "light",
+			"amount": 4
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "guard",
+			"places": 2,
+			"from": 17.5,
+			"until": 6.5,
+			"sleep": 8,
+			"wake": 16,
+			"fights": true,
+			"suits": [
+				"brave",
+				"night_owl",
+				"stargazer",
+				"loyal"
+			],
+			"unsuited": [
+				"timid",
+				"afraid_of_dark",
+				"sleepyhead"
+			],
+			"work": {
+				"way": "patrol"
+			}
+		}
+	]
+}

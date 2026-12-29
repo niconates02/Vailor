@@ -1,0 +1,10 @@
+{
+	"occasion": "fight",
+	"lines": [
+		{"text": "Come on, then!", "when": ["trait.brave"]},
+		{"text": "Not in my town.", "when": ["post.guard"]},
+		{"text": "Stay behind me!", "when": ["post.guard", "voice.warm"]},
+		{"text": "For {realm}!", "when": ["voice.grand"]},
+		{"text": "Right. You.", "when": ["voice.gruff"]}
+	]
+}

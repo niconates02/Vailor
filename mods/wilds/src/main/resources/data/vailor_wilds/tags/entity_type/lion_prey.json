@@ -1,0 +1,11 @@
+{
+	"values": [
+		"vailor_wilds:zebra",
+		{"id": "vailor_encore:ostrich", "required": false},
+		"vailor_wilds:thrumhorn",
+		"minecraft:cow",
+		"minecraft:pig",
+		"minecraft:sheep",
+		"minecraft:goat"
+	]
+}

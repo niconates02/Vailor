@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#vailor_harvest:ingredients/dough",
+		"minecraft:pumpkin_seeds",
+		"minecraft:melon_seeds"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_seed_loaf"
+	}
+}

@@ -1,0 +1,299 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"pad": "vailor_wilds:block/prickly_pear",
+		"fruit": "vailor_wilds:block/prickly_pear_crown",
+		"particle": "vailor_wilds:block/prickly_pear"
+	},
+	"elements": [
+		{
+			"from": [
+				3,
+				0,
+				6.5
+			],
+			"to": [
+				13,
+				9,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#pad"
+				},
+				"south": {
+					"texture": "#pad"
+				},
+				"east": {
+					"texture": "#pad"
+				},
+				"west": {
+					"texture": "#pad"
+				},
+				"up": {
+					"texture": "#pad"
+				},
+				"down": {
+					"texture": "#pad"
+				}
+			}
+		},
+		{
+			"from": [
+				0.5,
+				8,
+				7
+			],
+			"to": [
+				7.5,
+				15,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#pad"
+				},
+				"south": {
+					"texture": "#pad"
+				},
+				"east": {
+					"texture": "#pad"
+				},
+				"west": {
+					"texture": "#pad"
+				},
+				"up": {
+					"texture": "#pad"
+				},
+				"down": {
+					"texture": "#pad"
+				}
+			}
+		},
+		{
+			"from": [
+				9,
+				9,
+				7
+			],
+			"to": [
+				15,
+				14,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#pad"
+				},
+				"south": {
+					"texture": "#pad"
+				},
+				"east": {
+					"texture": "#pad"
+				},
+				"west": {
+					"texture": "#pad"
+				},
+				"up": {
+					"texture": "#pad"
+				},
+				"down": {
+					"texture": "#pad"
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				4,
+				9.5
+			],
+			"to": [
+				9,
+				10,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#pad"
+				},
+				"south": {
+					"texture": "#pad"
+				},
+				"east": {
+					"texture": "#pad"
+				},
+				"west": {
+					"texture": "#pad"
+				},
+				"up": {
+					"texture": "#pad"
+				},
+				"down": {
+					"texture": "#pad"
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				15,
+				7
+			],
+			"to": [
+				3,
+				17,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#fruit"
+				},
+				"south": {
+					"texture": "#fruit"
+				},
+				"east": {
+					"texture": "#fruit"
+				},
+				"west": {
+					"texture": "#fruit"
+				},
+				"up": {
+					"texture": "#fruit"
+				},
+				"down": {
+					"texture": "#fruit"
+				}
+			}
+		},
+		{
+			"from": [
+				4.5,
+				15,
+				7
+			],
+			"to": [
+				6.5,
+				17,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#fruit"
+				},
+				"south": {
+					"texture": "#fruit"
+				},
+				"east": {
+					"texture": "#fruit"
+				},
+				"west": {
+					"texture": "#fruit"
+				},
+				"up": {
+					"texture": "#fruit"
+				},
+				"down": {
+					"texture": "#fruit"
+				}
+			}
+		},
+		{
+			"from": [
+				10,
+				14,
+				7
+			],
+			"to": [
+				12,
+				16,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#fruit"
+				},
+				"south": {
+					"texture": "#fruit"
+				},
+				"east": {
+					"texture": "#fruit"
+				},
+				"west": {
+					"texture": "#fruit"
+				},
+				"up": {
+					"texture": "#fruit"
+				},
+				"down": {
+					"texture": "#fruit"
+				}
+			}
+		},
+		{
+			"from": [
+				13,
+				14,
+				7
+			],
+			"to": [
+				15,
+				16,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#fruit"
+				},
+				"south": {
+					"texture": "#fruit"
+				},
+				"east": {
+					"texture": "#fruit"
+				},
+				"west": {
+					"texture": "#fruit"
+				},
+				"up": {
+					"texture": "#fruit"
+				},
+				"down": {
+					"texture": "#fruit"
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				10,
+				11
+			],
+			"to": [
+				9,
+				12,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#fruit"
+				},
+				"south": {
+					"texture": "#fruit"
+				},
+				"east": {
+					"texture": "#fruit"
+				},
+				"west": {
+					"texture": "#fruit"
+				},
+				"up": {
+					"texture": "#fruit"
+				},
+				"down": {
+					"texture": "#fruit"
+				}
+			}
+		}
+	]
+}

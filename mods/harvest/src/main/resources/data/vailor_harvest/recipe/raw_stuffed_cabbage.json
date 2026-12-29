@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#vailor_harvest:ingredients/cabbage",
+		"vailor_harvest:rice",
+		"#vailor_harvest:ingredients/meat"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_stuffed_cabbage"
+	}
+}

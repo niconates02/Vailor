@@ -1,0 +1,291 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"side": "vailor_harvest:block/clay_oven_side",
+		"top": "vailor_harvest:block/clay_oven_top",
+		"front": "vailor_harvest:block/clay_oven_front_lit",
+		"inside": "vailor_harvest:block/clay_oven_front_lit_inside",
+		"particle": "vailor_harvest:block/clay_oven_side",
+		"glow": "vailor_harvest:block/clay_oven_glow",
+		"embers": "vailor_harvest:block/clay_oven_embers",
+		"flame": "vailor_harvest:block/clay_oven_flame"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				3,
+				16
+			],
+			"faces": {
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#front"
+				},
+				"up": {
+					"texture": "#inside"
+				},
+				"down": {
+					"texture": "#top"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				11,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#front"
+				},
+				"up": {
+					"texture": "#top"
+				},
+				"down": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				3,
+				0
+			],
+			"to": [
+				2,
+				11,
+				16
+			],
+			"faces": {
+				"west": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#front"
+				},
+				"east": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"from": [
+				14,
+				3,
+				0
+			],
+			"to": [
+				16,
+				11,
+				16
+			],
+			"faces": {
+				"east": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#front"
+				},
+				"west": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				3,
+				14
+			],
+			"to": [
+				14,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"texture": "#side"
+				},
+				"north": {
+					"texture": "#inside"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				3,
+				0
+			],
+			"to": [
+				14,
+				3.05,
+				14
+			],
+			"light_emission": 15,
+			"faces": {
+				"up": {
+					"texture": "#embers"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				3,
+				13.95
+			],
+			"to": [
+				14,
+				11,
+				14
+			],
+			"light_emission": 15,
+			"faces": {
+				"north": {
+					"texture": "#glow"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				3,
+				0
+			],
+			"to": [
+				2.05,
+				11,
+				14
+			],
+			"light_emission": 15,
+			"faces": {
+				"east": {
+					"texture": "#glow"
+				}
+			}
+		},
+		{
+			"from": [
+				13.95,
+				3,
+				0
+			],
+			"to": [
+				14,
+				11,
+				14
+			],
+			"light_emission": 15,
+			"faces": {
+				"west": {
+					"texture": "#glow"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				3,
+				11
+			],
+			"to": [
+				14,
+				11,
+				11
+			],
+			"light_emission": 15,
+			"shade_direction_override": "up",
+			"faces": {
+				"north": {
+					"texture": "#flame",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"south": {
+					"texture": "#flame",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				3,
+				13
+			],
+			"to": [
+				14,
+				11,
+				13
+			],
+			"light_emission": 15,
+			"shade_direction_override": "up",
+			"faces": {
+				"north": {
+					"texture": "#flame",
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					]
+				},
+				"south": {
+					"texture": "#flame",
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					]
+				}
+			}
+		}
+	]
+}

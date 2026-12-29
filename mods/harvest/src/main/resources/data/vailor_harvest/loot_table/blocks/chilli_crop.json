@@ -1,0 +1,58 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "vailor_harvest:chilli_crop",
+				"state": {
+					"age": "3"
+				}
+			},
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:chilli",
+					"modifier": [
+						{
+							"type": "vailor_harvest:soil_yield",
+							"part": "produce",
+							"crop": "chilli"
+						},
+						{
+							"type": "minecraft:explosion_decay"
+						}
+					]
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:chilli_seeds",
+					"modifier": [
+						{
+							"type": "vailor_harvest:soil_yield",
+							"part": "seeds",
+							"crop": "chilli",
+							"condition": {
+								"type": "minecraft:match_block",
+								"blocks": "vailor_harvest:chilli_crop",
+								"state": {
+									"age": "3"
+								}
+							}
+						},
+						{
+							"type": "minecraft:explosion_decay"
+						}
+					]
+				}
+			]
+		}
+	],
+	"random_sequence": "vailor_harvest:blocks/chilli_crop"
+}

@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "orange_dye",
+	"ingredients": [
+		"vailor_wilds:tiger_orchid"
+	],
+	"result": {
+		"count": 1,
+		"id": "minecraft:orange_dye"
+	}
+}

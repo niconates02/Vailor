@@ -1,0 +1,15 @@
+{
+	"clashes": [
+		"solitary"
+	],
+	"needs": {
+		"company": 2.0
+	},
+	"leanings": [
+		{
+			"toward": "talk",
+			"when": "always",
+			"pull": 0.12
+		}
+	]
+}

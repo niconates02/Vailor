@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		"#minecraft:leaves",
+		"#c:foods/berry"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_leaf_wrapped_fish"
+	}
+}

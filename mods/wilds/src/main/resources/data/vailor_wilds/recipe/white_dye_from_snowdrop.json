@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "white_dye",
+	"ingredients": [
+		"vailor_wilds:snowdrop"
+	],
+	"result": {
+		"count": 1,
+		"id": "minecraft:white_dye"
+	}
+}

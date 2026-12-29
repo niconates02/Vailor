@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#c:flours/wheat",
+		"#c:flours/wheat",
+		"#c:buckets/water"
+	],
+	"result": {
+		"id": "vailor_harvest:dough",
+		"count": 2
+	}
+}

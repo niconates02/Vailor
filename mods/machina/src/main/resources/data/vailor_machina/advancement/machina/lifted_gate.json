@@ -1,0 +1,25 @@
+{
+	"parent": "vailor_machina:machina/windlass",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "minecraft:oak_fence"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.lifted_gate.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.lifted_gate.description"
+		},
+		"frame": "goal"
+	}
+}

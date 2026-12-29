@@ -1,0 +1,8 @@
+{
+	"values": [
+		"minecraft:cow",
+		"minecraft:sheep",
+		"minecraft:pig",
+		{ "id": "vailor_wilds:thrumhorn", "required": false }
+	]
+}

@@ -1,0 +1,12 @@
+{
+	"values": [
+		"minecraft:melon_slice",
+		"minecraft:dandelion",
+		"minecraft:cactus_flower",
+		"minecraft:beetroot",
+		"minecraft:kelp",
+		{"id": "vailor_harvest:cabbage_leaves", "required": false},
+		{"id": "vailor_harvest:tomato", "required": false},
+		"vailor_wilds:prickly_pear_fruit"
+	]
+}

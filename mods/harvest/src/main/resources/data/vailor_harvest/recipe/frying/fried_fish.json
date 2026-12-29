@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "vailor_harvest:fish_fillet",
+	"result": {
+		"id": "vailor_harvest:fried_fish"
+	},
+	"cooking_time": 100
+}

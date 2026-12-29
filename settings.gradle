@@ -1,0 +1,20 @@
+pluginManagement {
+	repositories {
+		maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = 'vailor'
+
+// Shared kernel
+include 'core'
+// Bounded contexts - each one is its own mod and depends only on :core
+['dread', 'machina', 'wilds', 'arcana', 'harvest', 'kingdom', 'encore', 'household', 'guide'].each { include it }
+// Dev-only assembly that runs every mod together
+include 'pack'
+
+['core', 'dread', 'machina', 'wilds', 'arcana', 'harvest', 'kingdom', 'encore', 'household', 'guide', 'pack'].each {
+	project(":$it").projectDir = file("mods/$it")
+}

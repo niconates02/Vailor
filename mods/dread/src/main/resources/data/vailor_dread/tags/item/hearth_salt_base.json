@@ -1,0 +1,9 @@
+{
+	"values": [
+		"minecraft:bone_meal",
+		{
+			"id": "#c:dusts/salt",
+			"required": false
+		}
+	]
+}

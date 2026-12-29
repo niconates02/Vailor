@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_household:nook"
+				}
+			]
+		}
+	],
+	"random_sequence": "vailor_household:blocks/nook"
+}

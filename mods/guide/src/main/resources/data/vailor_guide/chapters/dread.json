@@ -1,0 +1,19 @@
+{"order": 7, "needs": ["vailor_dread"], "icon": "vailor_dread:steadfast_candle", "pages": [
+	{"id": "start"},
+	{"id": "fear"},
+	{"id": "calm"},
+	{"id": "signs"},
+	{"id": "home"},
+	{"id": "chime", "recipe": "vailor_dread:bone_chime"},
+	{"id": "salt", "recipe": "vailor_dread:hearth_salt"},
+	{"id": "ruins", "items": ["vailor_dread:torn_page"]},
+	{"id": "night_book", "recipe": "vailor_dread:night_book"},
+	{"id": "lights", "items": ["minecraft:torch", "minecraft:lantern", "minecraft:flint_and_steel"]},
+	{"id": "win", "items": ["vailor_dread:worn_latch", "vailor_dread:cold_wick", "vailor_dread:borrowed_hide", "vailor_dread:mire_heart", "vailor_dread:amber_eye"]},
+	{"id": "bar", "recipe": "vailor_dread:door_bar"},
+	{"id": "candle", "recipe": "vailor_dread:steadfast_candle"},
+	{"id": "cloak", "recipe": "vailor_dread:borrowed_cloak"},
+	{"id": "boots", "recipe": "vailor_dread:hushed_boots"},
+	{"id": "lens", "recipe": "vailor_dread:watching_lens"},
+	{"id": "setting"}
+]}

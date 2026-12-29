@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:salted_meat",
+	"result": {
+		"id": "vailor_harvest:jerky"
+	},
+	"cooking_time": 200
+}

@@ -1,0 +1,8 @@
+// Common setup lives in the root build.gradle. Add only what this context alone needs.
+
+// Runs only some in-game tests: `./gradlew :dread:runGameTest --rerun -Ptests='trophy_game_test_*'`.
+tasks.matching { it.name == 'runGameTest' }.configureEach {
+	if (project.hasProperty('tests')) {
+		jvmArgs "-Dfabric-api.gametest.filter=vailor_dread_test:${project.property('tests')}"
+	}
+}

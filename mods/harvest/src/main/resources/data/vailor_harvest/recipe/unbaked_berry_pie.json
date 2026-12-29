@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:pie_crust",
+		"#c:foods/berry",
+		"#c:foods/berry",
+		"#c:foods/berry",
+		"minecraft:sugar"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_berry_pie"
+	}
+}

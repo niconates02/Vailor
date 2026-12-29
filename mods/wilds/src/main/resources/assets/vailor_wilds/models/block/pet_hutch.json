@@ -1,0 +1,325 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_wilds:block/pet_hutch_planks",
+		"planks": "vailor_wilds:block/pet_hutch_planks",
+		"roof": "vailor_wilds:block/pet_hutch_roof",
+		"straw": "vailor_wilds:block/pet_hutch_straw",
+		"mesh": "vailor_wilds:block/pet_hutch_mesh"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				2,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#planks"
+				},
+				"south": {
+					"texture": "#planks"
+				},
+				"east": {
+					"texture": "#planks"
+				},
+				"west": {
+					"texture": "#planks"
+				},
+				"up": {
+					"texture": "#planks"
+				},
+				"down": {
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				2,
+				1
+			],
+			"to": [
+				15,
+				3,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#straw"
+				},
+				"north": {
+					"texture": "#straw"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				2,
+				14
+			],
+			"to": [
+				16,
+				11,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#planks"
+				},
+				"south": {
+					"texture": "#planks"
+				},
+				"east": {
+					"texture": "#planks"
+				},
+				"west": {
+					"texture": "#planks"
+				},
+				"up": {
+					"texture": "#planks"
+				},
+				"down": {
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				2,
+				0
+			],
+			"to": [
+				2,
+				11,
+				2
+			],
+			"faces": {
+				"north": {
+					"texture": "#planks"
+				},
+				"south": {
+					"texture": "#planks"
+				},
+				"east": {
+					"texture": "#planks"
+				},
+				"west": {
+					"texture": "#planks"
+				},
+				"up": {
+					"texture": "#planks"
+				},
+				"down": {
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"from": [
+				14,
+				2,
+				0
+			],
+			"to": [
+				16,
+				11,
+				2
+			],
+			"faces": {
+				"north": {
+					"texture": "#planks"
+				},
+				"south": {
+					"texture": "#planks"
+				},
+				"east": {
+					"texture": "#planks"
+				},
+				"west": {
+					"texture": "#planks"
+				},
+				"up": {
+					"texture": "#planks"
+				},
+				"down": {
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"from": [
+				0.5,
+				2,
+				2
+			],
+			"to": [
+				0.5,
+				11,
+				14
+			],
+			"faces": {
+				"east": {
+					"texture": "#mesh"
+				},
+				"west": {
+					"texture": "#mesh"
+				}
+			}
+		},
+		{
+			"from": [
+				15.5,
+				2,
+				2
+			],
+			"to": [
+				15.5,
+				11,
+				14
+			],
+			"faces": {
+				"east": {
+					"texture": "#mesh"
+				},
+				"west": {
+					"texture": "#mesh"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				10,
+				2
+			],
+			"to": [
+				1,
+				11,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#planks"
+				},
+				"south": {
+					"texture": "#planks"
+				},
+				"east": {
+					"texture": "#planks"
+				},
+				"west": {
+					"texture": "#planks"
+				},
+				"up": {
+					"texture": "#planks"
+				},
+				"down": {
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"from": [
+				15,
+				10,
+				2
+			],
+			"to": [
+				16,
+				11,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#planks"
+				},
+				"south": {
+					"texture": "#planks"
+				},
+				"east": {
+					"texture": "#planks"
+				},
+				"west": {
+					"texture": "#planks"
+				},
+				"up": {
+					"texture": "#planks"
+				},
+				"down": {
+					"texture": "#planks"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				11,
+				0
+			],
+			"to": [
+				16,
+				12.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#roof"
+				},
+				"south": {
+					"texture": "#roof"
+				},
+				"east": {
+					"texture": "#roof"
+				},
+				"west": {
+					"texture": "#roof"
+				},
+				"up": {
+					"texture": "#roof"
+				},
+				"down": {
+					"texture": "#roof"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				12.5,
+				1
+			],
+			"to": [
+				14,
+				14,
+				15
+			],
+			"faces": {
+				"north": {
+					"texture": "#roof"
+				},
+				"south": {
+					"texture": "#roof"
+				},
+				"east": {
+					"texture": "#roof"
+				},
+				"west": {
+					"texture": "#roof"
+				},
+				"up": {
+					"texture": "#roof"
+				}
+			}
+		}
+	]
+}

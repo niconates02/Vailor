@@ -1,0 +1,26 @@
+// Common setup lives in the root build.gradle. Add only what this context alone needs.
+
+// The book is about the other mods, so its in-game tests run together with them. Its code knows none of them.
+def WRITTEN_ABOUT = ['wilds', 'harvest', 'machina', 'encore', 'household', 'dread']
+
+dependencies {
+	WRITTEN_ABOUT.each { gametestRuntimeOnly project(":$it") }
+	// Every page is measured with the layout that the screen uses.
+	testImplementation sourceSets.client.output
+}
+
+configurations {
+	testImplementation.extendsFrom clientImplementation
+}
+
+sourceSets.test {
+	compileClasspath += sourceSets.client.compileClasspath
+	runtimeClasspath += sourceSets.client.runtimeClasspath
+}
+
+// Runs only some in-game tests: `./gradlew :guide:runGameTest --rerun -Ptests='guide_game_test_*'`.
+tasks.matching { it.name == 'runGameTest' }.configureEach {
+	if (project.hasProperty('tests')) {
+		jvmArgs "-Dfabric-api.gametest.filter=vailor_guide_test:${project.property('tests')}"
+	}
+}

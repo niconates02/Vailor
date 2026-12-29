@@ -1,0 +1,9 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:unbaked_honey_biscuits",
+	"result": {
+		"id": "vailor_harvest:honey_biscuits",
+		"count": 4
+	},
+	"cooking_time": 200
+}

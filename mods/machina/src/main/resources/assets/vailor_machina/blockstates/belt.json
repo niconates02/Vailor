@@ -1,0 +1,34 @@
+{
+	"variants": {
+		"facing=north,rising=false": {
+			"model": "vailor_machina:block/belt"
+		},
+		"facing=north,rising=true": {
+			"model": "vailor_machina:block/belt_rising"
+		},
+		"facing=east,rising=false": {
+			"model": "vailor_machina:block/belt",
+			"y": 90
+		},
+		"facing=east,rising=true": {
+			"model": "vailor_machina:block/belt_rising",
+			"y": 90
+		},
+		"facing=south,rising=false": {
+			"model": "vailor_machina:block/belt",
+			"y": 180
+		},
+		"facing=south,rising=true": {
+			"model": "vailor_machina:block/belt_rising",
+			"y": 180
+		},
+		"facing=west,rising=false": {
+			"model": "vailor_machina:block/belt",
+			"y": 270
+		},
+		"facing=west,rising=true": {
+			"model": "vailor_machina:block/belt_rising",
+			"y": 270
+		}
+	}
+}

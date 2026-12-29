@@ -1,0 +1,10 @@
+{
+	"occasion": "rescued",
+	"lines": [
+		{"text": "I thought that was it. Thank you.", "when": ["voice.plain"]},
+		{"text": "You came. I knew somebody would.", "when": ["voice.warm"]},
+		{"text": "I owe you one.", "when": ["voice.gruff"]},
+		{"text": "They will write songs about this!", "when": ["voice.grand"]},
+		{"text": "I was so frightened. Thank you.", "when": ["voice.shy"]}
+	]
+}

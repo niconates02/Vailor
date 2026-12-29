@@ -1,0 +1,26 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		"#c:crops/potato",
+		"minecraft:dried_kelp",
+		"#c:buckets/milk"
+	],
+	"result": {
+		"id": "vailor_harvest:sea_chowder"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

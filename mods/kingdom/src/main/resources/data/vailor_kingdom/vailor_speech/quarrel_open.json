@@ -1,0 +1,18 @@
+{
+	"occasion": "quarrel_open",
+	"lines": [
+		{"text": "I have something to say to you, {other}.", "when": ["voice.plain"]},
+		{"text": "This has been on my heart, {other}, and it hurts.", "when": ["voice.warm"]},
+		{"text": "You. A word.", "when": ["voice.gruff"]},
+		{"text": "I demand an explanation, {other}!", "when": ["voice.grand"]},
+		{"text": "I, well. I am cross with you, {other}.", "when": ["voice.shy"]},
+		{"text": "You ran, {other}. I was on the ground and you ran.", "when": ["rival.left_behind"]},
+		{"text": "Did you look back even once, {other}?", "when": ["rival.left_behind"]},
+		{"text": "There was one meal left, {other}. One. And you ate it.", "when": ["rival.last_meal"]},
+		{"text": "I went to bed hungry, {other}. You did not.", "when": ["rival.last_meal"]},
+		{"text": "Must you eat {over} right under my nose, {other}?", "when": ["rival.taste"]},
+		{"text": "If I smell {over} on you once more, {other}, I am moving.", "when": ["rival.taste"]},
+		{"text": "I do the work and you do the looking, {other}.", "when": ["rival.slacking"]},
+		{"text": "Tired, {other}? From what?", "when": ["rival.slacking"]}
+	]
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "vailor_wilds:block/pet_bed",
+	"textures": {
+		"cushion": "vailor_wilds:block/pet_bed_cyan"
+	}
+}

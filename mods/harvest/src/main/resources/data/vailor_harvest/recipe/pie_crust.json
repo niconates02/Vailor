@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#c:flours/wheat",
+		"#c:flours/wheat",
+		"#vailor_harvest:ingredients/butter"
+	],
+	"result": {
+		"id": "vailor_harvest:pie_crust",
+		"count": 2
+	}
+}

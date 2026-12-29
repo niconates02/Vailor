@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:pumpkin",
+		"vailor_harvest:boiled_rice",
+		"vailor_harvest:boiled_rice",
+		"#c:foods/cooked_meat",
+		"#c:foods/cooked_meat",
+		"#vailor_harvest:ingredients/onion",
+		"#vailor_harvest:ingredients/cheese"
+	],
+	"result": {
+		"id": "vailor_harvest:stuffed_pumpkin"
+	}
+}

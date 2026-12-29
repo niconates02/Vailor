@@ -1,0 +1,42 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_wilds:prickly_pear"
+				}
+			],
+			"rolls": 1
+		},
+		{
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_wilds:prickly_pear_fruit",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "vailor_wilds:prickly_pear",
+						"state": {
+							"ripe": "true"
+						}
+					},
+					"modifier": {
+						"type": "minecraft:set_count",
+						"count": {
+							"type": "minecraft:uniform",
+							"min": 1,
+							"max": 2
+						}
+					}
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "vailor_wilds:blocks/prickly_pear"
+}

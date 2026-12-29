@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_wilds",
+	"version": "0.2.0",
+	"name": "Vailor: Wilds",
+	"description": "Biomes, structures and living creatures.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.wilds.WildsMod"], "client": ["com.vailor.wilds.client.WildsClient"] },
+	"mixins": ["vailor_wilds.mixins.json", { "config": "vailor_wilds.client.mixins.json", "environment": "client" }],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*", "vailor_core": "*"
+	}
+}

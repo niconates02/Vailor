@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": "minecraft:iron_ingot",
+		"C": "minecraft:campfire",
+		"F": "minecraft:copper_ingot",
+		"S": "minecraft:stone_bricks"
+	},
+	"pattern": [
+		"BCB",
+		"SFS",
+		"SSS"
+	],
+	"result": {
+		"id": "vailor_kingdom:hearthstone"
+	}
+}

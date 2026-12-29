@@ -1,0 +1,44 @@
+{
+	"setting": "enclosed",
+	"priority": 48,
+	"goods": "sent",
+	"requirements": [
+		{
+			"what": "floor",
+			"amount": 9
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		},
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "light",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "shopkeeper",
+			"places": 1,
+			"from": 8,
+			"until": 18,
+			"sleep": 22,
+			"wake": 7,
+			"suits": [
+				"talkative",
+				"kind"
+			],
+			"unsuited": [
+				"solitary",
+				"timid"
+			],
+			"work": {
+				"way": "sell"
+			}
+		}
+	]
+}

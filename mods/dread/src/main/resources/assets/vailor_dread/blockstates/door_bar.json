@@ -1,0 +1,64 @@
+{
+	"variants": {
+		"deep=false,facing=north,lifted=false": {
+			"model": "vailor_dread:block/door_bar"
+		},
+		"deep=false,facing=north,lifted=true": {
+			"model": "vailor_dread:block/door_bar_lifted"
+		},
+		"deep=true,facing=north,lifted=false": {
+			"model": "vailor_dread:block/door_bar_deep"
+		},
+		"deep=true,facing=north,lifted=true": {
+			"model": "vailor_dread:block/door_bar_lifted"
+		},
+		"deep=false,facing=east,lifted=false": {
+			"model": "vailor_dread:block/door_bar",
+			"y": 90
+		},
+		"deep=false,facing=east,lifted=true": {
+			"model": "vailor_dread:block/door_bar_lifted",
+			"y": 90
+		},
+		"deep=true,facing=east,lifted=false": {
+			"model": "vailor_dread:block/door_bar_deep",
+			"y": 90
+		},
+		"deep=true,facing=east,lifted=true": {
+			"model": "vailor_dread:block/door_bar_lifted",
+			"y": 90
+		},
+		"deep=false,facing=south,lifted=false": {
+			"model": "vailor_dread:block/door_bar",
+			"y": 180
+		},
+		"deep=false,facing=south,lifted=true": {
+			"model": "vailor_dread:block/door_bar_lifted",
+			"y": 180
+		},
+		"deep=true,facing=south,lifted=false": {
+			"model": "vailor_dread:block/door_bar_deep",
+			"y": 180
+		},
+		"deep=true,facing=south,lifted=true": {
+			"model": "vailor_dread:block/door_bar_lifted",
+			"y": 180
+		},
+		"deep=false,facing=west,lifted=false": {
+			"model": "vailor_dread:block/door_bar",
+			"y": 270
+		},
+		"deep=false,facing=west,lifted=true": {
+			"model": "vailor_dread:block/door_bar_lifted",
+			"y": 270
+		},
+		"deep=true,facing=west,lifted=false": {
+			"model": "vailor_dread:block/door_bar_deep",
+			"y": 270
+		},
+		"deep=true,facing=west,lifted=true": {
+			"model": "vailor_dread:block/door_bar_lifted",
+			"y": 270
+		}
+	}
+}

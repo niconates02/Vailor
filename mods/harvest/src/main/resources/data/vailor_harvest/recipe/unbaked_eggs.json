@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#c:eggs",
+		"#c:eggs",
+		"#c:crops/beetroot",
+		"#c:buckets/milk",
+		"minecraft:bowl"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_eggs"
+	}
+}

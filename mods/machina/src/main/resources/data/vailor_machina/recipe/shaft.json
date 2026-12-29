@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"L": "#minecraft:logs",
+		"N": "minecraft:iron_nugget"
+	},
+	"pattern": [
+		"L",
+		"N",
+		"L"
+	],
+	"result": {
+		"id": "vailor_machina:shaft",
+		"count": 6
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:unbaked_onion_loaf",
+	"result": {
+		"id": "vailor_harvest:onion_loaf"
+	},
+	"cooking_time": 200
+}

@@ -1,0 +1,10 @@
+{
+	"values": [
+		"minecraft:sweet_berries",
+		"minecraft:apple",
+		"minecraft:lily_pad",
+		"minecraft:seagrass",
+		{"id": "vailor_harvest:cabbage", "required": false},
+		"vailor_wilds:willow_leaves"
+	]
+}

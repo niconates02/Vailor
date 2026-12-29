@@ -1,0 +1,64 @@
+{
+	"variants": {
+		"cut=planks,facing=north": {
+			"model": "vailor_machina:block/sawmill_planks"
+		},
+		"cut=planks,facing=east": {
+			"model": "vailor_machina:block/sawmill_planks",
+			"y": 90
+		},
+		"cut=planks,facing=south": {
+			"model": "vailor_machina:block/sawmill_planks",
+			"y": 180
+		},
+		"cut=planks,facing=west": {
+			"model": "vailor_machina:block/sawmill_planks",
+			"y": 270
+		},
+		"cut=slabs,facing=north": {
+			"model": "vailor_machina:block/sawmill_slabs"
+		},
+		"cut=slabs,facing=east": {
+			"model": "vailor_machina:block/sawmill_slabs",
+			"y": 90
+		},
+		"cut=slabs,facing=south": {
+			"model": "vailor_machina:block/sawmill_slabs",
+			"y": 180
+		},
+		"cut=slabs,facing=west": {
+			"model": "vailor_machina:block/sawmill_slabs",
+			"y": 270
+		},
+		"cut=stairs,facing=north": {
+			"model": "vailor_machina:block/sawmill_stairs"
+		},
+		"cut=stairs,facing=east": {
+			"model": "vailor_machina:block/sawmill_stairs",
+			"y": 90
+		},
+		"cut=stairs,facing=south": {
+			"model": "vailor_machina:block/sawmill_stairs",
+			"y": 180
+		},
+		"cut=stairs,facing=west": {
+			"model": "vailor_machina:block/sawmill_stairs",
+			"y": 270
+		},
+		"cut=sticks,facing=north": {
+			"model": "vailor_machina:block/sawmill_sticks"
+		},
+		"cut=sticks,facing=east": {
+			"model": "vailor_machina:block/sawmill_sticks",
+			"y": 90
+		},
+		"cut=sticks,facing=south": {
+			"model": "vailor_machina:block/sawmill_sticks",
+			"y": 180
+		},
+		"cut=sticks,facing=west": {
+			"model": "vailor_machina:block/sawmill_sticks",
+			"y": 270
+		}
+	}
+}

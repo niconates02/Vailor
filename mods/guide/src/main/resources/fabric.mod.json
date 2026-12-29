@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_guide",
+	"version": "${version}",
+	"name": "Vailor: Guide",
+	"description": "The guide book: every mod explained, with its first three steps.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.guide.GuideMod"], "client": ["com.vailor.guide.client.GuideClient"] },
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*", "vailor_core": "*"
+	}
+}

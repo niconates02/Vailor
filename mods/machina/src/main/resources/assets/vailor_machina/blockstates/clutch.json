@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"powered=false": {
+			"model": "vailor_machina:block/clutch"
+		},
+		"powered=true": {
+			"model": "vailor_machina:block/clutch_powered"
+		}
+	}
+}

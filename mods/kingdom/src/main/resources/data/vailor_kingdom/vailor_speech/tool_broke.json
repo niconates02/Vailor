@@ -1,0 +1,35 @@
+{
+	"occasion": "tool_broke",
+	"lines": [
+		{
+			"text": "There it goes. I need a new one.",
+			"when": [
+				"voice.plain"
+			]
+		},
+		{
+			"text": "Cheap thing.",
+			"when": [
+				"voice.gruff"
+			]
+		},
+		{
+			"text": "Oh, it served us well.",
+			"when": [
+				"voice.warm"
+			]
+		},
+		{
+			"text": "It fell in battle!",
+			"when": [
+				"voice.grand"
+			]
+		},
+		{
+			"text": "I did not mean to. It was old.",
+			"when": [
+				"voice.shy"
+			]
+		}
+	]
+}

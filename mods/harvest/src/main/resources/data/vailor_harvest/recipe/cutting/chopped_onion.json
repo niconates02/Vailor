@@ -1,0 +1,10 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": "#c:crops/onion",
+	"results": [
+		{
+			"id": "vailor_harvest:chopped_onion",
+			"count": 2
+		}
+	]
+}

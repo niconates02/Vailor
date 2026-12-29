@@ -1,0 +1,1008 @@
+# Commands that set up Household's scenes for photographs, in the form ScreenshotTour runs them. Written by make_photo_commands.py.
+# Flat world, ground level y=-60. A test runs the yard at work as it is written here. Wait 20 ticks after each scene, and 300 at the yard.
+
+# -- Ten elves, six of them here (camera: tp @s 703.5 -60 606.5 180 12, facing north; for a close one tp @s 701.5 -60.6 603.5 180 8)
+gamemode creative @s
+time set 1000
+weather clear
+tp @s 703.5 -60 608.5
+summon vailor_household:elf 701 -60 602.5 {UUID:[I;0,0,0,910],looks:0,CustomName:"Hob",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 702 -60 602.5 {UUID:[I;0,0,0,911],looks:65793,CustomName:"Marl",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 703 -60 602.5 {UUID:[I;0,0,0,912],looks:131586,CustomName:"Tansy",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 704 -60 602.5 {UUID:[I;0,0,0,913],looks:197379,CustomName:"Cobnut",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 705 -60 602.5 {UUID:[I;0,0,0,914],looks:263172,CustomName:"Bramble",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 706 -60 602.5 {UUID:[I;0,0,0,915],looks:328965,CustomName:"Dimity",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+# The four palest (camera: tp @s 717 -60 606 180 12; for a close one tp @s 717 -60.6 603.8 180 8)
+summon vailor_household:elf 715.5 -60 602.5 {UUID:[I;0,0,0,940],looks:6,CustomName:"Sorrel",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 716.5 -60 602.5 {UUID:[I;0,0,0,941],looks:65799,CustomName:"Tallow",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 717.5 -60 602.5 {UUID:[I;0,0,0,942],looks:131592,CustomName:"Wick",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 718.5 -60 602.5 {UUID:[I;0,0,0,943],looks:197385,CustomName:"Fennel",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+# Glad, so-so and sad, by the ears (camera: tp @s 711.5 -60 606 180 12)
+summon vailor_household:elf 710.5 -60 602.5 {UUID:[I;0,0,0,916],looks:0,CustomName:"Glad",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 711.5 -60 602.5 {UUID:[I;0,0,0,917],looks:0,CustomName:"Weary",owner:[I;0,0,0,900],owner_name:"householder",food:0.45d,rest:0.4d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 712.5 -60 602.5 {UUID:[I;0,0,0,918],looks:0,CustomName:"Sad",owner:[I;0,0,0,900],owner_name:"householder",food:0.05d,rest:0.1d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 713.5 -60 602.5 {UUID:[I;0,0,0,919],looks:197379,CustomName:"Laden",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,bag:[{slot:0,stack:{id:"minecraft:pumpkin",count:9}}]}
+
+# -- Nooks, one with a sleeper, one waiting (camera: tp @s 722.5 -60 606 180 20)
+tp @s 722.5 -60 608.5
+fill 719 -60 600 726 -58 600 minecraft:spruce_planks
+fill 719 -57 600 726 -57 602 minecraft:spruce_slab
+setblock 721 -60 601 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",occupant:[I;0,0,0,920],Items:[{Slot:0b,id:"minecraft:bread",count:6}]}
+setblock 723 -60 601 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",Items:[{Slot:0b,id:"minecraft:mushroom_stew",count:1}]}
+setblock 725 -60 601 minecraft:lantern
+summon vailor_household:elf 721.5 -59.875 601.5 {UUID:[I;0,0,0,920],looks:131586,CustomName:"Tansy",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;721,-60,601],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,asleep:1b}
+
+# -- A yard at work (camera: tp @s 748.5 -54 622 180 35, facing north; wait 300 ticks. Later: any time before noon)
+time set 13500
+tp @s 748.5 -60 622.5
+fill 738 -60 599 758 -58 599 minecraft:spruce_planks
+fill 738 -57 599 758 -57 602 minecraft:spruce_slab
+setblock 739 -58 600 minecraft:wall_torch[facing=south]
+setblock 743 -58 600 minecraft:wall_torch[facing=south]
+setblock 753 -58 600 minecraft:wall_torch[facing=south]
+setblock 757 -58 600 minecraft:wall_torch[facing=south]
+setblock 744 -60 600 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",occupant:[I;0,0,0,930],Items:[{Slot:0b,id:"minecraft:bread",count:8}]}
+setblock 748 -60 600 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",occupant:[I;0,0,0,931],Items:[{Slot:0b,id:"minecraft:bread",count:8}]}
+setblock 752 -60 600 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",occupant:[I;0,0,0,932],Items:[{Slot:0b,id:"minecraft:bread",count:8}]}
+fill 738 -61 607 743 -61 613 minecraft:farmland[moisture=7]
+fill 738 -60 607 743 -60 613 minecraft:wheat[age=7]
+setblock 746 -60 608 minecraft:barrel{Items:[{Slot:0b,id:"minecraft:coal",count:32},{Slot:1b,id:"minecraft:raw_iron",count:40},{Slot:2b,id:"minecraft:birch_log",count:12}]}
+setblock 749 -60 612 minecraft:furnace[facing=south]
+setblock 751 -60 612 minecraft:furnace[facing=south]
+setblock 750 -60 605 minecraft:crafting_table
+setblock 755 -60 608 minecraft:chest[facing=west]
+setblock 747 -60 615 minecraft:lantern
+setblock 753 -60 615 minecraft:lantern
+setblock 747 -60 604 minecraft:lantern
+setblock 737 -60 610 minecraft:lantern
+setblock 757 -60 611 minecraft:lantern
+summon vailor_household:elf 744.5 -60 603.5 {UUID:[I;0,0,0,930],looks:0,CustomName:"Hob",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;744,-60,600],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"farm",world:"minecraft:overworld",field:{first:[I;738,-60,607],second:[I;743,-60,613]},to:{at:[I;746,-60,608],side:"up"}}}}]}
+summon vailor_household:elf 748.5 -60 603.5 {UUID:[I;0,0,0,931],looks:263172,CustomName:"Bramble",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;748,-60,600],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"tend",world:"minecraft:overworld",from:[{at:[I;746,-60,608],side:"up"}],by:[{at:[I;749,-60,612],side:"south"},{at:[I;751,-60,612],side:"south"}],to:{at:[I;755,-60,608],side:"up"},filter:{items:["minecraft:raw_iron"]}}}}]}
+summon vailor_household:elf 752.5 -60 603.5 {UUID:[I;0,0,0,932],looks:131586,CustomName:"Tansy",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;752,-60,600],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"larder",world:"minecraft:overworld",from:[{at:[I;746,-60,608],side:"up"}],to:{at:[I;752,-60,600],side:"south"}}}},{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"stock",world:"minecraft:overworld",by:[{at:[I;750,-60,605],side:"up"}],most:32,recipe:["minecraft:wheat","minecraft:wheat","minecraft:wheat","","","","","",""],to:{at:[I;755,-60,608],side:"up"}}}},{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"stock",world:"minecraft:overworld",by:[{at:[I;750,-60,605],side:"up"}],most:32,recipe:["minecraft:coal","","","minecraft:stick","","","","",""],to:{at:[I;755,-60,608],side:"up"}}}},{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"stock",world:"minecraft:overworld",by:[{at:[I;750,-60,605],side:"up"}],most:8,recipe:["minecraft:oak_planks","","","minecraft:oak_planks","","","","",""]}}},{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"stock",world:"minecraft:overworld",by:[{at:[I;750,-60,605],side:"up"}],most:4,recipe:["minecraft:birch_log","","","","","","","",""]}}}]}
+
+# -- A slip in the hand shows its places (camera: tp @s 748.5 -58 617.5 180 25, in the yard, with the interface shown. Using it opens its screen)
+tp @s 748.5 -58 617.5 180 25
+item replace entity @s weapon.mainhand with vailor_household:chore_slip[vailor_household:chore={kind:"tend",world:"minecraft:overworld",from:[{at:[I;746,-60,608],side:"up"}],by:[{at:[I;749,-60,612],side:"south"},{at:[I;751,-60,612],side:"south"}],to:{at:[I;755,-60,608],side:"up"},filter:{items:["minecraft:raw_iron"]}}]
+
+# -- Following (camera: as the last command leaves it. Hob comes running: wait 15 ticks, or 60 to have him at your feet)
+time set 1000
+item replace entity @s weapon.mainhand with minecraft:air
+setblock 772 -60 600 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",occupant:[I;0,0,0,960],Items:[{Slot:0b,id:"minecraft:bread",count:6}]}
+summon vailor_household:elf 772.5 -60 603.5 {UUID:[I;0,0,0,960],looks:0,CustomName:"Hob",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;772,-60,600],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],wish:1}
+data modify entity 00000000-0000-0000-0000-0000000003c0 owner set from entity @s UUID
+tp @s 777.5 -60 611.5 148 15
+
+# -- Fetching (camera: as the last command leaves it. Then say in the chat, as the player: Marl, fetch me 10 torches. Wait 35 ticks: it has them in hand after about 27 and hands them over after about 46)
+time set 1000
+setblock 782 -60 600 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",occupant:[I;0,0,0,961],Items:[{Slot:0b,id:"minecraft:bread",count:6}]}
+setblock 788 -60 604 minecraft:barrel{Items:[{Slot:0b,id:"minecraft:torch",count:32}]}
+summon vailor_household:elf 783.5 -60 603.5 {UUID:[I;0,0,0,961],looks:65793,CustomName:"Marl",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;782,-60,600],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"larder",world:"minecraft:overworld",from:[{at:[I;788,-60,604],side:"up"}],to:{at:[I;782,-60,600],side:"south"}}}}]}
+data modify entity 00000000-0000-0000-0000-0000000003c1 owner set from entity @s UUID
+tp @s 782.5 -60 609.5 -140 15
+
+# -- The screen of an elf (camera: as the last command leaves it. Wait 20 ticks and press the use key, with an empty hand)
+time set 1000
+item replace entity @s weapon.mainhand with minecraft:air
+setblock 797 -60 600 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",occupant:[I;0,0,0,962],Items:[{Slot:0b,id:"minecraft:bread",count:6}]}
+summon vailor_household:elf 797.5 -60 603.5 {UUID:[I;0,0,0,962],looks:131586,CustomName:"Tansy",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;797,-60,600],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"stock",world:"minecraft:overworld",by:[{at:[I;750,-60,605],side:"up"}],most:32,recipe:["minecraft:wheat","minecraft:wheat","minecraft:wheat","","","","","",""]}}},{id:"vailor_household:chore_slip",count:1,components:{"vailor_household:chore":{kind:"farm",world:"minecraft:overworld",field:{first:[I;790,-60,607],second:[I;794,-60,611]},to:{at:[I;788,-60,604],side:"up"}}}}],wish:2}
+data modify entity 00000000-0000-0000-0000-0000000003c2 owner set from entity @s UUID
+tp @s 797.5 -60 605.5 180 25
+
+# -- Shackles, from the front and from the side (camera: as the last command leaves it)
+gamemode creative @s
+time set 6000
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+summon vailor_household:elf 842.5 -60 600.5 {UUID:[I;0,0,0,990],looks:131592,CustomName:"Hob",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 844.0 -60 600.5 {UUID:[I;0,0,0,991],looks:131592,CustomName:"Marl",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 845.5 -60 600.5 {UUID:[I;0,0,0,992],looks:197379,CustomName:"Tansy",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[-35f,0f],slips:[],NoAI:1b}
+tp @s 844 -60 603.4 180 18
+
+# -- Shackles, close up (camera: as the last command leaves it)
+time set 6000
+fill 850 -60 600 853 -60 600 minecraft:spruce_planks
+fill 850 -59 600 853 -59 600 minecraft:spruce_slab
+summon vailor_household:elf 851.4 -58.5 600.5 {UUID:[I;0,0,0,993],looks:131592,CustomName:"Hob",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[20f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 852.4 -58.5 600.5 {UUID:[I;0,0,0,994],looks:197379,CustomName:"Tansy",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[-40f,0f],slips:[],NoAI:1b}
+tp @s 851.9 -60 602 180 5
+
+# -- A house elf and a wild one (camera: as the last command leaves it. Left with shackles, right with its pack and none)
+time set 6000
+summon vailor_household:elf 858.5 -60 600.5 {UUID:[I;0,0,0,995],looks:131592,CustomName:"Hob",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[-15f,0f],slips:[],NoAI:1b}
+summon vailor_household:elf 860.0 -60 600.5 {UUID:[I;0,0,0,996],looks:263172,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b}
+tp @s 859.2 -60 603 180 18
+
+# -- Shackles in a frame (camera: as the last command leaves it)
+time set 6000
+fill 864 -60 600 866 -58 600 minecraft:spruce_planks
+summon minecraft:item_frame 865 -59 601 {block_pos:[I;865,-59,601],Facing:3b,Item:{id:"vailor_household:shackles",count:1}}
+tp @s 865.5 -60 602.6 180 8
+
+# -- Shackles, walking (camera: as the last command leaves it. Six come by from the left, behind a barrier nobody sees: one is before the camera at any time from 22 to 32 ticks)
+time set 6000
+item replace entity @s weapon.mainhand with minecraft:air
+fill 838 -60 642 880 -59 642 minecraft:barrier
+summon vailor_household:elf 850.9 -60 643.5 {UUID:[I;0,0,0,1012],looks:131592,CustomName:"Hob",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],wish:1}
+data modify entity 00000000-0000-0000-0000-0000000003f4 owner set from entity @s UUID
+summon vailor_household:elf 853.1 -60 643.5 {UUID:[I;0,0,0,1013],looks:65793,CustomName:"Marl",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],wish:1}
+data modify entity 00000000-0000-0000-0000-0000000003f5 owner set from entity @s UUID
+summon vailor_household:elf 855.3 -60 643.5 {UUID:[I;0,0,0,1014],looks:197379,CustomName:"Tansy",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],wish:1}
+data modify entity 00000000-0000-0000-0000-0000000003f6 owner set from entity @s UUID
+summon vailor_household:elf 857.5 -60 643.5 {UUID:[I;0,0,0,1015],looks:263172,CustomName:"Yarrow",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],wish:1}
+data modify entity 00000000-0000-0000-0000-0000000003f7 owner set from entity @s UUID
+summon vailor_household:elf 859.7 -60 643.5 {UUID:[I;0,0,0,1016],looks:131586,CustomName:"Clover",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],wish:1}
+data modify entity 00000000-0000-0000-0000-0000000003f8 owner set from entity @s UUID
+summon vailor_household:elf 861.9 -60 643.5 {UUID:[I;0,0,0,1017],looks:328965,CustomName:"Moth",owner:[I;0,0,0,900],owner_name:"householder",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],wish:1}
+data modify entity 00000000-0000-0000-0000-0000000003f9 owner set from entity @s UUID
+tp @s 845.5 -60 640.2 -12 22
+
+# -- A young elf with its parents (camera: as the last command leaves it. Wait 30 ticks)
+time set 1000
+item replace entity @s weapon.mainhand with minecraft:air
+setblock 771 -60 612 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",occupant:[I;0,0,0,980],Items:[{Slot:0b,id:"minecraft:bread",count:6}]}
+setblock 775 -60 612 vailor_household:nook[facing=south]{owner:[I;0,0,0,900],owner_name:"householder",occupant:[I;0,0,0,981],Items:[{Slot:0b,id:"minecraft:bread",count:6}]}
+summon vailor_household:elf 772.5 -60 615.5 {UUID:[I;0,0,0,980],looks:131592,CustomName:"Tansy",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;771,-60,612],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[]}
+summon vailor_household:elf 774.5 -60 615.5 {UUID:[I;0,0,0,981],looks:197379,CustomName:"Hob",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;775,-60,612],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[]}
+summon vailor_household:elf 773.5 -60 616.5 {UUID:[I;0,0,0,982],looks:131592,CustomName:"Tob",owner:[I;0,0,0,900],owner_name:"householder",nook:[I;771,-60,612],housed:1b,food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],housed:0b,shackles:{},grows_in:40000,parents:[[I;0,0,0,980],[I;0,0,0,981]]}
+data modify entity 00000000-0000-0000-0000-0000000003d4 owner set from entity @s UUID
+data modify entity 00000000-0000-0000-0000-0000000003d5 owner set from entity @s UUID
+data modify entity 00000000-0000-0000-0000-0000000003d6 owner set from entity @s UUID
+data modify block 771 -60 612 owner set from entity @s UUID
+data modify block 775 -60 612 owner set from entity @s UUID
+tp @s 773.5 -60 619.5 180 20
+
+# -- A band on the way (camera: as the last command leaves it. They walk to the left: wait 25 ticks, and not more than 60)
+gamemode creative @s
+time set 1000
+weather clear
+tp @s 818.5 -60 612.5 180 12
+summon vailor_household:elf 822.5 -60 606.5 {UUID:[I;0,0,0,970],looks:131592,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:3.1416d,band_leaves:999999999L}
+summon vailor_household:elf 824.0 -60 607.5 {UUID:[I;0,0,0,971],looks:65793,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:3.1416d,band_leaves:999999999L}
+summon vailor_household:elf 825.5 -60 606.5 {UUID:[I;0,0,0,972],looks:263172,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:3.1416d,band_leaves:999999999L}
+
+# -- A camp at night (camera: as the last command leaves it. Two sit and one sleeps: wait 20 ticks)
+time set 15500
+setblock 822 -60 598 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 822.5 -60 596.8 {UUID:[I;0,0,0,973],looks:131592,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 823.8 -60 599.3 {UUID:[I;0,0,0,974],looks:65793,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[130f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 821.2 -60 599.3 {UUID:[I;0,0,0,975],looks:263172,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[-130f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 822.5 -60 602.5 180 22
+
+# -- A cold fireplace, and the way they went (camera: as the last command leaves it; the stick points left)
+time set 1000
+setblock 832 -60 600 vailor_household:elf_fireplace[lit=false,facing=west]
+tp @s 832.5 -60 602.3 180 45
+
+# -- A band in a cave (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 15500
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 842 -61 660 856 -54 672 minecraft:deepslate
+fill 844 -60 662 854 -56 672 minecraft:air
+setblock 845 -60 662 minecraft:deepslate
+setblock 844 -60 662 minecraft:deepslate
+setblock 844 -60 663 minecraft:tuff
+setblock 844 -59 662 minecraft:tuff
+setblock 853 -60 662 minecraft:deepslate_iron_ore
+setblock 854 -60 662 minecraft:deepslate
+setblock 854 -59 662 minecraft:deepslate
+setblock 851 -58 661 minecraft:deepslate_copper_ore
+setblock 846 -57 662 minecraft:deepslate
+setblock 852 -56 663 minecraft:tuff
+setblock 850 -56 664 minecraft:pointed_dripstone[vertical_direction=down]
+setblock 847 -56 665 minecraft:pointed_dripstone[vertical_direction=down]
+setblock 854 -60 666 minecraft:glow_lichen[down=true]
+setblock 849 -60 665 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 665.5 {UUID:[I;0,0,0,1000],looks:131592,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 665.5 {UUID:[I;0,0,0,1001],looks:65793,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 664.1 {UUID:[I;0,0,0,1002],looks:263172,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+tp @s 849.5 -60 671.2 180 18
+
+# -- A band in the Nether (camera: as the last command leaves it. Wait 20 ticks)
+time set 15500
+fill 842 -61 684 856 -53 696 minecraft:netherrack
+fill 844 -60 686 854 -55 696 minecraft:air
+fill 844 -61 686 854 -61 696 minecraft:warped_nylium
+fill 844 -61 686 846 -61 687 minecraft:lava
+setblock 853 -60 687 minecraft:warped_fungus
+setblock 852 -60 691 minecraft:warped_roots
+setblock 846 -60 690 minecraft:nether_sprouts
+fill 854 -60 686 854 -56 686 minecraft:warped_stem
+fill 852 -56 686 854 -55 688 minecraft:warped_wart_block
+setblock 853 -56 688 minecraft:shroomlight
+setblock 847 -55 688 minecraft:glowstone
+setblock 848 -55 688 minecraft:glowstone
+setblock 849 -60 689 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 689.5 {UUID:[I;0,0,0,1003],looks:131592,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 689.5 {UUID:[I;0,0,0,1004],looks:65793,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 688.1 {UUID:[I;0,0,0,1005],looks:263172,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+tp @s 849.5 -60 695.2 180 18
+
+# -- A band in a geode (camera: as the last command leaves it. Wait 20 ticks)
+time set 15500
+setblock 843 -60 713 minecraft:calcite
+setblock 843 -60 714 minecraft:calcite
+setblock 843 -60 715 minecraft:calcite
+setblock 843 -59 712 minecraft:calcite
+setblock 843 -59 713 minecraft:calcite
+setblock 843 -59 714 minecraft:calcite
+setblock 843 -59 715 minecraft:calcite
+setblock 843 -59 716 minecraft:calcite
+setblock 843 -58 712 minecraft:calcite
+setblock 843 -58 713 minecraft:calcite
+setblock 843 -58 714 minecraft:calcite
+setblock 843 -58 715 minecraft:calcite
+setblock 843 -58 716 minecraft:calcite
+setblock 843 -57 712 minecraft:calcite
+setblock 843 -57 713 minecraft:calcite
+setblock 843 -57 714 minecraft:calcite
+setblock 843 -57 715 minecraft:calcite
+setblock 843 -57 716 minecraft:calcite
+setblock 843 -56 713 minecraft:calcite
+setblock 843 -56 714 minecraft:calcite
+setblock 843 -56 715 minecraft:calcite
+setblock 844 -61 712 minecraft:calcite
+setblock 844 -61 713 minecraft:calcite
+setblock 844 -61 714 minecraft:calcite
+setblock 844 -61 715 minecraft:calcite
+setblock 844 -61 716 minecraft:calcite
+setblock 844 -60 711 minecraft:calcite
+setblock 844 -60 712 minecraft:calcite
+setblock 844 -60 713 minecraft:amethyst_block
+setblock 844 -60 714 minecraft:amethyst_block
+setblock 844 -60 715 minecraft:budding_amethyst
+setblock 844 -60 716 minecraft:calcite
+setblock 844 -60 717 minecraft:calcite
+setblock 844 -59 711 minecraft:calcite
+setblock 844 -59 712 minecraft:amethyst_block
+setblock 844 -59 713 minecraft:amethyst_block
+setblock 844 -59 714 minecraft:amethyst_block
+setblock 844 -59 715 minecraft:budding_amethyst
+setblock 844 -59 716 minecraft:amethyst_block
+setblock 844 -59 717 minecraft:calcite
+setblock 844 -58 710 minecraft:calcite
+setblock 844 -58 711 minecraft:calcite
+setblock 844 -58 712 minecraft:amethyst_block
+setblock 844 -58 713 minecraft:amethyst_block
+setblock 844 -58 714 minecraft:amethyst_block
+setblock 844 -58 715 minecraft:budding_amethyst
+setblock 844 -58 716 minecraft:amethyst_block
+setblock 844 -58 717 minecraft:calcite
+setblock 844 -57 711 minecraft:calcite
+setblock 844 -57 712 minecraft:amethyst_block
+setblock 844 -57 713 minecraft:amethyst_block
+setblock 844 -57 714 minecraft:amethyst_block
+setblock 844 -57 715 minecraft:budding_amethyst
+setblock 844 -57 716 minecraft:amethyst_block
+setblock 844 -57 717 minecraft:calcite
+setblock 844 -56 711 minecraft:calcite
+setblock 844 -56 712 minecraft:calcite
+setblock 844 -56 713 minecraft:amethyst_block
+setblock 844 -56 714 minecraft:amethyst_block
+setblock 844 -56 715 minecraft:budding_amethyst
+setblock 844 -56 716 minecraft:calcite
+setblock 844 -56 717 minecraft:calcite
+setblock 844 -55 712 minecraft:calcite
+setblock 844 -55 713 minecraft:calcite
+setblock 844 -55 714 minecraft:calcite
+setblock 844 -55 715 minecraft:calcite
+setblock 844 -55 716 minecraft:calcite
+setblock 844 -54 714 minecraft:calcite
+setblock 845 -61 710 minecraft:calcite
+setblock 845 -61 711 minecraft:calcite
+setblock 845 -61 712 minecraft:amethyst_block
+setblock 845 -61 713 minecraft:amethyst_block
+setblock 845 -61 714 minecraft:amethyst_block
+setblock 845 -61 715 minecraft:amethyst_block
+setblock 845 -61 716 minecraft:amethyst_block
+setblock 845 -61 717 minecraft:calcite
+setblock 845 -61 718 minecraft:calcite
+setblock 845 -60 710 minecraft:calcite
+setblock 845 -60 711 minecraft:amethyst_block
+setblock 845 -60 712 minecraft:amethyst_block
+setblock 845 -60 713 minecraft:amethyst_block
+setblock 845 -60 714 minecraft:budding_amethyst
+setblock 845 -60 715 minecraft:amethyst_block
+setblock 845 -60 716 minecraft:amethyst_block
+setblock 845 -60 717 minecraft:amethyst_block
+setblock 845 -59 710 minecraft:calcite
+setblock 845 -59 711 minecraft:amethyst_block
+setblock 845 -59 712 minecraft:amethyst_block
+setblock 845 -59 713 minecraft:amethyst_block
+setblock 845 -59 714 minecraft:budding_amethyst
+setblock 845 -59 715 minecraft:amethyst_block
+setblock 845 -59 716 minecraft:amethyst_block
+setblock 845 -59 717 minecraft:amethyst_block
+setblock 845 -58 709 minecraft:calcite
+setblock 845 -58 710 minecraft:calcite
+setblock 845 -58 711 minecraft:amethyst_block
+setblock 845 -58 712 minecraft:amethyst_block
+setblock 845 -58 713 minecraft:amethyst_block
+setblock 845 -58 714 minecraft:budding_amethyst
+setblock 845 -58 715 minecraft:amethyst_block
+setblock 845 -58 716 minecraft:amethyst_block
+setblock 845 -58 717 minecraft:amethyst_block
+setblock 845 -57 710 minecraft:calcite
+setblock 845 -57 711 minecraft:amethyst_block
+setblock 845 -57 712 minecraft:amethyst_block
+setblock 845 -57 713 minecraft:amethyst_block
+setblock 845 -57 714 minecraft:budding_amethyst
+setblock 845 -57 715 minecraft:amethyst_block
+setblock 845 -57 716 minecraft:amethyst_block
+setblock 845 -57 717 minecraft:amethyst_block
+setblock 845 -56 710 minecraft:calcite
+setblock 845 -56 711 minecraft:amethyst_block
+setblock 845 -56 712 minecraft:amethyst_block
+setblock 845 -56 713 minecraft:amethyst_block
+setblock 845 -56 714 minecraft:budding_amethyst
+setblock 845 -56 715 minecraft:amethyst_block
+setblock 845 -56 716 minecraft:amethyst_block
+setblock 845 -56 717 minecraft:amethyst_block
+setblock 845 -55 710 minecraft:calcite
+setblock 845 -55 711 minecraft:calcite
+setblock 845 -55 712 minecraft:amethyst_block
+setblock 845 -55 713 minecraft:amethyst_block
+setblock 845 -55 714 minecraft:budding_amethyst
+setblock 845 -55 715 minecraft:amethyst_block
+setblock 845 -55 716 minecraft:amethyst_block
+setblock 845 -55 717 minecraft:calcite
+setblock 845 -54 711 minecraft:calcite
+setblock 845 -54 712 minecraft:calcite
+setblock 845 -54 713 minecraft:calcite
+setblock 845 -54 714 minecraft:calcite
+setblock 845 -54 715 minecraft:calcite
+setblock 845 -54 716 minecraft:calcite
+setblock 845 -54 717 minecraft:calcite
+setblock 845 -53 714 minecraft:calcite
+setblock 846 -61 710 minecraft:calcite
+setblock 846 -61 711 minecraft:amethyst_block
+setblock 846 -61 712 minecraft:amethyst_block
+setblock 846 -61 713 minecraft:amethyst_block
+setblock 846 -61 714 minecraft:amethyst_block
+setblock 846 -61 715 minecraft:amethyst_block
+setblock 846 -61 716 minecraft:amethyst_block
+setblock 846 -61 717 minecraft:amethyst_block
+setblock 846 -61 718 minecraft:calcite
+setblock 846 -60 709 minecraft:calcite
+setblock 846 -60 710 minecraft:amethyst_block
+setblock 846 -60 711 minecraft:amethyst_block
+setblock 846 -60 712 minecraft:amethyst_block
+setblock 846 -60 713 minecraft:budding_amethyst
+setblock 846 -60 714 minecraft:amethyst_block
+setblock 846 -60 715 minecraft:amethyst_block
+setblock 846 -60 716 minecraft:amethyst_block
+setblock 846 -60 717 minecraft:budding_amethyst
+setblock 846 -59 709 minecraft:calcite
+setblock 846 -59 710 minecraft:amethyst_block
+setblock 846 -59 711 minecraft:amethyst_block
+setblock 846 -59 712 minecraft:amethyst_block
+setblock 846 -59 716 minecraft:amethyst_block
+setblock 846 -59 717 minecraft:budding_amethyst
+setblock 846 -58 709 minecraft:calcite
+setblock 846 -58 710 minecraft:amethyst_block
+setblock 846 -58 711 minecraft:amethyst_block
+setblock 846 -58 712 minecraft:amethyst_block
+setblock 846 -58 716 minecraft:amethyst_block
+setblock 846 -58 717 minecraft:budding_amethyst
+setblock 846 -57 709 minecraft:calcite
+setblock 846 -57 710 minecraft:amethyst_block
+setblock 846 -57 711 minecraft:amethyst_block
+setblock 846 -57 712 minecraft:amethyst_block
+setblock 846 -57 716 minecraft:amethyst_block
+setblock 846 -57 717 minecraft:budding_amethyst
+setblock 846 -56 709 minecraft:calcite
+setblock 846 -56 710 minecraft:amethyst_block
+setblock 846 -56 711 minecraft:amethyst_block
+setblock 846 -56 712 minecraft:amethyst_block
+setblock 846 -56 713 minecraft:budding_amethyst
+setblock 846 -56 714 minecraft:amethyst_block
+setblock 846 -56 715 minecraft:amethyst_block
+setblock 846 -56 716 minecraft:amethyst_block
+setblock 846 -56 717 minecraft:budding_amethyst
+setblock 846 -55 710 minecraft:calcite
+setblock 846 -55 711 minecraft:amethyst_block
+setblock 846 -55 712 minecraft:amethyst_block
+setblock 846 -55 713 minecraft:budding_amethyst
+setblock 846 -55 714 minecraft:amethyst_block
+setblock 846 -55 715 minecraft:amethyst_block
+setblock 846 -55 716 minecraft:amethyst_block
+setblock 846 -55 717 minecraft:budding_amethyst
+setblock 846 -54 710 minecraft:calcite
+setblock 846 -54 711 minecraft:calcite
+setblock 846 -54 712 minecraft:amethyst_block
+setblock 846 -54 713 minecraft:budding_amethyst
+setblock 846 -54 714 minecraft:amethyst_block
+setblock 846 -54 715 minecraft:amethyst_block
+setblock 846 -54 716 minecraft:amethyst_block
+setblock 846 -54 717 minecraft:calcite
+setblock 846 -53 712 minecraft:calcite
+setblock 846 -53 713 minecraft:calcite
+setblock 846 -53 714 minecraft:calcite
+setblock 846 -53 715 minecraft:calcite
+setblock 846 -53 716 minecraft:calcite
+setblock 847 -61 709 minecraft:calcite
+setblock 847 -61 710 minecraft:amethyst_block
+setblock 847 -61 711 minecraft:amethyst_block
+setblock 847 -61 712 minecraft:amethyst_block
+setblock 847 -61 713 minecraft:amethyst_block
+setblock 847 -61 714 minecraft:amethyst_block
+setblock 847 -61 715 minecraft:amethyst_block
+setblock 847 -61 716 minecraft:amethyst_block
+setblock 847 -61 717 minecraft:amethyst_block
+setblock 847 -61 718 minecraft:amethyst_block
+setblock 847 -61 719 minecraft:calcite
+setblock 847 -60 709 minecraft:calcite
+setblock 847 -60 710 minecraft:amethyst_block
+setblock 847 -60 711 minecraft:amethyst_block
+setblock 847 -60 717 minecraft:amethyst_block
+setblock 847 -59 708 minecraft:calcite
+setblock 847 -59 709 minecraft:amethyst_block
+setblock 847 -59 710 minecraft:amethyst_block
+setblock 847 -59 711 minecraft:amethyst_block
+setblock 847 -59 717 minecraft:amethyst_block
+setblock 847 -58 708 minecraft:calcite
+setblock 847 -58 709 minecraft:amethyst_block
+setblock 847 -58 710 minecraft:amethyst_block
+setblock 847 -58 711 minecraft:amethyst_block
+setblock 847 -58 717 minecraft:amethyst_block
+setblock 847 -57 708 minecraft:calcite
+setblock 847 -57 709 minecraft:amethyst_block
+setblock 847 -57 710 minecraft:amethyst_block
+setblock 847 -57 711 minecraft:amethyst_block
+setblock 847 -57 717 minecraft:amethyst_block
+setblock 847 -56 709 minecraft:calcite
+setblock 847 -56 710 minecraft:amethyst_block
+setblock 847 -56 711 minecraft:amethyst_block
+setblock 847 -56 717 minecraft:amethyst_block
+setblock 847 -55 709 minecraft:calcite
+setblock 847 -55 710 minecraft:amethyst_block
+setblock 847 -55 711 minecraft:amethyst_block
+setblock 847 -55 712 minecraft:budding_amethyst
+setblock 847 -55 713 minecraft:amethyst_block
+setblock 847 -55 714 minecraft:amethyst_block
+setblock 847 -55 715 minecraft:amethyst_block
+setblock 847 -55 716 minecraft:budding_amethyst
+setblock 847 -55 717 minecraft:amethyst_block
+setblock 847 -54 710 minecraft:calcite
+setblock 847 -54 711 minecraft:amethyst_block
+setblock 847 -54 712 minecraft:budding_amethyst
+setblock 847 -54 713 minecraft:amethyst_block
+setblock 847 -54 714 minecraft:amethyst_block
+setblock 847 -54 715 minecraft:amethyst_block
+setblock 847 -54 716 minecraft:budding_amethyst
+setblock 847 -54 717 minecraft:amethyst_block
+setblock 847 -53 711 minecraft:calcite
+setblock 847 -53 712 minecraft:calcite
+setblock 847 -53 713 minecraft:amethyst_block
+setblock 847 -53 714 minecraft:amethyst_block
+setblock 847 -53 715 minecraft:amethyst_block
+setblock 847 -53 716 minecraft:calcite
+setblock 847 -53 717 minecraft:calcite
+setblock 847 -52 713 minecraft:calcite
+setblock 847 -52 714 minecraft:calcite
+setblock 847 -52 715 minecraft:calcite
+setblock 848 -61 709 minecraft:calcite
+setblock 848 -61 710 minecraft:amethyst_block
+setblock 848 -61 711 minecraft:amethyst_block
+setblock 848 -61 712 minecraft:amethyst_block
+setblock 848 -61 713 minecraft:amethyst_block
+setblock 848 -61 714 minecraft:amethyst_block
+setblock 848 -61 715 minecraft:amethyst_block
+setblock 848 -61 716 minecraft:amethyst_block
+setblock 848 -61 717 minecraft:amethyst_block
+setblock 848 -61 718 minecraft:amethyst_block
+setblock 848 -61 719 minecraft:calcite
+setblock 848 -60 708 minecraft:calcite
+setblock 848 -60 709 minecraft:amethyst_block
+setblock 848 -60 710 minecraft:amethyst_block
+setblock 848 -60 711 minecraft:budding_amethyst
+setblock 848 -60 717 minecraft:amethyst_block
+setblock 848 -59 708 minecraft:calcite
+setblock 848 -59 709 minecraft:amethyst_block
+setblock 848 -59 710 minecraft:amethyst_block
+setblock 848 -58 708 minecraft:calcite
+setblock 848 -58 709 minecraft:amethyst_block
+setblock 848 -58 710 minecraft:amethyst_block
+setblock 848 -57 708 minecraft:calcite
+setblock 848 -57 709 minecraft:amethyst_block
+setblock 848 -57 710 minecraft:amethyst_block
+setblock 848 -56 708 minecraft:calcite
+setblock 848 -56 709 minecraft:amethyst_block
+setblock 848 -56 710 minecraft:amethyst_block
+setblock 848 -56 711 minecraft:budding_amethyst
+setblock 848 -56 717 minecraft:amethyst_block
+setblock 848 -55 709 minecraft:calcite
+setblock 848 -55 710 minecraft:amethyst_block
+setblock 848 -55 711 minecraft:budding_amethyst
+setblock 848 -55 712 minecraft:amethyst_block
+setblock 848 -55 716 minecraft:amethyst_block
+setblock 848 -55 717 minecraft:amethyst_block
+setblock 848 -54 710 minecraft:calcite
+setblock 848 -54 711 minecraft:budding_amethyst
+setblock 848 -54 712 minecraft:amethyst_block
+setblock 848 -54 713 minecraft:amethyst_block
+setblock 848 -54 714 minecraft:amethyst_block
+setblock 848 -54 715 minecraft:budding_amethyst
+setblock 848 -54 716 minecraft:amethyst_block
+setblock 848 -54 717 minecraft:amethyst_block
+setblock 848 -53 711 minecraft:calcite
+setblock 848 -53 712 minecraft:amethyst_block
+setblock 848 -53 713 minecraft:amethyst_block
+setblock 848 -53 714 minecraft:amethyst_block
+setblock 848 -53 715 minecraft:budding_amethyst
+setblock 848 -53 716 minecraft:amethyst_block
+setblock 848 -53 717 minecraft:calcite
+setblock 848 -52 712 minecraft:calcite
+setblock 848 -52 713 minecraft:calcite
+setblock 848 -52 714 minecraft:calcite
+setblock 848 -52 715 minecraft:calcite
+setblock 848 -52 716 minecraft:calcite
+setblock 849 -61 709 minecraft:calcite
+setblock 849 -61 710 minecraft:amethyst_block
+setblock 849 -61 711 minecraft:amethyst_block
+setblock 849 -61 712 minecraft:amethyst_block
+setblock 849 -61 713 minecraft:amethyst_block
+setblock 849 -61 714 minecraft:amethyst_block
+setblock 849 -61 715 minecraft:amethyst_block
+setblock 849 -61 716 minecraft:amethyst_block
+setblock 849 -61 717 minecraft:amethyst_block
+setblock 849 -61 718 minecraft:amethyst_block
+setblock 849 -61 719 minecraft:calcite
+setblock 849 -60 708 minecraft:calcite
+setblock 849 -60 709 minecraft:amethyst_block
+setblock 849 -60 710 minecraft:budding_amethyst
+setblock 849 -60 711 minecraft:amethyst_block
+setblock 849 -60 717 minecraft:amethyst_block
+setblock 849 -59 708 minecraft:calcite
+setblock 849 -59 709 minecraft:amethyst_block
+setblock 849 -59 710 minecraft:budding_amethyst
+setblock 849 -58 708 minecraft:calcite
+setblock 849 -58 709 minecraft:amethyst_block
+setblock 849 -58 710 minecraft:budding_amethyst
+setblock 849 -57 708 minecraft:calcite
+setblock 849 -57 709 minecraft:amethyst_block
+setblock 849 -57 710 minecraft:budding_amethyst
+setblock 849 -56 708 minecraft:calcite
+setblock 849 -56 709 minecraft:amethyst_block
+setblock 849 -56 710 minecraft:budding_amethyst
+setblock 849 -56 711 minecraft:amethyst_block
+setblock 849 -56 717 minecraft:amethyst_block
+setblock 849 -55 709 minecraft:calcite
+setblock 849 -55 710 minecraft:budding_amethyst
+setblock 849 -55 711 minecraft:amethyst_block
+setblock 849 -55 712 minecraft:amethyst_block
+setblock 849 -55 716 minecraft:amethyst_block
+setblock 849 -55 717 minecraft:amethyst_block
+setblock 849 -54 709 minecraft:calcite
+setblock 849 -54 710 minecraft:calcite
+setblock 849 -54 711 minecraft:amethyst_block
+setblock 849 -54 712 minecraft:amethyst_block
+setblock 849 -54 713 minecraft:amethyst_block
+setblock 849 -54 714 minecraft:budding_amethyst
+setblock 849 -54 715 minecraft:amethyst_block
+setblock 849 -54 716 minecraft:amethyst_block
+setblock 849 -54 717 minecraft:amethyst_block
+setblock 849 -53 710 minecraft:calcite
+setblock 849 -53 711 minecraft:calcite
+setblock 849 -53 712 minecraft:amethyst_block
+setblock 849 -53 713 minecraft:amethyst_block
+setblock 849 -53 714 minecraft:budding_amethyst
+setblock 849 -53 715 minecraft:amethyst_block
+setblock 849 -53 716 minecraft:amethyst_block
+setblock 849 -53 717 minecraft:calcite
+setblock 849 -52 712 minecraft:calcite
+setblock 849 -52 713 minecraft:calcite
+setblock 849 -52 714 minecraft:calcite
+setblock 849 -52 715 minecraft:calcite
+setblock 849 -52 716 minecraft:calcite
+setblock 850 -61 709 minecraft:calcite
+setblock 850 -61 710 minecraft:amethyst_block
+setblock 850 -61 711 minecraft:amethyst_block
+setblock 850 -61 712 minecraft:amethyst_block
+setblock 850 -61 713 minecraft:amethyst_block
+setblock 850 -61 714 minecraft:amethyst_block
+setblock 850 -61 715 minecraft:amethyst_block
+setblock 850 -61 716 minecraft:amethyst_block
+setblock 850 -61 717 minecraft:amethyst_block
+setblock 850 -61 718 minecraft:amethyst_block
+setblock 850 -61 719 minecraft:calcite
+setblock 850 -60 708 minecraft:calcite
+setblock 850 -60 709 minecraft:budding_amethyst
+setblock 850 -60 710 minecraft:amethyst_block
+setblock 850 -60 711 minecraft:amethyst_block
+setblock 850 -60 717 minecraft:budding_amethyst
+setblock 850 -59 708 minecraft:calcite
+setblock 850 -59 709 minecraft:budding_amethyst
+setblock 850 -59 710 minecraft:amethyst_block
+setblock 850 -58 708 minecraft:calcite
+setblock 850 -58 709 minecraft:budding_amethyst
+setblock 850 -58 710 minecraft:amethyst_block
+setblock 850 -57 708 minecraft:calcite
+setblock 850 -57 709 minecraft:budding_amethyst
+setblock 850 -57 710 minecraft:amethyst_block
+setblock 850 -56 708 minecraft:calcite
+setblock 850 -56 709 minecraft:budding_amethyst
+setblock 850 -56 710 minecraft:amethyst_block
+setblock 850 -56 711 minecraft:amethyst_block
+setblock 850 -56 717 minecraft:budding_amethyst
+setblock 850 -55 709 minecraft:calcite
+setblock 850 -55 710 minecraft:amethyst_block
+setblock 850 -55 711 minecraft:amethyst_block
+setblock 850 -55 712 minecraft:amethyst_block
+setblock 850 -55 716 minecraft:amethyst_block
+setblock 850 -55 717 minecraft:budding_amethyst
+setblock 850 -54 710 minecraft:calcite
+setblock 850 -54 711 minecraft:amethyst_block
+setblock 850 -54 712 minecraft:amethyst_block
+setblock 850 -54 713 minecraft:budding_amethyst
+setblock 850 -54 714 minecraft:amethyst_block
+setblock 850 -54 715 minecraft:amethyst_block
+setblock 850 -54 716 minecraft:amethyst_block
+setblock 850 -54 717 minecraft:budding_amethyst
+setblock 850 -53 711 minecraft:calcite
+setblock 850 -53 712 minecraft:amethyst_block
+setblock 850 -53 713 minecraft:budding_amethyst
+setblock 850 -53 714 minecraft:amethyst_block
+setblock 850 -53 715 minecraft:amethyst_block
+setblock 850 -53 716 minecraft:amethyst_block
+setblock 850 -53 717 minecraft:calcite
+setblock 850 -52 712 minecraft:calcite
+setblock 850 -52 713 minecraft:calcite
+setblock 850 -52 714 minecraft:calcite
+setblock 850 -52 715 minecraft:calcite
+setblock 850 -52 716 minecraft:calcite
+setblock 851 -61 709 minecraft:calcite
+setblock 851 -61 710 minecraft:amethyst_block
+setblock 851 -61 711 minecraft:amethyst_block
+setblock 851 -61 712 minecraft:amethyst_block
+setblock 851 -61 713 minecraft:amethyst_block
+setblock 851 -61 714 minecraft:amethyst_block
+setblock 851 -61 715 minecraft:amethyst_block
+setblock 851 -61 716 minecraft:amethyst_block
+setblock 851 -61 717 minecraft:amethyst_block
+setblock 851 -61 718 minecraft:amethyst_block
+setblock 851 -61 719 minecraft:calcite
+setblock 851 -60 709 minecraft:calcite
+setblock 851 -60 710 minecraft:amethyst_block
+setblock 851 -60 711 minecraft:amethyst_block
+setblock 851 -60 717 minecraft:amethyst_block
+setblock 851 -59 708 minecraft:calcite
+setblock 851 -59 709 minecraft:amethyst_block
+setblock 851 -59 710 minecraft:amethyst_block
+setblock 851 -59 711 minecraft:amethyst_block
+setblock 851 -59 717 minecraft:amethyst_block
+setblock 851 -58 708 minecraft:calcite
+setblock 851 -58 709 minecraft:amethyst_block
+setblock 851 -58 710 minecraft:amethyst_block
+setblock 851 -58 711 minecraft:amethyst_block
+setblock 851 -58 717 minecraft:amethyst_block
+setblock 851 -57 708 minecraft:calcite
+setblock 851 -57 709 minecraft:amethyst_block
+setblock 851 -57 710 minecraft:amethyst_block
+setblock 851 -57 711 minecraft:amethyst_block
+setblock 851 -57 717 minecraft:amethyst_block
+setblock 851 -56 709 minecraft:calcite
+setblock 851 -56 710 minecraft:amethyst_block
+setblock 851 -56 711 minecraft:amethyst_block
+setblock 851 -56 717 minecraft:amethyst_block
+setblock 851 -55 709 minecraft:calcite
+setblock 851 -55 710 minecraft:amethyst_block
+setblock 851 -55 711 minecraft:amethyst_block
+setblock 851 -55 712 minecraft:budding_amethyst
+setblock 851 -55 713 minecraft:amethyst_block
+setblock 851 -55 714 minecraft:amethyst_block
+setblock 851 -55 715 minecraft:amethyst_block
+setblock 851 -55 716 minecraft:budding_amethyst
+setblock 851 -55 717 minecraft:amethyst_block
+setblock 851 -54 710 minecraft:calcite
+setblock 851 -54 711 minecraft:amethyst_block
+setblock 851 -54 712 minecraft:budding_amethyst
+setblock 851 -54 713 minecraft:amethyst_block
+setblock 851 -54 714 minecraft:amethyst_block
+setblock 851 -54 715 minecraft:amethyst_block
+setblock 851 -54 716 minecraft:budding_amethyst
+setblock 851 -54 717 minecraft:amethyst_block
+setblock 851 -53 711 minecraft:calcite
+setblock 851 -53 712 minecraft:calcite
+setblock 851 -53 713 minecraft:amethyst_block
+setblock 851 -53 714 minecraft:amethyst_block
+setblock 851 -53 715 minecraft:amethyst_block
+setblock 851 -53 716 minecraft:calcite
+setblock 851 -53 717 minecraft:calcite
+setblock 851 -52 713 minecraft:calcite
+setblock 851 -52 714 minecraft:calcite
+setblock 851 -52 715 minecraft:calcite
+setblock 852 -61 710 minecraft:calcite
+setblock 852 -61 711 minecraft:amethyst_block
+setblock 852 -61 712 minecraft:amethyst_block
+setblock 852 -61 713 minecraft:amethyst_block
+setblock 852 -61 714 minecraft:amethyst_block
+setblock 852 -61 715 minecraft:amethyst_block
+setblock 852 -61 716 minecraft:amethyst_block
+setblock 852 -61 717 minecraft:amethyst_block
+setblock 852 -61 718 minecraft:calcite
+setblock 852 -60 709 minecraft:calcite
+setblock 852 -60 710 minecraft:amethyst_block
+setblock 852 -60 711 minecraft:budding_amethyst
+setblock 852 -60 712 minecraft:amethyst_block
+setblock 852 -60 713 minecraft:amethyst_block
+setblock 852 -60 714 minecraft:amethyst_block
+setblock 852 -60 715 minecraft:budding_amethyst
+setblock 852 -60 716 minecraft:amethyst_block
+setblock 852 -60 717 minecraft:amethyst_block
+setblock 852 -59 709 minecraft:calcite
+setblock 852 -59 710 minecraft:amethyst_block
+setblock 852 -59 711 minecraft:budding_amethyst
+setblock 852 -59 712 minecraft:amethyst_block
+setblock 852 -59 716 minecraft:amethyst_block
+setblock 852 -59 717 minecraft:amethyst_block
+setblock 852 -58 709 minecraft:calcite
+setblock 852 -58 710 minecraft:amethyst_block
+setblock 852 -58 711 minecraft:budding_amethyst
+setblock 852 -58 712 minecraft:amethyst_block
+setblock 852 -58 716 minecraft:amethyst_block
+setblock 852 -58 717 minecraft:amethyst_block
+setblock 852 -57 709 minecraft:calcite
+setblock 852 -57 710 minecraft:amethyst_block
+setblock 852 -57 711 minecraft:budding_amethyst
+setblock 852 -57 712 minecraft:amethyst_block
+setblock 852 -57 716 minecraft:amethyst_block
+setblock 852 -57 717 minecraft:amethyst_block
+setblock 852 -56 709 minecraft:calcite
+setblock 852 -56 710 minecraft:amethyst_block
+setblock 852 -56 711 minecraft:budding_amethyst
+setblock 852 -56 712 minecraft:amethyst_block
+setblock 852 -56 713 minecraft:amethyst_block
+setblock 852 -56 714 minecraft:amethyst_block
+setblock 852 -56 715 minecraft:budding_amethyst
+setblock 852 -56 716 minecraft:amethyst_block
+setblock 852 -56 717 minecraft:amethyst_block
+setblock 852 -55 710 minecraft:calcite
+setblock 852 -55 711 minecraft:budding_amethyst
+setblock 852 -55 712 minecraft:amethyst_block
+setblock 852 -55 713 minecraft:amethyst_block
+setblock 852 -55 714 minecraft:amethyst_block
+setblock 852 -55 715 minecraft:budding_amethyst
+setblock 852 -55 716 minecraft:amethyst_block
+setblock 852 -55 717 minecraft:amethyst_block
+setblock 852 -54 710 minecraft:calcite
+setblock 852 -54 711 minecraft:calcite
+setblock 852 -54 712 minecraft:amethyst_block
+setblock 852 -54 713 minecraft:amethyst_block
+setblock 852 -54 714 minecraft:amethyst_block
+setblock 852 -54 715 minecraft:budding_amethyst
+setblock 852 -54 716 minecraft:amethyst_block
+setblock 852 -54 717 minecraft:calcite
+setblock 852 -53 712 minecraft:calcite
+setblock 852 -53 713 minecraft:calcite
+setblock 852 -53 714 minecraft:calcite
+setblock 852 -53 715 minecraft:calcite
+setblock 852 -53 716 minecraft:calcite
+setblock 853 -61 710 minecraft:calcite
+setblock 853 -61 711 minecraft:calcite
+setblock 853 -61 712 minecraft:amethyst_block
+setblock 853 -61 713 minecraft:amethyst_block
+setblock 853 -61 714 minecraft:amethyst_block
+setblock 853 -61 715 minecraft:amethyst_block
+setblock 853 -61 716 minecraft:amethyst_block
+setblock 853 -61 717 minecraft:calcite
+setblock 853 -61 718 minecraft:calcite
+setblock 853 -60 710 minecraft:calcite
+setblock 853 -60 711 minecraft:amethyst_block
+setblock 853 -60 712 minecraft:amethyst_block
+setblock 853 -60 713 minecraft:amethyst_block
+setblock 853 -60 714 minecraft:budding_amethyst
+setblock 853 -60 715 minecraft:amethyst_block
+setblock 853 -60 716 minecraft:amethyst_block
+setblock 853 -60 717 minecraft:amethyst_block
+setblock 853 -59 710 minecraft:calcite
+setblock 853 -59 711 minecraft:amethyst_block
+setblock 853 -59 712 minecraft:amethyst_block
+setblock 853 -59 713 minecraft:amethyst_block
+setblock 853 -59 714 minecraft:budding_amethyst
+setblock 853 -59 715 minecraft:amethyst_block
+setblock 853 -59 716 minecraft:amethyst_block
+setblock 853 -59 717 minecraft:amethyst_block
+setblock 853 -58 709 minecraft:calcite
+setblock 853 -58 710 minecraft:calcite
+setblock 853 -58 711 minecraft:amethyst_block
+setblock 853 -58 712 minecraft:amethyst_block
+setblock 853 -58 713 minecraft:amethyst_block
+setblock 853 -58 714 minecraft:budding_amethyst
+setblock 853 -58 715 minecraft:amethyst_block
+setblock 853 -58 716 minecraft:amethyst_block
+setblock 853 -58 717 minecraft:amethyst_block
+setblock 853 -57 710 minecraft:calcite
+setblock 853 -57 711 minecraft:amethyst_block
+setblock 853 -57 712 minecraft:amethyst_block
+setblock 853 -57 713 minecraft:amethyst_block
+setblock 853 -57 714 minecraft:budding_amethyst
+setblock 853 -57 715 minecraft:amethyst_block
+setblock 853 -57 716 minecraft:amethyst_block
+setblock 853 -57 717 minecraft:amethyst_block
+setblock 853 -56 710 minecraft:calcite
+setblock 853 -56 711 minecraft:amethyst_block
+setblock 853 -56 712 minecraft:amethyst_block
+setblock 853 -56 713 minecraft:amethyst_block
+setblock 853 -56 714 minecraft:budding_amethyst
+setblock 853 -56 715 minecraft:amethyst_block
+setblock 853 -56 716 minecraft:amethyst_block
+setblock 853 -56 717 minecraft:amethyst_block
+setblock 853 -55 710 minecraft:calcite
+setblock 853 -55 711 minecraft:calcite
+setblock 853 -55 712 minecraft:amethyst_block
+setblock 853 -55 713 minecraft:amethyst_block
+setblock 853 -55 714 minecraft:budding_amethyst
+setblock 853 -55 715 minecraft:amethyst_block
+setblock 853 -55 716 minecraft:amethyst_block
+setblock 853 -55 717 minecraft:calcite
+setblock 853 -54 711 minecraft:calcite
+setblock 853 -54 712 minecraft:calcite
+setblock 853 -54 713 minecraft:calcite
+setblock 853 -54 714 minecraft:calcite
+setblock 853 -54 715 minecraft:calcite
+setblock 853 -54 716 minecraft:calcite
+setblock 853 -54 717 minecraft:calcite
+setblock 853 -53 714 minecraft:calcite
+setblock 854 -61 712 minecraft:calcite
+setblock 854 -61 713 minecraft:calcite
+setblock 854 -61 714 minecraft:calcite
+setblock 854 -61 715 minecraft:calcite
+setblock 854 -61 716 minecraft:calcite
+setblock 854 -60 711 minecraft:calcite
+setblock 854 -60 712 minecraft:calcite
+setblock 854 -60 713 minecraft:budding_amethyst
+setblock 854 -60 714 minecraft:amethyst_block
+setblock 854 -60 715 minecraft:amethyst_block
+setblock 854 -60 716 minecraft:calcite
+setblock 854 -60 717 minecraft:calcite
+setblock 854 -59 711 minecraft:calcite
+setblock 854 -59 712 minecraft:amethyst_block
+setblock 854 -59 713 minecraft:budding_amethyst
+setblock 854 -59 714 minecraft:amethyst_block
+setblock 854 -59 715 minecraft:amethyst_block
+setblock 854 -59 716 minecraft:amethyst_block
+setblock 854 -59 717 minecraft:calcite
+setblock 854 -58 710 minecraft:calcite
+setblock 854 -58 711 minecraft:calcite
+setblock 854 -58 712 minecraft:amethyst_block
+setblock 854 -58 713 minecraft:budding_amethyst
+setblock 854 -58 714 minecraft:amethyst_block
+setblock 854 -58 715 minecraft:amethyst_block
+setblock 854 -58 716 minecraft:amethyst_block
+setblock 854 -58 717 minecraft:calcite
+setblock 854 -57 711 minecraft:calcite
+setblock 854 -57 712 minecraft:amethyst_block
+setblock 854 -57 713 minecraft:budding_amethyst
+setblock 854 -57 714 minecraft:amethyst_block
+setblock 854 -57 715 minecraft:amethyst_block
+setblock 854 -57 716 minecraft:amethyst_block
+setblock 854 -57 717 minecraft:calcite
+setblock 854 -56 711 minecraft:calcite
+setblock 854 -56 712 minecraft:calcite
+setblock 854 -56 713 minecraft:budding_amethyst
+setblock 854 -56 714 minecraft:amethyst_block
+setblock 854 -56 715 minecraft:amethyst_block
+setblock 854 -56 716 minecraft:calcite
+setblock 854 -56 717 minecraft:calcite
+setblock 854 -55 712 minecraft:calcite
+setblock 854 -55 713 minecraft:calcite
+setblock 854 -55 714 minecraft:calcite
+setblock 854 -55 715 minecraft:calcite
+setblock 854 -55 716 minecraft:calcite
+setblock 854 -54 714 minecraft:calcite
+setblock 855 -60 713 minecraft:calcite
+setblock 855 -60 714 minecraft:calcite
+setblock 855 -60 715 minecraft:calcite
+setblock 855 -59 712 minecraft:calcite
+setblock 855 -59 713 minecraft:calcite
+setblock 855 -59 714 minecraft:calcite
+setblock 855 -59 715 minecraft:calcite
+setblock 855 -59 716 minecraft:calcite
+setblock 855 -58 712 minecraft:calcite
+setblock 855 -58 713 minecraft:calcite
+setblock 855 -58 714 minecraft:calcite
+setblock 855 -58 715 minecraft:calcite
+setblock 855 -58 716 minecraft:calcite
+setblock 855 -57 712 minecraft:calcite
+setblock 855 -57 713 minecraft:calcite
+setblock 855 -57 714 minecraft:calcite
+setblock 855 -57 715 minecraft:calcite
+setblock 855 -57 716 minecraft:calcite
+setblock 855 -56 713 minecraft:calcite
+setblock 855 -56 714 minecraft:calcite
+setblock 855 -56 715 minecraft:calcite
+setblock 847 -60 712 minecraft:amethyst_cluster
+setblock 851 -60 712 minecraft:large_amethyst_bud
+setblock 846 -58 714 minecraft:amethyst_cluster[facing=east]
+setblock 852 -57 714 minecraft:amethyst_cluster[facing=west]
+setblock 849 -60 714 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 714.5 {UUID:[I;0,0,0,1006],looks:131592,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 714.5 {UUID:[I;0,0,0,1007],looks:65793,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 713.1 {UUID:[I;0,0,0,1008],looks:263172,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+tp @s 849.5 -60 719.6 180 14
+
+# -- A band on an End island (camera: as the last command leaves it. Wait 20 ticks)
+time set 18000
+fill 848 -60 737 850 -60 739 minecraft:end_stone
+fill 847 -59 736 851 -59 740 minecraft:end_stone
+fill 845 -58 734 853 -58 742 minecraft:end_stone
+fill 843 -57 732 855 -57 744 minecraft:end_stone
+setblock 845 -56 734 minecraft:chorus_plant[down=true,up=true]
+setblock 845 -55 734 minecraft:chorus_plant[down=true,up=true,east=true]
+setblock 846 -55 734 minecraft:chorus_flower
+setblock 845 -54 734 minecraft:chorus_flower
+setblock 849 -56 738 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -56 738.5 {UUID:[I;0,0,0,1009],looks:131592,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -56 738.5 {UUID:[I;0,0,0,1010],looks:65793,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -56 737.1 {UUID:[I;0,0,0,1011],looks:263172,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+tp @s 849.5 -57 744.8 180 10
+
+# -- A band in a Pale Garden (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 13000
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fillbiome 838 -64 754 862 -48 772 minecraft:pale_garden
+fill 840 -61 756 858 -61 769 minecraft:pale_moss_block
+fill 840 -56 756 845 -54 761 minecraft:pale_oak_leaves[persistent=true]
+fill 842 -60 758 843 -55 759 minecraft:pale_oak_log
+fill 846 -55 756 851 -53 759 minecraft:pale_oak_leaves[persistent=true]
+fill 848 -60 756 849 -54 757 minecraft:pale_oak_log
+fill 853 -56 756 858 -54 761 minecraft:pale_oak_leaves[persistent=true]
+fill 855 -60 758 856 -55 759 minecraft:pale_oak_log
+setblock 841 -57 760 minecraft:pale_hanging_moss[tip=false]
+setblock 841 -58 760 minecraft:pale_hanging_moss[tip=true]
+setblock 846 -56 758 minecraft:pale_hanging_moss[tip=true]
+setblock 851 -56 759 minecraft:pale_hanging_moss[tip=false]
+setblock 851 -57 759 minecraft:pale_hanging_moss[tip=true]
+setblock 857 -57 760 minecraft:pale_hanging_moss[tip=true]
+setblock 845 -60 760 minecraft:pale_moss_carpet
+setblock 846 -60 760 minecraft:pale_moss_carpet
+setblock 853 -60 761 minecraft:pale_moss_carpet
+setblock 844 -60 764 minecraft:pale_moss_carpet
+setblock 855 -60 764 minecraft:pale_moss_carpet
+setblock 847 -60 760 minecraft:closed_eyeblossom
+setblock 853 -60 759 minecraft:closed_eyeblossom
+setblock 849 -60 761 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 761.5 {UUID:[I;0,0,0,1020],looks:394762,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 761.5 {UUID:[I;0,0,0,1021],looks:526092,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 760.1 {UUID:[I;0,0,0,1022],looks:460299,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 759.8 {UUID:[I;0,0,0,1023],looks:395021,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 760 {UUID:[I;0,0,0,1024],looks:460300,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 766.6 180 18
+
+# -- A band in a Dappled Forest (camera: as the last command leaves it. Wait 20 ticks)
+time set 12300
+fillbiome 838 -64 778 862 -48 796 minecraft:dappled_forest
+fill 840 -61 780 858 -61 793 minecraft:grass_block
+fill 840 -56 780 845 -54 785 minecraft:red_poplar_leaves[persistent=true]
+fill 842 -60 782 842 -55 782 minecraft:poplar_log
+fill 846 -55 780 851 -53 783 minecraft:red_poplar_leaves[persistent=true]
+fill 848 -60 780 848 -54 780 minecraft:poplar_log
+fill 853 -56 780 858 -54 785 minecraft:orange_poplar_leaves[persistent=true]
+fill 855 -60 782 855 -55 782 minecraft:poplar_log
+setblock 844 -60 785 minecraft:leaf_litter[segment_amount=4]
+setblock 846 -60 783 minecraft:leaf_litter[segment_amount=2]
+setblock 852 -60 784 minecraft:leaf_litter[segment_amount=3]
+setblock 854 -60 787 minecraft:leaf_litter[segment_amount=4]
+setblock 845 -60 788 minecraft:leaf_litter[segment_amount=1]
+setblock 853 -60 783 minecraft:leaf_litter[segment_amount=4]
+setblock 846 -60 783 minecraft:red_shrub
+setblock 853 -60 783 minecraft:red_shrub
+setblock 844 -60 784 minecraft:brown_mushroom
+setblock 849 -60 785 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 785.5 {UUID:[I;0,0,0,1025],looks:591886,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 785.5 {UUID:[I;0,0,0,1026],looks:657679,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 784.1 {UUID:[I;0,0,0,1027],looks:788753,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 783.8 {UUID:[I;0,0,0,1028],looks:722960,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 784 {UUID:[I;0,0,0,1029],looks:788750,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 790.6 180 18
+
+# -- Three kinds of elves (camera: as the last command leaves it. From the left a pale one, a common one and a dappled one. Wait 20 ticks)
+time set 6000
+summon vailor_household:elf 848.2 -60 806.5 {UUID:[I;0,0,0,1030],looks:460300,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 849.5 -60 806.5 {UUID:[I;0,0,0,1031],looks:131592,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 850.8 -60 806.5 {UUID:[I;0,0,0,1032],looks:591886,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+tp @s 849.5 -60 809 180 16

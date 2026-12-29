@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"group": "wooden_pressure_plate",
+	"key": {
+		"#": "vailor_wilds:baobab_planks"
+	},
+	"pattern": [
+		"##"
+	],
+	"result": {
+		"count": 1,
+		"id": "vailor_wilds:baobab_pressure_plate"
+	}
+}

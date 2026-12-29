@@ -1,0 +1,48 @@
+{
+	"setting": "enclosed",
+	"priority": 42,
+	"goods": "sent",
+	"requirements": [
+		{
+			"what": "floor",
+			"amount": 6
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		},
+		{
+			"what": "workstation",
+			"amount": 1
+		},
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "light",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "builder",
+			"places": 1,
+			"from": 7,
+			"until": 17.5,
+			"sleep": 21,
+			"wake": 6,
+			"suits": [
+				"hard_working",
+				"brave"
+			],
+			"unsuited": [
+				"idle",
+				"timid"
+			],
+			"work": {
+				"way": "build"
+			}
+		}
+	]
+}

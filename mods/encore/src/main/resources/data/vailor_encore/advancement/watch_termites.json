@@ -1,0 +1,19 @@
+{
+	"parent": "minecraft:adventure/root",
+	"display": {
+		"icon": {
+			"id": "vailor_encore:termite_mound"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.watch_termites.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.watch_termites.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

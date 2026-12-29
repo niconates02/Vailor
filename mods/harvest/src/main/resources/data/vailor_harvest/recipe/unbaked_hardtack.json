@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#c:flours/wheat",
+		"#c:flours/wheat",
+		"#vailor_harvest:ingredients/salt"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_hardtack"
+	}
+}

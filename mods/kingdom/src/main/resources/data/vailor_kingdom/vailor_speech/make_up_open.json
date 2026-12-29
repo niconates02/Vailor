@@ -1,0 +1,17 @@
+{
+	"occasion": "make_up_open",
+	"lines": [
+		{"text": "I am tired of this, {other}. Are you?", "when": ["voice.plain"]},
+		{"text": "Come here, {other}. This has gone on long enough.", "when": ["voice.warm"]},
+		{"text": "Fine. I was wrong. Some of it.", "when": ["voice.gruff"]},
+		{"text": "Let it be said: I miss you, {other}!", "when": ["voice.grand"]},
+		{"text": "I am sorry, {other}. I really am.", "when": ["voice.shy"]},
+		{"text": "I should have stayed with you, {other}. I know it.", "when": ["rival.left_behind", "blamed"]},
+		{"text": "Everyone is afraid sometimes, {other}. I was angry, that is all.", "when": ["rival.left_behind", "wronged"]},
+		{"text": "Next time we halve it, {other}.", "when": ["rival.last_meal"]},
+		{"text": "I will eat my {over} by the window from now on.", "when": ["rival.taste", "blamed"]},
+		{"text": "Eat your {over}, {other}. I will hold my nose.", "when": ["rival.taste", "wronged"]},
+		{"text": "I will pull my weight, {other}. You will see.", "when": ["rival.slacking", "blamed"]},
+		{"text": "You work hard enough, {other}. I was tired and sour.", "when": ["rival.slacking", "wronged"]}
+	]
+}

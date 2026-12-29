@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/door_bottom_left_open",
+	"textures": {
+		"bottom": "vailor_wilds:block/palm_door_bottom",
+		"top": "vailor_wilds:block/palm_door_top"
+	}
+}

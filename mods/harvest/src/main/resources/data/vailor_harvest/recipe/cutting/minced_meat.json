@@ -1,0 +1,14 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": {
+		"fabric:type": "fabric:difference",
+		"base": "#vailor_harvest:ingredients/to_mince",
+		"subtracted": "minecraft:porkchop"
+	},
+	"results": [
+		{
+			"id": "vailor_harvest:minced_meat",
+			"count": 2
+		}
+	]
+}

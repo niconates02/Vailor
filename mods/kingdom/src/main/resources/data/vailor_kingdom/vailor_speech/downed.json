@@ -1,0 +1,10 @@
+{
+	"occasion": "downed",
+	"lines": [
+		{"text": "Help! Somebody!", "when": ["voice.plain"]},
+		{"text": "I cannot get up. Is anyone there?", "when": ["voice.shy"]},
+		{"text": "Over here! Quickly!", "when": ["voice.warm"]},
+		{"text": "Not like this.", "when": ["voice.gruff"]},
+		{"text": "To me! {realm}, to me!", "when": ["voice.grand"]}
+	]
+}

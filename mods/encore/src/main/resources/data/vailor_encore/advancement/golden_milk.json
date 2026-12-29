@@ -1,0 +1,26 @@
+{
+	"parent": "vailor_encore:moobloom_stew",
+	"display": {
+		"icon": {
+			"id": "vailor_encore:golden_milk_bucket"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.golden_milk.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.golden_milk.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_encore:golden_milk_bucket"
+					}
+				]
+			}
+		}
+	}
+}

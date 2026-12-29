@@ -1,0 +1,10 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": "#c:crops/corn",
+	"results": [
+		{
+			"id": "vailor_harvest:corn_kernels",
+			"count": 3
+		}
+	]
+}

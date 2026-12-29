@@ -1,0 +1,20 @@
+{
+	"occasion": "feast_tale",
+	"lines": [
+		{"text": "The day I came to {arrived}, I had one loaf and wet boots. Look at me now.", "when": ["doing.feast", "memory.arrived"]},
+		{"text": "When I first saw {arrived}, I thought I would stay a night. Ha!", "when": ["doing.feast", "memory.arrived", "!voice.shy"]},
+		{"text": "I knew nobody when I came here. That is all. That is the story.", "when": ["doing.feast", "memory.arrived", "voice.shy"]},
+		{"text": "I was on the ground and done for. Then {saved} stood over me.", "when": ["doing.feast", "memory.saved"]},
+		{"text": "{saved_someone} was hurt, and I ran before I had thought about it.", "when": ["doing.feast", "memory.saved_someone"]},
+		{"text": "{ruler} and I went all the way to {journey}. You would not believe the sky there.", "when": ["doing.feast", "memory.journey"]},
+		{"text": "The bell rang, and there it was. A {alarm}! And here we all are.", "when": ["doing.feast", "memory.alarm", "alarm.something"]},
+		{"text": "Remember when the bell rang, and it was nothing at all?", "when": ["doing.feast", "memory.alarm", "alarm.nothing"]},
+		{"text": "A drink to {loss}, who should be sitting here.", "when": ["doing.feast", "memory.loss"]},
+		{"text": "{quarrelled} and I shouted so loud the hens stopped laying.", "when": ["doing.feast", "memory.quarrelled", "!memory.made_up"]},
+		{"text": "{made_up} and I did not speak for days. Over nothing! Pass the bread.", "when": ["doing.feast", "memory.made_up"]},
+		{"text": "I asked {ruler} for one thing in my life, and I got it: {granted}.", "when": ["doing.feast", "memory.granted"]},
+		{"text": "They made me a {promoted}, and I tripped on the way home.", "when": ["doing.feast", "memory.promoted"]},
+		{"text": "We had nothing to eat that day. Nothing! And now look at this table.", "when": ["doing.feast", "memory.went_hungry"]},
+		{"text": "{good_talk} once told me something. I promised not to say what.", "when": ["doing.feast", "memory.good_talk"]}
+	]
+}

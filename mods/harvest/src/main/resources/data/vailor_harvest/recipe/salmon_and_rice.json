@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:boiled_rice",
+		"minecraft:cooked_salmon",
+		"#vailor_harvest:ingredients/butter",
+		"minecraft:bowl"
+	],
+	"result": {
+		"id": "vailor_harvest:salmon_and_rice"
+	}
+}

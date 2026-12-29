@@ -1,0 +1,10 @@
+{
+	"values": [
+		"minecraft:bamboo",
+		"minecraft:melon_slice",
+		"minecraft:apple",
+		"minecraft:sweet_berries",
+		{"id": "vailor_harvest:cabbage", "required": false},
+		{"id": "vailor_harvest:cabbage_leaves", "required": false}
+	]
+}

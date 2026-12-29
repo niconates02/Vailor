@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "vailor_arcana:block/ritual_altar"
+    },
+    "lit=true": {
+      "model": "vailor_arcana:block/ritual_altar_lit"
+    }
+  }
+}

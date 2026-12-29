@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "building",
+	"ingredients": [
+		"vailor_dread:cold_wick",
+		"minecraft:honeycomb",
+		"minecraft:bone_meal"
+	],
+	"result": {
+		"id": "vailor_dread:steadfast_candle"
+	}
+}

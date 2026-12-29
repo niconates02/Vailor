@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#vailor_harvest:ingredients/meat",
+		"#vailor_harvest:ingredients/meat",
+		"#c:crops/carrot",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_savanna_skewers"
+	}
+}

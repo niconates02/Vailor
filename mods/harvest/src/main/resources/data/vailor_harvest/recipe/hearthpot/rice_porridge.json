@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"vailor_harvest:rice",
+		"vailor_harvest:rice",
+		"#c:buckets/milk",
+		"minecraft:honey_bottle"
+	],
+	"result": {
+		"id": "vailor_harvest:rice_porridge"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

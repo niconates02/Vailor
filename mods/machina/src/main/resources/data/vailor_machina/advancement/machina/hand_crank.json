@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:machina/first_gear",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:hand_crank"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:hand_crank"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.hand_crank.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.hand_crank.description"
+		}
+	}
+}

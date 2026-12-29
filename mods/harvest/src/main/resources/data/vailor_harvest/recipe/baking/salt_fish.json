@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:salted_fish",
+	"result": {
+		"id": "vailor_harvest:salt_fish"
+	},
+	"cooking_time": 200
+}

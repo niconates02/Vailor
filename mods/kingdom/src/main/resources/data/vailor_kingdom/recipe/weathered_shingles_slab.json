@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"pattern": [
+		"###"
+	],
+	"key": {
+		"#": "vailor_kingdom:weathered_shingles"
+	},
+	"result": {
+		"id": "vailor_kingdom:weathered_shingles_slab",
+		"count": 6
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"values": [
+		"minecraft:fire",
+		"minecraft:soul_fire",
+		"minecraft:tnt",
+		"minecraft:spawner",
+		"#minecraft:shulker_boxes",
+		"#minecraft:saplings",
+		"#minecraft:crops",
+		"vailor_kingdom:charter",
+		"vailor_kingdom:hearthstone"
+	]
+}

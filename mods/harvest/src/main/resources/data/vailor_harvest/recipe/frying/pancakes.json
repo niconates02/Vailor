@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "vailor_harvest:batter",
+	"result": {
+		"id": "vailor_harvest:pancakes"
+	},
+	"cooking_time": 100
+}

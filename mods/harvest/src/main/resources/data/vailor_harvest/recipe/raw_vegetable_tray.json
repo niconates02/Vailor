@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:carrot",
+		"minecraft:potato",
+		"#vailor_harvest:ingredients/onion",
+		"#vailor_harvest:ingredients/oil",
+		"minecraft:bowl"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_vegetable_tray"
+	}
+}

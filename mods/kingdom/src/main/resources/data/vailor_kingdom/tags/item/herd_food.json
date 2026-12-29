@@ -1,0 +1,15 @@
+{
+	"values": [
+		"minecraft:wheat",
+		"minecraft:carrot",
+		"minecraft:potato",
+		"minecraft:beetroot",
+		"minecraft:wheat_seeds",
+		"minecraft:beetroot_seeds",
+		"minecraft:melon_seeds",
+		"minecraft:pumpkin_seeds",
+		"minecraft:hay_block",
+		"minecraft:dandelion",
+		"minecraft:cactus"
+	]
+}

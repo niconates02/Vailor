@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/vine",
+	"textures": {
+		"vine": "vailor_wilds:block/honeysuckle",
+		"particle": "vailor_wilds:block/honeysuckle"
+	}
+}

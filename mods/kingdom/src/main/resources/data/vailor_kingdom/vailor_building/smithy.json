@@ -1,0 +1,164 @@
+{
+	"setting": "enclosed",
+	"priority": 50,
+	"goods": "sent",
+	"requirements": [
+		{
+			"what": "floor",
+			"amount": 9
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		},
+		{
+			"what": "workstation",
+			"amount": 2
+		},
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "light",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "smith",
+			"places": 1,
+			"from": 7.5,
+			"until": 18,
+			"sleep": 22,
+			"wake": 7,
+			"suits": [
+				"hard_working",
+				"unhurried",
+				"solitary"
+			],
+			"unsuited": [
+				"idle",
+				"brisk"
+			],
+			"work": {
+				"way": "make",
+				"uses": [
+					"minecraft:coal",
+					"minecraft:charcoal"
+				],
+				"repairs": [
+					"#minecraft:anvil",
+					"minecraft:grindstone"
+				],
+				"crafts": [
+					{
+						"recipes": "minecraft:blasting",
+						"stations": [
+							"minecraft:blast_furnace"
+						],
+						"makes": [
+							"#c:ingots"
+						],
+						"on_request": [
+							"*"
+						],
+						"keep": 24,
+						"ticks": 50,
+						"fuel": true,
+						"sound": "minecraft:block.furnace.fire_crackle",
+						"asks": "ore"
+					},
+					{
+						"recipes": "minecraft:smelting",
+						"stations": [
+							"minecraft:furnace"
+						],
+						"makes": [
+							"#c:ingots"
+						],
+						"on_request": [
+							"*"
+						],
+						"keep": 24,
+						"ticks": 90,
+						"fuel": true,
+						"sound": "minecraft:block.furnace.fire_crackle",
+						"asks": "ore"
+					},
+					{
+						"recipes": "minecraft:smelting",
+						"stations": [
+							"minecraft:furnace"
+						],
+						"makes": [
+							"minecraft:charcoal"
+						],
+						"keep": 16,
+						"ticks": 60,
+						"fuel": true,
+						"sound": "minecraft:block.furnace.fire_crackle",
+						"asks": "logs"
+					},
+					{
+						"recipes": "minecraft:crafting",
+						"stations": [
+							"minecraft:crafting_table"
+						],
+						"makes": [
+							"#minecraft:planks"
+						],
+						"keep": 16,
+						"ticks": 30,
+						"together": true,
+						"sound": "minecraft:block.wood.hit",
+						"asks": "logs"
+					},
+					{
+						"recipes": "minecraft:crafting",
+						"stations": [
+							"minecraft:crafting_table"
+						],
+						"makes": [
+							"minecraft:stick"
+						],
+						"keep": 8,
+						"ticks": 30,
+						"sound": "minecraft:block.wood.hit",
+						"asks": "planks"
+					},
+					{
+						"recipes": "minecraft:crafting",
+						"stations": [
+							"minecraft:crafting_table"
+						],
+						"makes": [
+							"minecraft:iron_axe",
+							"minecraft:iron_pickaxe",
+							"minecraft:iron_hoe",
+							"minecraft:shears",
+							"minecraft:fishing_rod"
+						],
+						"on_request": [
+							"#minecraft:axes",
+							"#minecraft:pickaxes",
+							"#minecraft:shovels",
+							"#minecraft:hoes",
+							"#minecraft:swords",
+							"minecraft:bucket",
+							"minecraft:shield",
+							"#minecraft:head_armor",
+							"#minecraft:chest_armor",
+							"#minecraft:leg_armor",
+							"#minecraft:foot_armor"
+						],
+						"keep": 1,
+						"ticks": 160,
+						"sound": "minecraft:block.anvil.use",
+						"asks": "iron and sticks"
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,29 @@
+{
+	"values": [
+		"vailor_kingdom:charter",
+		"vailor_kingdom:boundary_stake",
+		"vailor_kingdom:patrol_post",
+		"vailor_kingdom:oak_shutter",
+		"vailor_kingdom:oak_bracket",
+		"vailor_kingdom:spruce_shutter",
+		"vailor_kingdom:spruce_bracket",
+		"vailor_kingdom:dark_oak_shutter",
+		"vailor_kingdom:dark_oak_bracket",
+		"vailor_kingdom:flower_box",
+		"vailor_kingdom:dark_shingles",
+		"vailor_kingdom:dark_shingles_stairs",
+		"vailor_kingdom:dark_shingles_slab",
+		"vailor_kingdom:weathered_shingles",
+		"vailor_kingdom:weathered_shingles_stairs",
+		"vailor_kingdom:weathered_shingles_slab",
+		"vailor_kingdom:oak_braced_daub",
+		"vailor_kingdom:spruce_braced_daub",
+		"vailor_kingdom:dark_oak_braced_daub",
+		"vailor_kingdom:oak_braced_ochre_daub",
+		"vailor_kingdom:spruce_braced_ochre_daub",
+		"vailor_kingdom:dark_oak_braced_ochre_daub",
+		"vailor_kingdom:oak_braced_faded_red_daub",
+		"vailor_kingdom:spruce_braced_faded_red_daub",
+		"vailor_kingdom:dark_oak_braced_faded_red_daub"
+	]
+}

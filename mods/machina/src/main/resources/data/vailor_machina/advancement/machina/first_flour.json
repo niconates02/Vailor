@@ -1,0 +1,24 @@
+{
+	"parent": "vailor_machina:machina/hand_crank",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:millstone"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.first_flour.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.first_flour.description"
+		}
+	}
+}

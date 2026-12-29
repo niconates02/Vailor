@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:paper",
+		"minecraft:string"
+	],
+	"result": {
+		"id": "vailor_household:chore_slip",
+		"count": 2
+	}
+}

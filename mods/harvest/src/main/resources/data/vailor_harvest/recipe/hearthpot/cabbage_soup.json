@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:ingredients/cabbage",
+		"#vailor_harvest:ingredients/cabbage",
+		"minecraft:potato",
+		"minecraft:carrot"
+	],
+	"result": {
+		"id": "vailor_harvest:cabbage_soup"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

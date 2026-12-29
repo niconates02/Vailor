@@ -1,0 +1,6 @@
+{
+	"parent": "vailor_kingdom:block/patrol_post",
+	"textures": {
+		"post": "vailor_kingdom:block/patrol_post_4"
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"occasion": "flee",
+	"lines": [
+		{"text": "Run!", "when": ["voice.plain"]},
+		{"text": "Get inside, all of you!", "when": ["voice.warm"]},
+		{"text": "Not today.", "when": ["voice.gruff"]},
+		{"text": "A tactical retreat!", "when": ["voice.grand"]},
+		{"text": "No, no, no!", "when": ["voice.shy"]},
+		{"text": "I knew it! I knew it!", "when": ["trait.timid"]}
+	]
+}

@@ -1,0 +1,10 @@
+{
+	"occasion": "alarm",
+	"lines": [
+		{"text": "To arms! To arms!", "when": ["voice.grand"]},
+		{"text": "Out there! Quick!", "when": ["voice.plain"]},
+		{"text": "Everyone inside!", "when": ["voice.warm"]},
+		{"text": "H-help! Over there!", "when": ["voice.shy"]},
+		{"text": "Up, all of you!", "when": ["voice.gruff"]}
+	]
+}

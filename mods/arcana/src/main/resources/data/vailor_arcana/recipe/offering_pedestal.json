@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:smooth_stone_slab",
+    "S": "minecraft:brick"
+  },
+  "pattern": [
+    "B",
+    "S",
+    "B"
+  ],
+  "result": {
+    "id": "vailor_arcana:offering_pedestal"
+  }
+}

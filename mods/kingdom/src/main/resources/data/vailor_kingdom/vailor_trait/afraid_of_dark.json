@@ -1,0 +1,23 @@
+{
+	"clashes": [
+		"stargazer",
+		"brave"
+	],
+	"leanings": [
+		{
+			"toward": "shelter",
+			"when": "night",
+			"pull": 0.5
+		},
+		{
+			"toward": "work",
+			"when": "night",
+			"pull": -0.45
+		},
+		{
+			"toward": "wander",
+			"when": "night",
+			"pull": -0.3
+		}
+	]
+}

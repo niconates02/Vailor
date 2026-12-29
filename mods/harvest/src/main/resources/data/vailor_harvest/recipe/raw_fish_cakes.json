@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		"minecraft:potato",
+		"#c:flours/wheat"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_fish_cakes"
+	}
+}

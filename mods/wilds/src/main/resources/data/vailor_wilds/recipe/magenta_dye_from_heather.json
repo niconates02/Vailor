@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "magenta_dye",
+	"ingredients": [
+		"vailor_wilds:heather"
+	],
+	"result": {
+		"count": 1,
+		"id": "minecraft:magenta_dye"
+	}
+}

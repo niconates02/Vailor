@@ -1,0 +1,9 @@
+# output name, model class, layer method, texture
+monkey jungle.MonkeyModel createLayer monkey_brown
+monkey_golden jungle.MonkeyModel createLayer monkey_golden
+macaw jungle.JungleBirdModel createMacaw macaw_scarlet
+toucan jungle.JungleBirdModel createToucan toucan
+tiger jungle.TigerModel createLayer tiger
+gorilla jungle.GorillaModel createLayer gorilla_silverback
+anaconda jungle.AnacondaModel createLayer anaconda
+butterfly jungle.ButterflyModel createLayer butterfly_monarch

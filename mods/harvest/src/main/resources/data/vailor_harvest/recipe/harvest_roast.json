@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:honey_glazed_ham",
+		"vailor_harvest:honey_glazed_ham",
+		"vailor_harvest:roast_vegetables",
+		"vailor_harvest:roast_vegetables",
+		"vailor_harvest:stuffed_potato",
+		"vailor_harvest:stuffed_potato",
+		"#c:foods/bread"
+	],
+	"result": {
+		"id": "vailor_harvest:harvest_roast"
+	}
+}

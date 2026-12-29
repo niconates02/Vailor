@@ -1,0 +1,84 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_kingdom:block/ochre_daub",
+		"daub": "vailor_kingdom:block/ochre_daub",
+		"brace": "vailor_kingdom:block/spruce_braced_ochre_daub_falling"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": "#brace",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#brace",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#daub",
+					"cullface": "west"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#daub",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#daub",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#daub",
+					"cullface": "down"
+				}
+			}
+		}
+	]
+}

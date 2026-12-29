@@ -1,0 +1,26 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		{
+			"fabric:type": "fabric:difference",
+			"base": "#vailor_harvest:ingredients/fish",
+			"subtracted": "#c:foods/food_poisoning"
+		},
+		"#c:crops/potato",
+		"#c:crops/carrot",
+		"#c:mushrooms"
+	],
+	"result": {
+		"id": "vailor_harvest:river_stew"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

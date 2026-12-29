@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"hanging=false": {
+			"model": "vailor_dread:block/unlit_weathered_copper_lantern"
+		},
+		"hanging=true": {
+			"model": "vailor_dread:block/unlit_weathered_copper_lantern_hanging"
+		}
+	}
+}

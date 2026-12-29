@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#vailor_dread:hearth_salt_base",
+		"#vailor_dread:hearth_salt_base",
+		"minecraft:charcoal"
+	],
+	"result": {
+		"id": "vailor_dread:hearth_salt",
+		"count": 8
+	}
+}

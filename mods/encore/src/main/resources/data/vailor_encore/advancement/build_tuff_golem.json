@@ -1,0 +1,28 @@
+{
+	"parent": "minecraft:husbandry/root",
+	"display": {
+		"icon": {
+			"id": "minecraft:chiseled_tuff"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.build_tuff_golem.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.build_tuff_golem.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:summoned_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "vailor_encore:tuff_golem"
+					}
+				}
+			}
+		}
+	}
+}

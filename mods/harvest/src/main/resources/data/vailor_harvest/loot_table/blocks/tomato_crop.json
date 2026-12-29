@@ -1,0 +1,58 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "vailor_harvest:tomato_crop",
+				"state": {
+					"age": "3"
+				}
+			},
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:tomato",
+					"modifier": [
+						{
+							"type": "vailor_harvest:soil_yield",
+							"part": "produce",
+							"crop": "tomato"
+						},
+						{
+							"type": "minecraft:explosion_decay"
+						}
+					]
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:tomato_seeds",
+					"modifier": [
+						{
+							"type": "vailor_harvest:soil_yield",
+							"part": "seeds",
+							"crop": "tomato",
+							"condition": {
+								"type": "minecraft:match_block",
+								"blocks": "vailor_harvest:tomato_crop",
+								"state": {
+									"age": "3"
+								}
+							}
+						},
+						{
+							"type": "minecraft:explosion_decay"
+						}
+					]
+				}
+			]
+		}
+	],
+	"random_sequence": "vailor_harvest:blocks/tomato_crop"
+}

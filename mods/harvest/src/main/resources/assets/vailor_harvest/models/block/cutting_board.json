@@ -1,0 +1,66 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"top": "vailor_harvest:block/cutting_board_top",
+		"side": "vailor_harvest:block/cutting_board_side",
+		"particle": "vailor_harvest:block/cutting_board_top"
+	},
+	"elements": [
+		{
+			"from": [
+				1,
+				0,
+				3
+			],
+			"to": [
+				15,
+				2,
+				13
+			],
+			"faces": {
+				"up": {
+					"texture": "#top"
+				},
+				"down": {
+					"texture": "#top"
+				},
+				"north": {
+					"texture": "#side",
+					"uv": [
+						0,
+						0,
+						14,
+						2
+					]
+				},
+				"south": {
+					"texture": "#side",
+					"uv": [
+						0,
+						0,
+						14,
+						2
+					]
+				},
+				"east": {
+					"texture": "#side",
+					"uv": [
+						0,
+						0,
+						14,
+						2
+					]
+				},
+				"west": {
+					"texture": "#side",
+					"uv": [
+						0,
+						0,
+						14,
+						2
+					]
+				}
+			}
+		}
+	]
+}

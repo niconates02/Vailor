@@ -1,0 +1,17 @@
+{
+	"fabric:load_conditions": [
+		{
+			"condition": "fabric:all_mods_loaded",
+			"values": [
+				"vailor_harvest"
+			]
+		}
+	],
+	"type": "vailor_machina:milling",
+	"ingredient": "vailor_harvest:corn_kernels",
+	"result": {
+		"id": "vailor_harvest:cornmeal",
+		"count": 1
+	},
+	"turns": 1
+}

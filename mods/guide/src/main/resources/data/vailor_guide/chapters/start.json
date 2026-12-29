@@ -1,0 +1,8 @@
+{"order": 1, "needs": [], "icon": "minecraft:campfire", "pages": [
+	{"id": "start"},
+	{"id": "using"},
+	{"id": "words"},
+	{"id": "book", "recipe": "vailor_guide:guide"},
+	{"id": "first_days"},
+	{"id": "nights"}
+]}

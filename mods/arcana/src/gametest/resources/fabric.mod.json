@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_arcana_test",
+	"version": "1.0.0",
+	"name": "Vailor: Arcana tests",
+	"environment": "*",
+	"entrypoints": { "fabric-gametest": ["com.vailor.arcana.gametest.ArcanaGameTest"] },
+	"depends": { "vailor_arcana": "*" }
+}

@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "red_dye",
+	"ingredients": [
+		"vailor_wilds:red_hot_poker"
+	],
+	"result": {
+		"count": 2,
+		"id": "minecraft:red_dye"
+	}
+}

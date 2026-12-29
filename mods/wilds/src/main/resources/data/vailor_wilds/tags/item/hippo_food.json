@@ -1,0 +1,4 @@
+{"values": ["minecraft:melon", "minecraft:melon_slice", "minecraft:sugar_cane", "minecraft:lily_pad",
+		{"id": "vailor_harvest:cabbage", "required": false},
+		{"id": "vailor_harvest:corn", "required": false}
+	]}

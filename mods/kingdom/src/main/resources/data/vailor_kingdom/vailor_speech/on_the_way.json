@@ -1,0 +1,13 @@
+{
+	"occasion": "on_the_way",
+	"lines": [
+		{"text": "How far are we going?", "when": ["following", "trait.timid"]},
+		{"text": "I like it out here.", "when": ["following", "trait.restless"]},
+		{"text": "Something is watching us. No? Good.", "when": ["following", "night"]},
+		{"text": "My feet are wet and my back is wet and I am wet.", "when": ["following", "raining", "trait.hates_rain"]},
+		{"text": "We should have brought something to eat.", "when": ["following", "hungry"]},
+		{"text": "I need to lie down soon, {ruler}.", "when": ["following", "tired"]},
+		{"text": "I will tell the others about this.", "when": ["following", "away", "happy"]},
+		{"text": "{realm} looks small from out here.", "when": ["following", "away"]}
+	]
+}

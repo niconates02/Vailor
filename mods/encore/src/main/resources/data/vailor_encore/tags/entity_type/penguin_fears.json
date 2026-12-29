@@ -1,0 +1,12 @@
+{
+	"values": [
+		{
+			"id": "vailor_wilds:orca",
+			"required": false
+		},
+		{
+			"id": "vailor_wilds:great_white_shark",
+			"required": false
+		}
+	]
+}

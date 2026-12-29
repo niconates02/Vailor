@@ -1,0 +1,12 @@
+{
+	"values": [
+		"minecraft:salmon",
+		"minecraft:cod",
+		"minecraft:sweet_berries",
+		"minecraft:glow_berries",
+		"minecraft:honeycomb",
+		{"id": "vailor_harvest:corn", "required": false},
+		"vailor_wilds:catfish",
+		"vailor_wilds:piranha"
+	]
+}

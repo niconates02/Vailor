@@ -1,0 +1,15 @@
+{
+	"values": [
+		"minecraft:jungle",
+		"minecraft:bamboo_jungle",
+		"minecraft:sparse_jungle",
+		"minecraft:flower_forest",
+		"minecraft:meadow",
+		"minecraft:cherry_grove",
+		"minecraft:sunflower_plains",
+		"minecraft:plains",
+		"minecraft:forest",
+		"minecraft:birch_forest",
+		"minecraft:dappled_forest"
+	]
+}

@@ -1,0 +1,12 @@
+{
+	"occasion": "wait",
+	"lines": [
+		{"text": "I will be here.", "when": ["voice.plain"]},
+		{"text": "Do not be long, will you?", "when": ["voice.warm"]},
+		{"text": "Fine. Here.", "when": ["voice.gruff"]},
+		{"text": "Like a statue. A handsome one.", "when": ["voice.grand"]},
+		{"text": "By myself? All right.", "when": ["voice.shy"]},
+		{"text": "Standing still is what I do best.", "when": ["trait.idle"]},
+		{"text": "I will give it a while. I am no good at waiting.", "when": ["trait.restless"]}
+	]
+}

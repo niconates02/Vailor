@@ -1,0 +1,104 @@
+# Commands that set up Dread's newer horrors for photographs, in the form ScreenshotTour runs them.
+# Flat world, ground level y=-60. The horrors stand still (NoAI). Wait 20 ticks after each scene.
+
+# -- Latchwight waiting beside a door, seen from the street (camera: tp @s 807.5 -59 612 150 5; its face: tp @s 802.5 -59 608 -90 0)
+tp @s 807.5 -60 612.5
+gamemode creative @s
+time set 18000
+weather clear
+fill 800 -61 594 812 -61 614 minecraft:grass_block
+fill 800 -60 596 812 -56 604 minecraft:oak_planks hollow
+setblock 806 -60 604 minecraft:oak_door[facing=north,half=lower]
+setblock 806 -59 604 minecraft:oak_door[facing=north,half=upper]
+setblock 802 -58 604 minecraft:glass_pane[east=true,west=true]
+setblock 810 -58 604 minecraft:glass_pane[east=true,west=true]
+setblock 812 -60 609 minecraft:lantern
+summon vailor_dread:latchwight 804.6 -60 605.6 {NoAI:1b,Rotation:[-60f,0f],visit_stage:"WAITING"}
+
+# -- Latchwight let in, folded, its face open (camera: tp @s 809.5 -59.5 602 115 5)
+tp @s 809.5 -59.5 602 115 5
+setblock 810 -59 597 minecraft:lantern
+summon vailor_dread:latchwight 804.5 -59 599.5 {NoAI:1b,Rotation:[-65f,0f],visit_stage:"LET_IN"}
+
+# -- Latchwight in plain daylight, from the front (camera: tp @s 826.5 -59 610 180 0) and from the side (tp @s 832 -59 604.5 90 0)
+tp @s 826.5 -60 612.5
+time set 1000
+summon vailor_dread:latchwight 826.5 -60 604.5 {NoAI:1b,Rotation:[0f,0f],visit_stage:"WAITING"}
+
+# -- A whole visit, live: stand in the house of the first scene in survival at night with the door shut and the lantern out.
+#    gamemode survival @s / time set 18000 / tp @s 802.5 -60 602.5 / summon vailor_dread:latchwight 806.5 -60 618.5
+
+# -- Snuffwick: three of them in a stone hall with one side open: on the floor, on the back wall and on the ceiling
+#    (camera: tp @s 845.5 -59 610.5 180 0; close to the one on the floor: tp @s 845.5 -59.6 603.2 180 12)
+tp @s 845.5 -59 610.5 180 0
+gamemode creative @s
+time set 18000
+weather clear
+fill 838 -61 596 853 -61 612 minecraft:stone
+fill 839 -60 597 852 -55 604 minecraft:stone hollow
+fill 840 -60 604 851 -56 604 minecraft:air
+setblock 851 -60 607 minecraft:lantern
+setblock 840 -60 607 minecraft:lantern
+summon vailor_dread:snuffwick 845.5 -59 601.5 {NoAI:1b,Rotation:[0f,0f],douse_stage:"GROPING"}
+summon vailor_dread:snuffwick 842.5 -58.2 598.41 {NoAI:1b,NoGravity:1b,Rotation:[0f,-80f],clings_to:"north",douse_stage:"GROPING"}
+summon vailor_dread:snuffwick 848.5 -56.81 601.5 {NoAI:1b,NoGravity:1b,Rotation:[0f,0f],clings_to:"up",douse_stage:"GROPING"}
+
+# -- Snuffwick by its embers alone: the same hall with the lanterns gone (camera: tp @s 845.5 -59.4 607.5 180 -5)
+tp @s 845.5 -59.4 607.5 180 -5
+setblock 851 -60 607 minecraft:air
+setblock 840 -60 607 minecraft:air
+
+# -- Snuffwick drawing on a flame, and shrunk back from one, in daylight (camera: tp @s 866.5 -59.3 606 180 8)
+tp @s 866.5 -59.3 606 180 8
+time set 1000
+summon vailor_dread:snuffwick 865 -60 602.5 {NoAI:1b,Rotation:[-20f,0f],douse_stage:"DRAWING"}
+summon vailor_dread:snuffwick 868 -60 602.5 {NoAI:1b,Rotation:[20f,0f],douse_stage:"RECOILING"}
+
+# -- Lights before and after, lit above and burnt out below (camera: tp @s 885.5 -58.6 606 180 0)
+tp @s 885.5 -58.6 606 180 0
+time set 1000
+fill 880 -60 600 891 -57 600 minecraft:stone_bricks
+setblock 881 -58 601 minecraft:wall_torch[facing=south]
+setblock 883 -58 601 minecraft:soul_wall_torch[facing=south]
+setblock 885 -58 601 minecraft:copper_wall_torch[facing=south]
+setblock 881 -60 601 vailor_dread:unlit_wall_torch[facing=south]
+setblock 883 -60 601 vailor_dread:unlit_soul_wall_torch[facing=south]
+setblock 885 -60 601 vailor_dread:unlit_copper_wall_torch[facing=south]
+setblock 887 -60 602 minecraft:lantern
+setblock 888 -60 602 vailor_dread:unlit_lantern
+setblock 889 -60 602 vailor_dread:unlit_soul_lantern
+setblock 890 -60 602 vailor_dread:unlit_copper_lantern
+setblock 891 -60 602 vailor_dread:unlit_oxidized_copper_lantern
+setblock 884 -60 603 vailor_dread:unlit_torch
+
+# -- A whole visit, live: in the first hall at night, in survival, with torches in a row along it and one beside you,
+#    summon vailor_dread:snuffwick 840.5 -60 598.5 {PersistenceRequired:1b}
+
+# -- Cortege: seven of them in file, no two alike (camera: tp @s 912.5 -59 606 180 5; along the line: tp @s 920.5 -59.4 603.5 125 5)
+tp @s 912.5 -59 606 180 5
+gamemode creative @s
+time set 18000
+weather clear
+setblock 906 -60 607 minecraft:lantern
+setblock 919 -60 607 minecraft:lantern
+summon vailor_dread:cortege 907.0 -60 600.5 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_dread:cortege 908.8 -60 600.5 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_dread:cortege 910.6 -60 600.5 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_dread:cortege 912.4 -60 600.5 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_dread:cortege 914.2 -60 600.5 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_dread:cortege 916.0 -60 600.5 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_dread:cortege 917.8 -60 600.5 {NoAI:1b,Rotation:[90f,0f]}
+
+# -- Cortege by their lanterns alone: the same with the light gone (camera: tp @s 912.5 -59 609 180 3)
+tp @s 912.5 -59 609 180 3
+setblock 906 -60 607 minecraft:air
+setblock 919 -60 607 minecraft:air
+
+# -- Cortege, one passing and one turned to you, in daylight (camera: tp @s 936.5 -59 605 180 5)
+tp @s 936.5 -59 605 180 5
+time set 1000
+summon vailor_dread:cortege 935 -60 601.5 {NoAI:1b,Rotation:[60f,0f]}
+summon vailor_dread:cortege 938 -60 601.5 {NoAI:1b,Rotation:[0f,0f],procession_stage:"TURNING"}
+
+# -- A whole procession, live: at night in survival, standing to the side,
+#    summon vailor_dread:cortege ~10 ~ ~-20 {procession_heading:0f}

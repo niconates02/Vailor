@@ -1,0 +1,17 @@
+{
+	"leanings": [
+		{
+			"toward": "work",
+			"when": "always",
+			"pull": -0.3
+		},
+		{
+			"toward": "wander",
+			"when": "always",
+			"pull": 0.2
+		}
+	],
+	"needs": {
+		"purpose": 0.4
+	}
+}

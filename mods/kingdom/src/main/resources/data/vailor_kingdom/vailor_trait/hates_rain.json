@@ -1,0 +1,22 @@
+{
+	"clashes": [
+		"loves_rain"
+	],
+	"leanings": [
+		{
+			"toward": "work",
+			"when": "rain",
+			"pull": -0.6
+		},
+		{
+			"toward": "wander",
+			"when": "rain",
+			"pull": -0.3
+		},
+		{
+			"toward": "shelter",
+			"when": "rain",
+			"pull": 0.5
+		}
+	]
+}

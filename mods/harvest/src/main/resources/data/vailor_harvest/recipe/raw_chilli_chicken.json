@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:chicken",
+		"vailor_harvest:chilli",
+		"#vailor_harvest:ingredients/oil"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_chilli_chicken"
+	}
+}

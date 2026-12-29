@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "#vailor_harvest:ingredients/dough",
+	"result": {
+		"id": "vailor_harvest:flatbread"
+	},
+	"cooking_time": 100
+}

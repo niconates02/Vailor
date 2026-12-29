@@ -1,0 +1,11 @@
+{
+	"occasion": "mediate_open",
+	"lines": [
+		{"text": "Have you talked to {quarrels_with} yet, {other}?", "when": ["voice.plain"]},
+		{"text": "{other}, love, go and make it up with {quarrels_with}.", "when": ["voice.warm"]},
+		{"text": "You and {quarrels_with}. Sort it out.", "when": ["voice.gruff"]},
+		{"text": "Two good people at odds! Go to {quarrels_with}, {other}, I beg you.", "when": ["voice.grand"]},
+		{"text": "I do not like it when you and {quarrels_with} fight.", "when": ["voice.shy"]},
+		{"text": "I know {quarrels_with}. There is no harm there, {other}.", "when": ["trait.kind"]}
+	]
+}

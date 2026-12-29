@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"P": "#minecraft:planks",
+		"L": "minecraft:leather",
+		"S": "vailor_machina:shaft",
+		"I": "minecraft:iron_ingot"
+	},
+	"pattern": [
+		"PPP",
+		"LSL",
+		"PIP"
+	],
+	"result": {
+		"id": "vailor_machina:bellows"
+	}
+}

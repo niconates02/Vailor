@@ -1,0 +1,8 @@
+# A gate of three kinds of block going up in an arch. The windlass is told what it holds, as a rope would.
+fill ~1 ~ ~3 ~1 ~5 ~3 minecraft:stone_bricks
+fill ~5 ~ ~3 ~5 ~5 ~3 minecraft:stone_bricks
+fill ~2 ~ ~3 ~4 ~ ~3 minecraft:spruce_fence[east=true,west=true]
+fill ~2 ~1 ~3 ~4 ~1 ~3 minecraft:iron_bars[east=true,west=true]
+fill ~2 ~2 ~3 ~4 ~2 ~3 minecraft:stripped_oak_log[axis=x]
+setblock ~3 ~6 ~3 vailor_machina:windlass[axis=x]{load:[[I;-1,-6,0],[I;-1,-5,0],[I;-1,-4,0],[I;0,-6,0],[I;0,-5,0],[I;0,-4,0],[I;1,-6,0],[I;1,-5,0],[I;1,-4,0]],load_kinds:["minecraft:spruce_fence","minecraft:iron_bars","minecraft:stripped_oak_log","minecraft:spruce_fence","minecraft:iron_bars","minecraft:stripped_oak_log","minecraft:spruce_fence","minecraft:iron_bars","minecraft:stripped_oak_log"]}
+setblock ~2 ~6 ~3 vailor_machina:cinderwheel[facing=north]{Items:[{Slot:0b,id:"minecraft:coal",count:64}]}

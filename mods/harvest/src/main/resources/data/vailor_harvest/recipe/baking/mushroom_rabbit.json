@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:raw_mushroom_rabbit",
+	"result": {
+		"id": "vailor_harvest:mushroom_rabbit"
+	},
+	"cooking_time": 200
+}

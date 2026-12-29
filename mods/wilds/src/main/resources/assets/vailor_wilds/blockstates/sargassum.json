@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_wilds:block/sargassum"
+			},
+			{
+				"model": "vailor_wilds:block/sargassum",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/sargassum",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/sargassum",
+				"y": 270
+			}
+		]
+	}
+}

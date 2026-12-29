@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "building",
+	"group": "planks",
+	"ingredients": [
+		"#vailor_wilds:baobab_logs"
+	],
+	"result": {
+		"count": 4,
+		"id": "vailor_wilds:baobab_planks"
+	}
+}

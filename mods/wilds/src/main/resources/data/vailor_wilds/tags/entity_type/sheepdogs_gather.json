@@ -1,0 +1,12 @@
+{
+	"values": [
+		"minecraft:sheep",
+		"minecraft:cow",
+		"minecraft:mooshroom",
+		"minecraft:pig",
+		"minecraft:chicken",
+		"minecraft:goat",
+		{"id": "vailor_encore:moobloom", "required": false},
+		"vailor_wilds:thrumhorn"
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"key": {
+		"S": "#vailor_machina:sails",
+		"D": "minecraft:light_gray_dye"
+	},
+	"pattern": [
+		"SSS",
+		"SDS",
+		"SSS"
+	],
+	"result": {
+		"id": "vailor_machina:light_gray_sail",
+		"count": 8
+	}
+}

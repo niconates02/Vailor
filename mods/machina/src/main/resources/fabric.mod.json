@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_machina",
+	"version": "${version}",
+	"name": "Vailor: Machina",
+	"description": "Machines, power and item transport.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.machina.MachinaMod"], "client": ["com.vailor.machina.client.MachinaClient"] },
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*", "vailor_core": "*"
+	}
+}

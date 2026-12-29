@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:smooth_stone"
+  },
+  "pattern": [
+    "CGC",
+    "SSS",
+    " S "
+  ],
+  "result": {
+    "id": "vailor_arcana:ritual_altar"
+  }
+}

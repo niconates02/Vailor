@@ -1,0 +1,19 @@
+{
+	"values": [
+		"#minecraft:flower_pots",
+		"minecraft:bookshelf",
+		"minecraft:chiseled_bookshelf",
+		"minecraft:decorated_pot",
+		"minecraft:lantern",
+		"minecraft:soul_lantern",
+		"#minecraft:candles",
+		"minecraft:flower_pot",
+		"#minecraft:wool_carpets",
+		"#minecraft:banners",
+		"#minecraft:campfires",
+		"minecraft:jukebox",
+		"minecraft:bell",
+		"#minecraft:all_signs",
+		"vailor_kingdom:flower_box"
+	]
+}

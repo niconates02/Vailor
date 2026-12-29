@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"ripe=false": {
+			"model": "vailor_wilds:block/aloe"
+		},
+		"ripe=true": {
+			"model": "vailor_wilds:block/aloe_ripe"
+		}
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"occasion": "cannot_reach",
+	"lines": [
+		{"text": "I cannot get to {other}!", "when": ["voice.plain"]},
+		{"text": "There is no way through to {other}. Somebody help!", "when": ["voice.warm"]},
+		{"text": "Blocked. Hold on, {other}.", "when": ["voice.gruff"]},
+		{"text": "Hold fast, {other}! A wall stands between us!", "when": ["voice.grand"]},
+		{"text": "I can hear {other}, but I cannot find a way in.", "when": ["voice.shy"]},
+		{"text": "{other}! Hang on! There has to be a way round.", "when": ["other.friend"]}
+	]
+}

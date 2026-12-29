@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"ingredients": [
+		"minecraft:bowl",
+		"vailor_harvest:wickroot",
+		"vailor_harvest:wickroot",
+		"minecraft:wheat"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_wickroot_pottage"
+	}
+}

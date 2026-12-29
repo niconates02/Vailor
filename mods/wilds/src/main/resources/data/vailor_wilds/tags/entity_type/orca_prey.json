@@ -1,0 +1,9 @@
+{
+	"values": [
+		"minecraft:salmon",
+		"minecraft:cod",
+		"minecraft:squid",
+		"vailor_wilds:seal",
+		{"id": "vailor_encore:penguin", "required": false}
+	]
+}

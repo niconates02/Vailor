@@ -1,0 +1,6 @@
+{
+	"parent": "vailor_wilds:block/alligator_nest_2",
+	"textures": {
+		"eggs": "vailor_wilds:block/alligator_eggs_0"
+	}
+}

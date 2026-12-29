@@ -1,0 +1,73 @@
+{
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "vailor_dread:block/hanging_hide1",
+		"sign": "vailor_dread:block/hanging_hide1"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				7.5
+			],
+			"to": [
+				16,
+				16,
+				7.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": "#sign"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#sign"
+				}
+			}
+		},
+		{
+			"from": [
+				8,
+				0,
+				5
+			],
+			"to": [
+				8,
+				16,
+				11
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						5,
+						0,
+						11,
+						16
+					],
+					"texture": "#sign"
+				},
+				"east": {
+					"uv": [
+						11,
+						0,
+						5,
+						16
+					],
+					"texture": "#sign"
+				}
+			}
+		}
+	]
+}

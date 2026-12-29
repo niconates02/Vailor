@@ -1,0 +1,8 @@
+loom {
+	mods {
+		'vailor_core' {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}

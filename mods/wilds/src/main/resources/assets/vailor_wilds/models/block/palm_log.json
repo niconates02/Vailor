@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"side": "vailor_wilds:block/palm_log",
+		"end": "vailor_wilds:block/palm_log_top"
+	}
+}

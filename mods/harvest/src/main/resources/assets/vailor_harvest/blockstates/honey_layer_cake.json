@@ -1,0 +1,57 @@
+{
+	"multipart": [
+		{
+			"apply": {
+				"model": "vailor_harvest:block/feast_platter"
+			}
+		},
+		{
+			"apply": {
+				"model": "vailor_harvest:block/honey_layer_cake_0"
+			},
+			"when": {
+				"taken": "0"
+			}
+		},
+		{
+			"apply": {
+				"model": "vailor_harvest:block/honey_layer_cake_1"
+			},
+			"when": {
+				"taken": "0|1"
+			}
+		},
+		{
+			"apply": {
+				"model": "vailor_harvest:block/honey_layer_cake_2"
+			},
+			"when": {
+				"taken": "0|1|2"
+			}
+		},
+		{
+			"apply": {
+				"model": "vailor_harvest:block/honey_layer_cake_3"
+			},
+			"when": {
+				"taken": "0|1|2|3"
+			}
+		},
+		{
+			"apply": {
+				"model": "vailor_harvest:block/honey_layer_cake_4"
+			},
+			"when": {
+				"taken": "0|1|2|3|4"
+			}
+		},
+		{
+			"apply": {
+				"model": "vailor_harvest:block/honey_layer_cake_5"
+			},
+			"when": {
+				"taken": "0|1|2|3|4|5"
+			}
+		}
+	]
+}

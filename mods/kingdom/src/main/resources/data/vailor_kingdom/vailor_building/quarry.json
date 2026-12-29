@@ -1,0 +1,44 @@
+{
+	"setting": "staked",
+	"priority": 44,
+	"goods": "sent",
+	"requirements": [
+		{
+			"what": "stone",
+			"amount": 16
+		},
+		{
+			"what": "stake",
+			"amount": 3
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "miner",
+			"places": 1,
+			"from": 7,
+			"until": 17,
+			"sleep": 21,
+			"wake": 6,
+			"suits": [
+				"hard_working",
+				"brave",
+				"solitary"
+			],
+			"unsuited": [
+				"afraid_of_dark",
+				"timid"
+			],
+			"work": {
+				"way": "mine",
+				"tool": "#minecraft:pickaxes",
+				"tool_name": "a pickaxe",
+				"needs_tool": true
+			}
+		}
+	]
+}

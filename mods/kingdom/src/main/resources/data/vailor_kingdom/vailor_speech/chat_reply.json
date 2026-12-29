@@ -1,0 +1,28 @@
+{
+	"occasion": "chat_reply",
+	"lines": [
+		{"text": "Ha! Go on.", "when": ["other.friend"]},
+		{"text": "I would not know about that.", "when": ["voice.plain"]},
+		{"text": "You always say that.", "when": ["other.known", "voice.gruff"]},
+		{"text": "How marvellous. Tell me everything.", "when": ["voice.grand"]},
+		{"text": "Oh. I see. Yes.", "when": ["voice.shy"]},
+		{"text": "Bless you for asking.", "when": ["voice.warm"]},
+		{"text": "If you say so, {other}.", "when": ["other.disliked"]},
+		{"text": "It is good to talk to someone new.", "when": ["other.new"]},
+		{"text": "You and I should do this more often, {other}.", "when": ["other.friend"]},
+		{"text": "I am too hungry to think about it.", "when": ["hungry"]},
+		{"text": "I am half asleep, {other}. Tell me tomorrow.", "when": ["tired"]},
+		{"text": "I would rather talk about anything else, just now.", "when": ["grieving"]},
+		{"text": "I have not laughed like that since I got here.", "when": ["happy", "other.friend"]},
+		{"text": "That is the longest anyone has talked to me this week.", "when": ["trait.solitary"]},
+		{"text": "That reminds me of something. Several things.", "when": ["trait.talkative"]},
+		{"text": "Do you think it is safe out there?", "when": ["trait.timid"]},
+		{"text": "Somebody should go and see. I will go.", "when": ["trait.brave"]},
+		{"text": "I will remember you said that.", "when": ["trait.grudge_keeper"]},
+		{"text": "Oh, it is all water under the bridge.", "when": ["trait.forgiving"]},
+		{"text": "What would I do without you, {other}?", "when": ["other.close"]},
+		{"text": "You are the only one who gets my jokes.", "when": ["other.close"]},
+		{"text": "{friend} said the very same thing.", "when": ["friend"]},
+		{"text": "At least we two are still talking.", "when": ["rival"]}
+	]
+}

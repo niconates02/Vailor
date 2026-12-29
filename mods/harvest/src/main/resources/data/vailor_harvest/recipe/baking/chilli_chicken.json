@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:raw_chilli_chicken",
+	"result": {
+		"id": "vailor_harvest:chilli_chicken"
+	},
+	"cooking_time": 200
+}

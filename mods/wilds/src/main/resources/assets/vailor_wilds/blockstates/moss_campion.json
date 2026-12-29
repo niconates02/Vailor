@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_wilds:block/moss_campion"
+			},
+			{
+				"model": "vailor_wilds:block/moss_campion",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/moss_campion",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/moss_campion",
+				"y": 270
+			}
+		]
+	}
+}

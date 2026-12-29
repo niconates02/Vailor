@@ -1,0 +1,2 @@
+{"type": "vailor_harvest:hearthpot", "ingredients": ["#vailor_harvest_test:missing_milk", "#vailor_harvest:ingredients/salt"],
+	"result": {"id": "vailor_harvest:golden_cheese"}, "portions": 1}

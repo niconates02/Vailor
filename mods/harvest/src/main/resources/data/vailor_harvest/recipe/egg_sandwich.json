@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:bread_slice",
+		"vailor_harvest:bread_slice",
+		"vailor_harvest:fried_egg",
+		"#vailor_harvest:ingredients/tomato"
+	],
+	"result": {
+		"id": "vailor_harvest:egg_sandwich"
+	}
+}

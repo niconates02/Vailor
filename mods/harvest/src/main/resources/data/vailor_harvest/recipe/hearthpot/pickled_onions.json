@@ -1,0 +1,16 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:ingredients/onion",
+		"#vailor_harvest:ingredients/onion",
+		"#vailor_harvest:ingredients/salt"
+	],
+	"result": {
+		"id": "vailor_harvest:pickled_onions"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:glass_bottle"
+	},
+	"cooking_time": 400
+}

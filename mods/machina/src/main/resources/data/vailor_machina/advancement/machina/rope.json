@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:machina/windlass",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:rope"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:rope"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.rope.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.rope.description"
+		}
+	}
+}

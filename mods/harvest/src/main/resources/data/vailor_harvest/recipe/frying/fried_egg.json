@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "#c:eggs",
+	"result": {
+		"id": "vailor_harvest:fried_egg"
+	},
+	"cooking_time": 100
+}

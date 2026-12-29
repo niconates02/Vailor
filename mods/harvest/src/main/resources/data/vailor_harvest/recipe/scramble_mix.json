@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#c:eggs",
+		"#c:eggs",
+		"#c:mushrooms",
+		"#c:crops/potato"
+	],
+	"result": {
+		"id": "vailor_harvest:scramble_mix"
+	}
+}

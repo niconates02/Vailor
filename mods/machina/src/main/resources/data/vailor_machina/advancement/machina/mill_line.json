@@ -1,0 +1,25 @@
+{
+	"parent": "vailor_machina:machina/belt",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "minecraft:chest"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.mill_line.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.mill_line.description"
+		},
+		"frame": "goal"
+	}
+}

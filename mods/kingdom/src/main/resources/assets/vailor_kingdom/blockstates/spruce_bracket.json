@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "vailor_kingdom:block/spruce_bracket"
+		},
+		"facing=east": {
+			"model": "vailor_kingdom:block/spruce_bracket",
+			"y": 90
+		},
+		"facing=south": {
+			"model": "vailor_kingdom:block/spruce_bracket",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "vailor_kingdom:block/spruce_bracket",
+			"y": 270
+		}
+	}
+}

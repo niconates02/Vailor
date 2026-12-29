@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/leaves",
+	"textures": {
+		"all": "vailor_wilds:block/willow_leaves"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#c:buckets/milk",
+		"#vailor_harvest:ingredients/salt"
+	],
+	"result": {
+		"id": "vailor_harvest:butter",
+		"count": 2
+	}
+}

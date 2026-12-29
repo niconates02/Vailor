@@ -1,0 +1,49 @@
+{
+	"variants": {
+		"facing=north,fade=0": {
+			"model": "vailor_dread:block/hanging_hide0"
+		},
+		"facing=east,fade=0": {
+			"model": "vailor_dread:block/hanging_hide0",
+			"y": 90
+		},
+		"facing=south,fade=0": {
+			"model": "vailor_dread:block/hanging_hide0",
+			"y": 180
+		},
+		"facing=west,fade=0": {
+			"model": "vailor_dread:block/hanging_hide0",
+			"y": 270
+		},
+		"facing=north,fade=1": {
+			"model": "vailor_dread:block/hanging_hide1"
+		},
+		"facing=east,fade=1": {
+			"model": "vailor_dread:block/hanging_hide1",
+			"y": 90
+		},
+		"facing=south,fade=1": {
+			"model": "vailor_dread:block/hanging_hide1",
+			"y": 180
+		},
+		"facing=west,fade=1": {
+			"model": "vailor_dread:block/hanging_hide1",
+			"y": 270
+		},
+		"facing=north,fade=2": {
+			"model": "vailor_dread:block/hanging_hide2"
+		},
+		"facing=east,fade=2": {
+			"model": "vailor_dread:block/hanging_hide2",
+			"y": 90
+		},
+		"facing=south,fade=2": {
+			"model": "vailor_dread:block/hanging_hide2",
+			"y": 180
+		},
+		"facing=west,fade=2": {
+			"model": "vailor_dread:block/hanging_hide2",
+			"y": 270
+		}
+	}
+}

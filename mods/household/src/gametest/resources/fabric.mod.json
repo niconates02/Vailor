@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_household_test",
+	"version": "1.0.0",
+	"name": "Vailor: Household tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.vailor.household.gametest.HouseholdGameTest",
+			"com.vailor.household.gametest.HomeGameTest",
+			"com.vailor.household.gametest.CarryGameTest",
+			"com.vailor.household.gametest.TendGameTest",
+			"com.vailor.household.gametest.FarmGameTest",
+			"com.vailor.household.gametest.StockGameTest",
+			"com.vailor.household.gametest.SlipGameTest",
+			"com.vailor.household.gametest.PhotoGameTest",
+			"com.vailor.household.gametest.ChainGameTest",
+			"com.vailor.household.gametest.CrowdGameTest",
+			"com.vailor.household.gametest.CompanyGameTest",
+			"com.vailor.household.gametest.JourneysGameTest",
+			"com.vailor.household.gametest.ShacklesGameTest",
+			"com.vailor.household.gametest.BandsGameTest",
+			"com.vailor.household.gametest.HauntsGameTest",
+			"com.vailor.household.gametest.FamilyGameTest"
+		]
+	},
+	"depends": { "vailor_household": "*" }
+}

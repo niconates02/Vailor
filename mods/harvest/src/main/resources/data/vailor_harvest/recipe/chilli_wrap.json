@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:flatbread",
+		"#c:foods/cooked_meat",
+		"#vailor_harvest:ingredients/tomato",
+		"vailor_harvest:chilli"
+	],
+	"result": {
+		"id": "vailor_harvest:chilli_wrap"
+	}
+}

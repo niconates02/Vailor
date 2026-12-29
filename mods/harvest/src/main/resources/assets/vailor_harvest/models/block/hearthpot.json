@@ -1,0 +1,234 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"side": "vailor_harvest:block/hearthpot_side",
+		"rim": "vailor_harvest:block/hearthpot_rim",
+		"particle": "vailor_harvest:block/hearthpot_side"
+	},
+	"elements": [
+		{
+			"from": [
+				3,
+				0,
+				3
+			],
+			"to": [
+				13,
+				1,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#side"
+				},
+				"down": {
+					"texture": "#side"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				1,
+				2
+			],
+			"to": [
+				14,
+				10,
+				3
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#rim"
+				},
+				"down": {
+					"texture": "#rim"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				1,
+				13
+			],
+			"to": [
+				14,
+				10,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#rim"
+				},
+				"down": {
+					"texture": "#rim"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				1,
+				3
+			],
+			"to": [
+				3,
+				10,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#rim"
+				},
+				"down": {
+					"texture": "#rim"
+				}
+			}
+		},
+		{
+			"from": [
+				13,
+				1,
+				3
+			],
+			"to": [
+				14,
+				10,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#rim"
+				},
+				"down": {
+					"texture": "#rim"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				7,
+				6
+			],
+			"to": [
+				2,
+				9,
+				10
+			],
+			"faces": {
+				"north": {
+					"texture": "#rim"
+				},
+				"south": {
+					"texture": "#rim"
+				},
+				"east": {
+					"texture": "#rim"
+				},
+				"west": {
+					"texture": "#rim"
+				},
+				"up": {
+					"texture": "#rim"
+				},
+				"down": {
+					"texture": "#rim"
+				}
+			}
+		},
+		{
+			"from": [
+				14,
+				7,
+				6
+			],
+			"to": [
+				16,
+				9,
+				10
+			],
+			"faces": {
+				"north": {
+					"texture": "#rim"
+				},
+				"south": {
+					"texture": "#rim"
+				},
+				"east": {
+					"texture": "#rim"
+				},
+				"west": {
+					"texture": "#rim"
+				},
+				"up": {
+					"texture": "#rim"
+				},
+				"down": {
+					"texture": "#rim"
+				}
+			}
+		}
+	]
+}

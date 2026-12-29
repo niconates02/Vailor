@@ -1,0 +1,19 @@
+{
+	"parent": "minecraft:adventure/root",
+	"display": {
+		"icon": {
+			"id": "minecraft:enchanted_book"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.feed_great_hunger.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.feed_great_hunger.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

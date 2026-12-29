@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"P": "#minecraft:wooden_slabs",
+		"S": "vailor_machina:shaft",
+		"I": "minecraft:iron_ingot"
+	},
+	"pattern": [
+		"PSP",
+		"SIS",
+		"PSP"
+	],
+	"result": {
+		"id": "vailor_machina:water_wheel"
+	}
+}

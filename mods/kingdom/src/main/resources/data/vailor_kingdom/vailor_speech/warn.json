@@ -1,0 +1,10 @@
+{
+	"occasion": "warn",
+	"lines": [
+		{"text": "Hands off. We do not do that here.", "when": ["voice.plain"]},
+		{"text": "Touch them again and we will have words.", "when": ["voice.gruff"]},
+		{"text": "Stop! They are under my protection!", "when": ["voice.grand"]},
+		{"text": "Please. Stop that. Please.", "when": ["voice.shy"]},
+		{"text": "Enough, friend. Whatever it is, not like this.", "when": ["voice.warm"]}
+	]
+}

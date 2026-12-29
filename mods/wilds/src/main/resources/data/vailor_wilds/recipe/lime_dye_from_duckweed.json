@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "lime_dye",
+	"ingredients": [
+		"vailor_wilds:duckweed"
+	],
+	"result": {
+		"count": 1,
+		"id": "minecraft:lime_dye"
+	}
+}

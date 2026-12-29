@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "braced_ochre_daub",
+	"pattern": [
+		"DDD",
+		"DLD",
+		"DDD"
+	],
+	"key": {
+		"D": "vailor_kingdom:ochre_daub",
+		"L": "#minecraft:spruce_logs"
+	},
+	"result": {
+		"id": "vailor_kingdom:spruce_braced_ochre_daub",
+		"count": 8
+	}
+}

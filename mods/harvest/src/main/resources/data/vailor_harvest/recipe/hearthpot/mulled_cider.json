@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"minecraft:apple",
+		"minecraft:apple",
+		"minecraft:apple",
+		"minecraft:sugar"
+	],
+	"result": {
+		"id": "vailor_harvest:mulled_cider"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:glass_bottle"
+	},
+	"cooking_time": 400
+}

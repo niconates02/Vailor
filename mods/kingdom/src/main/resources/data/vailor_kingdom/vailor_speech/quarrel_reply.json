@@ -1,0 +1,20 @@
+{
+	"occasion": "quarrel_reply",
+	"lines": [
+		{"text": "That is not how it was.", "when": ["voice.plain"]},
+		{"text": "How can you say that to me?", "when": ["voice.warm"]},
+		{"text": "Are you done?", "when": ["voice.gruff"]},
+		{"text": "I will not be spoken to like this!", "when": ["voice.grand"]},
+		{"text": "Please do not shout.", "when": ["voice.shy"]},
+		{"text": "I was scared, all right? I was scared!", "when": ["rival.left_behind", "blamed"]},
+		{"text": "And if there had been two of us lying there?", "when": ["rival.left_behind", "blamed"]},
+		{"text": "I counted on you!", "when": ["rival.left_behind", "wronged"]},
+		{"text": "How was I to know it was the last?", "when": ["rival.last_meal", "blamed"]},
+		{"text": "You could have asked, that is all.", "when": ["rival.last_meal", "wronged"]},
+		{"text": "There is nothing wrong with {over}!", "when": ["rival.taste", "blamed"]},
+		{"text": "It is not food, it is a punishment.", "when": ["rival.taste", "wronged"]},
+		{"text": "I was thinking. That is work too.", "when": ["rival.slacking", "blamed"]},
+		{"text": "Then think with a tool in your hand!", "when": ["rival.slacking", "wronged"]},
+		{"text": "I will remember this.", "when": ["trait.grudge_keeper"]}
+	]
+}

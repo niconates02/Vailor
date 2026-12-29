@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:tomato_slices",
+	"result": {
+		"id": "vailor_harvest:dried_tomatoes"
+	},
+	"cooking_time": 200
+}

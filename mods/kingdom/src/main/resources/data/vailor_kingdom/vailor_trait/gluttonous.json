@@ -1,0 +1,15 @@
+{
+	"clashes": [
+		"light_eater"
+	],
+	"needs": {
+		"food": 1.6
+	},
+	"leanings": [
+		{
+			"toward": "eat",
+			"when": "always",
+			"pull": 0.12
+		}
+	]
+}

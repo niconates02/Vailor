@@ -1,0 +1,18 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"minecraft:tropical_fish",
+		"minecraft:tropical_fish",
+		"vailor_harvest:chilli",
+		"#vailor_harvest:ingredients/onion",
+		"vailor_harvest:rice"
+	],
+	"result": {
+		"id": "vailor_harvest:reef_curry"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

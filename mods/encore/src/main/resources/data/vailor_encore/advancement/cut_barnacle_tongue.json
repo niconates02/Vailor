@@ -1,0 +1,19 @@
+{
+	"parent": "minecraft:adventure/root",
+	"display": {
+		"icon": {
+			"id": "minecraft:shears"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.cut_barnacle_tongue.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.cut_barnacle_tongue.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

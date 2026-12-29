@@ -1,0 +1,10 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": "minecraft:pumpkin",
+	"results": [
+		{
+			"id": "vailor_harvest:pumpkin_slice",
+			"count": 4
+		}
+	]
+}

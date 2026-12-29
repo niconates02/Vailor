@@ -1,0 +1,9 @@
+{
+	"occasion": "grief",
+	"lines": [
+		{"text": "{loss} is gone. I cannot take it in.", "when": ["memory.loss"]},
+		{"text": "I should have been there for {loss}.", "when": ["memory.loss", "trait.brave"]},
+		{"text": "We only talked yesterday, {loss} and I.", "when": ["memory.loss", "trait.talkative"]},
+		{"text": "Rest easy, {loss}.", "when": ["memory.loss", "voice.gruff"]}
+	]
+}

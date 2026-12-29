@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:cornmeal",
+		"vailor_harvest:cornmeal",
+		"#c:eggs",
+		"#c:buckets/milk"
+	],
+	"result": {
+		"id": "vailor_harvest:corn_dough",
+		"count": 2
+	}
+}

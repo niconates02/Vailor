@@ -1,0 +1,145 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"wear": "0"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_dot0"
+			}
+		},
+		{
+			"when": {
+				"north": "true",
+				"wear": "0"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side0"
+			}
+		},
+		{
+			"when": {
+				"east": "true",
+				"wear": "0"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"south": "true",
+				"wear": "0"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side0",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"west": "true",
+				"wear": "0"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side0",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"wear": "1"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_dot1"
+			}
+		},
+		{
+			"when": {
+				"north": "true",
+				"wear": "1"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side1"
+			}
+		},
+		{
+			"when": {
+				"east": "true",
+				"wear": "1"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"south": "true",
+				"wear": "1"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side1",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"west": "true",
+				"wear": "1"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side1",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"wear": "2"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_dot2"
+			}
+		},
+		{
+			"when": {
+				"north": "true",
+				"wear": "2"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side2"
+			}
+		},
+		{
+			"when": {
+				"east": "true",
+				"wear": "2"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"south": "true",
+				"wear": "2"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side2",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"west": "true",
+				"wear": "2"
+			},
+			"apply": {
+				"model": "vailor_dread:block/hearth_salt_side2",
+				"y": 270
+			}
+		}
+	]
+}

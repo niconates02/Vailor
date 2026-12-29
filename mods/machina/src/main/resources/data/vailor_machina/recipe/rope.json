@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"S": "minecraft:string"
+	},
+	"pattern": [
+		"S",
+		"S",
+		"S"
+	],
+	"result": {
+		"id": "vailor_machina:rope"
+	}
+}

@@ -1,0 +1,21 @@
+# name  model  layer method  texture
+pet_collar_raccoon forest.RaccoonModel createLayer raccoon collar=raccoon
+pet_collar_monkey jungle.MonkeyModel createLayer monkey_brown collar=monkey
+pet_collar_otter river.OtterModel createLayer otter collar=otter
+pet_collar_owl forest.OwlModel createLayer owl collar=owl
+pet_collar_macaw jungle.JungleBirdModel createMacaw macaw_scarlet collar=macaw
+pet_collar_roadrunner desert.RoadrunnerModel createLayer roadrunner collar=roadrunner
+pet_collar_capybara river.CapybaraModel createLayer capybara collar=capybara
+sheepdog pets.DogModel createSheepdog sheepdog_black collar=sheepdog
+hound pets.DogModel createHound hound_tricolour collar=hound
+terrier pets.DogModel createTerrier terrier_patched collar=terrier
+mountain_dog pets.DogModel createMountainDog mountain_dog_tricolour collar=mountain_dog
+ferret pets.FerretModel createLayer ferret_sable collar=ferret
+hedgehog pets.HedgehogModel createLayer hedgehog_brown collar=hedgehog
+red_panda pets.RedPandaModel createLayer red_panda_red collar=red_panda
+fennec pets.FennecModel createLayer fennec_sand collar=fennec
+tortoise pets.TortoiseModel createLayer tortoise_leopard collar=tortoise
+chameleon pets.ChameleonModel createLayer chameleon
+gecko pets.GeckoModel createLayer gecko_green
+guinea_pig pets.GuineaPigModel createLayer guinea_pig_tricolour collar=guinea_pig
+hamster pets.HamsterModel createLayer hamster_golden collar=hamster

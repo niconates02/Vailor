@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:pie_crust",
+		"#vailor_harvest:ingredients/cheese",
+		"#vailor_harvest:ingredients/onion",
+		"#c:eggs"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_cheese_and_onion_pie"
+	}
+}

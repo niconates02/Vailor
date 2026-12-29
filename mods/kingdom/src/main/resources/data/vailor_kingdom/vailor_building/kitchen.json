@@ -1,0 +1,149 @@
+{
+	"setting": "enclosed",
+	"priority": 32,
+	"goods": "sent",
+	"requirements": [
+		{
+			"what": "floor",
+			"amount": 9
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		},
+		{
+			"what": "workstation",
+			"amount": 1
+		},
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "light",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "cook",
+			"places": 1,
+			"from": 8,
+			"until": 19,
+			"sleep": 22,
+			"wake": 7,
+			"suits": [
+				"gluttonous",
+				"kind",
+				"talkative"
+			],
+			"unsuited": [
+				"solitary"
+			],
+			"work": {
+				"way": "make",
+				"uses": [
+					"#c:foods/raw_meat",
+					"#c:foods/raw_fish",
+					"minecraft:bowl"
+				],
+				"crafts": [
+					{
+						"recipes": "minecraft:smoking",
+						"stations": [
+							"minecraft:smoker"
+						],
+						"makes": [
+							"#c:foods/cooked_meat",
+							"#c:foods/cooked_fish",
+							"minecraft:baked_potato"
+						],
+						"on_request": [
+							"#c:foods"
+						],
+						"keep": 16,
+						"ticks": 70,
+						"together": true,
+						"fuel": true,
+						"sound": "minecraft:block.smoker.smoke",
+						"asks": "something to cook"
+					},
+					{
+						"recipes": "minecraft:smelting",
+						"stations": [
+							"minecraft:furnace"
+						],
+						"makes": [
+							"#c:foods/cooked_meat",
+							"#c:foods/cooked_fish",
+							"minecraft:baked_potato"
+						],
+						"on_request": [
+							"#c:foods"
+						],
+						"keep": 16,
+						"ticks": 70,
+						"together": true,
+						"fuel": true,
+						"sound": "minecraft:block.smoker.smoke",
+						"asks": "something to cook"
+					},
+					{
+						"recipes": "minecraft:campfire_cooking",
+						"stations": [
+							"#minecraft:campfires"
+						],
+						"makes": [
+							"#c:foods/cooked_meat",
+							"#c:foods/cooked_fish",
+							"minecraft:baked_potato"
+						],
+						"on_request": [
+							"#c:foods"
+						],
+						"keep": 16,
+						"ticks": 70,
+						"together": true,
+						"fuel": true,
+						"sound": "minecraft:block.smoker.smoke",
+						"asks": "something to cook"
+					},
+					{
+						"recipes": "minecraft:crafting",
+						"stations": [
+							"minecraft:crafting_table"
+						],
+						"makes": [
+							"#c:foods/soup",
+							"minecraft:beetroot_soup",
+							"minecraft:mushroom_stew"
+						],
+						"on_request": [
+							"#c:foods",
+							"minecraft:bowl"
+						],
+						"keep": 8,
+						"ticks": 60,
+						"together": true,
+						"asks": "vegetables"
+					},
+					{
+						"recipes": "vailor_harvest:frying",
+						"stations": [
+							"vailor_harvest:skillet"
+						],
+						"makes": [],
+						"on_request": [
+							"*"
+						],
+						"keep": 0,
+						"ticks": 60,
+						"fuel": true,
+						"sound": "minecraft:block.smoker.smoke",
+						"asks": "something to fry"
+					}
+				]
+			}
+		}
+	]
+}

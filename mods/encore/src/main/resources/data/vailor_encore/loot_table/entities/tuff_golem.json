@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:entity",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:chiseled_tuff"
+				}
+			]
+		}
+	],
+	"random_sequence": "vailor_encore:entities/tuff_golem"
+}

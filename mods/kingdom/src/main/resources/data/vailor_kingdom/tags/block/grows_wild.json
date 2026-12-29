@@ -1,0 +1,28 @@
+{
+	"values": [
+		"#minecraft:replaceable",
+		"#minecraft:flowers",
+		"#minecraft:saplings",
+		"#minecraft:substrate_overworld",
+		"minecraft:brown_mushroom",
+		"minecraft:red_mushroom",
+		"minecraft:snow",
+		"minecraft:snow_block",
+		"minecraft:powder_snow",
+		"minecraft:vine",
+		"minecraft:bee_nest",
+		"minecraft:cocoa",
+		"minecraft:moss_block",
+		"minecraft:moss_carpet",
+		"minecraft:mangrove_propagule",
+		"minecraft:pale_hanging_moss",
+		"minecraft:pale_moss_block",
+		"minecraft:pale_moss_carpet",
+		"minecraft:sweet_berry_bush",
+		"minecraft:sand",
+		"minecraft:gravel",
+		"minecraft:clay",
+		"minecraft:water",
+		"#vailor_kingdom:quarry_stone"
+	]
+}

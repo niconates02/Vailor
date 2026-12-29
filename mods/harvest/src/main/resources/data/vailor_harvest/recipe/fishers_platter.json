@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:fried_fish",
+		"vailor_harvest:fried_fish",
+		"vailor_harvest:fried_fish",
+		"vailor_harvest:kelp_rolls",
+		"vailor_harvest:kelp_rolls",
+		"vailor_harvest:chilli",
+		"minecraft:bowl"
+	],
+	"result": {
+		"id": "vailor_harvest:fishers_platter"
+	}
+}

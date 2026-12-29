@@ -1,0 +1,15 @@
+{
+	"occasion": "follow",
+	"lines": [
+		{"text": "Lead on. I am right behind you.", "when": ["!ruler.disliked"]},
+		{"text": "Good, I was tired of looking at the same walls.", "when": ["trait.restless"]},
+		{"text": "I will go if you go first.", "when": ["trait.timid"]},
+		{"text": "Will we be back before dark?", "when": ["trait.afraid_of_dark"]},
+		{"text": "About time. I was getting soft.", "when": ["trait.brave"]},
+		{"text": "I had only just sat down. Fine, I am coming.", "when": ["trait.idle"]},
+		{"text": "Try to keep up, then.", "when": ["trait.brisk"]},
+		{"text": "With you? Anywhere.", "when": ["ruler.friend"]},
+		{"text": "You are the ruler. I suppose I must.", "when": ["ruler.disliked"]},
+		{"text": "In this rain? You do pick your moments.", "when": ["trait.hates_rain", "raining"]}
+	]
+}

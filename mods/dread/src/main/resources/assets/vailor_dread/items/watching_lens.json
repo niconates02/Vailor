@@ -1,0 +1,29 @@
+{
+	"model": {
+		"type": "minecraft:condition",
+		"property": "minecraft:using_item",
+		"on_false": {
+			"type": "minecraft:model",
+			"model": "vailor_dread:item/watching_lens"
+		},
+		"on_true": {
+			"type": "minecraft:select",
+			"property": "minecraft:display_context",
+			"cases": [
+				{
+					"when": [
+						"firstperson_righthand",
+						"firstperson_lefthand"
+					],
+					"model": {
+						"type": "minecraft:empty"
+					}
+				}
+			],
+			"fallback": {
+				"type": "minecraft:model",
+				"model": "vailor_dread:item/watching_lens"
+			}
+		}
+	}
+}

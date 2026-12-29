@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "vailor_harvest:corn_kernels",
+	"result": {
+		"id": "vailor_harvest:popcorn"
+	},
+	"cooking_time": 100
+}

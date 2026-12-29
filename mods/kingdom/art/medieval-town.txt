@@ -1,0 +1,2195 @@
+# A medieval town, in the form of photo-commands.txt: the same plots and kinds, each with a house of its own. Written by style/town.py, so change it there.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player, a tick between commands, ten after those that begin with tp or realm.
+# Every realm command needs its player to be online. Wait 40 ticks after the charters and 600 after the invitation. A test runs the whole file.
+# Cameras, each checked against the blocks: the eye in the open, and a clear line to the front. At night: time set 14000.
+#   tp @s 624.5 -44 575 0 32 the whole town
+#   tp @s 623.5 -58 594.5 -90 2 along the street
+#   tp @s 655.5 -59 597.5 90 2 the other way
+#   tp @s 609.5 -60 603.5 -37 -10 the home
+#   tp @s 633.5 -60 601.5 -16 -11 the guard house
+#   tp @s 620.5 -58 614.5 -19 3 the lodging house
+#   tp @s 591.5 -58 598.5 -112 3 the storehouse
+#   tp @s 609.5 -58 601.5 -150 4 the bakery
+#   tp @s 633.5 -58 602.5 -163 4 the kitchen
+#   tp @s 657.5 -58 598.5 107 3 the smithy
+#   tp @s 656.5 -58 593.5 72 3 the builders' yard
+#   tp @s 591.5 -53 593.5 -76 24 the shop
+#   tp @s 608.5 -58 617.5 -34 5 the barracks
+#   tp @s 630.5 -59 635.5 -153 -26 the watchtower
+#   tp @s 608.5 -59 594.5 63 -4 the shop's awning, from the street
+#   tp @s 608.5 -59 597 118 -10 the front of the storehouse, from the street
+
+# -- A small town (camera: tp @s 624.5 -44 575 0 32, facing south)
+gamemode creative @s
+time set 2000
+weather clear
+tp @s 620.5 -60 604.5
+setblock 624 -60 604 vailor_kingdom:hearthstone
+realm found 624 -60 604 Alderrest
+# Streets, lamps, a well and gardens
+setblock 630 -62 601 minecraft:cobblestone
+fill 624 -61 583 624 -61 586 minecraft:dirt_path
+fill 623 -61 584 623 -61 587 minecraft:dirt_path
+setblock 625 -61 584 minecraft:dirt_path
+fill 625 -61 585 625 -61 586 minecraft:cobblestone
+setblock 624 -61 587 minecraft:gravel
+fill 625 -61 587 625 -61 590 minecraft:dirt_path
+setblock 623 -61 588 minecraft:coarse_dirt
+fill 624 -61 588 624 -61 589 minecraft:dirt_path
+fill 622 -61 589 623 -61 589 minecraft:dirt_path
+setblock 626 -61 589 minecraft:coarse_dirt
+setblock 623 -61 590 minecraft:coarse_dirt
+setblock 624 -61 590 minecraft:gravel
+setblock 623 -61 591 minecraft:cobblestone
+fill 624 -61 591 624 -61 598 minecraft:dirt_path
+setblock 625 -61 591 minecraft:cobblestone
+setblock 623 -61 592 minecraft:dirt_path
+setblock 625 -61 592 minecraft:coarse_dirt
+setblock 598 -61 593 minecraft:cobblestone
+setblock 600 -61 593 minecraft:cobblestone
+fill 603 -61 593 604 -61 593 minecraft:dirt_path
+fill 623 -61 593 623 -61 594 minecraft:gravel
+fill 625 -61 593 625 -61 594 minecraft:dirt_path
+fill 628 -61 593 628 -61 596 minecraft:dirt_path
+setblock 643 -61 593 minecraft:dirt_path
+fill 598 -61 594 602 -61 594 minecraft:dirt_path
+setblock 603 -61 594 minecraft:cobblestone
+fill 604 -61 594 604 -61 597 minecraft:dirt_path
+setblock 613 -61 594 minecraft:dirt_path
+fill 619 -61 594 621 -61 595 minecraft:dirt_path
+fill 622 -61 594 622 -61 595 minecraft:coarse_dirt
+fill 626 -61 594 627 -61 594 minecraft:dirt_path
+fill 629 -61 594 629 -61 596 minecraft:dirt_path
+fill 636 -61 594 636 -61 596 minecraft:dirt_path
+fill 642 -61 594 642 -61 596 minecraft:dirt_path
+setblock 643 -61 594 minecraft:gravel
+fill 644 -61 594 645 -61 595 minecraft:dirt_path
+setblock 646 -61 594 minecraft:cobblestone
+fill 647 -61 594 647 -61 596 minecraft:dirt_path
+fill 597 -61 595 599 -61 595 minecraft:dirt_path
+setblock 600 -61 595 minecraft:coarse_dirt
+fill 601 -61 595 602 -61 595 minecraft:gravel
+fill 603 -61 595 603 -61 596 minecraft:dirt_path
+fill 605 -61 595 605 -61 597 minecraft:dirt_path
+fill 606 -61 595 606 -61 596 minecraft:coarse_dirt
+setblock 607 -61 595 minecraft:gravel
+fill 608 -61 595 611 -61 595 minecraft:dirt_path
+fill 612 -61 595 612 -61 596 minecraft:gravel
+setblock 613 -61 595 minecraft:coarse_dirt
+fill 614 -61 595 614 -61 598 minecraft:dirt_path
+fill 615 -61 595 615 -61 596 minecraft:coarse_dirt
+fill 616 -61 595 617 -61 597 minecraft:dirt_path
+setblock 618 -61 595 minecraft:cobblestone
+fill 623 -61 595 623 -61 597 minecraft:dirt_path
+fill 625 -61 595 626 -61 595 minecraft:gravel
+fill 627 -61 595 627 -61 596 minecraft:dirt_path
+fill 630 -61 595 631 -61 597 minecraft:dirt_path
+setblock 632 -61 595 minecraft:coarse_dirt
+fill 633 -61 595 634 -61 595 minecraft:dirt_path
+setblock 635 -61 595 minecraft:gravel
+fill 637 -61 595 641 -61 595 minecraft:dirt_path
+fill 643 -61 595 643 -61 596 minecraft:dirt_path
+fill 646 -61 595 646 -61 596 minecraft:dirt_path
+setblock 648 -61 595 minecraft:gravel
+setblock 598 -61 596 minecraft:cobblestone
+fill 599 -61 596 600 -61 596 minecraft:dirt_path
+setblock 601 -61 596 minecraft:cobblestone
+fill 602 -61 596 602 -61 597 minecraft:dirt_path
+setblock 607 -61 596 minecraft:dirt_path
+setblock 608 -61 596 minecraft:gravel
+fill 609 -61 596 609 -61 597 minecraft:dirt_path
+fill 610 -61 596 611 -61 596 minecraft:coarse_dirt
+fill 613 -61 596 613 -61 598 minecraft:dirt_path
+fill 618 -61 596 619 -61 596 minecraft:dirt_path
+setblock 620 -61 596 minecraft:coarse_dirt
+fill 621 -61 596 622 -61 596 minecraft:dirt_path
+fill 625 -61 596 626 -61 596 minecraft:dirt_path
+setblock 632 -61 596 minecraft:dirt_path
+setblock 633 -61 596 minecraft:gravel
+setblock 634 -61 596 minecraft:cobblestone
+fill 635 -61 596 635 -61 597 minecraft:dirt_path
+setblock 637 -61 596 minecraft:cobblestone
+setblock 638 -61 596 minecraft:dirt_path
+setblock 639 -61 596 minecraft:cobblestone
+fill 640 -61 596 641 -61 596 minecraft:dirt_path
+setblock 644 -61 596 minecraft:gravel
+fill 645 -61 596 645 -61 597 minecraft:dirt_path
+setblock 606 -61 597 minecraft:dirt_path
+setblock 607 -61 597 minecraft:gravel
+setblock 608 -61 597 minecraft:dirt_path
+fill 610 -61 597 612 -61 597 minecraft:dirt_path
+setblock 615 -61 597 minecraft:gravel
+setblock 618 -61 597 minecraft:dirt_path
+setblock 625 -61 597 minecraft:dirt_path
+setblock 626 -61 597 minecraft:gravel
+setblock 632 -61 597 minecraft:coarse_dirt
+setblock 633 -61 597 minecraft:dirt_path
+setblock 634 -61 597 minecraft:coarse_dirt
+setblock 636 -61 597 minecraft:cobblestone
+setblock 637 -61 597 minecraft:dirt_path
+setblock 638 -61 597 minecraft:coarse_dirt
+fill 639 -61 597 640 -61 597 minecraft:dirt_path
+setblock 641 -61 597 minecraft:gravel
+setblock 622 -61 598 minecraft:dirt_path
+setblock 623 -61 598 minecraft:gravel
+setblock 625 -61 598 minecraft:cobblestone
+setblock 622 -61 599 minecraft:mossy_cobblestone
+setblock 623 -61 599 minecraft:cobblestone
+setblock 624 -61 599 minecraft:stone_bricks
+setblock 625 -61 599 minecraft:dirt_path
+fill 622 -61 600 622 -61 601 minecraft:cobblestone
+setblock 623 -61 600 minecraft:stone_bricks
+fill 624 -61 600 625 -61 600 minecraft:andesite
+setblock 626 -61 600 minecraft:mossy_cobblestone
+setblock 627 -61 600 minecraft:cobblestone
+fill 629 -61 600 631 -61 600 minecraft:cobblestone
+fill 620 -61 601 621 -61 601 minecraft:cobblestone
+setblock 623 -61 601 minecraft:gravel
+fill 624 -61 601 624 -61 602 minecraft:cobblestone
+setblock 625 -61 601 minecraft:andesite
+fill 626 -61 601 627 -61 601 minecraft:gravel
+fill 629 -61 601 629 -61 602 minecraft:cobblestone
+setblock 630 -61 601 minecraft:water
+fill 631 -61 601 631 -61 602 minecraft:cobblestone
+setblock 619 -61 602 minecraft:gravel
+setblock 620 -61 602 minecraft:stone_bricks
+setblock 621 -61 602 minecraft:cobblestone
+setblock 622 -61 602 minecraft:andesite
+setblock 623 -61 602 minecraft:stone_bricks
+fill 625 -61 602 625 -61 604 minecraft:gravel
+fill 626 -61 602 627 -61 602 minecraft:cobblestone
+setblock 628 -61 602 minecraft:gravel
+fill 630 -61 602 630 -60 602 minecraft:cobblestone
+fill 620 -61 603 621 -61 603 minecraft:andesite
+fill 622 -61 603 622 -61 604 minecraft:stone_bricks
+setblock 623 -61 603 minecraft:mossy_cobblestone
+fill 624 -61 603 624 -61 604 minecraft:gravel
+setblock 626 -61 603 minecraft:stone_bricks
+setblock 627 -61 603 minecraft:andesite
+fill 628 -61 603 628 -61 604 minecraft:mossy_cobblestone
+setblock 620 -61 604 minecraft:cobblestone
+setblock 621 -61 604 minecraft:stone_bricks
+setblock 623 -61 604 minecraft:gravel
+fill 626 -61 604 627 -61 604 minecraft:cobblestone
+setblock 629 -61 604 minecraft:mossy_cobblestone
+setblock 619 -61 605 minecraft:andesite
+fill 620 -61 605 620 -61 606 minecraft:stone_bricks
+setblock 621 -61 605 minecraft:cobblestone
+setblock 622 -61 605 minecraft:mossy_cobblestone
+fill 623 -61 605 625 -61 605 minecraft:cobblestone
+setblock 626 -61 605 minecraft:andesite
+setblock 627 -61 605 minecraft:stone_bricks
+setblock 628 -61 605 minecraft:gravel
+setblock 615 -61 606 minecraft:coarse_dirt
+fill 616 -61 606 617 -61 606 minecraft:dirt_path
+fill 619 -61 606 619 -61 607 minecraft:dirt_path
+setblock 621 -61 606 minecraft:andesite
+fill 622 -61 606 623 -61 606 minecraft:gravel
+setblock 624 -61 606 minecraft:stone_bricks
+setblock 625 -61 606 minecraft:gravel
+fill 626 -61 606 626 -61 607 minecraft:stone_bricks
+fill 627 -61 606 628 -61 606 minecraft:cobblestone
+fill 629 -61 606 629 -61 607 minecraft:dirt_path
+setblock 630 -61 606 minecraft:coarse_dirt
+fill 631 -61 606 631 -61 607 minecraft:dirt_path
+fill 633 -61 606 633 -61 607 minecraft:dirt_path
+setblock 612 -61 607 minecraft:coarse_dirt
+setblock 613 -61 607 minecraft:dirt_path
+setblock 614 -61 607 minecraft:cobblestone
+fill 615 -61 607 615 -61 609 minecraft:dirt_path
+setblock 616 -61 607 minecraft:gravel
+fill 617 -61 607 617 -61 609 minecraft:dirt_path
+fill 618 -61 607 618 -61 608 minecraft:coarse_dirt
+setblock 620 -61 607 minecraft:gravel
+fill 621 -61 607 621 -61 608 minecraft:cobblestone
+fill 622 -61 607 622 -61 608 minecraft:gravel
+setblock 623 -61 607 minecraft:stone_bricks
+fill 624 -61 607 625 -61 607 minecraft:cobblestone
+setblock 627 -61 607 minecraft:gravel
+setblock 628 -61 607 minecraft:andesite
+setblock 630 -61 607 minecraft:dirt_path
+setblock 632 -61 607 minecraft:dirt_path
+setblock 607 -61 608 minecraft:gravel
+setblock 608 -61 608 minecraft:dirt_path
+setblock 609 -61 608 minecraft:cobblestone
+setblock 610 -61 608 minecraft:dirt_path
+setblock 611 -61 608 minecraft:coarse_dirt
+setblock 614 -61 608 minecraft:dirt_path
+setblock 623 -61 608 minecraft:andesite
+fill 624 -61 608 624 -61 609 minecraft:cobblestone
+setblock 625 -61 608 minecraft:stone_bricks
+setblock 626 -61 608 minecraft:cobblestone
+setblock 631 -61 608 minecraft:cobblestone
+setblock 633 -61 608 minecraft:cobblestone
+setblock 634 -61 608 minecraft:dirt_path
+setblock 635 -61 608 minecraft:coarse_dirt
+fill 636 -61 608 637 -61 608 minecraft:dirt_path
+fill 606 -61 609 607 -61 609 minecraft:dirt_path
+setblock 609 -61 609 minecraft:dirt_path
+setblock 610 -61 609 minecraft:cobblestone
+setblock 613 -61 609 minecraft:gravel
+setblock 616 -61 609 minecraft:cobblestone
+setblock 623 -61 609 minecraft:gravel
+fill 625 -61 609 626 -61 609 minecraft:gravel
+fill 630 -61 609 630 -61 610 minecraft:dirt_path
+setblock 631 -61 609 minecraft:coarse_dirt
+setblock 635 -61 609 minecraft:gravel
+fill 636 -61 609 636 -61 610 minecraft:dirt_path
+fill 638 -61 609 640 -61 609 minecraft:dirt_path
+fill 607 -61 610 607 -61 618 minecraft:dirt_path
+setblock 613 -61 610 minecraft:dirt_path
+setblock 617 -61 610 minecraft:coarse_dirt
+fill 623 -61 610 625 -61 610 minecraft:dirt_path
+fill 631 -61 610 631 -61 611 minecraft:dirt_path
+fill 639 -61 610 640 -61 610 minecraft:cobblestone
+fill 606 -61 611 606 -61 612 minecraft:dirt_path
+fill 617 -61 611 617 -61 615 minecraft:dirt_path
+setblock 624 -61 611 minecraft:gravel
+fill 640 -61 611 640 -61 615 minecraft:dirt_path
+setblock 618 -61 612 minecraft:dirt_path
+fill 630 -61 612 630 -61 613 minecraft:dirt_path
+setblock 631 -61 612 minecraft:gravel
+setblock 639 -61 612 minecraft:dirt_path
+setblock 641 -61 612 minecraft:gravel
+setblock 616 -61 613 minecraft:dirt_path
+fill 631 -61 613 632 -61 613 minecraft:dirt_path
+setblock 639 -61 613 minecraft:cobblestone
+setblock 631 -61 614 minecraft:gravel
+setblock 632 -61 614 minecraft:dirt_path
+setblock 608 -61 615 minecraft:dirt_path
+setblock 616 -61 615 minecraft:dirt_path
+fill 631 -61 615 631 -61 619 minecraft:dirt_path
+setblock 617 -61 616 minecraft:coarse_dirt
+fill 640 -61 616 640 -61 617 minecraft:coarse_dirt
+fill 617 -61 617 618 -61 618 minecraft:dirt_path
+fill 632 -61 618 632 -61 621 minecraft:dirt_path
+fill 639 -61 618 640 -61 618 minecraft:dirt_path
+setblock 607 -61 619 minecraft:gravel
+fill 618 -61 619 618 -61 620 minecraft:dirt_path
+setblock 619 -61 619 minecraft:coarse_dirt
+setblock 630 -61 619 minecraft:dirt_path
+fill 640 -61 619 640 -61 620 minecraft:dirt_path
+fill 604 -61 620 604 -61 621 minecraft:dirt_path
+fill 607 -61 620 607 -61 621 minecraft:dirt_path
+fill 617 -61 620 617 -61 621 minecraft:dirt_path
+setblock 630 -61 620 minecraft:gravel
+setblock 631 -61 620 minecraft:cobblestone
+setblock 641 -61 620 minecraft:dirt_path
+setblock 603 -61 621 minecraft:dirt_path
+setblock 605 -61 621 minecraft:dirt_path
+setblock 606 -61 621 minecraft:gravel
+fill 613 -61 621 613 -61 622 minecraft:dirt_path
+setblock 616 -61 621 minecraft:coarse_dirt
+setblock 618 -61 621 minecraft:cobblestone
+fill 630 -61 621 631 -61 621 minecraft:dirt_path
+setblock 612 -61 622 minecraft:coarse_dirt
+fill 614 -61 622 615 -61 622 minecraft:dirt_path
+fill 616 -61 622 617 -61 622 minecraft:cobblestone
+setblock 618 -61 622 minecraft:dirt_path
+setblock 622 -61 622 minecraft:dirt_path
+setblock 631 -61 622 minecraft:dirt_path
+setblock 612 -61 623 minecraft:dirt_path
+setblock 618 -61 623 minecraft:gravel
+fill 619 -61 623 620 -61 623 minecraft:dirt_path
+setblock 621 -61 623 minecraft:cobblestone
+setblock 622 -61 623 minecraft:coarse_dirt
+setblock 623 -61 623 minecraft:cobblestone
+fill 631 -61 623 631 -61 624 minecraft:gravel
+setblock 632 -61 623 minecraft:dirt_path
+setblock 623 -61 624 minecraft:dirt_path
+setblock 624 -61 624 minecraft:coarse_dirt
+setblock 630 -61 624 minecraft:cobblestone
+fill 630 -61 625 631 -61 625 minecraft:dirt_path
+setblock 630 -61 626 minecraft:coarse_dirt
+fill 631 -61 626 631 -61 628 minecraft:cobblestone
+fill 632 -61 626 632 -61 627 minecraft:dirt_path
+fill 633 -61 627 634 -61 627 minecraft:dirt_path
+setblock 632 -61 628 minecraft:cobblestone
+setblock 633 -61 628 minecraft:dirt_path
+setblock 634 -61 628 minecraft:cobblestone
+fill 619 -60 588 619 -55 588 minecraft:birch_log[axis=y]
+setblock 620 -60 593 minecraft:cobblestone_wall
+setblock 628 -60 597 minecraft:cobblestone_wall
+setblock 608 -60 598 minecraft:cobblestone_wall
+setblock 626 -60 598 minecraft:decorated_pot
+setblock 640 -60 598 minecraft:cobblestone_wall
+fill 616 -60 599 617 -60 599 minecraft:hay_block[axis=x]
+setblock 618 -60 599 minecraft:barrel[facing=up]
+setblock 629 -60 600 minecraft:mossy_cobblestone
+fill 630 -60 600 631 -60 600 minecraft:cobblestone
+setblock 629 -60 601 minecraft:cobblestone
+setblock 631 -60 601 minecraft:mossy_cobblestone
+fill 613 -60 602 613 -56 602 minecraft:oak_log[axis=y]
+setblock 629 -60 602 minecraft:mossy_cobblestone
+setblock 631 -60 602 minecraft:cobblestone
+fill 637 -60 603 637 -55 603 minecraft:oak_log[axis=y]
+fill 612 -60 604 613 -60 604 minecraft:spruce_stairs[facing=north]
+setblock 619 -60 609 minecraft:cobblestone_wall
+setblock 608 -60 611 minecraft:cobblestone_wall
+setblock 630 -60 611 minecraft:cobblestone_wall
+setblock 640 -60 612 minecraft:cobblestone_wall
+setblock 616 -60 620 minecraft:cobblestone_wall
+fill 639 -60 632 639 -55 632 minecraft:oak_log[axis=y]
+fill 620 -59 593 620 -58 593 minecraft:spruce_fence
+fill 628 -59 597 628 -58 597 minecraft:spruce_fence
+fill 608 -59 598 608 -58 598 minecraft:spruce_fence
+fill 640 -59 598 640 -58 598 minecraft:spruce_fence
+setblock 616 -59 599 minecraft:hay_block[axis=x]
+fill 629 -59 600 629 -58 600 minecraft:spruce_fence
+fill 631 -59 600 631 -58 600 minecraft:spruce_fence
+fill 629 -59 602 629 -58 602 minecraft:spruce_fence
+fill 631 -59 602 631 -58 602 minecraft:spruce_fence
+fill 619 -59 609 619 -58 609 minecraft:spruce_fence
+fill 608 -59 611 608 -58 611 minecraft:spruce_fence
+fill 630 -59 611 630 -58 611 minecraft:spruce_fence
+fill 640 -59 612 640 -58 612 minecraft:spruce_fence
+fill 616 -59 620 616 -58 620 minecraft:spruce_fence
+fill 629 -57 599 629 -57 603 vailor_kingdom:dark_shingles_stairs[facing=east]
+fill 631 -57 599 631 -57 603 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 630 -57 600 630 -57 602 minecraft:spruce_log[axis=z]
+fill 630 -56 599 630 -56 603 vailor_kingdom:dark_shingles_slab
+setblock 609 -60 584 minecraft:azure_bluet
+setblock 610 -60 584 minecraft:cornflower
+setblock 611 -60 584 minecraft:allium
+setblock 612 -60 584 minecraft:short_grass
+setblock 615 -60 584 minecraft:poppy
+setblock 619 -60 586 minecraft:short_grass
+setblock 620 -60 586 minecraft:poppy
+setblock 627 -60 586 minecraft:dandelion
+setblock 628 -60 586 minecraft:fern
+fill 631 -60 586 632 -60 586 minecraft:oak_leaves[persistent=true]
+setblock 633 -60 586 minecraft:flowering_azalea_leaves[persistent=true]
+fill 634 -60 586 636 -60 586 minecraft:oak_leaves[persistent=true]
+setblock 637 -60 586 minecraft:flowering_azalea_leaves[persistent=true]
+fill 638 -60 586 639 -60 586 minecraft:oak_leaves[persistent=true]
+setblock 621 -60 587 minecraft:short_grass
+setblock 628 -60 587 minecraft:azure_bluet
+fill 630 -60 587 630 -60 591 minecraft:oak_leaves[persistent=true]
+setblock 632 -60 587 minecraft:cornflower
+setblock 633 -60 587 minecraft:short_grass
+setblock 636 -60 587 minecraft:fern
+setblock 637 -60 587 minecraft:oxeye_daisy
+fill 617 -60 588 617 -60 589 minecraft:azure_bluet
+setblock 618 -60 588 minecraft:poppy
+setblock 626 -60 588 minecraft:short_grass
+setblock 629 -60 588 minecraft:cornflower
+setblock 618 -60 589 minecraft:short_grass
+setblock 620 -60 589 minecraft:cornflower
+setblock 621 -60 589 minecraft:azure_bluet
+setblock 629 -60 589 minecraft:oxeye_daisy
+fill 628 -60 590 628 -60 591 minecraft:short_grass
+setblock 617 -60 591 minecraft:short_grass
+setblock 618 -60 591 minecraft:cornflower
+setblock 621 -60 591 minecraft:poppy
+setblock 629 -60 591 minecraft:allium
+setblock 621 -60 592 minecraft:fern
+setblock 630 -60 592 minecraft:flowering_azalea_leaves[persistent=true]
+fill 599 -60 598 599 -60 600 minecraft:oak_leaves[persistent=true]
+setblock 607 -60 599 minecraft:fern
+setblock 607 -60 600 minecraft:cornflower
+setblock 635 -60 600 minecraft:poppy
+setblock 638 -60 600 minecraft:oxeye_daisy
+setblock 599 -60 601 minecraft:flowering_azalea_leaves[persistent=true]
+setblock 607 -60 601 minecraft:short_grass
+setblock 611 -60 601 minecraft:allium
+setblock 617 -60 601 minecraft:fern
+setblock 633 -60 601 minecraft:poppy
+fill 599 -60 602 599 -60 605 minecraft:oak_leaves[persistent=true]
+setblock 611 -60 602 minecraft:short_grass
+setblock 617 -60 602 minecraft:short_grass
+setblock 633 -60 602 minecraft:oxeye_daisy
+setblock 612 -60 603 minecraft:oxeye_daisy
+setblock 616 -60 603 minecraft:poppy
+setblock 634 -60 603 minecraft:dandelion
+setblock 636 -60 603 minecraft:short_grass
+setblock 607 -60 604 minecraft:allium
+fill 616 -60 604 616 -60 605 minecraft:fern
+setblock 635 -60 604 minecraft:short_grass
+setblock 600 -60 605 minecraft:oak_leaves[persistent=true]
+fill 602 -60 605 605 -60 605 minecraft:oak_leaves[persistent=true]
+setblock 606 -60 605 minecraft:flowering_azalea_leaves[persistent=true]
+setblock 615 -60 605 minecraft:cornflower
+setblock 635 -60 606 minecraft:short_grass
+setblock 637 -60 606 minecraft:short_grass
+fill 607 -60 613 607 -60 616 minecraft:oak_leaves[persistent=true]
+setblock 608 -60 614 minecraft:fern
+setblock 612 -60 616 minecraft:azure_bluet
+setblock 616 -60 616 minecraft:oxeye_daisy
+setblock 608 -60 617 minecraft:oak_leaves[persistent=true]
+fill 609 -60 617 610 -60 617 minecraft:flowering_azalea_leaves[persistent=true]
+setblock 612 -60 617 minecraft:flowering_azalea_leaves[persistent=true]
+fill 613 -60 617 615 -60 617 minecraft:oak_leaves[persistent=true]
+setblock 638 -60 622 minecraft:fern
+setblock 638 -60 623 minecraft:dandelion
+setblock 638 -60 626 minecraft:azure_bluet
+setblock 640 -60 627 minecraft:short_grass
+setblock 641 -60 627 minecraft:allium
+setblock 640 -60 628 minecraft:fern
+setblock 641 -60 628 minecraft:azure_bluet
+setblock 629 -60 631 minecraft:short_grass
+setblock 631 -60 632 minecraft:cornflower
+setblock 607 -60 633 minecraft:short_grass
+setblock 608 -60 633 minecraft:cornflower
+setblock 610 -60 633 minecraft:cornflower
+setblock 630 -60 633 minecraft:allium
+setblock 608 -60 634 minecraft:fern
+setblock 610 -60 634 minecraft:allium
+setblock 614 -60 634 minecraft:oxeye_daisy
+setblock 616 -60 634 minecraft:allium
+setblock 630 -60 634 minecraft:short_grass
+setblock 631 -60 634 minecraft:allium
+setblock 630 -58 601 minecraft:iron_chain[axis=y]
+fill 613 -57 600 613 -56 601 minecraft:oak_leaves[persistent=true]
+fill 611 -57 601 612 -56 603 minecraft:oak_leaves[persistent=true]
+fill 614 -57 601 614 -55 603 minecraft:oak_leaves[persistent=true]
+fill 615 -57 602 615 -56 603 minecraft:oak_leaves[persistent=true]
+fill 613 -57 603 613 -56 604 minecraft:oak_leaves[persistent=true]
+fill 618 -56 586 620 -55 587 minecraft:birch_leaves[persistent=true]
+fill 621 -56 587 621 -55 589 minecraft:birch_leaves[persistent=true]
+fill 617 -56 588 618 -55 588 minecraft:birch_leaves[persistent=true]
+fill 620 -56 588 620 -55 590 minecraft:birch_leaves[persistent=true]
+fill 618 -56 589 619 -54 589 minecraft:birch_leaves[persistent=true]
+fill 619 -56 590 619 -55 590 minecraft:birch_leaves[persistent=true]
+setblock 612 -56 600 minecraft:oak_leaves[persistent=true]
+setblock 614 -56 600 minecraft:oak_leaves[persistent=true]
+setblock 615 -56 601 minecraft:oak_leaves[persistent=true]
+fill 636 -56 601 638 -55 602 minecraft:oak_leaves[persistent=true]
+fill 635 -56 603 636 -55 604 minecraft:oak_leaves[persistent=true]
+fill 638 -56 603 639 -55 604 minecraft:oak_leaves[persistent=true]
+setblock 612 -56 604 minecraft:oak_leaves[persistent=true]
+setblock 614 -56 604 minecraft:oak_leaves[persistent=true]
+fill 637 -56 604 637 -55 605 minecraft:oak_leaves[persistent=true]
+fill 636 -56 605 636 -55 605 minecraft:oak_leaves[persistent=true]
+fill 638 -56 605 638 -55 605 minecraft:oak_leaves[persistent=true]
+fill 639 -56 630 640 -55 631 minecraft:oak_leaves[persistent=true]
+fill 638 -56 631 638 -54 633 minecraft:oak_leaves[persistent=true]
+fill 641 -56 631 641 -55 632 minecraft:oak_leaves[persistent=true]
+fill 637 -56 632 637 -54 632 minecraft:oak_leaves[persistent=true]
+fill 640 -56 632 640 -55 634 minecraft:oak_leaves[persistent=true]
+fill 639 -56 633 639 -55 634 minecraft:oak_leaves[persistent=true]
+setblock 617 -55 587 minecraft:birch_leaves[persistent=true]
+setblock 617 -55 589 minecraft:birch_leaves[persistent=true]
+setblock 618 -55 590 minecraft:birch_leaves[persistent=true]
+fill 612 -55 601 613 -55 603 minecraft:oak_leaves[persistent=true]
+setblock 635 -55 602 minecraft:oak_leaves[persistent=true]
+setblock 639 -55 602 minecraft:oak_leaves[persistent=true]
+setblock 638 -55 630 minecraft:oak_leaves[persistent=true]
+setblock 637 -55 631 minecraft:oak_leaves[persistent=true]
+setblock 637 -55 633 minecraft:oak_leaves[persistent=true]
+setblock 641 -55 633 minecraft:oak_leaves[persistent=true]
+setblock 638 -55 634 minecraft:oak_leaves[persistent=true]
+fill 618 -54 587 620 -54 588 minecraft:birch_leaves[persistent=true]
+setblock 620 -54 589 minecraft:birch_leaves[persistent=true]
+fill 612 -54 602 613 -54 602 minecraft:oak_leaves[persistent=true]
+fill 636 -54 602 638 -54 604 minecraft:oak_leaves[persistent=true]
+setblock 613 -54 603 minecraft:oak_leaves[persistent=true]
+fill 639 -54 631 640 -54 633 minecraft:oak_leaves[persistent=true]
+fill 619 -53 587 619 -53 589 minecraft:birch_leaves[persistent=true]
+setblock 618 -53 588 minecraft:birch_leaves[persistent=true]
+setblock 620 -53 588 minecraft:birch_leaves[persistent=true]
+fill 637 -53 602 637 -53 603 minecraft:oak_leaves[persistent=true]
+setblock 636 -53 603 minecraft:oak_leaves[persistent=true]
+setblock 638 -53 603 minecraft:oak_leaves[persistent=true]
+fill 638 -53 632 639 -53 632 minecraft:oak_leaves[persistent=true]
+setblock 639 -53 633 minecraft:oak_leaves[persistent=true]
+setblock 620 -57 593 minecraft:lantern
+setblock 628 -57 597 minecraft:lantern
+setblock 608 -57 598 minecraft:lantern
+setblock 640 -57 598 minecraft:lantern
+setblock 619 -57 609 minecraft:lantern
+setblock 608 -57 611 minecraft:lantern
+setblock 630 -57 611 minecraft:lantern
+setblock 640 -57 612 minecraft:lantern
+setblock 616 -57 620 minecraft:lantern
+# A jettied house of two floors, its gable to the square. A hearth in the side wall, four beds upstairs.
+fill 610 -61 611 616 -61 617 minecraft:oak_planks
+fill 610 -60 611 610 -58 611 minecraft:oak_log[axis=y]
+fill 611 -60 611 612 -60 611 minecraft:cobblestone
+fill 614 -60 611 615 -60 611 minecraft:cobblestone
+fill 616 -60 611 616 -58 611 minecraft:oak_log[axis=y]
+fill 610 -60 612 610 -60 613 minecraft:cobblestone
+setblock 611 -60 612 minecraft:spruce_stairs[facing=south]
+setblock 615 -60 612 minecraft:crafting_table
+fill 616 -60 612 616 -60 613 minecraft:cobblestone
+fill 610 -60 614 610 -58 614 minecraft:oak_log[axis=y]
+fill 616 -60 614 616 -58 614 minecraft:oak_log[axis=y]
+fill 617 -60 614 617 -59 614 minecraft:cobblestone
+fill 610 -60 615 610 -60 616 minecraft:cobblestone
+setblock 613 -60 615 minecraft:spruce_fence
+fill 616 -60 615 616 -59 615 minecraft:air
+fill 618 -60 615 618 -59 615 minecraft:cobblestone
+setblock 613 -60 616 minecraft:spruce_stairs[facing=south]
+setblock 615 -60 616 minecraft:bookshelf
+fill 616 -60 616 617 -60 616 minecraft:cobblestone
+fill 610 -60 617 610 -58 617 minecraft:oak_log[axis=y]
+fill 611 -60 617 615 -60 617 minecraft:cobblestone
+fill 616 -60 617 616 -58 617 minecraft:oak_log[axis=y]
+fill 612 -59 611 612 -58 611 vailor_kingdom:daub
+fill 614 -59 611 614 -58 611 vailor_kingdom:daub
+setblock 610 -59 612 vailor_kingdom:daub
+setblock 616 -59 612 vailor_kingdom:daub
+setblock 611 -59 613 minecraft:spruce_stairs[facing=south]
+setblock 617 -59 615 minecraft:air
+setblock 610 -59 616 vailor_kingdom:daub
+setblock 616 -59 616 vailor_kingdom:daub
+setblock 617 -59 616 minecraft:cobblestone
+setblock 611 -59 617 vailor_kingdom:daub
+fill 613 -59 617 613 -58 617 vailor_kingdom:oak_braced_daub[axis=z,brace=upright]
+setblock 615 -59 617 vailor_kingdom:daub
+setblock 611 -58 611 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+setblock 613 -58 611 minecraft:oak_log[axis=x]
+setblock 615 -58 611 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+setblock 610 -58 612 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 616 -58 612 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 610 -58 613 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+setblock 616 -58 613 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+setblock 611 -58 614 minecraft:spruce_stairs[facing=south]
+setblock 617 -58 614 minecraft:cobblestone_stairs[facing=south]
+setblock 610 -58 615 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 616 -58 615 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+fill 617 -58 615 617 -55 615 minecraft:cobblestone
+setblock 618 -58 615 minecraft:cobblestone_stairs[facing=west]
+setblock 610 -58 616 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+setblock 616 -58 616 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+setblock 617 -58 616 minecraft:cobblestone_stairs[facing=north]
+setblock 611 -58 617 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+setblock 612 -58 617 vailor_kingdom:daub
+setblock 614 -58 617 vailor_kingdom:daub
+setblock 615 -58 617 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+fill 610 -57 610 610 -57 617 minecraft:oak_log[axis=z]
+setblock 611 -57 610 minecraft:oak_log[axis=x]
+setblock 612 -57 610 minecraft:oak_log[axis=z]
+setblock 613 -57 610 minecraft:oak_log[axis=x]
+setblock 614 -57 610 minecraft:oak_log[axis=z]
+setblock 615 -57 610 minecraft:oak_log[axis=x]
+fill 616 -57 610 616 -57 617 minecraft:oak_log[axis=z]
+fill 611 -57 611 615 -57 611 minecraft:spruce_planks
+fill 611 -57 612 611 -57 614 minecraft:air
+fill 612 -57 612 615 -57 616 minecraft:spruce_planks
+setblock 611 -57 615 minecraft:spruce_stairs[facing=south]
+setblock 611 -57 616 minecraft:spruce_planks
+fill 611 -57 617 615 -57 617 minecraft:oak_log[axis=x]
+fill 610 -56 610 610 -54 610 minecraft:oak_log[axis=y]
+setblock 611 -56 610 vailor_kingdom:oak_braced_daub[axis=z,brace=cross]
+setblock 612 -56 610 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+fill 613 -56 610 613 -54 610 vailor_kingdom:oak_braced_daub[axis=z,brace=upright]
+setblock 614 -56 610 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+setblock 615 -56 610 vailor_kingdom:oak_braced_daub[axis=z,brace=cross]
+fill 616 -56 610 616 -54 610 minecraft:oak_log[axis=y]
+setblock 610 -56 611 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 611 -56 611 minecraft:barrel
+setblock 616 -56 611 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 610 -56 612 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+fill 612 -56 612 612 -56 613 minecraft:spruce_fence
+setblock 616 -56 612 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+fill 610 -56 613 610 -54 613 minecraft:oak_log[axis=y]
+fill 616 -56 613 616 -54 613 minecraft:oak_log[axis=y]
+setblock 610 -56 614 vailor_kingdom:daub
+setblock 616 -56 614 vailor_kingdom:daub
+setblock 610 -56 615 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 616 -56 615 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 610 -56 616 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+setblock 616 -56 616 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+fill 610 -56 617 610 -54 617 minecraft:oak_log[axis=y]
+setblock 611 -56 617 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+setblock 612 -56 617 vailor_kingdom:daub
+fill 613 -56 617 613 -55 617 vailor_kingdom:oak_braced_daub[axis=z,brace=upright]
+setblock 614 -56 617 vailor_kingdom:daub
+setblock 615 -56 617 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+fill 616 -56 617 616 -54 617 minecraft:oak_log[axis=y]
+setblock 611 -55 610 vailor_kingdom:daub
+setblock 615 -55 610 vailor_kingdom:daub
+fill 610 -55 611 610 -55 612 vailor_kingdom:daub
+fill 616 -55 611 616 -55 612 vailor_kingdom:daub
+fill 610 -55 615 610 -55 616 vailor_kingdom:daub
+fill 616 -55 615 616 -55 616 vailor_kingdom:daub
+setblock 611 -55 617 vailor_kingdom:daub
+setblock 615 -55 617 vailor_kingdom:daub
+setblock 611 -54 610 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+setblock 615 -54 610 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+setblock 610 -54 611 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+setblock 616 -54 611 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+setblock 610 -54 612 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 616 -54 612 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 610 -54 614 vailor_kingdom:daub
+setblock 616 -54 614 vailor_kingdom:daub
+setblock 610 -54 615 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+setblock 616 -54 615 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+fill 617 -54 615 617 -49 615 minecraft:bricks
+setblock 610 -54 616 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 616 -54 616 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 611 -54 617 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+fill 612 -54 617 614 -54 617 vailor_kingdom:daub
+setblock 615 -54 617 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+fill 609 -53 609 609 -53 618 vailor_kingdom:dark_shingles_stairs[facing=east]
+setblock 610 -53 609 minecraft:spruce_stairs[facing=west,half=top]
+setblock 616 -53 609 minecraft:spruce_stairs[facing=east,half=top]
+fill 617 -53 609 617 -53 614 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 610 -53 610 610 -53 617 minecraft:oak_log[axis=z]
+fill 611 -53 610 615 -53 610 minecraft:oak_log[axis=x]
+fill 616 -53 610 616 -53 617 minecraft:oak_log[axis=z]
+fill 611 -53 613 615 -53 613 minecraft:oak_log[axis=x]
+fill 617 -53 616 617 -53 618 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 611 -53 617 615 -53 617 minecraft:oak_log[axis=x]
+setblock 610 -53 618 minecraft:spruce_stairs[facing=west,half=top]
+setblock 616 -53 618 minecraft:spruce_stairs[facing=east,half=top]
+fill 610 -52 609 610 -52 618 vailor_kingdom:dark_shingles_stairs[facing=east]
+setblock 611 -52 609 minecraft:spruce_stairs[facing=west,half=top]
+setblock 615 -52 609 minecraft:spruce_stairs[facing=east,half=top]
+fill 616 -52 609 616 -52 618 vailor_kingdom:dark_shingles_stairs[facing=west]
+setblock 611 -52 610 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+setblock 612 -52 610 vailor_kingdom:daub
+setblock 613 -52 610 vailor_kingdom:oak_braced_daub[axis=z,brace=upright]
+setblock 614 -52 610 vailor_kingdom:daub
+setblock 615 -52 610 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+setblock 611 -52 617 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+setblock 612 -52 617 vailor_kingdom:daub
+fill 613 -52 617 613 -50 617 vailor_kingdom:oak_braced_daub[axis=z,brace=upright]
+setblock 614 -52 617 vailor_kingdom:daub
+setblock 615 -52 617 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+setblock 611 -52 618 minecraft:spruce_stairs[facing=west,half=top]
+setblock 615 -52 618 minecraft:spruce_stairs[facing=east,half=top]
+fill 611 -51 609 611 -51 618 vailor_kingdom:dark_shingles_stairs[facing=east]
+setblock 612 -51 609 minecraft:spruce_stairs[facing=west,half=top]
+setblock 614 -51 609 minecraft:spruce_stairs[facing=east,half=top]
+fill 615 -51 609 615 -51 618 vailor_kingdom:dark_shingles_stairs[facing=west]
+setblock 612 -51 610 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+setblock 614 -51 610 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+setblock 612 -51 617 vailor_kingdom:oak_braced_daub[axis=z,brace=rising]
+setblock 614 -51 617 vailor_kingdom:oak_braced_daub[axis=z,brace=falling]
+setblock 612 -51 618 minecraft:spruce_stairs[facing=west,half=top]
+setblock 614 -51 618 minecraft:spruce_stairs[facing=east,half=top]
+fill 612 -50 609 612 -50 618 vailor_kingdom:dark_shingles_stairs[facing=east]
+setblock 613 -50 609 minecraft:spruce_stairs[facing=west,half=top]
+fill 614 -50 609 614 -50 618 vailor_kingdom:dark_shingles_stairs[facing=west]
+setblock 613 -50 610 vailor_kingdom:oak_braced_daub[axis=z,brace=upright]
+setblock 613 -50 618 minecraft:spruce_stairs[facing=west,half=top]
+fill 613 -49 609 613 -49 618 vailor_kingdom:dark_shingles_slab
+setblock 617 -48 615 vailor_kingdom:chimney_pot
+setblock 613 -60 611 minecraft:oak_door[facing=south,half=lower]
+setblock 609 -60 613 vailor_kingdom:flower_box[facing=west,plants=poppies]
+setblock 617 -60 615 minecraft:campfire[facing=west]
+setblock 611 -59 610 vailor_kingdom:spruce_shutter[facing=north,open=true]
+setblock 615 -59 610 vailor_kingdom:spruce_shutter[facing=north,open=true]
+setblock 611 -59 611 vailor_kingdom:leaded_glass_pane
+setblock 613 -59 611 minecraft:oak_door[facing=south,half=upper]
+setblock 615 -59 611 vailor_kingdom:leaded_glass_pane
+setblock 609 -59 613 vailor_kingdom:spruce_shutter[facing=west,open=true]
+setblock 610 -59 613 vailor_kingdom:leaded_glass_pane
+setblock 616 -59 613 vailor_kingdom:leaded_glass_pane
+setblock 617 -59 613 vailor_kingdom:spruce_shutter[facing=east,open=true]
+setblock 610 -59 615 vailor_kingdom:leaded_glass_pane
+setblock 612 -59 617 vailor_kingdom:leaded_glass_pane
+setblock 614 -59 617 vailor_kingdom:leaded_glass_pane
+setblock 610 -58 610 vailor_kingdom:oak_bracket[facing=north]
+setblock 612 -58 610 vailor_kingdom:oak_bracket[facing=north]
+setblock 614 -58 610 vailor_kingdom:oak_bracket[facing=north]
+setblock 616 -58 610 vailor_kingdom:oak_bracket[facing=north]
+setblock 612 -56 609 vailor_kingdom:flower_box[facing=north,plants=poppies]
+setblock 614 -56 609 vailor_kingdom:flower_box[facing=north,plants=daisies]
+setblock 615 -56 611 minecraft:white_bed[facing=south,part=foot]
+setblock 615 -56 612 minecraft:white_bed[facing=south,part=head]
+setblock 609 -56 614 vailor_kingdom:flower_box[facing=west,plants=cornflowers]
+setblock 613 -56 615 minecraft:green_bed[facing=south,part=foot]
+setblock 614 -56 615 minecraft:blue_bed[facing=south,part=foot]
+setblock 615 -56 615 minecraft:red_bed[facing=south,part=foot]
+setblock 613 -56 616 minecraft:green_bed[facing=south,part=head]
+setblock 614 -56 616 minecraft:blue_bed[facing=south,part=head]
+setblock 615 -56 616 minecraft:red_bed[facing=south,part=head]
+fill 612 -55 609 612 -54 609 vailor_kingdom:spruce_shutter[facing=north,open=true]
+fill 614 -55 609 614 -54 609 vailor_kingdom:spruce_shutter[facing=north,open=true]
+fill 612 -55 610 612 -54 610 vailor_kingdom:leaded_glass_pane
+fill 614 -55 610 614 -54 610 vailor_kingdom:leaded_glass_pane
+setblock 609 -55 614 vailor_kingdom:spruce_shutter[facing=west,open=true]
+setblock 610 -55 614 vailor_kingdom:leaded_glass_pane
+setblock 616 -55 614 vailor_kingdom:leaded_glass_pane
+setblock 612 -55 617 vailor_kingdom:leaded_glass_pane
+setblock 614 -55 617 vailor_kingdom:leaded_glass_pane
+setblock 613 -51 610 vailor_kingdom:leaded_glass_pane
+setblock 613 -59 615 minecraft:brown_carpet
+setblock 615 -59 616 minecraft:potted_poppy
+setblock 613 -58 614 minecraft:lantern[hanging=true]
+fill 613 -56 612 613 -56 614 minecraft:red_carpet
+setblock 613 -54 613 minecraft:lantern[hanging=true]
+tp @s 613.5 -60 613.5
+setblock 612 -59 612 vailor_kingdom:charter[facing=south]
+realm charter 612 -59 612 home
+# Stone below, a timber floor that stands out on every side above, and a hipped roof. For keeping people out.
+fill 632 -61 610 638 -61 615 minecraft:stone_bricks
+setblock 631 -60 610 minecraft:stone_brick_stairs[facing=east]
+setblock 632 -60 610 minecraft:mossy_stone_bricks
+fill 633 -60 610 634 -60 610 minecraft:stone_bricks
+fill 636 -60 610 636 -58 610 minecraft:stone_bricks
+setblock 637 -60 610 minecraft:mossy_stone_bricks
+fill 638 -60 610 638 -60 613 minecraft:stone_bricks
+setblock 639 -60 610 minecraft:stone_brick_stairs[facing=west]
+fill 632 -60 611 632 -60 613 minecraft:stone_bricks
+setblock 633 -60 611 minecraft:smithing_table
+setblock 632 -60 614 minecraft:cobblestone
+fill 633 -60 614 634 -60 614 minecraft:barrel
+setblock 636 -60 614 minecraft:grindstone[face=floor,facing=north]
+setblock 638 -60 614 minecraft:mossy_stone_bricks
+setblock 631 -60 615 minecraft:stone_brick_stairs[facing=east]
+fill 632 -60 615 633 -58 615 minecraft:stone_bricks
+setblock 634 -60 615 minecraft:mossy_stone_bricks
+fill 635 -60 615 638 -60 615 minecraft:stone_bricks
+setblock 639 -60 615 minecraft:stone_brick_stairs[facing=west]
+fill 632 -59 610 632 -58 611 minecraft:stone_bricks
+fill 634 -59 610 634 -58 610 minecraft:stone_bricks
+setblock 638 -59 610 minecraft:cracked_stone_bricks
+fill 638 -59 611 638 -58 611 minecraft:stone_bricks
+setblock 632 -59 613 minecraft:mossy_stone_bricks
+fill 638 -59 613 638 -58 615 minecraft:stone_bricks
+fill 632 -59 614 632 -58 614 minecraft:stone_bricks
+fill 635 -59 615 635 -58 615 minecraft:stone_bricks
+fill 637 -59 615 637 -58 615 minecraft:stone_bricks
+setblock 633 -58 610 minecraft:cracked_stone_bricks
+setblock 635 -58 610 minecraft:chiseled_stone_bricks
+fill 637 -58 610 638 -58 610 minecraft:stone_bricks
+fill 632 -58 612 632 -58 613 minecraft:stone_bricks
+setblock 638 -58 612 minecraft:cracked_stone_bricks
+setblock 634 -58 615 minecraft:stone_bricks
+setblock 636 -58 615 minecraft:stone_bricks
+fill 631 -57 609 632 -57 609 minecraft:spruce_log[axis=z]
+setblock 633 -57 609 minecraft:spruce_log[axis=x]
+setblock 634 -57 609 minecraft:spruce_log[axis=z]
+setblock 635 -57 609 minecraft:spruce_log[axis=x]
+setblock 636 -57 609 minecraft:spruce_log[axis=z]
+setblock 637 -57 609 minecraft:spruce_log[axis=x]
+fill 638 -57 609 639 -57 609 minecraft:spruce_log[axis=z]
+fill 631 -57 610 631 -57 616 minecraft:spruce_log[axis=z]
+fill 632 -57 610 638 -57 613 minecraft:spruce_planks
+fill 639 -57 610 639 -57 616 minecraft:spruce_log[axis=z]
+fill 632 -57 614 636 -57 615 minecraft:spruce_planks
+fill 638 -57 614 638 -57 615 minecraft:spruce_planks
+setblock 637 -57 615 minecraft:spruce_planks
+setblock 632 -57 616 minecraft:spruce_log[axis=z]
+setblock 633 -57 616 minecraft:spruce_log[axis=x]
+setblock 634 -57 616 minecraft:spruce_log[axis=z]
+setblock 635 -57 616 minecraft:spruce_log[axis=x]
+setblock 636 -57 616 minecraft:spruce_log[axis=z]
+setblock 637 -57 616 minecraft:spruce_log[axis=x]
+setblock 638 -57 616 minecraft:spruce_log[axis=z]
+fill 631 -56 609 631 -54 609 minecraft:spruce_log[axis=y]
+setblock 632 -56 609 vailor_kingdom:spruce_braced_daub[axis=z,brace=falling]
+setblock 633 -56 609 vailor_kingdom:daub
+fill 634 -56 609 634 -54 609 minecraft:spruce_log[axis=y]
+setblock 635 -56 609 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 636 -56 609 636 -54 609 minecraft:spruce_log[axis=y]
+setblock 637 -56 609 vailor_kingdom:daub
+setblock 638 -56 609 vailor_kingdom:spruce_braced_daub[axis=z,brace=rising]
+fill 639 -56 609 639 -54 609 minecraft:spruce_log[axis=y]
+setblock 631 -56 610 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 632 -56 610 minecraft:decorated_pot
+setblock 638 -56 610 minecraft:barrel
+setblock 639 -56 610 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 631 -56 611 vailor_kingdom:daub
+setblock 639 -56 611 vailor_kingdom:daub
+fill 631 -56 612 631 -54 613 minecraft:spruce_log[axis=y]
+fill 639 -56 612 639 -54 613 minecraft:spruce_log[axis=y]
+setblock 631 -56 614 vailor_kingdom:daub
+setblock 639 -56 614 vailor_kingdom:daub
+setblock 631 -56 615 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+fill 632 -56 615 632 -55 615 minecraft:bookshelf
+setblock 635 -56 615 minecraft:cartography_table
+setblock 639 -56 615 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+fill 631 -56 616 631 -54 616 minecraft:spruce_log[axis=y]
+setblock 632 -56 616 vailor_kingdom:spruce_braced_daub[axis=z,brace=falling]
+setblock 633 -56 616 vailor_kingdom:daub
+fill 634 -56 616 634 -54 616 minecraft:spruce_log[axis=y]
+setblock 635 -56 616 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 636 -56 616 636 -54 616 minecraft:spruce_log[axis=y]
+setblock 637 -56 616 vailor_kingdom:daub
+setblock 638 -56 616 vailor_kingdom:spruce_braced_daub[axis=z,brace=rising]
+fill 639 -56 616 639 -54 616 minecraft:spruce_log[axis=y]
+setblock 632 -55 609 vailor_kingdom:daub
+setblock 638 -55 609 vailor_kingdom:daub
+setblock 631 -55 610 vailor_kingdom:daub
+setblock 639 -55 610 vailor_kingdom:daub
+setblock 631 -55 615 vailor_kingdom:daub
+setblock 639 -55 615 vailor_kingdom:daub
+setblock 632 -55 616 vailor_kingdom:daub
+fill 635 -55 616 635 -54 616 vailor_kingdom:daub
+setblock 638 -55 616 vailor_kingdom:daub
+setblock 632 -54 609 vailor_kingdom:spruce_braced_daub[axis=z,brace=rising]
+setblock 633 -54 609 vailor_kingdom:daub
+setblock 635 -54 609 vailor_kingdom:daub
+setblock 637 -54 609 vailor_kingdom:daub
+setblock 638 -54 609 vailor_kingdom:spruce_braced_daub[axis=z,brace=falling]
+setblock 631 -54 610 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 639 -54 610 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 631 -54 611 vailor_kingdom:daub
+setblock 639 -54 611 vailor_kingdom:daub
+setblock 631 -54 614 vailor_kingdom:daub
+setblock 639 -54 614 vailor_kingdom:daub
+setblock 631 -54 615 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 639 -54 615 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 632 -54 616 vailor_kingdom:spruce_braced_daub[axis=z,brace=rising]
+setblock 633 -54 616 vailor_kingdom:daub
+setblock 637 -54 616 vailor_kingdom:daub
+setblock 638 -54 616 vailor_kingdom:spruce_braced_daub[axis=z,brace=falling]
+fill 630 -53 608 640 -53 608 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 630 -53 609 630 -53 616 vailor_kingdom:dark_shingles_stairs[facing=east]
+fill 631 -53 609 631 -53 616 minecraft:spruce_log[axis=z]
+fill 632 -53 609 638 -53 609 minecraft:spruce_log[axis=x]
+fill 639 -53 609 639 -53 616 minecraft:spruce_log[axis=z]
+fill 640 -53 609 640 -53 616 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 632 -53 612 638 -53 612 minecraft:spruce_log[axis=x]
+fill 632 -53 616 638 -53 616 minecraft:spruce_log[axis=x]
+fill 630 -53 617 640 -53 617 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 631 -52 609 639 -52 609 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 631 -52 610 631 -52 615 vailor_kingdom:dark_shingles_stairs[facing=east]
+fill 639 -52 610 639 -52 615 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 631 -52 616 639 -52 616 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 632 -51 610 638 -51 610 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 632 -51 611 632 -51 614 vailor_kingdom:dark_shingles_stairs[facing=east]
+fill 638 -51 611 638 -51 614 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 632 -51 615 638 -51 615 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 633 -50 611 637 -50 611 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 633 -50 612 633 -50 613 vailor_kingdom:dark_shingles_stairs[facing=east]
+fill 637 -50 612 637 -50 613 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 633 -50 614 637 -50 614 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 634 -49 612 636 -49 612 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 634 -49 613 636 -49 613 vailor_kingdom:dark_shingles_stairs[facing=north]
+setblock 635 -60 610 minecraft:spruce_door[facing=south,half=lower]
+fill 637 -60 614 637 -57 614 minecraft:ladder[facing=north]
+setblock 633 -59 610 minecraft:iron_bars
+setblock 635 -59 610 minecraft:spruce_door[facing=south,half=upper]
+setblock 637 -59 610 minecraft:iron_bars
+setblock 632 -59 612 minecraft:iron_bars
+setblock 638 -59 612 minecraft:iron_bars
+setblock 634 -59 615 minecraft:iron_bars
+setblock 636 -59 615 minecraft:iron_bars
+setblock 632 -58 609 vailor_kingdom:spruce_bracket[facing=north]
+setblock 634 -58 609 vailor_kingdom:spruce_bracket[facing=north]
+setblock 636 -58 609 vailor_kingdom:spruce_bracket[facing=north]
+setblock 638 -58 609 vailor_kingdom:spruce_bracket[facing=north]
+setblock 631 -58 610 vailor_kingdom:spruce_bracket[facing=west]
+setblock 639 -58 610 vailor_kingdom:spruce_bracket[facing=east]
+setblock 631 -58 613 vailor_kingdom:spruce_bracket[facing=west]
+setblock 639 -58 613 vailor_kingdom:spruce_bracket[facing=east]
+setblock 631 -58 615 vailor_kingdom:spruce_bracket[facing=west]
+setblock 639 -58 615 vailor_kingdom:spruce_bracket[facing=east]
+setblock 632 -58 616 vailor_kingdom:spruce_bracket[facing=south]
+setblock 634 -58 616 vailor_kingdom:spruce_bracket[facing=south]
+setblock 636 -58 616 vailor_kingdom:spruce_bracket[facing=south]
+setblock 638 -58 616 vailor_kingdom:spruce_bracket[facing=south]
+setblock 633 -55 608 vailor_kingdom:dark_oak_shutter[facing=north,open=true]
+setblock 637 -55 608 vailor_kingdom:dark_oak_shutter[facing=north,open=true]
+setblock 633 -55 609 vailor_kingdom:leaded_glass_pane
+setblock 635 -55 609 vailor_kingdom:leaded_glass_pane
+setblock 637 -55 609 vailor_kingdom:leaded_glass_pane
+setblock 630 -55 611 vailor_kingdom:dark_oak_shutter[facing=west,open=true]
+setblock 631 -55 611 vailor_kingdom:leaded_glass_pane
+setblock 639 -55 611 vailor_kingdom:leaded_glass_pane
+setblock 640 -55 611 vailor_kingdom:dark_oak_shutter[facing=east,open=true]
+setblock 631 -55 614 vailor_kingdom:leaded_glass_pane
+setblock 639 -55 614 vailor_kingdom:leaded_glass_pane
+setblock 633 -55 616 vailor_kingdom:leaded_glass_pane
+setblock 637 -55 616 vailor_kingdom:leaded_glass_pane
+setblock 634 -59 609 minecraft:blue_wall_banner[facing=north]
+setblock 636 -59 609 minecraft:blue_wall_banner[facing=north]
+setblock 635 -58 612 minecraft:lantern[hanging=true]
+setblock 635 -54 612 minecraft:lantern[hanging=true]
+tp @s 635.5 -60 612.5
+setblock 633 -59 611 vailor_kingdom:charter[facing=east]
+realm charter 633 -59 611 guard_post
+# The farm
+fill 621 -61 614 627 -61 619 minecraft:farmland[moisture=7]
+fill 621 -60 614 627 -60 619 minecraft:wheat[age=7]
+setblock 619 -60 612 vailor_kingdom:boundary_stake
+setblock 629 -60 612 vailor_kingdom:boundary_stake
+setblock 619 -60 622 vailor_kingdom:boundary_stake
+setblock 629 -60 622 vailor_kingdom:boundary_stake
+setblock 624 -60 621 minecraft:barrel
+tp @s 621.5 -60 613.5
+setblock 619 -60 613 vailor_kingdom:charter[facing=south]
+realm charter 619 -60 613 farm
+realm invite 6
+
+# -- A working town. Run after the small town, in the same realm, then wait 40 ticks and invite. Best at 03:00 to 08:00 on the clock.
+time set 3000
+execute positioned 617 -62 623 as @e[type=vailor_kingdom:settler,dx=13,dy=17,dz=13] run tp @s 624.5 -60 600.5
+# The lodging house: brick below, close-set timbers above, and a thatched roof that slopes on all four sides. Sixteen beds.
+fill 619 -61 626 628 -61 633 minecraft:spruce_planks
+fill 619 -60 626 619 -58 626 minecraft:spruce_log[axis=y]
+fill 620 -60 626 621 -60 626 minecraft:bricks
+fill 622 -60 626 622 -58 626 minecraft:spruce_log[axis=y]
+setblock 624 -60 626 minecraft:bricks
+fill 625 -60 626 625 -58 626 minecraft:spruce_log[axis=y]
+fill 626 -60 626 627 -60 626 minecraft:bricks
+fill 628 -60 626 628 -58 626 minecraft:spruce_log[axis=y]
+fill 619 -60 627 619 -60 628 minecraft:bricks
+setblock 620 -60 627 minecraft:oak_stairs[facing=south]
+setblock 627 -60 627 minecraft:bookshelf
+fill 628 -60 627 628 -60 628 minecraft:bricks
+setblock 624 -60 628 minecraft:spruce_stairs[facing=west]
+setblock 625 -60 628 minecraft:spruce_fence
+setblock 626 -60 628 minecraft:spruce_stairs[facing=east]
+fill 619 -60 629 619 -58 630 minecraft:spruce_log[axis=y]
+fill 628 -60 629 628 -58 630 minecraft:spruce_log[axis=y]
+fill 619 -60 631 619 -60 632 minecraft:bricks
+fill 628 -60 631 628 -60 632 minecraft:bricks
+setblock 627 -60 632 minecraft:barrel
+fill 619 -60 633 619 -58 633 minecraft:spruce_log[axis=y]
+fill 620 -60 633 620 -60 634 minecraft:bricks
+fill 621 -60 633 621 -59 633 minecraft:air
+fill 622 -60 633 622 -58 633 minecraft:spruce_log[axis=y]
+fill 623 -60 633 624 -60 633 minecraft:bricks
+fill 625 -60 633 625 -58 633 minecraft:spruce_log[axis=y]
+fill 626 -60 633 627 -60 633 minecraft:bricks
+fill 628 -60 633 628 -58 633 minecraft:spruce_log[axis=y]
+fill 622 -60 634 622 -58 634 minecraft:bricks
+fill 621 -60 635 621 -59 635 minecraft:bricks
+setblock 620 -59 626 vailor_kingdom:daub
+setblock 627 -59 626 vailor_kingdom:daub
+setblock 619 -59 627 vailor_kingdom:daub
+setblock 628 -59 627 vailor_kingdom:daub
+setblock 620 -59 628 minecraft:oak_stairs[facing=south]
+setblock 619 -59 632 vailor_kingdom:daub
+setblock 628 -59 632 vailor_kingdom:daub
+setblock 620 -59 633 vailor_kingdom:daub
+setblock 627 -59 633 vailor_kingdom:daub
+fill 620 -59 634 620 -58 634 minecraft:bricks
+setblock 621 -59 634 minecraft:air
+setblock 620 -58 626 vailor_kingdom:spruce_braced_daub[axis=z,brace=rising]
+setblock 621 -58 626 vailor_kingdom:daub
+setblock 623 -58 626 vailor_kingdom:daub
+setblock 624 -58 626 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+setblock 626 -58 626 vailor_kingdom:daub
+setblock 627 -58 626 vailor_kingdom:spruce_braced_daub[axis=z,brace=falling]
+setblock 619 -58 627 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 628 -58 627 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 619 -58 628 vailor_kingdom:daub
+setblock 628 -58 628 vailor_kingdom:daub
+setblock 620 -58 629 minecraft:oak_stairs[facing=south]
+setblock 619 -58 631 vailor_kingdom:daub
+setblock 628 -58 631 vailor_kingdom:daub
+setblock 619 -58 632 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 628 -58 632 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 620 -58 633 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+setblock 621 -58 633 vailor_kingdom:daub
+fill 623 -58 633 624 -58 633 vailor_kingdom:daub
+setblock 626 -58 633 vailor_kingdom:daub
+setblock 627 -58 633 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 621 -58 634 621 -47 634 minecraft:bricks
+setblock 621 -58 635 minecraft:brick_stairs[facing=north]
+fill 619 -57 625 619 -57 633 minecraft:spruce_log[axis=z]
+fill 620 -57 625 621 -57 625 minecraft:spruce_log[axis=x]
+setblock 622 -57 625 minecraft:spruce_log[axis=z]
+fill 623 -57 625 624 -57 625 minecraft:spruce_log[axis=x]
+setblock 625 -57 625 minecraft:spruce_log[axis=z]
+fill 626 -57 625 627 -57 625 minecraft:spruce_log[axis=x]
+fill 628 -57 625 628 -57 633 minecraft:spruce_log[axis=z]
+fill 620 -57 626 627 -57 626 minecraft:oak_planks
+fill 620 -57 627 620 -57 629 minecraft:air
+fill 621 -57 627 627 -57 632 minecraft:oak_planks
+setblock 620 -57 630 minecraft:oak_stairs[facing=south]
+fill 620 -57 631 620 -57 632 minecraft:oak_planks
+fill 620 -57 633 627 -57 633 minecraft:spruce_log[axis=x]
+setblock 620 -57 634 minecraft:brick_stairs[facing=east]
+setblock 622 -57 634 minecraft:brick_stairs[facing=west]
+fill 619 -56 625 619 -54 625 minecraft:spruce_log[axis=y]
+fill 620 -56 625 621 -56 625 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 622 -56 625 622 -54 625 minecraft:spruce_log[axis=y]
+fill 623 -56 625 624 -56 625 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 625 -56 625 625 -54 625 minecraft:spruce_log[axis=y]
+fill 626 -56 625 627 -56 625 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 628 -56 625 628 -54 625 minecraft:spruce_log[axis=y]
+fill 619 -56 626 619 -56 627 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+setblock 620 -56 626 minecraft:barrel
+fill 628 -56 626 628 -56 627 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 621 -56 627 621 -56 628 minecraft:oak_fence
+fill 619 -56 628 619 -54 628 minecraft:spruce_log[axis=y]
+fill 628 -56 628 628 -54 628 minecraft:spruce_log[axis=y]
+setblock 619 -56 629 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+setblock 627 -56 629 minecraft:bookshelf
+setblock 628 -56 629 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 619 -56 630 619 -54 630 minecraft:spruce_log[axis=y]
+fill 628 -56 630 628 -54 630 minecraft:spruce_log[axis=y]
+fill 619 -56 631 619 -56 632 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 628 -56 631 628 -56 632 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 619 -56 633 619 -54 633 minecraft:spruce_log[axis=y]
+fill 620 -56 633 621 -56 633 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 622 -56 633 622 -54 633 minecraft:spruce_log[axis=y]
+fill 623 -56 633 624 -56 633 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 625 -56 633 625 -54 633 minecraft:spruce_log[axis=y]
+fill 626 -56 633 627 -56 633 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 628 -56 633 628 -54 633 minecraft:spruce_log[axis=y]
+setblock 620 -55 625 vailor_kingdom:daub
+setblock 627 -55 625 vailor_kingdom:daub
+setblock 619 -55 626 vailor_kingdom:daub
+setblock 628 -55 626 vailor_kingdom:daub
+setblock 619 -55 629 vailor_kingdom:daub
+setblock 628 -55 629 vailor_kingdom:daub
+setblock 619 -55 632 vailor_kingdom:daub
+setblock 628 -55 632 vailor_kingdom:daub
+setblock 620 -55 633 vailor_kingdom:daub
+fill 623 -55 633 624 -55 633 vailor_kingdom:daub
+setblock 627 -55 633 vailor_kingdom:daub
+fill 620 -54 625 621 -54 625 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 623 -54 625 624 -54 625 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 626 -54 625 627 -54 625 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 619 -54 626 619 -54 627 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 628 -54 626 628 -54 627 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+setblock 619 -54 629 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+setblock 628 -54 629 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 619 -54 631 619 -54 632 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 628 -54 631 628 -54 632 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 620 -54 633 621 -54 633 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 623 -54 633 624 -54 633 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 626 -54 633 627 -54 633 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+fill 619 -53 625 619 -53 633 minecraft:spruce_log[axis=z]
+fill 620 -53 625 627 -53 625 minecraft:spruce_log[axis=x]
+fill 628 -53 625 628 -53 633 minecraft:spruce_log[axis=z]
+fill 620 -53 629 627 -53 629 minecraft:spruce_log[axis=x]
+fill 620 -53 633 627 -53 633 minecraft:spruce_log[axis=x]
+fill 618 -52 624 629 -52 624 vailor_kingdom:thatch_stairs[facing=south]
+fill 618 -52 625 618 -52 633 vailor_kingdom:thatch_stairs[facing=east]
+fill 629 -52 625 629 -52 633 vailor_kingdom:thatch_stairs[facing=west]
+fill 618 -52 634 620 -52 634 vailor_kingdom:thatch_stairs[facing=north]
+fill 622 -52 634 629 -52 634 vailor_kingdom:thatch_stairs[facing=north]
+fill 619 -51 625 628 -51 625 vailor_kingdom:thatch_stairs[facing=south]
+fill 619 -51 626 619 -51 632 vailor_kingdom:thatch_stairs[facing=east]
+fill 628 -51 626 628 -51 632 vailor_kingdom:thatch_stairs[facing=west]
+fill 619 -51 633 628 -51 633 vailor_kingdom:thatch_stairs[facing=north]
+fill 620 -50 626 627 -50 626 vailor_kingdom:thatch_stairs[facing=south]
+fill 620 -50 627 620 -50 631 vailor_kingdom:thatch_stairs[facing=east]
+fill 627 -50 627 627 -50 631 vailor_kingdom:thatch_stairs[facing=west]
+fill 620 -50 632 627 -50 632 vailor_kingdom:thatch_stairs[facing=north]
+fill 621 -49 627 626 -49 627 vailor_kingdom:thatch_stairs[facing=south]
+fill 621 -49 628 621 -49 630 vailor_kingdom:thatch_stairs[facing=east]
+fill 626 -49 628 626 -49 630 vailor_kingdom:thatch_stairs[facing=west]
+fill 621 -49 631 626 -49 631 vailor_kingdom:thatch_stairs[facing=north]
+fill 622 -48 628 625 -48 628 vailor_kingdom:thatch_stairs[facing=south]
+setblock 622 -48 629 vailor_kingdom:thatch_stairs[facing=east]
+setblock 625 -48 629 vailor_kingdom:thatch_stairs[facing=west]
+fill 622 -48 630 625 -48 630 vailor_kingdom:thatch_stairs[facing=north]
+fill 623 -47 629 624 -47 629 vailor_kingdom:thatch_slab
+setblock 621 -46 634 vailor_kingdom:chimney_pot
+setblock 626 -60 625 vailor_kingdom:flower_box[facing=north,plants=poppies]
+setblock 623 -60 626 minecraft:spruce_door[facing=south,half=lower]
+setblock 623 -60 631 minecraft:green_bed[facing=south,part=foot]
+setblock 624 -60 631 minecraft:brown_bed[facing=south,part=foot]
+setblock 625 -60 631 minecraft:green_bed[facing=south,part=foot]
+setblock 626 -60 631 minecraft:brown_bed[facing=south,part=foot]
+setblock 623 -60 632 minecraft:green_bed[facing=south,part=head]
+setblock 624 -60 632 minecraft:brown_bed[facing=south,part=head]
+setblock 625 -60 632 minecraft:green_bed[facing=south,part=head]
+setblock 626 -60 632 minecraft:brown_bed[facing=south,part=head]
+setblock 621 -60 634 minecraft:campfire[facing=north]
+setblock 621 -59 625 vailor_kingdom:oak_shutter[facing=north,open=true]
+setblock 626 -59 625 vailor_kingdom:oak_shutter[facing=north,open=true]
+setblock 621 -59 626 vailor_kingdom:leaded_glass_pane
+setblock 623 -59 626 minecraft:spruce_door[facing=south,half=upper]
+setblock 624 -59 626 vailor_kingdom:leaded_glass_pane
+setblock 626 -59 626 vailor_kingdom:leaded_glass_pane
+setblock 619 -59 628 vailor_kingdom:leaded_glass_pane
+setblock 628 -59 628 vailor_kingdom:leaded_glass_pane
+setblock 619 -59 631 vailor_kingdom:leaded_glass_pane
+setblock 628 -59 631 vailor_kingdom:leaded_glass_pane
+fill 623 -59 633 624 -59 633 vailor_kingdom:leaded_glass_pane
+setblock 626 -59 633 vailor_kingdom:leaded_glass_pane
+setblock 619 -58 625 vailor_kingdom:spruce_bracket[facing=north]
+setblock 622 -58 625 vailor_kingdom:spruce_bracket[facing=north]
+setblock 625 -58 625 vailor_kingdom:spruce_bracket[facing=north]
+setblock 628 -58 625 vailor_kingdom:spruce_bracket[facing=north]
+fill 623 -56 624 624 -56 624 vailor_kingdom:flower_box[facing=north,plants=cornflowers]
+setblock 622 -56 626 minecraft:red_bed[facing=north,part=head]
+setblock 623 -56 626 minecraft:white_bed[facing=north,part=head]
+setblock 624 -56 626 minecraft:blue_bed[facing=north,part=head]
+setblock 625 -56 626 minecraft:white_bed[facing=north,part=head]
+setblock 626 -56 626 minecraft:red_bed[facing=north,part=head]
+setblock 627 -56 626 minecraft:white_bed[facing=north,part=head]
+setblock 622 -56 627 minecraft:red_bed[facing=north,part=foot]
+setblock 623 -56 627 minecraft:white_bed[facing=north,part=foot]
+setblock 624 -56 627 minecraft:blue_bed[facing=north,part=foot]
+setblock 625 -56 627 minecraft:white_bed[facing=north,part=foot]
+setblock 626 -56 627 minecraft:red_bed[facing=north,part=foot]
+setblock 627 -56 627 minecraft:white_bed[facing=north,part=foot]
+setblock 622 -56 631 minecraft:red_bed[facing=south,part=foot]
+setblock 623 -56 631 minecraft:white_bed[facing=south,part=foot]
+setblock 624 -56 631 minecraft:blue_bed[facing=south,part=foot]
+setblock 625 -56 631 minecraft:white_bed[facing=south,part=foot]
+setblock 626 -56 631 minecraft:red_bed[facing=south,part=foot]
+setblock 627 -56 631 minecraft:white_bed[facing=south,part=foot]
+setblock 629 -56 631 vailor_kingdom:flower_box[facing=east,plants=daisies]
+setblock 622 -56 632 minecraft:red_bed[facing=south,part=head]
+setblock 623 -56 632 minecraft:white_bed[facing=south,part=head]
+setblock 624 -56 632 minecraft:blue_bed[facing=south,part=head]
+setblock 625 -56 632 minecraft:white_bed[facing=south,part=head]
+setblock 626 -56 632 minecraft:red_bed[facing=south,part=head]
+setblock 627 -56 632 minecraft:white_bed[facing=south,part=head]
+fill 623 -55 624 624 -55 624 vailor_kingdom:oak_shutter[facing=north,open=true]
+setblock 621 -55 625 vailor_kingdom:leaded_glass_pane
+fill 623 -55 625 624 -55 625 vailor_kingdom:leaded_glass_pane
+setblock 626 -55 625 vailor_kingdom:leaded_glass_pane
+setblock 618 -55 627 vailor_kingdom:oak_shutter[facing=west,open=true]
+setblock 619 -55 627 vailor_kingdom:leaded_glass_pane
+setblock 628 -55 627 vailor_kingdom:leaded_glass_pane
+setblock 619 -55 631 vailor_kingdom:leaded_glass_pane
+setblock 628 -55 631 vailor_kingdom:leaded_glass_pane
+setblock 629 -55 631 vailor_kingdom:oak_shutter[facing=east,open=true]
+setblock 621 -55 633 vailor_kingdom:leaded_glass_pane
+setblock 626 -55 633 vailor_kingdom:leaded_glass_pane
+setblock 627 -59 627 minecraft:potted_poppy
+setblock 625 -59 628 minecraft:white_carpet
+setblock 624 -58 625 minecraft:lantern[hanging=true]
+setblock 623 -58 629 minecraft:lantern[hanging=true]
+setblock 626 -58 629 minecraft:lantern[hanging=true]
+fill 622 -56 629 626 -56 629 minecraft:brown_carpet
+setblock 622 -54 629 minecraft:lantern[hanging=true]
+setblock 626 -54 629 minecraft:lantern[hanging=true]
+tp @s 623.5 -60 629.5
+setblock 624 -58 627 vailor_kingdom:charter[facing=south]
+realm charter 624 -58 627 home
+execute positioned 594 -62 583 as @e[type=vailor_kingdom:settler,dx=14,dy=11,dz=12] run tp @s 624.5 -60 600.5
+# A barn: double doors, a loft window, straw on the roof and a lean-to full of hay.
+fill 599 -61 585 606 -61 593 minecraft:packed_mud
+fill 599 -60 585 599 -57 585 minecraft:oak_log[axis=y]
+fill 600 -60 585 601 -60 585 minecraft:cobblestone
+fill 602 -60 585 603 -57 585 minecraft:oak_log[axis=y]
+fill 604 -60 585 605 -60 585 minecraft:cobblestone
+fill 606 -60 585 606 -57 585 minecraft:oak_log[axis=y]
+fill 596 -60 586 596 -59 586 minecraft:oak_log[axis=y]
+fill 597 -60 586 598 -60 586 minecraft:hay_block[axis=x]
+fill 599 -60 586 599 -60 588 minecraft:cobblestone
+fill 600 -60 586 601 -60 586 minecraft:barrel[facing=up]
+fill 604 -60 586 605 -60 586 minecraft:barrel[facing=up]
+fill 606 -60 586 606 -60 588 minecraft:cobblestone
+fill 597 -60 587 598 -60 587 minecraft:hay_block[axis=z]
+setblock 605 -60 587 minecraft:hay_block[axis=z]
+setblock 598 -60 588 minecraft:hay_block[axis=x]
+setblock 600 -60 588 minecraft:decorated_pot
+fill 596 -60 589 596 -59 589 minecraft:oak_log[axis=y]
+fill 599 -60 589 599 -57 589 minecraft:oak_log[axis=y]
+fill 606 -60 589 606 -57 589 minecraft:oak_log[axis=y]
+fill 599 -60 590 599 -60 592 minecraft:cobblestone
+fill 606 -60 590 606 -60 592 minecraft:cobblestone
+setblock 597 -60 591 minecraft:composter
+setblock 598 -60 591 minecraft:hay_block[axis=z]
+setblock 605 -60 591 minecraft:hay_block[axis=y]
+fill 596 -60 592 596 -59 592 minecraft:oak_log[axis=y]
+fill 599 -60 593 599 -57 593 minecraft:oak_log[axis=y]
+setblock 600 -60 593 minecraft:cobblestone
+fill 601 -60 593 601 -59 593 minecraft:oak_log[axis=y]
+fill 604 -60 593 604 -59 593 minecraft:oak_log[axis=y]
+setblock 605 -60 593 minecraft:cobblestone
+fill 606 -60 593 606 -57 593 minecraft:oak_log[axis=y]
+setblock 600 -59 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=falling]
+setblock 601 -59 585 vailor_kingdom:faded_red_daub
+setblock 604 -59 585 vailor_kingdom:faded_red_daub
+setblock 605 -59 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=rising]
+setblock 598 -59 586 minecraft:hay_block[axis=x]
+setblock 599 -59 586 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=falling]
+setblock 600 -59 586 minecraft:barrel[facing=south]
+setblock 605 -59 586 minecraft:barrel[facing=south]
+setblock 606 -59 586 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=falling]
+setblock 598 -59 587 minecraft:hay_block[axis=z]
+setblock 599 -59 587 vailor_kingdom:faded_red_daub
+setblock 606 -59 587 vailor_kingdom:faded_red_daub
+setblock 599 -59 588 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=rising]
+setblock 606 -59 588 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=rising]
+setblock 599 -59 590 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=falling]
+setblock 606 -59 590 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=falling]
+setblock 599 -59 591 vailor_kingdom:faded_red_daub
+setblock 606 -59 591 vailor_kingdom:faded_red_daub
+setblock 599 -59 592 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=rising]
+setblock 606 -59 592 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=rising]
+fill 595 -58 585 595 -58 593 vailor_kingdom:thatch_slab[type=top]
+setblock 600 -58 585 vailor_kingdom:faded_red_daub
+setblock 605 -58 585 vailor_kingdom:faded_red_daub
+fill 596 -58 586 596 -58 592 minecraft:oak_log[axis=z]
+setblock 599 -58 586 vailor_kingdom:faded_red_daub
+setblock 606 -58 586 vailor_kingdom:faded_red_daub
+setblock 599 -58 588 vailor_kingdom:faded_red_daub
+setblock 606 -58 588 vailor_kingdom:faded_red_daub
+setblock 599 -58 590 vailor_kingdom:faded_red_daub
+setblock 606 -58 590 vailor_kingdom:faded_red_daub
+setblock 599 -58 592 vailor_kingdom:faded_red_daub
+setblock 606 -58 592 vailor_kingdom:faded_red_daub
+setblock 600 -58 593 vailor_kingdom:faded_red_daub
+fill 601 -58 593 604 -58 593 minecraft:oak_log[axis=x]
+setblock 605 -58 593 vailor_kingdom:faded_red_daub
+fill 596 -57 585 596 -57 593 vailor_kingdom:thatch_slab[type=bottom]
+fill 597 -57 585 597 -57 593 vailor_kingdom:thatch_slab[type=top]
+setblock 600 -57 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=rising]
+setblock 601 -57 585 vailor_kingdom:faded_red_daub
+setblock 604 -57 585 vailor_kingdom:faded_red_daub
+setblock 605 -57 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=falling]
+setblock 599 -57 586 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=rising]
+setblock 606 -57 586 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=rising]
+setblock 599 -57 587 vailor_kingdom:faded_red_daub
+setblock 606 -57 587 vailor_kingdom:faded_red_daub
+setblock 599 -57 588 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=falling]
+setblock 606 -57 588 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=falling]
+setblock 599 -57 590 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=rising]
+setblock 606 -57 590 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=rising]
+setblock 599 -57 591 vailor_kingdom:faded_red_daub
+setblock 606 -57 591 vailor_kingdom:faded_red_daub
+setblock 599 -57 592 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=falling]
+setblock 606 -57 592 vailor_kingdom:oak_braced_faded_red_daub[axis=x,brace=falling]
+setblock 600 -57 593 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=rising]
+setblock 601 -57 593 vailor_kingdom:faded_red_daub
+fill 602 -57 593 603 -57 593 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=upright]
+setblock 604 -57 593 vailor_kingdom:faded_red_daub
+setblock 605 -57 593 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=falling]
+fill 598 -56 584 598 -56 594 vailor_kingdom:thatch_stairs[facing=east]
+setblock 599 -56 584 minecraft:oak_stairs[facing=west,half=top]
+setblock 606 -56 584 minecraft:oak_stairs[facing=east,half=top]
+fill 607 -56 584 607 -56 594 vailor_kingdom:thatch_stairs[facing=west]
+fill 599 -56 585 599 -56 593 minecraft:oak_log[axis=z]
+fill 600 -56 585 605 -56 585 minecraft:oak_log[axis=x]
+fill 606 -56 585 606 -56 593 minecraft:oak_log[axis=z]
+fill 600 -56 589 605 -56 589 minecraft:oak_log[axis=x]
+fill 600 -56 593 605 -56 593 minecraft:oak_log[axis=x]
+setblock 599 -56 594 minecraft:oak_stairs[facing=west,half=top]
+setblock 606 -56 594 minecraft:oak_stairs[facing=east,half=top]
+fill 599 -55 584 599 -55 594 vailor_kingdom:thatch_stairs[facing=east]
+setblock 600 -55 584 minecraft:oak_stairs[facing=west,half=top]
+setblock 605 -55 584 minecraft:oak_stairs[facing=east,half=top]
+fill 606 -55 584 606 -55 594 vailor_kingdom:thatch_stairs[facing=west]
+setblock 600 -55 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=rising]
+setblock 601 -55 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=upright]
+fill 602 -55 585 603 -55 585 vailor_kingdom:faded_red_daub
+setblock 604 -55 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=upright]
+setblock 605 -55 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=falling]
+setblock 600 -55 593 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=rising]
+fill 601 -55 593 601 -54 593 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=upright]
+fill 602 -55 593 603 -55 593 vailor_kingdom:faded_red_daub
+fill 604 -55 593 604 -54 593 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=upright]
+setblock 605 -55 593 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=falling]
+setblock 600 -55 594 minecraft:oak_stairs[facing=west,half=top]
+setblock 605 -55 594 minecraft:oak_stairs[facing=east,half=top]
+fill 600 -54 584 600 -54 594 vailor_kingdom:thatch_stairs[facing=east]
+setblock 601 -54 584 minecraft:oak_stairs[facing=west,half=top]
+setblock 604 -54 584 minecraft:oak_stairs[facing=east,half=top]
+fill 605 -54 584 605 -54 594 vailor_kingdom:thatch_stairs[facing=west]
+setblock 601 -54 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=rising]
+fill 602 -54 585 603 -54 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=cross]
+setblock 604 -54 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=falling]
+setblock 601 -54 594 minecraft:oak_stairs[facing=west,half=top]
+setblock 604 -54 594 minecraft:oak_stairs[facing=east,half=top]
+fill 601 -53 584 601 -53 594 vailor_kingdom:thatch_stairs[facing=east]
+setblock 602 -53 584 minecraft:oak_stairs[facing=west,half=top]
+setblock 603 -53 584 minecraft:oak_stairs[facing=east,half=top]
+fill 604 -53 584 604 -53 594 vailor_kingdom:thatch_stairs[facing=west]
+fill 602 -53 585 603 -53 585 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=upright]
+fill 602 -53 593 603 -53 593 vailor_kingdom:oak_braced_faded_red_daub[axis=z,brace=upright]
+setblock 602 -53 594 minecraft:oak_stairs[facing=west,half=top]
+setblock 603 -53 594 minecraft:oak_stairs[facing=east,half=top]
+fill 602 -52 584 602 -52 594 vailor_kingdom:thatch_stairs[facing=east]
+fill 603 -52 584 603 -52 594 vailor_kingdom:thatch_stairs[facing=west]
+setblock 602 -60 593 minecraft:oak_door[facing=north,half=lower,hinge=left]
+setblock 603 -60 593 minecraft:oak_door[facing=north,half=lower,hinge=right]
+setblock 600 -59 593 vailor_kingdom:leaded_glass_pane
+setblock 602 -59 593 minecraft:oak_door[facing=north,half=upper,hinge=left]
+setblock 603 -59 593 minecraft:oak_door[facing=north,half=upper,hinge=right]
+setblock 605 -59 593 vailor_kingdom:leaded_glass_pane
+setblock 600 -59 594 vailor_kingdom:oak_shutter[facing=south,open=true]
+setblock 605 -59 594 vailor_kingdom:oak_shutter[facing=south,open=true]
+setblock 601 -58 585 vailor_kingdom:leaded_glass_pane
+setblock 604 -58 585 vailor_kingdom:leaded_glass_pane
+setblock 599 -58 587 vailor_kingdom:leaded_glass_pane
+setblock 606 -58 587 vailor_kingdom:leaded_glass_pane
+setblock 599 -58 591 vailor_kingdom:leaded_glass_pane
+setblock 606 -58 591 vailor_kingdom:leaded_glass_pane
+fill 602 -54 593 603 -54 593 vailor_kingdom:leaded_glass_pane
+setblock 602 -57 589 minecraft:lantern[hanging=true]
+item replace block 601 -60 586 container.0 with minecraft:wheat 64
+item replace block 601 -60 586 container.1 with minecraft:raw_iron 32
+item replace block 601 -60 586 container.2 with minecraft:coal 32
+item replace block 601 -60 586 container.3 with minecraft:beef 32
+item replace block 601 -60 586 container.4 with minecraft:iron_axe
+item replace block 601 -60 586 container.5 with minecraft:iron_pickaxe
+item replace block 601 -60 586 container.6 with minecraft:shears
+item replace block 601 -60 586 container.7 with minecraft:fishing_rod
+item replace block 601 -60 586 container.8 with minecraft:oak_log 32
+item replace block 601 -60 586 container.9 with minecraft:emerald 8
+item replace block 601 -60 586 container.10 with minecraft:bread 12
+tp @s 602.5 -60 590.5
+setblock 600 -58 592 vailor_kingdom:charter[facing=north]
+realm charter 600 -58 592 storehouse
+execute positioned 607 -62 584 as @e[type=vailor_kingdom:settler,dx=12,dy=13,dz=11] run tp @s 624.5 -60 600.5
+# Ochre walls, and an oven as big as a room on the side, with a chimney to match.
+fill 609 -61 586 615 -61 593 minecraft:bricks
+fill 609 -60 586 609 -58 586 minecraft:dark_oak_log[axis=y]
+fill 610 -60 586 611 -60 586 minecraft:cobblestone
+fill 612 -60 586 612 -58 586 minecraft:dark_oak_log[axis=y]
+fill 613 -60 586 614 -60 586 minecraft:cobblestone
+fill 615 -60 586 615 -58 586 minecraft:dark_oak_log[axis=y]
+fill 609 -60 587 609 -60 588 minecraft:cobblestone
+fill 610 -60 587 611 -60 587 minecraft:barrel
+setblock 612 -60 587 minecraft:crafting_table
+setblock 614 -60 587 minecraft:smoker[facing=west]
+setblock 615 -60 587 minecraft:cobblestone
+fill 616 -60 587 617 -60 590 minecraft:bricks
+fill 614 -60 588 614 -60 589 minecraft:brick_slab
+fill 615 -60 588 615 -60 589 minecraft:bricks
+fill 618 -60 588 618 -59 589 minecraft:bricks
+fill 609 -60 589 609 -58 589 minecraft:dark_oak_log[axis=y]
+fill 610 -60 589 610 -60 590 minecraft:spruce_slab[type=top]
+fill 609 -60 590 609 -60 592 minecraft:cobblestone
+fill 615 -60 590 615 -58 590 minecraft:dark_oak_log[axis=y]
+fill 615 -60 591 615 -60 592 minecraft:cobblestone
+setblock 614 -60 592 minecraft:hay_block[axis=y]
+fill 609 -60 593 609 -58 593 minecraft:dark_oak_log[axis=y]
+fill 610 -60 593 611 -60 593 minecraft:cobblestone
+fill 613 -60 593 614 -60 593 minecraft:cobblestone
+fill 615 -60 593 615 -58 593 minecraft:dark_oak_log[axis=y]
+setblock 610 -59 586 vailor_kingdom:ochre_daub
+setblock 614 -59 586 vailor_kingdom:ochre_daub
+setblock 609 -59 587 vailor_kingdom:ochre_daub
+setblock 615 -59 587 vailor_kingdom:ochre_daub
+fill 616 -59 587 617 -58 587 minecraft:bricks
+fill 615 -59 588 615 -59 589 minecraft:air
+fill 617 -59 588 617 -58 590 minecraft:bricks
+setblock 609 -59 590 vailor_kingdom:ochre_daub
+fill 616 -59 590 616 -58 590 minecraft:bricks
+setblock 609 -59 592 vailor_kingdom:ochre_daub
+setblock 615 -59 592 vailor_kingdom:ochre_daub
+fill 611 -59 593 611 -58 593 vailor_kingdom:ochre_daub
+fill 613 -59 593 613 -58 593 vailor_kingdom:ochre_daub
+setblock 610 -58 586 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=rising]
+setblock 611 -58 586 vailor_kingdom:ochre_daub
+setblock 613 -58 586 vailor_kingdom:ochre_daub
+setblock 614 -58 586 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=falling]
+setblock 609 -58 587 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 615 -58 587 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 609 -58 588 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+fill 615 -58 588 616 -58 589 minecraft:bricks
+fill 618 -58 588 618 -58 589 minecraft:brick_stairs[facing=west]
+setblock 609 -58 590 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 609 -58 591 vailor_kingdom:ochre_daub
+setblock 615 -58 591 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 609 -58 592 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 615 -58 592 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 610 -58 593 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=rising]
+fill 612 -58 593 612 -57 593 minecraft:dark_oak_log[axis=x]
+setblock 614 -58 593 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=falling]
+fill 608 -57 585 608 -57 594 vailor_kingdom:weathered_shingles_stairs[facing=east]
+setblock 609 -57 585 minecraft:dark_oak_stairs[facing=west,half=top]
+setblock 615 -57 585 minecraft:dark_oak_stairs[facing=east,half=top]
+fill 616 -57 585 616 -57 586 vailor_kingdom:weathered_shingles_stairs[facing=west]
+fill 609 -57 586 609 -57 593 minecraft:dark_oak_log[axis=z]
+fill 610 -57 586 614 -57 586 minecraft:dark_oak_log[axis=x]
+fill 615 -57 586 615 -57 593 minecraft:dark_oak_log[axis=z]
+fill 616 -57 587 617 -57 587 minecraft:brick_stairs[facing=south]
+fill 616 -57 588 616 -51 589 minecraft:bricks
+fill 617 -57 588 617 -57 589 minecraft:brick_stairs[facing=west]
+fill 610 -57 590 614 -57 590 minecraft:dark_oak_log[axis=x]
+fill 616 -57 590 617 -57 590 minecraft:brick_stairs[facing=north]
+fill 616 -57 591 616 -57 594 vailor_kingdom:weathered_shingles_stairs[facing=west]
+fill 610 -57 593 611 -57 593 minecraft:dark_oak_log[axis=x]
+fill 613 -57 593 614 -57 593 minecraft:dark_oak_log[axis=x]
+setblock 609 -57 594 minecraft:dark_oak_stairs[facing=west,half=top]
+setblock 615 -57 594 minecraft:dark_oak_stairs[facing=east,half=top]
+fill 609 -56 585 609 -56 594 vailor_kingdom:weathered_shingles_stairs[facing=east]
+setblock 610 -56 585 minecraft:dark_oak_stairs[facing=west,half=top]
+setblock 614 -56 585 minecraft:dark_oak_stairs[facing=east,half=top]
+fill 615 -56 585 615 -56 594 vailor_kingdom:weathered_shingles_stairs[facing=west]
+setblock 610 -56 586 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=rising]
+setblock 611 -56 586 vailor_kingdom:ochre_daub
+fill 612 -56 586 612 -54 586 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=upright]
+setblock 613 -56 586 vailor_kingdom:ochre_daub
+setblock 614 -56 586 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=falling]
+setblock 610 -56 593 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=rising]
+fill 612 -56 593 612 -54 593 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=upright]
+setblock 614 -56 593 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=falling]
+setblock 610 -56 594 minecraft:dark_oak_stairs[facing=west,half=top]
+setblock 614 -56 594 minecraft:dark_oak_stairs[facing=east,half=top]
+fill 610 -55 585 610 -55 594 vailor_kingdom:weathered_shingles_stairs[facing=east]
+setblock 611 -55 585 minecraft:dark_oak_stairs[facing=west,half=top]
+setblock 613 -55 585 minecraft:dark_oak_stairs[facing=east,half=top]
+fill 614 -55 585 614 -55 594 vailor_kingdom:weathered_shingles_stairs[facing=west]
+setblock 611 -55 586 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=rising]
+setblock 613 -55 586 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=falling]
+setblock 611 -55 593 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=rising]
+setblock 613 -55 593 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=falling]
+setblock 611 -55 594 minecraft:dark_oak_stairs[facing=west,half=top]
+setblock 613 -55 594 minecraft:dark_oak_stairs[facing=east,half=top]
+fill 611 -54 585 611 -54 594 vailor_kingdom:weathered_shingles_stairs[facing=east]
+setblock 612 -54 585 minecraft:dark_oak_stairs[facing=west,half=top]
+fill 613 -54 585 613 -54 594 vailor_kingdom:weathered_shingles_stairs[facing=west]
+setblock 612 -54 594 minecraft:dark_oak_stairs[facing=west,half=top]
+fill 612 -53 585 612 -53 594 vailor_kingdom:weathered_shingles_slab
+fill 616 -50 588 616 -50 589 vailor_kingdom:chimney_pot
+setblock 612 -60 593 minecraft:dark_oak_door[facing=north,half=lower]
+setblock 610 -60 594 vailor_kingdom:flower_box[facing=south,plants=dandelions]
+setblock 614 -60 594 vailor_kingdom:flower_box[facing=south,plants=dandelions]
+setblock 611 -59 586 vailor_kingdom:leaded_glass_pane
+setblock 613 -59 586 vailor_kingdom:leaded_glass_pane
+setblock 608 -59 588 vailor_kingdom:dark_oak_shutter[facing=west,open=true]
+setblock 609 -59 588 vailor_kingdom:leaded_glass_pane
+fill 616 -59 588 616 -59 589 minecraft:campfire[facing=west]
+setblock 608 -59 591 vailor_kingdom:dark_oak_shutter[facing=west,open=true]
+setblock 609 -59 591 vailor_kingdom:leaded_glass_pane
+setblock 615 -59 591 vailor_kingdom:leaded_glass_pane
+setblock 610 -59 593 vailor_kingdom:leaded_glass_pane
+setblock 612 -59 593 minecraft:dark_oak_door[facing=north,half=upper]
+setblock 614 -59 593 vailor_kingdom:leaded_glass_pane
+setblock 610 -59 594 vailor_kingdom:dark_oak_shutter[facing=south,open=true]
+setblock 614 -59 594 vailor_kingdom:dark_oak_shutter[facing=south,open=true]
+setblock 611 -56 593 vailor_kingdom:leaded_glass_pane
+setblock 613 -56 593 vailor_kingdom:leaded_glass_pane
+setblock 610 -59 590 minecraft:white_candle[candles=3,lit=true]
+setblock 612 -58 590 minecraft:lantern[hanging=true]
+tp @s 612.5 -60 590.5
+setblock 610 -58 592 vailor_kingdom:charter[facing=north]
+realm charter 610 -58 592 bakery
+execute positioned 630 -62 586 as @e[type=vailor_kingdom:settler,dx=11,dy=11,dz=9] run tp @s 624.5 -60 600.5
+# The small thatched cottage, low walls and a deep roof, its chimney in the gable.
+fill 632 -61 588 638 -61 593 minecraft:spruce_planks
+fill 632 -60 588 632 -59 588 minecraft:spruce_log[axis=y]
+fill 633 -60 588 634 -60 588 minecraft:mossy_cobblestone
+fill 635 -60 588 635 -59 588 minecraft:spruce_log[axis=y]
+fill 636 -60 588 637 -60 588 minecraft:mossy_cobblestone
+fill 638 -60 588 638 -59 588 minecraft:spruce_log[axis=y]
+fill 632 -60 589 632 -60 592 minecraft:mossy_cobblestone
+setblock 633 -60 589 minecraft:barrel
+setblock 634 -60 589 minecraft:smoker[facing=south]
+setblock 635 -60 589 minecraft:crafting_table
+setblock 637 -60 589 minecraft:water_cauldron[level=3]
+setblock 638 -60 589 minecraft:mossy_cobblestone
+fill 638 -60 590 639 -59 590 minecraft:cobblestone
+fill 638 -60 591 638 -59 591 minecraft:air
+setblock 640 -60 591 minecraft:cobblestone
+setblock 633 -60 592 minecraft:decorated_pot
+fill 638 -60 592 639 -59 592 minecraft:cobblestone
+fill 632 -60 593 632 -59 593 minecraft:spruce_log[axis=y]
+fill 633 -60 593 634 -60 593 minecraft:mossy_cobblestone
+fill 635 -60 593 635 -59 593 minecraft:spruce_log[axis=y]
+setblock 637 -60 593 minecraft:mossy_cobblestone
+fill 638 -60 593 638 -59 593 minecraft:spruce_log[axis=y]
+setblock 633 -59 588 vailor_kingdom:spruce_braced_daub[axis=z,brace=rising]
+setblock 637 -59 588 vailor_kingdom:spruce_braced_daub[axis=z,brace=falling]
+setblock 632 -59 589 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 638 -59 589 vailor_kingdom:daub
+setblock 639 -59 591 minecraft:air
+setblock 640 -59 591 minecraft:cobblestone_stairs[facing=west]
+setblock 632 -59 592 vailor_kingdom:daub
+setblock 634 -59 593 vailor_kingdom:daub
+setblock 637 -59 593 vailor_kingdom:spruce_braced_daub[axis=z,brace=falling]
+fill 631 -58 587 639 -58 587 vailor_kingdom:thatch_stairs[facing=south]
+setblock 631 -58 588 minecraft:spruce_stairs[facing=north,half=top]
+fill 632 -58 588 632 -58 593 minecraft:spruce_log[axis=z]
+fill 633 -58 588 637 -58 588 minecraft:spruce_log[axis=x]
+fill 638 -58 588 638 -58 593 minecraft:spruce_log[axis=z]
+setblock 639 -58 588 minecraft:spruce_stairs[facing=north,half=top]
+fill 635 -58 589 635 -58 592 minecraft:spruce_log[axis=z]
+setblock 639 -58 590 minecraft:cobblestone_stairs[facing=south]
+fill 639 -58 591 639 -53 591 minecraft:cobblestone
+setblock 639 -58 592 minecraft:cobblestone_stairs[facing=north]
+setblock 631 -58 593 minecraft:spruce_stairs[facing=south,half=top]
+fill 633 -58 593 637 -58 593 minecraft:spruce_log[axis=x]
+setblock 639 -58 593 minecraft:spruce_stairs[facing=south,half=top]
+fill 631 -58 594 639 -58 594 vailor_kingdom:thatch_stairs[facing=north]
+fill 631 -57 588 639 -57 588 vailor_kingdom:thatch_stairs[facing=south]
+setblock 631 -57 589 minecraft:spruce_stairs[facing=north,half=top]
+setblock 632 -57 589 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 638 -57 589 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 639 -57 589 minecraft:spruce_stairs[facing=north,half=top]
+fill 632 -57 590 632 -56 591 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 638 -57 590 638 -56 591 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+setblock 631 -57 592 minecraft:spruce_stairs[facing=south,half=top]
+setblock 632 -57 592 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 638 -57 592 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 639 -57 592 minecraft:spruce_stairs[facing=south,half=top]
+fill 631 -57 593 639 -57 593 vailor_kingdom:thatch_stairs[facing=north]
+fill 631 -56 589 639 -56 589 vailor_kingdom:thatch_stairs[facing=south]
+setblock 631 -56 590 minecraft:spruce_stairs[facing=north,half=top]
+setblock 639 -56 590 minecraft:spruce_stairs[facing=north,half=top]
+setblock 631 -56 591 minecraft:spruce_stairs[facing=south,half=top]
+fill 631 -56 592 639 -56 592 vailor_kingdom:thatch_stairs[facing=north]
+fill 631 -55 590 639 -55 590 vailor_kingdom:thatch_stairs[facing=south]
+fill 631 -55 591 638 -55 591 vailor_kingdom:thatch_stairs[facing=north]
+fill 631 -54 590 639 -54 590 vailor_kingdom:thatch_slab
+fill 631 -54 591 638 -54 591 vailor_kingdom:thatch_slab
+setblock 639 -52 591 vailor_kingdom:chimney_pot
+fill 631 -60 590 631 -60 591 vailor_kingdom:flower_box[facing=west,plants=poppies]
+setblock 639 -60 591 minecraft:campfire[facing=west]
+setblock 636 -60 593 minecraft:spruce_door[facing=north,half=lower]
+setblock 634 -59 588 vailor_kingdom:leaded_glass_pane
+setblock 636 -59 588 vailor_kingdom:leaded_glass_pane
+fill 631 -59 590 631 -59 591 vailor_kingdom:oak_shutter[facing=west,open=true]
+fill 632 -59 590 632 -59 591 vailor_kingdom:leaded_glass_pane
+setblock 633 -59 593 vailor_kingdom:leaded_glass_pane
+setblock 636 -59 593 minecraft:spruce_door[facing=north,half=upper]
+setblock 633 -59 594 vailor_kingdom:oak_shutter[facing=south,open=true]
+setblock 635 -57 591 minecraft:lantern
+tp @s 635.5 -60 591.5
+setblock 635 -59 589 vailor_kingdom:charter[facing=south]
+realm charter 635 -59 589 kitchen
+execute positioned 639 -62 582 as @e[type=vailor_kingdom:settler,dx=10,dy=13,dz=13] run tp @s 624.5 -60 600.5
+# A deep porch to shoe horses under, and a closed stone room behind it with the forge.
+fill 641 -61 585 647 -61 590 minecraft:stone_bricks
+fill 641 -61 591 647 -61 593 minecraft:cobblestone
+fill 644 -60 583 644 -59 583 minecraft:cobblestone
+fill 643 -60 584 643 -58 585 minecraft:cobblestone
+fill 645 -60 584 645 -58 585 minecraft:cobblestone
+fill 641 -60 585 642 -60 585 minecraft:stone_bricks
+fill 644 -60 585 644 -59 585 minecraft:air
+setblock 646 -60 585 minecraft:mossy_stone_bricks
+fill 647 -60 585 647 -58 585 minecraft:stone_bricks
+fill 641 -60 586 641 -60 589 minecraft:stone_bricks
+setblock 642 -60 586 minecraft:barrel
+setblock 643 -60 586 minecraft:furnace[facing=south]
+setblock 645 -60 586 minecraft:blast_furnace[facing=south]
+setblock 646 -60 586 minecraft:crafting_table
+setblock 647 -60 586 minecraft:mossy_stone_bricks
+fill 647 -60 587 647 -60 590 minecraft:stone_bricks
+setblock 642 -60 588 minecraft:smithing_table
+setblock 646 -60 588 minecraft:anvil[facing=south]
+setblock 641 -60 590 minecraft:cobblestone
+setblock 642 -60 590 minecraft:mossy_stone_bricks
+fill 643 -60 590 643 -59 590 minecraft:stone_bricks
+fill 645 -60 590 646 -60 590 minecraft:stone_bricks
+fill 641 -60 591 641 -60 592 minecraft:cobblestone_wall
+setblock 642 -60 591 minecraft:barrel
+setblock 646 -60 591 minecraft:grindstone[face=floor,facing=south]
+fill 647 -60 591 647 -60 592 minecraft:cobblestone_wall
+setblock 642 -60 592 minecraft:anvil[facing=west]
+setblock 646 -60 592 minecraft:water_cauldron[level=3]
+fill 641 -60 593 641 -58 593 minecraft:spruce_log[axis=y]
+fill 647 -60 593 647 -58 593 minecraft:spruce_log[axis=y]
+setblock 644 -59 584 minecraft:air
+fill 641 -59 585 641 -58 586 minecraft:stone_bricks
+fill 647 -59 586 647 -58 586 minecraft:stone_bricks
+fill 641 -59 589 641 -58 590 minecraft:stone_bricks
+setblock 647 -59 589 minecraft:stone_bricks
+setblock 645 -59 590 minecraft:stone_bricks
+setblock 647 -59 590 minecraft:cobblestone
+setblock 644 -58 583 minecraft:cobblestone_stairs[facing=south]
+fill 644 -58 584 644 -58 585 minecraft:cobblestone
+setblock 642 -58 585 minecraft:stone_bricks
+setblock 646 -58 585 minecraft:stone_bricks
+setblock 641 -58 587 minecraft:stone_bricks
+fill 647 -58 587 647 -58 588 minecraft:stone_bricks
+setblock 641 -58 588 minecraft:cracked_stone_bricks
+setblock 647 -58 589 minecraft:cracked_stone_bricks
+fill 642 -58 590 646 -57 590 minecraft:spruce_log[axis=x]
+setblock 647 -58 590 minecraft:stone_bricks
+fill 640 -57 584 642 -57 584 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 643 -57 584 minecraft:cobblestone_stairs[facing=east]
+fill 644 -57 584 644 -51 584 minecraft:cobblestone
+setblock 645 -57 584 minecraft:cobblestone_stairs[facing=west]
+fill 646 -57 584 648 -57 584 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 640 -57 585 minecraft:spruce_stairs[facing=north,half=top]
+fill 641 -57 585 641 -57 589 minecraft:spruce_log[axis=z]
+fill 642 -57 585 646 -57 585 minecraft:spruce_log[axis=x]
+fill 647 -57 585 647 -57 589 minecraft:spruce_log[axis=z]
+setblock 648 -57 585 minecraft:spruce_stairs[facing=north,half=top]
+fill 642 -57 588 646 -57 588 minecraft:spruce_log[axis=x]
+setblock 641 -57 590 minecraft:spruce_log[axis=x]
+setblock 647 -57 590 minecraft:spruce_log[axis=x]
+fill 641 -57 591 641 -57 593 minecraft:spruce_log[axis=z]
+fill 647 -57 591 647 -57 593 minecraft:spruce_log[axis=z]
+setblock 640 -57 593 minecraft:spruce_stairs[facing=south,half=top]
+fill 642 -57 593 646 -57 593 minecraft:spruce_log[axis=x]
+setblock 648 -57 593 minecraft:spruce_stairs[facing=south,half=top]
+fill 640 -57 594 648 -57 594 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 640 -56 585 648 -56 585 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 640 -56 586 minecraft:spruce_stairs[facing=north,half=top]
+setblock 641 -56 586 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 647 -56 586 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 648 -56 586 minecraft:spruce_stairs[facing=north,half=top]
+setblock 641 -56 587 vailor_kingdom:daub
+setblock 647 -56 587 vailor_kingdom:daub
+fill 641 -56 588 641 -55 588 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 647 -56 588 647 -55 588 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 641 -56 589 641 -55 589 vailor_kingdom:daub
+fill 647 -56 589 647 -55 589 vailor_kingdom:daub
+fill 641 -56 590 641 -55 590 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+setblock 642 -56 590 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+setblock 643 -56 590 vailor_kingdom:spruce_braced_daub[axis=z,brace=falling]
+fill 644 -56 590 644 -55 590 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+setblock 645 -56 590 vailor_kingdom:spruce_braced_daub[axis=z,brace=rising]
+setblock 646 -56 590 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 647 -56 590 647 -55 590 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+setblock 641 -56 591 vailor_kingdom:daub
+setblock 647 -56 591 vailor_kingdom:daub
+setblock 640 -56 592 minecraft:spruce_stairs[facing=south,half=top]
+setblock 641 -56 592 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 647 -56 592 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 648 -56 592 minecraft:spruce_stairs[facing=south,half=top]
+fill 640 -56 593 648 -56 593 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 640 -55 586 648 -55 586 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 640 -55 587 minecraft:spruce_stairs[facing=north,half=top]
+setblock 641 -55 587 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 647 -55 587 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 648 -55 587 minecraft:spruce_stairs[facing=north,half=top]
+fill 642 -55 590 643 -55 590 vailor_kingdom:daub
+fill 645 -55 590 646 -55 590 vailor_kingdom:daub
+setblock 640 -55 591 minecraft:spruce_stairs[facing=south,half=top]
+setblock 641 -55 591 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 647 -55 591 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 648 -55 591 minecraft:spruce_stairs[facing=south,half=top]
+fill 640 -55 592 648 -55 592 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 640 -54 587 648 -54 587 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 640 -54 588 minecraft:spruce_stairs[facing=north,half=top]
+setblock 641 -54 588 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 647 -54 588 vailor_kingdom:spruce_braced_daub[axis=x,brace=rising]
+setblock 648 -54 588 minecraft:spruce_stairs[facing=north,half=top]
+fill 641 -54 589 641 -53 589 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+fill 647 -54 589 647 -53 589 vailor_kingdom:spruce_braced_daub[axis=x,brace=upright]
+setblock 640 -54 590 minecraft:spruce_stairs[facing=south,half=top]
+setblock 641 -54 590 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 642 -54 590 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+setblock 643 -54 590 vailor_kingdom:daub
+setblock 645 -54 590 vailor_kingdom:daub
+setblock 646 -54 590 vailor_kingdom:spruce_braced_daub[axis=z,brace=upright]
+setblock 647 -54 590 vailor_kingdom:spruce_braced_daub[axis=x,brace=falling]
+setblock 648 -54 590 minecraft:spruce_stairs[facing=south,half=top]
+fill 640 -54 591 648 -54 591 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 640 -53 588 648 -53 588 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 640 -53 589 minecraft:spruce_stairs[facing=south,half=top]
+setblock 648 -53 589 minecraft:spruce_stairs[facing=south,half=top]
+fill 640 -53 590 648 -53 590 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 640 -52 589 648 -52 589 vailor_kingdom:dark_shingles_slab
+setblock 644 -50 584 vailor_kingdom:chimney_pot
+setblock 644 -60 584 minecraft:campfire[facing=south]
+setblock 644 -60 590 minecraft:spruce_door[facing=north,half=lower]
+setblock 642 -59 585 vailor_kingdom:leaded_glass_pane
+setblock 646 -59 585 vailor_kingdom:leaded_glass_pane
+fill 641 -59 587 641 -59 588 vailor_kingdom:leaded_glass_pane
+fill 647 -59 587 647 -59 588 vailor_kingdom:leaded_glass_pane
+setblock 642 -59 590 vailor_kingdom:leaded_glass_pane
+setblock 644 -59 590 minecraft:spruce_door[facing=north,half=upper]
+setblock 646 -59 590 vailor_kingdom:leaded_glass_pane
+setblock 641 -58 592 vailor_kingdom:spruce_bracket[facing=north]
+setblock 647 -58 592 vailor_kingdom:spruce_bracket[facing=north]
+setblock 644 -54 590 vailor_kingdom:leaded_glass_pane
+setblock 644 -58 588 minecraft:lantern[hanging=true]
+setblock 644 -58 593 minecraft:lantern[hanging=true]
+tp @s 644.5 -60 588.5
+setblock 643 -59 589 vailor_kingdom:charter[facing=north]
+realm charter 643 -59 589 smithy
+execute positioned 638 -62 596 as @e[type=vailor_kingdom:settler,dx=11,dy=10,dz=10] run tp @s 624.5 -60 600.5
+# The builders' workshop: tall in front with a band of windows, its roof running down low behind, timber stacked outside.
+fill 641 -61 598 647 -61 604 minecraft:oak_planks
+setblock 642 -60 597 minecraft:stonecutter[facing=north]
+setblock 643 -60 597 minecraft:cobblestone_slab
+fill 641 -60 598 641 -59 598 minecraft:oak_log[axis=y]
+fill 642 -60 598 643 -60 598 minecraft:cobblestone
+fill 644 -60 598 644 -59 598 minecraft:oak_log[axis=y]
+setblock 646 -60 598 minecraft:cobblestone
+fill 647 -60 598 647 -59 598 minecraft:oak_log[axis=y]
+fill 639 -60 599 639 -60 602 minecraft:spruce_log[axis=z]
+fill 640 -60 599 640 -60 602 minecraft:oak_log[axis=z]
+fill 641 -60 599 641 -60 600 minecraft:cobblestone
+setblock 646 -60 599 minecraft:smithing_table
+fill 647 -60 599 647 -60 600 minecraft:cobblestone
+fill 641 -60 601 641 -59 601 minecraft:oak_log[axis=y]
+setblock 642 -60 601 minecraft:stripped_oak_log[axis=z]
+setblock 646 -60 601 minecraft:brick_slab
+fill 647 -60 601 647 -59 601 minecraft:oak_log[axis=y]
+fill 641 -60 602 641 -60 603 minecraft:cobblestone
+setblock 646 -60 602 minecraft:bricks
+fill 647 -60 602 647 -60 603 minecraft:cobblestone
+fill 642 -60 603 643 -60 603 minecraft:barrel
+setblock 644 -60 603 minecraft:crafting_table
+setblock 646 -60 603 minecraft:stonecutter[facing=north]
+fill 641 -60 604 641 -59 604 minecraft:oak_log[axis=y]
+fill 642 -60 604 643 -60 604 minecraft:cobblestone
+fill 644 -60 604 644 -59 604 minecraft:oak_log[axis=y]
+fill 645 -60 604 646 -60 604 minecraft:cobblestone
+fill 647 -60 604 647 -59 604 minecraft:oak_log[axis=y]
+setblock 642 -59 598 vailor_kingdom:daub
+setblock 643 -59 598 vailor_kingdom:oak_braced_daub[axis=z,brace=cross]
+setblock 646 -59 598 vailor_kingdom:daub
+setblock 641 -59 599 vailor_kingdom:daub
+setblock 647 -59 599 vailor_kingdom:daub
+fill 640 -59 600 640 -59 602 minecraft:stripped_oak_log[axis=z]
+setblock 641 -59 603 vailor_kingdom:daub
+setblock 647 -59 603 vailor_kingdom:daub
+setblock 642 -59 604 vailor_kingdom:daub
+setblock 646 -59 604 vailor_kingdom:daub
+fill 641 -58 598 647 -58 598 minecraft:oak_log[axis=x]
+fill 641 -58 599 641 -58 604 minecraft:oak_log[axis=z]
+fill 647 -58 599 647 -58 604 minecraft:oak_log[axis=z]
+fill 642 -58 601 646 -58 601 minecraft:oak_log[axis=x]
+setblock 640 -58 604 minecraft:oak_stairs[facing=south,half=top]
+fill 642 -58 604 646 -58 604 minecraft:oak_log[axis=x]
+setblock 648 -58 604 minecraft:oak_stairs[facing=south,half=top]
+fill 640 -58 605 648 -58 605 vailor_kingdom:dark_shingles_stairs[facing=north]
+setblock 641 -57 598 minecraft:oak_log[axis=y]
+setblock 644 -57 598 minecraft:oak_log[axis=y]
+setblock 647 -57 598 minecraft:oak_log[axis=y]
+setblock 641 -57 599 vailor_kingdom:daub
+setblock 647 -57 599 vailor_kingdom:daub
+fill 641 -57 600 641 -55 600 vailor_kingdom:oak_braced_daub[axis=x,brace=upright]
+fill 647 -57 600 647 -55 600 vailor_kingdom:oak_braced_daub[axis=x,brace=upright]
+setblock 641 -57 602 vailor_kingdom:daub
+setblock 647 -57 602 vailor_kingdom:daub
+setblock 640 -57 603 minecraft:oak_stairs[facing=south,half=top]
+setblock 641 -57 603 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 647 -57 603 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 648 -57 603 minecraft:oak_stairs[facing=south,half=top]
+fill 640 -57 604 648 -57 604 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 640 -56 597 648 -56 597 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 640 -56 598 minecraft:oak_stairs[facing=north,half=top]
+fill 641 -56 598 647 -56 598 minecraft:oak_log[axis=x]
+setblock 648 -56 598 minecraft:oak_stairs[facing=north,half=top]
+setblock 641 -56 599 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+setblock 647 -56 599 vailor_kingdom:oak_braced_daub[axis=x,brace=rising]
+fill 641 -56 601 641 -55 601 vailor_kingdom:daub
+fill 647 -56 601 647 -55 601 vailor_kingdom:daub
+setblock 640 -56 602 minecraft:oak_stairs[facing=south,half=top]
+setblock 641 -56 602 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 647 -56 602 vailor_kingdom:oak_braced_daub[axis=x,brace=falling]
+setblock 648 -56 602 minecraft:oak_stairs[facing=south,half=top]
+fill 640 -56 603 648 -56 603 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 640 -55 598 648 -55 598 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 640 -55 599 minecraft:oak_stairs[facing=north,half=top]
+setblock 641 -55 599 vailor_kingdom:daub
+setblock 647 -55 599 vailor_kingdom:daub
+setblock 648 -55 599 minecraft:oak_stairs[facing=north,half=top]
+setblock 640 -55 601 minecraft:oak_stairs[facing=south,half=top]
+setblock 648 -55 601 minecraft:oak_stairs[facing=south,half=top]
+fill 640 -55 602 648 -55 602 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 640 -54 599 648 -54 599 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 640 -54 600 minecraft:oak_stairs[facing=north,half=top]
+setblock 641 -54 600 vailor_kingdom:daub
+setblock 647 -54 600 vailor_kingdom:daub
+setblock 648 -54 600 minecraft:oak_stairs[facing=north,half=top]
+fill 640 -54 601 648 -54 601 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 640 -53 600 648 -53 600 vailor_kingdom:dark_shingles_slab
+setblock 645 -60 598 minecraft:oak_door[facing=south,half=lower]
+setblock 645 -59 598 minecraft:oak_door[facing=south,half=upper]
+setblock 641 -59 600 vailor_kingdom:leaded_glass_pane
+setblock 647 -59 600 vailor_kingdom:leaded_glass_pane
+setblock 648 -59 600 vailor_kingdom:spruce_shutter[facing=east,open=true]
+setblock 641 -59 602 vailor_kingdom:leaded_glass_pane
+setblock 647 -59 602 vailor_kingdom:leaded_glass_pane
+setblock 643 -59 604 vailor_kingdom:leaded_glass_pane
+setblock 645 -59 604 vailor_kingdom:leaded_glass_pane
+setblock 643 -59 605 vailor_kingdom:spruce_shutter[facing=south,open=true]
+setblock 645 -59 605 vailor_kingdom:spruce_shutter[facing=south,open=true]
+fill 642 -57 598 643 -57 598 vailor_kingdom:leaded_glass_pane
+fill 645 -57 598 646 -57 598 vailor_kingdom:leaded_glass_pane
+setblock 641 -57 601 vailor_kingdom:leaded_glass_pane
+setblock 647 -57 601 vailor_kingdom:leaded_glass_pane
+setblock 645 -57 597 minecraft:lantern[hanging=true]
+setblock 644 -57 601 minecraft:lantern
+tp @s 644.5 -60 600.5
+setblock 642 -59 599 vailor_kingdom:charter[facing=east]
+realm charter 642 -59 599 builders_yard
+execute positioned 598 -62 595 as @e[type=vailor_kingdom:settler,dx=10,dy=10,dz=11] run tp @s 624.5 -60 600.5
+# A market shop: a wide window under a striped awning, goods in front of it.
+fill 600 -61 598 606 -61 604 minecraft:dark_oak_planks
+setblock 600 -60 597 minecraft:decorated_pot
+setblock 601 -60 597 minecraft:barrel[facing=up]
+setblock 602 -60 597 minecraft:pumpkin
+setblock 603 -60 597 minecraft:melon
+fill 600 -60 598 600 -58 598 minecraft:dark_oak_log[axis=y]
+fill 601 -60 598 603 -60 598 minecraft:stone_bricks
+fill 604 -60 598 604 -58 598 minecraft:dark_oak_log[axis=y]
+fill 606 -60 598 606 -58 598 minecraft:dark_oak_log[axis=y]
+fill 600 -60 599 600 -60 600 minecraft:stone_bricks
+fill 606 -60 599 606 -60 600 minecraft:stone_bricks
+fill 601 -60 600 603 -60 600 minecraft:dark_oak_slab[type=top]
+fill 600 -60 601 600 -58 601 minecraft:dark_oak_log[axis=y]
+fill 606 -60 601 606 -58 601 minecraft:dark_oak_log[axis=y]
+fill 600 -60 602 600 -60 603 minecraft:stone_bricks
+fill 606 -60 602 606 -60 603 minecraft:stone_bricks
+fill 601 -60 603 602 -60 603 minecraft:barrel
+setblock 605 -60 603 minecraft:bookshelf
+fill 600 -60 604 600 -58 604 minecraft:dark_oak_log[axis=y]
+fill 601 -60 604 602 -60 604 minecraft:stone_bricks
+fill 603 -60 604 603 -58 604 minecraft:dark_oak_log[axis=y]
+fill 604 -60 604 605 -60 604 minecraft:stone_bricks
+fill 606 -60 604 606 -58 604 minecraft:dark_oak_log[axis=y]
+setblock 600 -59 600 vailor_kingdom:ochre_daub
+setblock 601 -59 600 minecraft:cake
+setblock 606 -59 600 vailor_kingdom:ochre_daub
+setblock 600 -59 602 vailor_kingdom:ochre_daub
+setblock 606 -59 602 vailor_kingdom:ochre_daub
+setblock 601 -59 604 vailor_kingdom:ochre_daub
+setblock 605 -59 604 vailor_kingdom:ochre_daub
+setblock 601 -58 596 minecraft:red_wool_slab[type=top]
+setblock 602 -58 596 minecraft:white_wool_slab[type=top]
+setblock 603 -58 596 minecraft:red_wool_slab[type=top]
+setblock 605 -58 598 vailor_kingdom:ochre_daub
+setblock 600 -58 599 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 606 -58 599 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 600 -58 600 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 606 -58 600 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 600 -58 602 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 606 -58 602 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 600 -58 603 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 606 -58 603 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 601 -58 604 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=rising]
+setblock 602 -58 604 vailor_kingdom:ochre_daub
+setblock 604 -58 604 vailor_kingdom:ochre_daub
+setblock 605 -58 604 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=falling]
+fill 599 -57 597 600 -57 597 vailor_kingdom:weathered_shingles_stairs[facing=south]
+setblock 601 -57 597 minecraft:red_wool_slab[type=bottom]
+setblock 602 -57 597 minecraft:white_wool_slab[type=bottom]
+setblock 603 -57 597 minecraft:red_wool_slab[type=bottom]
+fill 604 -57 597 607 -57 597 vailor_kingdom:weathered_shingles_stairs[facing=south]
+setblock 599 -57 598 minecraft:dark_oak_stairs[facing=north,half=top]
+fill 600 -57 598 600 -57 604 minecraft:dark_oak_log[axis=z]
+fill 601 -57 598 605 -57 598 minecraft:dark_oak_log[axis=x]
+fill 606 -57 598 606 -57 604 minecraft:dark_oak_log[axis=z]
+setblock 607 -57 598 minecraft:dark_oak_stairs[facing=north,half=top]
+fill 601 -57 601 605 -57 601 minecraft:dark_oak_log[axis=x]
+setblock 599 -57 604 minecraft:dark_oak_stairs[facing=south,half=top]
+fill 601 -57 604 605 -57 604 minecraft:dark_oak_log[axis=x]
+setblock 607 -57 604 minecraft:dark_oak_stairs[facing=south,half=top]
+fill 599 -57 605 607 -57 605 vailor_kingdom:weathered_shingles_stairs[facing=north]
+fill 599 -56 598 607 -56 598 vailor_kingdom:weathered_shingles_stairs[facing=south]
+setblock 599 -56 599 minecraft:dark_oak_stairs[facing=north,half=top]
+setblock 600 -56 599 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 606 -56 599 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 607 -56 599 minecraft:dark_oak_stairs[facing=north,half=top]
+setblock 600 -56 600 vailor_kingdom:ochre_daub
+setblock 606 -56 600 vailor_kingdom:ochre_daub
+setblock 600 -56 602 vailor_kingdom:ochre_daub
+setblock 606 -56 602 vailor_kingdom:ochre_daub
+setblock 599 -56 603 minecraft:dark_oak_stairs[facing=south,half=top]
+setblock 600 -56 603 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 606 -56 603 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 607 -56 603 minecraft:dark_oak_stairs[facing=south,half=top]
+fill 599 -56 604 607 -56 604 vailor_kingdom:weathered_shingles_stairs[facing=north]
+setblock 602 -55 598 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=upright]
+setblock 604 -55 598 vailor_kingdom:dark_oak_braced_ochre_daub[axis=z,brace=upright]
+fill 599 -55 599 607 -55 599 vailor_kingdom:weathered_shingles_stairs[facing=south]
+setblock 599 -55 600 minecraft:dark_oak_stairs[facing=north,half=top]
+setblock 600 -55 600 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 606 -55 600 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=rising]
+setblock 607 -55 600 minecraft:dark_oak_stairs[facing=north,half=top]
+fill 600 -55 601 600 -54 601 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=upright]
+fill 606 -55 601 606 -54 601 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=upright]
+setblock 599 -55 602 minecraft:dark_oak_stairs[facing=south,half=top]
+setblock 600 -55 602 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 606 -55 602 vailor_kingdom:dark_oak_braced_ochre_daub[axis=x,brace=falling]
+setblock 607 -55 602 minecraft:dark_oak_stairs[facing=south,half=top]
+fill 599 -55 603 607 -55 603 vailor_kingdom:weathered_shingles_stairs[facing=north]
+fill 602 -54 597 604 -54 599 vailor_kingdom:weathered_shingles_slab
+fill 599 -54 600 607 -54 600 vailor_kingdom:weathered_shingles_stairs[facing=south]
+setblock 599 -54 601 minecraft:dark_oak_stairs[facing=north,half=top]
+setblock 607 -54 601 minecraft:dark_oak_stairs[facing=north,half=top]
+fill 599 -54 602 607 -54 602 vailor_kingdom:weathered_shingles_stairs[facing=north]
+fill 599 -53 601 607 -53 601 vailor_kingdom:weathered_shingles_slab
+setblock 605 -60 598 minecraft:dark_oak_door[facing=south,half=lower]
+fill 601 -59 598 603 -58 598 vailor_kingdom:leaded_glass_pane
+setblock 605 -59 598 minecraft:dark_oak_door[facing=south,half=upper]
+setblock 600 -59 599 vailor_kingdom:leaded_glass_pane
+setblock 606 -59 599 vailor_kingdom:leaded_glass_pane
+setblock 600 -59 603 vailor_kingdom:leaded_glass_pane
+setblock 606 -59 603 vailor_kingdom:leaded_glass_pane
+setblock 602 -59 604 vailor_kingdom:leaded_glass_pane
+setblock 604 -59 604 vailor_kingdom:leaded_glass_pane
+setblock 600 -58 597 vailor_kingdom:dark_oak_bracket[facing=north]
+setblock 604 -58 597 vailor_kingdom:dark_oak_bracket[facing=north]
+setblock 600 -56 601 vailor_kingdom:leaded_glass_pane
+setblock 606 -56 601 vailor_kingdom:leaded_glass_pane
+setblock 603 -55 598 vailor_kingdom:leaded_glass_pane
+setblock 603 -59 600 minecraft:white_candle[candles=3,lit=true]
+setblock 605 -59 603 minecraft:potted_dandelion
+setblock 603 -58 601 minecraft:lantern[hanging=true]
+tp @s 604.5 -60 601.5
+setblock 601 -59 602 vailor_kingdom:charter[facing=east]
+realm charter 601 -59 602 shop
+# Woods, pasture, water and quarry, as before
+execute positioned 597 -64 609 as @e[type=vailor_kingdom:settler,dx=54,dy=5,dz=22] run tp @s 624.5 -60 600.5
+setblock 642 -60 610 vailor_kingdom:boundary_stake
+setblock 642 -60 618 vailor_kingdom:boundary_stake
+setblock 650 -60 610 vailor_kingdom:boundary_stake
+setblock 650 -60 618 vailor_kingdom:boundary_stake
+setblock 646 -60 611 minecraft:barrel
+place feature minecraft:oak 645 -60 614
+place feature minecraft:oak 648 -60 616
+tp @s 644.5 -60 609.5
+setblock 643 -60 610 vailor_kingdom:charter[facing=north]
+realm charter 643 -60 610 lumber_yard
+setblock 598 -60 610 vailor_kingdom:boundary_stake
+setblock 598 -60 618 vailor_kingdom:boundary_stake
+setblock 606 -60 610 vailor_kingdom:boundary_stake
+setblock 606 -60 618 vailor_kingdom:boundary_stake
+setblock 602 -60 614 minecraft:barrel
+fill 600 -60 610 605 -60 610 minecraft:oak_fence
+fill 598 -60 611 598 -60 617 minecraft:oak_fence
+fill 606 -60 611 606 -60 617 minecraft:oak_fence
+fill 599 -60 618 605 -60 618 minecraft:oak_fence
+setblock 599 -60 611 minecraft:oak_fence
+setblock 605 -60 611 minecraft:oak_fence
+setblock 599 -60 617 minecraft:oak_fence
+setblock 605 -60 617 minecraft:oak_fence
+setblock 603 -60 610 minecraft:oak_fence_gate
+summon minecraft:sheep 601.5 -60 615.5
+summon minecraft:sheep 603.5 -60 615.5
+summon minecraft:sheep 604.5 -60 615.5
+tp @s 600.5 -60 609.5
+setblock 599 -60 610 vailor_kingdom:charter[facing=north]
+realm charter 599 -60 610 pasture
+setblock 598 -60 622 vailor_kingdom:boundary_stake
+setblock 598 -60 630 vailor_kingdom:boundary_stake
+setblock 606 -60 622 vailor_kingdom:boundary_stake
+setblock 606 -60 630 vailor_kingdom:boundary_stake
+setblock 602 -60 623 minecraft:barrel
+fill 600 -61 626 605 -61 629 minecraft:water
+tp @s 600.5 -60 621.5
+setblock 599 -60 622 vailor_kingdom:charter[facing=north]
+realm charter 599 -60 622 fishing_spot
+setblock 642 -60 622 vailor_kingdom:boundary_stake
+setblock 642 -60 630 vailor_kingdom:boundary_stake
+setblock 650 -60 622 vailor_kingdom:boundary_stake
+setblock 650 -60 630 vailor_kingdom:boundary_stake
+setblock 646 -60 623 minecraft:barrel
+fill 643 -63 623 649 -61 629 minecraft:stone
+tp @s 644.5 -60 621.5
+setblock 643 -60 622 vailor_kingdom:charter[facing=north]
+realm charter 643 -60 622 quarry
+tp @s 624.5 -60 600.5
+realm invite 10
+realm keep minecraft:wheat 32
+realm keep minecraft:iron_ingot 16
+
+# -- A guarded town. Run after the working town, in the same realm. For the watch: time set 14000, and give them 1200 ticks.
+execute positioned 607 -62 622 as @e[type=vailor_kingdom:settler,dx=10,dy=14,dz=10] run tp @s 624.5 -60 600.5
+# Long and low, stone to the sills, between two stepped gables of stone that carry the chimney.
+fill 609 -61 624 616 -61 630 minecraft:stone_bricks
+setblock 609 -60 623 minecraft:stone_brick_stairs[facing=south]
+setblock 616 -60 623 minecraft:stone_brick_stairs[facing=south]
+fill 609 -60 624 610 -60 624 minecraft:stone_bricks
+setblock 611 -60 624 minecraft:mossy_stone_bricks
+fill 613 -60 624 614 -60 624 minecraft:stone_bricks
+setblock 615 -60 624 minecraft:cobblestone
+fill 616 -60 624 616 -60 630 minecraft:stone_bricks
+setblock 609 -60 625 minecraft:mossy_stone_bricks
+setblock 614 -60 625 minecraft:grindstone[face=floor,facing=south]
+setblock 615 -60 625 minecraft:smithing_table
+fill 608 -60 626 609 -60 626 minecraft:stone_bricks
+fill 608 -60 627 608 -59 628 minecraft:stone_bricks
+fill 609 -60 628 609 -60 630 minecraft:stone_bricks
+setblock 615 -60 629 minecraft:barrel
+fill 610 -60 630 611 -60 630 minecraft:stone_bricks
+setblock 612 -60 630 minecraft:cobblestone
+setblock 613 -60 630 minecraft:stone_bricks
+setblock 614 -60 630 minecraft:mossy_stone_bricks
+setblock 615 -60 630 minecraft:stone_bricks
+setblock 609 -60 631 minecraft:stone_brick_stairs[facing=north]
+setblock 616 -60 631 minecraft:stone_brick_stairs[facing=north]
+fill 609 -59 624 609 -56 625 minecraft:stone_bricks
+fill 611 -59 624 611 -58 624 vailor_kingdom:faded_red_daub
+fill 613 -59 624 613 -58 624 vailor_kingdom:faded_red_daub
+fill 614 -59 624 614 -58 624 minecraft:dark_oak_log[axis=y]
+fill 616 -59 624 616 -56 624 minecraft:stone_bricks
+setblock 616 -59 625 minecraft:mossy_stone_bricks
+setblock 608 -59 626 minecraft:stone_bricks
+setblock 609 -59 627 minecraft:air
+fill 616 -59 627 616 -56 627 minecraft:stone_bricks
+fill 609 -59 629 609 -59 630 minecraft:stone_bricks
+setblock 615 -59 629 minecraft:barrel[facing=north]
+fill 616 -59 629 616 -56 630 minecraft:stone_bricks
+setblock 610 -59 630 vailor_kingdom:faded_red_daub
+fill 612 -59 630 612 -58 630 minecraft:dark_oak_log[axis=y]
+setblock 614 -59 630 vailor_kingdom:faded_red_daub
+fill 615 -59 630 615 -58 630 minecraft:dark_oak_log[axis=y]
+setblock 610 -58 624 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=rising]
+fill 612 -58 624 612 -57 624 minecraft:dark_oak_log[axis=x]
+setblock 615 -58 624 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=falling]
+fill 616 -58 625 616 -55 626 minecraft:stone_bricks
+setblock 608 -58 626 minecraft:stone_brick_stairs[facing=south]
+fill 609 -58 626 609 -57 628 minecraft:stone_bricks
+setblock 608 -58 627 minecraft:stone_brick_stairs[facing=east]
+setblock 608 -58 628 minecraft:stone_brick_stairs[facing=north]
+fill 616 -58 628 616 -57 628 minecraft:stone_bricks
+setblock 609 -58 629 minecraft:cracked_stone_bricks
+fill 609 -58 630 609 -56 630 minecraft:stone_bricks
+setblock 610 -58 630 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=rising]
+setblock 611 -58 630 vailor_kingdom:faded_red_daub
+setblock 613 -58 630 vailor_kingdom:faded_red_daub
+setblock 614 -58 630 vailor_kingdom:dark_oak_braced_faded_red_daub[axis=z,brace=falling]
+setblock 609 -57 623 minecraft:stone_brick_stairs[facing=south,half=top]
+fill 610 -57 623 615 -57 623 vailor_kingdom:weathered_shingles_stairs[facing=south]
+setblock 616 -57 623 minecraft:stone_brick_stairs[facing=south,half=top]
+fill 610 -57 624 611 -57 624 minecraft:dark_oak_log[axis=x]
+fill 613 -57 624 615 -57 624 minecraft:dark_oak_log[axis=x]
+fill 611 -57 625 611 -57 629 minecraft:dark_oak_log[axis=z]
+fill 614 -57 625 614 -57 629 minecraft:dark_oak_log[axis=z]
+fill 609 -57 629 609 -55 629 minecraft:stone_bricks
+fill 610 -57 630 615 -57 630 minecraft:dark_oak_log[axis=x]
+setblock 609 -57 631 minecraft:stone_brick_stairs[facing=north,half=top]
+fill 610 -57 631 615 -57 631 vailor_kingdom:weathered_shingles_stairs[facing=north]
+setblock 616 -57 631 minecraft:stone_brick_stairs[facing=north,half=top]
+fill 610 -56 624 615 -56 624 vailor_kingdom:weathered_shingles_stairs[facing=south]
+setblock 609 -56 626 minecraft:cracked_stone_bricks
+fill 609 -56 627 609 -54 628 minecraft:stone_bricks
+setblock 616 -56 628 minecraft:cracked_stone_bricks
+fill 610 -56 630 615 -56 630 vailor_kingdom:weathered_shingles_stairs[facing=north]
+setblock 609 -55 624 minecraft:stone_brick_slab
+setblock 616 -55 624 minecraft:stone_brick_slab
+fill 609 -55 625 609 -55 626 minecraft:stone_bricks
+fill 610 -55 625 615 -55 625 vailor_kingdom:weathered_shingles_stairs[facing=south]
+fill 616 -55 628 616 -55 629 minecraft:stone_bricks
+fill 610 -55 629 615 -55 629 vailor_kingdom:weathered_shingles_stairs[facing=north]
+setblock 609 -55 630 minecraft:stone_brick_slab
+setblock 616 -55 630 minecraft:stone_brick_slab
+setblock 609 -54 625 minecraft:stone_brick_slab
+setblock 616 -54 625 minecraft:stone_brick_slab
+setblock 609 -54 626 minecraft:stone_bricks
+fill 610 -54 626 615 -54 626 vailor_kingdom:weathered_shingles_stairs[facing=south]
+fill 616 -54 626 616 -54 628 minecraft:stone_bricks
+fill 610 -54 628 615 -54 628 vailor_kingdom:weathered_shingles_stairs[facing=north]
+setblock 609 -54 629 minecraft:stone_brick_slab
+setblock 616 -54 629 minecraft:stone_brick_slab
+setblock 609 -53 626 minecraft:stone_brick_slab
+setblock 616 -53 626 minecraft:stone_brick_slab
+fill 609 -53 627 609 -50 627 minecraft:stone_bricks
+fill 610 -53 627 615 -53 627 vailor_kingdom:weathered_shingles_slab
+setblock 616 -53 627 minecraft:stone_bricks
+setblock 609 -53 628 minecraft:stone_brick_slab
+setblock 616 -53 628 minecraft:stone_brick_slab
+setblock 616 -52 627 minecraft:stone_brick_slab
+setblock 609 -49 627 vailor_kingdom:chimney_pot
+setblock 612 -60 624 minecraft:dark_oak_door[facing=south,half=lower]
+setblock 609 -60 627 minecraft:campfire[facing=east]
+setblock 610 -60 628 minecraft:gray_bed[facing=south,part=foot]
+setblock 611 -60 628 minecraft:gray_bed[facing=south,part=foot]
+setblock 612 -60 628 minecraft:gray_bed[facing=south,part=foot]
+setblock 613 -60 628 minecraft:gray_bed[facing=south,part=foot]
+setblock 614 -60 628 minecraft:gray_bed[facing=south,part=foot]
+setblock 610 -60 629 minecraft:gray_bed[facing=south,part=head]
+setblock 611 -60 629 minecraft:gray_bed[facing=south,part=head]
+setblock 612 -60 629 minecraft:gray_bed[facing=south,part=head]
+setblock 613 -60 629 minecraft:gray_bed[facing=south,part=head]
+setblock 614 -60 629 minecraft:gray_bed[facing=south,part=head]
+setblock 610 -59 623 vailor_kingdom:dark_oak_shutter[facing=north,open=true]
+setblock 615 -59 623 vailor_kingdom:dark_oak_shutter[facing=north,open=true]
+setblock 610 -59 624 vailor_kingdom:leaded_glass_pane
+setblock 612 -59 624 minecraft:dark_oak_door[facing=south,half=upper]
+setblock 615 -59 624 vailor_kingdom:leaded_glass_pane
+setblock 609 -59 626 vailor_kingdom:leaded_glass_pane
+setblock 616 -59 626 vailor_kingdom:leaded_glass_pane
+setblock 609 -59 628 vailor_kingdom:leaded_glass_pane
+setblock 616 -59 628 vailor_kingdom:leaded_glass_pane
+setblock 611 -59 630 vailor_kingdom:leaded_glass_pane
+setblock 613 -59 630 vailor_kingdom:leaded_glass_pane
+setblock 616 -55 627 vailor_kingdom:leaded_glass_pane
+setblock 611 -59 623 minecraft:blue_wall_banner[facing=north]
+setblock 613 -59 623 minecraft:blue_wall_banner[facing=north]
+setblock 611 -58 627 minecraft:lantern[hanging=true]
+setblock 614 -58 627 minecraft:lantern[hanging=true]
+item replace block 615 -60 629 container.0 with minecraft:iron_sword
+item replace block 615 -60 629 container.1 with minecraft:iron_sword
+item replace block 615 -60 629 container.2 with minecraft:shield
+item replace block 615 -60 629 container.3 with minecraft:iron_helmet
+item replace block 615 -60 629 container.4 with minecraft:iron_chestplate
+item replace block 615 -60 629 container.5 with minecraft:chainmail_chestplate
+item replace block 615 -60 629 container.6 with minecraft:leather_boots
+item replace block 615 -60 629 container.7 with minecraft:bow
+item replace block 615 -60 629 container.8 with minecraft:arrow 32
+tp @s 612.5 -60 626.5
+setblock 610 -59 625 vailor_kingdom:charter[facing=east]
+realm charter 610 -59 625 barracks
+execute positioned 629 -61 618 as @e[type=vailor_kingdom:settler,dx=10,dy=19,dz=10] run tp @s 624.5 -60 600.5
+# A stone shaft that a timber platform crowns. The posts stand clear of the corners, where an archer looks out.
+setblock 632 -60 620 minecraft:stone_brick_stairs[facing=south]
+setblock 636 -60 620 minecraft:stone_brick_stairs[facing=south]
+setblock 631 -60 621 minecraft:stone_brick_stairs[facing=east]
+fill 632 -60 621 632 -54 621 minecraft:stone_bricks
+fill 633 -60 621 634 -59 624 minecraft:cobblestone
+setblock 635 -60 621 minecraft:mossy_cobblestone
+fill 636 -60 621 636 -54 621 minecraft:stone_bricks
+setblock 637 -60 621 minecraft:stone_brick_stairs[facing=west]
+fill 632 -60 622 632 -60 624 minecraft:cobblestone
+fill 635 -60 622 636 -59 623 minecraft:cobblestone
+fill 635 -60 624 635 -54 624 minecraft:cobblestone
+setblock 636 -60 624 minecraft:mossy_cobblestone
+setblock 631 -60 625 minecraft:stone_brick_stairs[facing=east]
+fill 632 -60 625 632 -54 625 minecraft:stone_bricks
+setblock 633 -60 625 minecraft:cobblestone
+setblock 635 -60 625 minecraft:mossy_cobblestone
+fill 636 -60 625 636 -54 625 minecraft:stone_bricks
+setblock 637 -60 625 minecraft:stone_brick_stairs[facing=west]
+fill 635 -59 621 635 -54 621 minecraft:cobblestone
+fill 632 -59 622 632 -57 623 minecraft:cobblestone
+setblock 632 -59 624 minecraft:mossy_cobblestone
+fill 636 -59 624 636 -54 624 minecraft:cobblestone
+setblock 633 -59 625 minecraft:mossy_cobblestone
+fill 635 -59 625 635 -58 625 minecraft:cobblestone
+fill 633 -58 621 633 -56 625 minecraft:cobblestone
+setblock 634 -58 621 minecraft:mossy_cobblestone
+fill 634 -58 622 636 -56 622 minecraft:cobblestone
+fill 634 -58 623 635 -54 623 minecraft:cobblestone
+setblock 636 -58 623 minecraft:mossy_cobblestone
+fill 632 -58 624 632 -54 624 minecraft:cobblestone
+fill 634 -58 624 634 -54 624 minecraft:cobblestone
+setblock 634 -57 621 minecraft:cobblestone
+setblock 636 -57 623 minecraft:cobblestone
+setblock 635 -57 625 minecraft:andesite
+setblock 632 -56 622 minecraft:andesite
+fill 635 -56 625 635 -54 625 minecraft:cobblestone
+setblock 633 -55 621 minecraft:andesite
+fill 634 -55 621 634 -54 622 minecraft:cobblestone
+fill 632 -55 622 633 -54 623 minecraft:cobblestone
+fill 635 -55 622 635 -54 622 minecraft:cobblestone
+setblock 636 -55 622 minecraft:andesite
+fill 636 -55 623 636 -54 623 minecraft:cobblestone
+fill 633 -55 624 633 -54 625 minecraft:cobblestone
+setblock 633 -54 621 minecraft:cobblestone
+setblock 636 -54 622 minecraft:cobblestone
+fill 631 -53 620 631 -53 626 minecraft:spruce_log[axis=z]
+fill 632 -53 620 636 -53 620 minecraft:spruce_log[axis=x]
+fill 637 -53 620 637 -53 626 minecraft:spruce_log[axis=z]
+fill 632 -53 621 636 -53 624 minecraft:spruce_planks
+fill 632 -53 625 633 -53 625 minecraft:spruce_planks
+fill 635 -53 625 636 -53 625 minecraft:spruce_planks
+fill 632 -53 626 636 -53 626 minecraft:spruce_log[axis=x]
+setblock 631 -52 620 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 632 -52 620 632 -50 620 minecraft:spruce_log[axis=y]
+fill 633 -52 620 635 -52 620 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 636 -52 620 636 -50 620 minecraft:spruce_log[axis=y]
+setblock 637 -52 620 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 631 -52 621 631 -52 625 vailor_kingdom:spruce_braced_daub[axis=x,brace=cross]
+setblock 636 -52 621 minecraft:barrel
+fill 637 -52 621 637 -52 625 vailor_kingdom:spruce_braced_daub[axis=x,brace=cross]
+setblock 631 -52 626 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 632 -52 626 632 -50 626 minecraft:spruce_log[axis=y]
+fill 633 -52 626 635 -52 626 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 636 -52 626 636 -50 626 minecraft:spruce_log[axis=y]
+setblock 637 -52 626 vailor_kingdom:spruce_braced_daub[axis=z,brace=cross]
+fill 631 -49 620 631 -49 626 minecraft:spruce_log[axis=z]
+fill 632 -49 620 636 -49 620 minecraft:spruce_log[axis=x]
+fill 637 -49 620 637 -49 626 minecraft:spruce_log[axis=z]
+fill 632 -49 623 636 -49 623 minecraft:spruce_log[axis=x]
+fill 632 -49 626 636 -49 626 minecraft:spruce_log[axis=x]
+fill 630 -48 619 638 -48 619 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 630 -48 620 630 -48 626 vailor_kingdom:dark_shingles_stairs[facing=east]
+fill 638 -48 620 638 -48 626 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 630 -48 627 638 -48 627 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 631 -47 620 637 -47 620 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 631 -47 621 631 -47 625 vailor_kingdom:dark_shingles_stairs[facing=east]
+fill 637 -47 621 637 -47 625 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 631 -47 626 637 -47 626 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 632 -46 621 636 -46 621 vailor_kingdom:dark_shingles_stairs[facing=south]
+fill 632 -46 622 632 -46 624 vailor_kingdom:dark_shingles_stairs[facing=east]
+fill 636 -46 622 636 -46 624 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 632 -46 625 636 -46 625 vailor_kingdom:dark_shingles_stairs[facing=north]
+fill 633 -45 622 635 -45 622 vailor_kingdom:dark_shingles_stairs[facing=south]
+setblock 633 -45 623 vailor_kingdom:dark_shingles_stairs[facing=east]
+setblock 635 -45 623 vailor_kingdom:dark_shingles_stairs[facing=west]
+fill 633 -45 624 635 -45 624 vailor_kingdom:dark_shingles_stairs[facing=north]
+setblock 634 -44 623 vailor_kingdom:dark_shingles_slab
+setblock 634 -43 623 minecraft:spruce_fence
+fill 634 -60 625 634 -53 625 minecraft:ladder[facing=south]
+setblock 634 -56 621 minecraft:iron_bars
+setblock 632 -56 623 minecraft:iron_bars
+setblock 636 -56 623 minecraft:iron_bars
+setblock 632 -54 620 vailor_kingdom:spruce_bracket[facing=north]
+setblock 636 -54 620 vailor_kingdom:spruce_bracket[facing=north]
+setblock 631 -54 621 vailor_kingdom:spruce_bracket[facing=west]
+setblock 637 -54 621 vailor_kingdom:spruce_bracket[facing=east]
+setblock 631 -54 625 vailor_kingdom:spruce_bracket[facing=west]
+setblock 637 -54 625 vailor_kingdom:spruce_bracket[facing=east]
+setblock 632 -54 626 vailor_kingdom:spruce_bracket[facing=south]
+setblock 636 -54 626 vailor_kingdom:spruce_bracket[facing=south]
+setblock 634 -50 623 minecraft:lantern[hanging=true]
+tp @s 635.5 -52 623.5
+setblock 633 -52 622 vailor_kingdom:charter[facing=south]
+realm charter 633 -52 622 watchtower
+tp @s 624.5 -60 600.5
+setblock 620 -60 602 minecraft:bell[facing=north,attachment=floor]
+realm invite 8

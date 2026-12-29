@@ -1,0 +1,113 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_kingdom:flower_box"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:all_of",
+				"terms": [
+					{
+						"type": "minecraft:survives_explosion"
+					},
+					{
+						"type": "minecraft:match_block",
+						"blocks": "vailor_kingdom:flower_box",
+						"state": {
+							"plants": "poppies"
+						}
+					}
+				]
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:poppy"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:all_of",
+				"terms": [
+					{
+						"type": "minecraft:survives_explosion"
+					},
+					{
+						"type": "minecraft:match_block",
+						"blocks": "vailor_kingdom:flower_box",
+						"state": {
+							"plants": "cornflowers"
+						}
+					}
+				]
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:cornflower"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:all_of",
+				"terms": [
+					{
+						"type": "minecraft:survives_explosion"
+					},
+					{
+						"type": "minecraft:match_block",
+						"blocks": "vailor_kingdom:flower_box",
+						"state": {
+							"plants": "daisies"
+						}
+					}
+				]
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:oxeye_daisy"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:all_of",
+				"terms": [
+					{
+						"type": "minecraft:survives_explosion"
+					},
+					{
+						"type": "minecraft:match_block",
+						"blocks": "vailor_kingdom:flower_box",
+						"state": {
+							"plants": "dandelions"
+						}
+					}
+				]
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:dandelion"
+				}
+			]
+		}
+	]
+}

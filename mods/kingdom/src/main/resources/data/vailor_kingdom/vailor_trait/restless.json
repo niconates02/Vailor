@@ -1,0 +1,17 @@
+{
+	"clashes": [
+		"homebody"
+	],
+	"leanings": [
+		{
+			"toward": "wander",
+			"when": "always",
+			"pull": 0.3
+		},
+		{
+			"toward": "shelter",
+			"when": "always",
+			"pull": -0.2
+		}
+	]
+}

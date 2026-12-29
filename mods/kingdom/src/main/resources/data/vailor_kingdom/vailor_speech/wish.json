@@ -1,0 +1,23 @@
+{
+	"occasion": "wish",
+	"lines": [
+		{"text": "If it is no trouble, there is something I would like.", "when": ["voice.plain", "wish.named_tool"]},
+		{"text": "It is so dark in there. Could our house have another window?", "when": ["wish.window"]},
+		{"text": "I would like to see who is at the door before I open it. A window, maybe?", "when": ["wish.window", "trait.timid"]},
+		{"text": "Just one more window, {ruler}. For the stars.", "when": ["wish.window", "trait.stargazer"]},
+		{"text": "My mother always had a {wish} by the door. I miss that.", "when": ["wish.flower"]},
+		{"text": "You know what our door needs? A {wish}. Right beside it.", "when": ["wish.flower", "voice.warm"]},
+		{"text": "A {wish} by the door. Do not laugh.", "when": ["wish.flower", "voice.gruff"]},
+		{"text": "Do not think me silly, but could I have {wish}?", "when": ["wish.bed"]},
+		{"text": "I sleep best in {wish}. Always have.", "when": ["wish.bed", "voice.plain"]},
+		{"text": "A person of taste sleeps in {wish}!", "when": ["wish.bed", "voice.grand"]},
+		{"text": "Four walls and a bed. It could do with something to look at.", "when": ["wish.cosier"]},
+		{"text": "A shelf, a carpet, a pot. Anything. It echoes in there.", "when": ["wish.cosier", "!trait.idle"]},
+		{"text": "Is there room for one more bed where {wish} lives? I would move tomorrow.", "when": ["wish.move_in"]},
+		{"text": "{wish} and I could share a roof, if there were a bed for me.", "when": ["wish.move_in"]},
+		{"text": "I have been thinking. I would make a good {wish}.", "when": ["wish.post"]},
+		{"text": "Let me try my hand as a {wish}, {ruler}. I know I can.", "when": ["wish.post", "!voice.shy"]},
+		{"text": "The old masters gave their tools names. Would you name one for me?", "when": ["wish.named_tool"]},
+		{"text": "I would work twice as well with a tool that has a name.", "when": ["wish.named_tool", "voice.grand"]}
+	]
+}

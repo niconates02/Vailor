@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_harvest_test",
+	"version": "1.0.0",
+	"name": "Vailor: Harvest tests",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.harvest.gametest.TestFoods"], "fabric-gametest": [
+		"com.vailor.harvest.gametest.HarvestGameTest",
+		"com.vailor.harvest.gametest.CropGameTest",
+		"com.vailor.harvest.gametest.KitchenGameTest",
+		"com.vailor.harvest.gametest.MenuGameTest",
+		"com.vailor.harvest.gametest.GoldenCheeseGameTest"
+	] },
+	"depends": { "vailor_harvest": "*" }
+}

@@ -1,0 +1,12 @@
+{
+	"values": [
+		"minecraft:carrot",
+		"minecraft:apple",
+		"minecraft:beetroot",
+		"minecraft:dandelion",
+		"minecraft:short_grass",
+		{"id": "vailor_harvest:cabbage", "required": false},
+		{"id": "vailor_harvest:cabbage_leaves", "required": false},
+		{"id": "vailor_harvest:tomato", "required": false}
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "vailor_harvest:raw_fish_skewers",
+	"result": {
+		"id": "vailor_harvest:fish_skewers"
+	},
+	"cooking_time": 100
+}

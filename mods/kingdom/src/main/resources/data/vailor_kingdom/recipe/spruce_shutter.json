@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "shutters",
+	"pattern": [
+		"P P",
+		"PIP",
+		"P P"
+	],
+	"key": {
+		"P": "minecraft:spruce_planks",
+		"I": "minecraft:iron_nugget"
+	},
+	"result": {
+		"id": "vailor_kingdom:spruce_shutter",
+		"count": 4
+	}
+}

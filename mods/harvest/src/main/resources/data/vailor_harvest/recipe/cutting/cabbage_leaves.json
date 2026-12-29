@@ -1,0 +1,10 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": "#c:crops/cabbage",
+	"results": [
+		{
+			"id": "vailor_harvest:cabbage_leaves",
+			"count": 3
+		}
+	]
+}

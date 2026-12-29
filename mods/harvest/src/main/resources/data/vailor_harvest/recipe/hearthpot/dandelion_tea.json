@@ -1,0 +1,16 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"minecraft:dandelion",
+		"minecraft:dandelion",
+		"minecraft:sugar"
+	],
+	"result": {
+		"id": "vailor_harvest:dandelion_tea"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:glass_bottle"
+	},
+	"cooking_time": 400
+}

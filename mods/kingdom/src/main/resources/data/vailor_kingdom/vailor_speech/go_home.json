@@ -1,0 +1,11 @@
+{
+	"occasion": "go_home",
+	"lines": [
+		{"text": "Home, then. Mind how you go.", "when": ["voice.warm"]},
+		{"text": "Right you are.", "when": ["voice.plain"]},
+		{"text": "Good.", "when": ["voice.gruff"]},
+		{"text": "Until next time, {ruler}!", "when": ["voice.grand"]},
+		{"text": "Thank you for taking me along.", "when": ["voice.shy"]},
+		{"text": "My own door. I have missed it.", "when": ["trait.homebody", "has_bed"]}
+	]
+}

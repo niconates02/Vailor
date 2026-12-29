@@ -1,0 +1,28 @@
+{
+	"parent": "minecraft:husbandry/tame_an_animal",
+	"display": {
+		"icon": {
+			"id": "minecraft:glow_berries"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.befriend_glare.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.befriend_glare.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:tame_animal",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "vailor_encore:glare"
+					}
+				}
+			}
+		}
+	}
+}

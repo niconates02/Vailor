@@ -1,0 +1,34 @@
+{
+	"variants": {
+		"facing=north,powered=false": {
+			"model": "vailor_wilds:block/hamster_wheel"
+		},
+		"facing=north,powered=true": {
+			"model": "vailor_wilds:block/hamster_wheel_turning"
+		},
+		"facing=east,powered=false": {
+			"model": "vailor_wilds:block/hamster_wheel",
+			"y": 90
+		},
+		"facing=east,powered=true": {
+			"model": "vailor_wilds:block/hamster_wheel_turning",
+			"y": 90
+		},
+		"facing=south,powered=false": {
+			"model": "vailor_wilds:block/hamster_wheel",
+			"y": 180
+		},
+		"facing=south,powered=true": {
+			"model": "vailor_wilds:block/hamster_wheel_turning",
+			"y": 180
+		},
+		"facing=west,powered=false": {
+			"model": "vailor_wilds:block/hamster_wheel",
+			"y": 270
+		},
+		"facing=west,powered=true": {
+			"model": "vailor_wilds:block/hamster_wheel_turning",
+			"y": 270
+		}
+	}
+}

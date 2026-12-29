@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_machina_test",
+	"version": "1.0.0",
+	"name": "Vailor: Machina tests",
+	"environment": "*",
+	"entrypoints": { "fabric-gametest": ["com.vailor.machina.gametest.MachinaGameTest", "com.vailor.machina.gametest.DriveGameTest", "com.vailor.machina.gametest.WorksGameTest", "com.vailor.machina.gametest.RopeGameTest", "com.vailor.machina.gametest.RideGameTest", "com.vailor.machina.gametest.GuidanceGameTest", "com.vailor.machina.gametest.BuiltMillGameTest"] },
+	"depends": { "vailor_machina": "*" }
+}

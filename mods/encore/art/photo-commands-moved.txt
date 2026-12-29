@@ -1,0 +1,58 @@
+# The animals that moved here from Wilds, in the same form as photo-commands.txt.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player, by day, with no other mobs about.
+# Each tp comes first, so that the ground is loaded when a fill or setblock needs it: wait a second after it.
+
+gamemode creative @s
+time set 6000
+weather clear
+
+# -- Penguins on ice: from the front, from the side, a chick, a nest (camera: tp @s 1400.5 -60 604.5 0 15)
+tp @s 1400.5 -60 604.5 0 15
+fill 1392 -61 604 1409 -61 616 minecraft:packed_ice
+summon vailor_encore:penguin 1399.0 -60 608.0 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:penguin 1401.0 -60 608.0 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_encore:penguin 1402.5 -60 608.5 {NoAI:1b,Rotation:[160f,0f],Age:-24000}
+setblock 1397 -60 608 vailor_encore:penguin_nest[eggs=2]
+
+# -- A huddle at night, after about 300 ticks (camera: tp @s 1430.5 -59 602.5 0 15)
+#    Set the time back afterwards.
+tp @s 1430.5 -59 602.5 0 15
+fill 1420 -61 602 1441 -61 618 minecraft:snow_block
+time set 14000
+effect give @s minecraft:night_vision 60 0 true
+summon vailor_encore:penguin 1428.5 -60 608.5
+summon vailor_encore:penguin 1430.5 -60 608.5
+summon vailor_encore:penguin 1432.5 -60 608.5
+summon vailor_encore:penguin 1429.5 -60 610.5
+summon vailor_encore:penguin 1431.5 -60 610.5
+
+# -- Ostriches: from the side as Mojang showed it, from the front, a chick, eggs (camera: tp @s 1460.5 -60 602.5 0 5)
+tp @s 1460.5 -60 602.5 0 5
+time set 6000
+effect clear @s
+summon vailor_encore:ostrich 1458.0 -60 608.5 {NoAI:1b,Rotation:[270f,0f]}
+summon vailor_encore:ostrich 1462.0 -60 608.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:ostrich 1464.0 -60 607.5 {NoAI:1b,Rotation:[150f,0f],Age:-24000}
+setblock 1460 -60 606 vailor_encore:ostrich_egg[eggs=3]
+
+# -- The seat of its rider, shown with a husk (camera: tp @s 1490.5 -60 602.5 0 5)
+tp @s 1490.5 -60 602.5 0 5
+summon vailor_encore:ostrich 1490.5 -60 607.5 {NoAI:1b,Rotation:[230f,0f],equipment:{saddle:{id:"minecraft:saddle",count:1}},Passengers:[{id:"minecraft:husk",NoAI:1b,Rotation:[230f,0f]}]}
+
+# -- Vultures: from the side as Mojang showed it, and from the front (camera: tp @s 1520.5 -60 604.5 0 15)
+tp @s 1520.5 -60 604.5 0 15
+fill 1512 -61 604 1529 -61 614 minecraft:red_sand
+summon vailor_encore:vulture 1519.0 -60 608.0 {NoAI:1b,OnGround:1b,Rotation:[90f,0f]}
+summon vailor_encore:vulture 1522.0 -60 608.0 {NoAI:1b,OnGround:1b,Rotation:[180f,0f]}
+
+# -- A vulture above something dying. Photograph after 400 ticks or later (camera: tp @s 1550.5 -60 590.5 0 -20)
+tp @s 1550.5 -60 590.5 0 -20
+summon minecraft:cow 1550.5 -60 610.5 {NoAI:1b,Health:1f}
+summon vailor_encore:vulture 1547.5 -60 606.5
+
+# -- Crabs: from the front, turned, and one that has dropped its claw (camera: tp @s 1580.5 -60 605.5 0 25)
+tp @s 1580.5 -60 605.5 0 25
+fill 1572 -61 604 1589 -61 614 minecraft:sand
+summon vailor_encore:crab 1579.0 -60 608.0 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:crab 1581.0 -60 608.0 {NoAI:1b,Rotation:[215f,0f]}
+summon vailor_encore:crab 1582.5 -60 608.0 {NoAI:1b,Rotation:[180f,0f],ClawWholeAt:9000000000L}

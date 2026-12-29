@@ -1,0 +1,12 @@
+{
+	"values": [
+		"minecraft:beetroot",
+		"minecraft:carrot",
+		"minecraft:potato",
+		"minecraft:brown_mushroom",
+		"minecraft:red_mushroom",
+		{"id": "vailor_harvest:corn", "required": false},
+		{"id": "vailor_harvest:cabbage", "required": false},
+		{"id": "vailor_harvest:wickroot", "required": false}
+	]
+}

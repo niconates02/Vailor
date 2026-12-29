@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_encore:block/termite_mound"
+			},
+			{
+				"model": "vailor_encore:block/termite_mound",
+				"y": 90
+			},
+			{
+				"model": "vailor_encore:block/termite_mound",
+				"y": 180
+			},
+			{
+				"model": "vailor_encore:block/termite_mound",
+				"y": 270
+			}
+		]
+	}
+}

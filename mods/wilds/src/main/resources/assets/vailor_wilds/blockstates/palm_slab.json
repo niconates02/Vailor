@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "vailor_wilds:block/palm_slab"
+		},
+		"type=double": {
+			"model": "vailor_wilds:block/palm_planks"
+		},
+		"type=top": {
+			"model": "vailor_wilds:block/palm_slab_top"
+		}
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:raw_melon_roast",
+	"result": {
+		"id": "vailor_harvest:melon_glazed_roast"
+	},
+	"cooking_time": 200
+}

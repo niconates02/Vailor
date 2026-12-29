@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:melon_slice",
+		"minecraft:melon_slice",
+		"minecraft:snowball",
+		"minecraft:sugar",
+		"minecraft:bowl"
+	],
+	"result": {
+		"id": "vailor_harvest:melon_sorbet"
+	}
+}

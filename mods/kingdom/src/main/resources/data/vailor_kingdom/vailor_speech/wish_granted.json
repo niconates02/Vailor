@@ -1,0 +1,17 @@
+{
+	"occasion": "wish_granted",
+	"lines": [
+		{"text": "Is that for me? Thank you, {ruler}.", "when": ["voice.plain"]},
+		{"text": "Oh, {ruler}! You remembered!", "when": ["voice.warm"]},
+		{"text": "Hm. That is good. That is very good.", "when": ["voice.gruff"]},
+		{"text": "I shall tell my grandchildren of this day!", "when": ["voice.grand"]},
+		{"text": "I did not think you would really do it.", "when": ["voice.shy"]},
+		{"text": "Look at that light! I may never leave the house again.", "when": ["wish.window"]},
+		{"text": "A {wish}! Now it is a home.", "when": ["wish.flower"]},
+		{"text": "I am going to bed early tonight. On purpose.", "when": ["wish.bed"]},
+		{"text": "It does not echo any more. Listen!", "when": ["wish.cosier"]},
+		{"text": "{wish} and I under one roof. Heaven help the neighbours.", "when": ["wish.move_in"]},
+		{"text": "You will not regret it. Best {wish} you ever had.", "when": ["wish.post"]},
+		{"text": "It sits in my hand as if it had always been there.", "when": ["wish.named_tool"]}
+	]
+}

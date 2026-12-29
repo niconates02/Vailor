@@ -1,0 +1,33 @@
+{
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:shaft"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:large_gear"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.root.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.root.description"
+		},
+		"background": "vailor_machina:gui/advancements/backgrounds/machina",
+		"announce_to_chat": false,
+		"show_toast": false
+	}
+}

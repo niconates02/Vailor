@@ -1,0 +1,21 @@
+{
+	"values": [
+		"minecraft:wheat",
+		{
+			"id": "#c:crops/wheat",
+			"required": false
+		},
+		{
+			"id": "#c:crops/grain",
+			"required": false
+		},
+		{
+			"id": "#c:grain",
+			"required": false
+		},
+		{
+			"id": "#c:grains",
+			"required": false
+		}
+	]
+}

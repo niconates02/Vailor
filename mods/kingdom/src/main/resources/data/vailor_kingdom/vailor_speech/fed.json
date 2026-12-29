@@ -1,0 +1,13 @@
+{
+	"occasion": "fed",
+	"lines": [
+		{"text": "For me? Thank you, {ruler}.", "when": ["voice.plain"]},
+		{"text": "You are too good to us.", "when": ["voice.warm"]},
+		{"text": "Hm. Thanks.", "when": ["voice.gruff"]},
+		{"text": "A gift fit for a table twice this size!", "when": ["voice.grand"]},
+		{"text": "Oh, you did not have to. Thank you.", "when": ["voice.shy"]},
+		{"text": "I was so hungry. Thank you.", "when": ["starving"]},
+		{"text": "Second breakfast! Or third. I lose count.", "when": ["trait.gluttonous"]},
+		{"text": "I will make this last three days.", "when": ["trait.light_eater"]}
+	]
+}

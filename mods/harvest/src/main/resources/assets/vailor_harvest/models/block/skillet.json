@@ -1,0 +1,239 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"iron": "vailor_harvest:block/skillet_iron",
+		"inside": "vailor_harvest:block/skillet_inside",
+		"handle": "vailor_harvest:block/skillet_handle",
+		"particle": "vailor_harvest:block/skillet_iron"
+	},
+	"elements": [
+		{
+			"from": [
+				2,
+				0,
+				2
+			],
+			"to": [
+				14,
+				1,
+				14
+			],
+			"faces": {
+				"up": {
+					"texture": "#inside"
+				},
+				"north": {
+					"texture": "#iron"
+				},
+				"south": {
+					"texture": "#iron"
+				},
+				"east": {
+					"texture": "#iron"
+				},
+				"west": {
+					"texture": "#iron"
+				},
+				"down": {
+					"texture": "#iron"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				1,
+				2
+			],
+			"to": [
+				14,
+				3,
+				3
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron"
+				},
+				"south": {
+					"texture": "#iron"
+				},
+				"east": {
+					"texture": "#iron"
+				},
+				"west": {
+					"texture": "#iron"
+				},
+				"up": {
+					"texture": "#iron"
+				},
+				"down": {
+					"texture": "#iron"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				1,
+				13
+			],
+			"to": [
+				14,
+				3,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron"
+				},
+				"south": {
+					"texture": "#iron"
+				},
+				"east": {
+					"texture": "#iron"
+				},
+				"west": {
+					"texture": "#iron"
+				},
+				"up": {
+					"texture": "#iron"
+				},
+				"down": {
+					"texture": "#iron"
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				1,
+				3
+			],
+			"to": [
+				3,
+				3,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron"
+				},
+				"south": {
+					"texture": "#iron"
+				},
+				"east": {
+					"texture": "#iron"
+				},
+				"west": {
+					"texture": "#iron"
+				},
+				"up": {
+					"texture": "#iron"
+				},
+				"down": {
+					"texture": "#iron"
+				}
+			}
+		},
+		{
+			"from": [
+				13,
+				1,
+				3
+			],
+			"to": [
+				14,
+				3,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron"
+				},
+				"south": {
+					"texture": "#iron"
+				},
+				"east": {
+					"texture": "#iron"
+				},
+				"west": {
+					"texture": "#iron"
+				},
+				"up": {
+					"texture": "#iron"
+				},
+				"down": {
+					"texture": "#iron"
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				2,
+				-4
+			],
+			"to": [
+				9,
+				3,
+				2
+			],
+			"faces": {
+				"up": {
+					"texture": "#handle",
+					"uv": [
+						7,
+						5,
+						9,
+						11
+					]
+				},
+				"down": {
+					"texture": "#handle",
+					"uv": [
+						7,
+						5,
+						9,
+						11
+					]
+				},
+				"east": {
+					"texture": "#handle",
+					"uv": [
+						5,
+						7,
+						11,
+						8
+					]
+				},
+				"west": {
+					"texture": "#handle",
+					"uv": [
+						5,
+						7,
+						11,
+						8
+					]
+				},
+				"north": {
+					"texture": "#handle",
+					"uv": [
+						7,
+						5,
+						9,
+						6
+					]
+				},
+				"south": {
+					"texture": "#handle",
+					"uv": [
+						7,
+						5,
+						9,
+						6
+					]
+				}
+			}
+		}
+	]
+}

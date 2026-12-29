@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"side": "vailor_encore:block/dead_log",
+		"end": "vailor_encore:block/dead_log_end"
+	}
+}

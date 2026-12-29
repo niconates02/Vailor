@@ -1,0 +1,20 @@
+{
+	"fabric:load_conditions": [
+		{
+			"condition": "fabric:not",
+			"value": {
+				"condition": "fabric:all_mods_loaded",
+				"values": [
+					"vailor_harvest"
+				]
+			}
+		}
+	],
+	"type": "vailor_machina:milling",
+	"ingredient": "#vailor_machina:millable_grain",
+	"result": {
+		"id": "vailor_machina:flour",
+		"count": 2
+	},
+	"turns": 1
+}

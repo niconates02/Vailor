@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "brackets",
+	"pattern": [
+		"PP",
+		"P "
+	],
+	"key": {
+		"P": "minecraft:spruce_planks"
+	},
+	"result": {
+		"id": "vailor_kingdom:spruce_bracket",
+		"count": 4
+	}
+}

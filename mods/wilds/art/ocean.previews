@@ -1,0 +1,8 @@
+# output name, model class, layer method, texture
+great_white_shark ocean.SharkModel createGreatWhite great_white_shark
+hammerhead_shark ocean.SharkModel createHammerhead hammerhead_shark
+orca ocean.OrcaModel createLayer orca
+whale ocean.WhaleModel createLayer whale young=0.45
+seal ocean.SealModel createLayer seal young=0.5:seal_pup
+stingray ocean.StingrayModel createLayer stingray young=0.5
+walrus ocean.WalrusModel createLayer walrus young=0.5:walrus_calf

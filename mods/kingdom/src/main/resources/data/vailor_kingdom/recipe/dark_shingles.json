@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"pattern": [
+		"SSS",
+		"SSS"
+	],
+	"key": {
+		"S": [
+			"minecraft:spruce_slab",
+			"minecraft:dark_oak_slab",
+			"minecraft:mangrove_slab"
+		]
+	},
+	"result": {
+		"id": "vailor_kingdom:dark_shingles",
+		"count": 6
+	}
+}

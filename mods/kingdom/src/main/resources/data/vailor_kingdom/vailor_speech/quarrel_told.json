@@ -1,0 +1,18 @@
+{
+	"occasion": "quarrel_told",
+	"lines": [
+		{"text": "{rival}? I have nothing to say about {rival}.", "when": ["voice.plain"]},
+		{"text": "It breaks my heart, but {rival} and I are not speaking.", "when": ["voice.warm"]},
+		{"text": "Ask {rival}.", "when": ["voice.gruff"]},
+		{"text": "{rival} has insulted me, and I shall not be the first to bend!", "when": ["voice.grand"]},
+		{"text": "{rival} is cross with me, and I hate it.", "when": ["voice.shy"]},
+		{"text": "{rival} left me lying there and ran. That is what happened.", "when": ["rival.left_behind", "wronged"]},
+		{"text": "I ran, and {rival} will not forgive it. I am not proud of it.", "when": ["rival.left_behind", "blamed"]},
+		{"text": "{rival} ate the last of the food. I got nothing.", "when": ["rival.last_meal", "wronged"]},
+		{"text": "I ate what was there. Now {rival} says I stole it.", "when": ["rival.last_meal", "blamed"]},
+		{"text": "Every meal, {rival} sits down next to me with {over}. Every meal.", "when": ["rival.taste", "wronged"]},
+		{"text": "{rival} cannot bear my {over}. So sit somewhere else!", "when": ["rival.taste", "blamed"]},
+		{"text": "I work, and {rival} watches me do it.", "when": ["rival.slacking", "wronged"]},
+		{"text": "So I took a rest. {rival} calls that idling.", "when": ["rival.slacking", "blamed"]}
+	]
+}

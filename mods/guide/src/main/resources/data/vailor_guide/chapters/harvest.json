@@ -1,0 +1,23 @@
+{"order": 3, "needs": ["vailor_harvest"], "icon": "vailor_harvest:tomato", "pages": [
+	{"id": "start"},
+	{"id": "wild", "items": ["vailor_harvest:onion", "vailor_harvest:tomato", "vailor_harvest:corn", "vailor_harvest:cabbage", "vailor_harvest:chilli", "vailor_harvest:rice"]},
+	{"id": "growing"},
+	{"id": "soil", "items": ["minecraft:iron_hoe"]},
+	{"id": "compost", "recipe": "vailor_harvest:compost"},
+	{"id": "hearthpot", "recipe": "vailor_harvest:hearthpot"},
+	{"id": "first_stew", "recipe": "vailor_harvest:hearthpot/tomato_soup", "station": "vailor_harvest:hearthpot"},
+	{"id": "salt", "items": ["vailor_harvest:rock_salt", "vailor_harvest:salt"]},
+	{"id": "butter", "recipe": "vailor_harvest:butter"},
+	{"id": "cheese", "recipe": "vailor_harvest:hearthpot/cheese", "station": "vailor_harvest:hearthpot"},
+	{"id": "flour", "recipe": "vailor_harvest:flour"},
+	{"id": "dough", "recipe": "vailor_harvest:dough"},
+	{"id": "clay_oven", "recipe": "vailor_harvest:clay_oven"},
+	{"id": "skillet", "recipe": "vailor_harvest:skillet"},
+	{"id": "knife", "recipe": "vailor_harvest:cutting_board"},
+	{"id": "flint_knife", "recipe": "vailor_harvest:flint_knife"},
+	{"id": "cookbook", "recipe": "vailor_harvest:cookbook"},
+	{"id": "change", "items": ["vailor_harvest:jerky", "vailor_harvest:hardtack", "vailor_harvest:sauerkraut"]},
+	{"id": "helping"},
+	{"id": "calm_food", "recipe": "vailor_harvest:hearthpot/dandelion_tea", "station": "vailor_harvest:hearthpot"},
+	{"id": "feasts", "items": ["vailor_harvest:harvest_roast", "vailor_harvest:stuffed_pumpkin", "vailor_harvest:fishers_platter", "vailor_harvest:honey_layer_cake"]}
+]}

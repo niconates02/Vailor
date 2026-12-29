@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:machina/root",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:small_gear"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:small_gear"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.first_gear.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.first_gear.description"
+		}
+	}
+}

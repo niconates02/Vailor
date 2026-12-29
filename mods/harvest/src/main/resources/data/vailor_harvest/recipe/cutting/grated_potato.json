@@ -1,0 +1,10 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": "minecraft:potato",
+	"results": [
+		{
+			"id": "vailor_harvest:grated_potato",
+			"count": 1
+		}
+	]
+}

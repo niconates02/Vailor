@@ -1,0 +1,295 @@
+# Windmills built from ordinary blocks, in the form ScreenshotTour runs them. Written by make_mill_commands.py.
+# Flat world, ground level y=-60. The hub starts by itself when placed with start:1b, within two seconds. Wait 60 ticks after each scene.
+# To see the same mill at rest, exactly as it was built: the last line of each scene. To start it again: use the hub.
+
+# -- Nothing but wool, four arms (camera: tp @s 3000.5 -57 20.5 180 -8, facing north; from the side: tp @s 3024.5 -52 16.5 125 0;
+# from far away, with a render distance of at least 20: tp @s 3000.5 -40 300.5 180 0)
+gamemode creative @s
+time set 1000
+weather clear
+tp @s 3000.5 -57 20.5 180 -8
+fill 3000 -60 -2 3000 -53 -2 minecraft:oak_log
+setblock 3000 -53 -1 vailor_machina:shaft[axis=z]
+setblock 3000 -52 0 minecraft:white_wool
+setblock 3000 -51 0 minecraft:white_wool
+setblock 3000 -50 0 minecraft:white_wool
+setblock 3000 -49 0 minecraft:white_wool
+setblock 3000 -48 0 minecraft:white_wool
+setblock 3000 -47 0 minecraft:white_wool
+setblock 3001 -53 0 minecraft:white_wool
+setblock 3002 -53 0 minecraft:white_wool
+setblock 3003 -53 0 minecraft:white_wool
+setblock 3004 -53 0 minecraft:white_wool
+setblock 3005 -53 0 minecraft:white_wool
+setblock 3006 -53 0 minecraft:white_wool
+setblock 3000 -54 0 minecraft:white_wool
+setblock 3000 -55 0 minecraft:white_wool
+setblock 3000 -56 0 minecraft:white_wool
+setblock 3000 -57 0 minecraft:white_wool
+setblock 3000 -58 0 minecraft:white_wool
+setblock 3000 -59 0 minecraft:white_wool
+setblock 2999 -53 0 minecraft:white_wool
+setblock 2998 -53 0 minecraft:white_wool
+setblock 2997 -53 0 minecraft:white_wool
+setblock 2996 -53 0 minecraft:white_wool
+setblock 2995 -53 0 minecraft:white_wool
+setblock 2994 -53 0 minecraft:white_wool
+setblock 3000 -53 0 vailor_machina:mill_hub[facing=south]{start:1b}
+# At rest: data remove block 3000 -53 0 built_arms
+
+# -- Two arms (camera: tp @s 3120.5 -57 20.5 180 -8, facing north; from the side: tp @s 3144.5 -52 16.5 125 0;
+# from far away, with a render distance of at least 20: tp @s 3120.5 -40 300.5 180 0)
+gamemode creative @s
+time set 1000
+weather clear
+tp @s 3120.5 -57 20.5 180 -8
+fill 3120 -60 -2 3120 -53 -2 minecraft:oak_log
+setblock 3120 -53 -1 vailor_machina:shaft[axis=z]
+setblock 3120 -52 0 minecraft:white_wool
+setblock 3120 -51 0 minecraft:white_wool
+setblock 3120 -50 0 minecraft:white_wool
+setblock 3120 -49 0 minecraft:white_wool
+setblock 3120 -48 0 minecraft:white_wool
+setblock 3120 -47 0 minecraft:white_wool
+setblock 3120 -54 0 minecraft:white_wool
+setblock 3120 -55 0 minecraft:white_wool
+setblock 3120 -56 0 minecraft:white_wool
+setblock 3120 -57 0 minecraft:white_wool
+setblock 3120 -58 0 minecraft:white_wool
+setblock 3120 -59 0 minecraft:white_wool
+setblock 3120 -53 0 vailor_machina:mill_hub[facing=south]{start:1b}
+# At rest: data remove block 3120 -53 0 built_arms
+
+# -- Coloured wool (camera: tp @s 3180.5 -57 20.5 180 -8, facing north; from the side: tp @s 3204.5 -52 16.5 125 0;
+# from far away, with a render distance of at least 20: tp @s 3180.5 -40 300.5 180 0)
+gamemode creative @s
+time set 1000
+weather clear
+tp @s 3180.5 -57 20.5 180 -8
+fill 3180 -60 -2 3180 -53 -2 minecraft:oak_log
+setblock 3180 -53 -1 vailor_machina:shaft[axis=z]
+setblock 3180 -52 0 minecraft:red_wool
+setblock 3180 -51 0 minecraft:orange_wool
+setblock 3180 -50 0 minecraft:yellow_wool
+setblock 3180 -49 0 minecraft:lime_wool
+setblock 3180 -48 0 minecraft:light_blue_wool
+setblock 3180 -47 0 minecraft:purple_wool
+setblock 3181 -53 0 minecraft:red_wool
+setblock 3182 -53 0 minecraft:orange_wool
+setblock 3183 -53 0 minecraft:yellow_wool
+setblock 3184 -53 0 minecraft:lime_wool
+setblock 3185 -53 0 minecraft:light_blue_wool
+setblock 3186 -53 0 minecraft:purple_wool
+setblock 3180 -54 0 minecraft:red_wool
+setblock 3180 -55 0 minecraft:orange_wool
+setblock 3180 -56 0 minecraft:yellow_wool
+setblock 3180 -57 0 minecraft:lime_wool
+setblock 3180 -58 0 minecraft:light_blue_wool
+setblock 3180 -59 0 minecraft:purple_wool
+setblock 3179 -53 0 minecraft:red_wool
+setblock 3178 -53 0 minecraft:orange_wool
+setblock 3177 -53 0 minecraft:yellow_wool
+setblock 3176 -53 0 minecraft:lime_wool
+setblock 3175 -53 0 minecraft:light_blue_wool
+setblock 3174 -53 0 minecraft:purple_wool
+setblock 3180 -53 0 vailor_machina:mill_hub[facing=south]{start:1b}
+# At rest: data remove block 3180 -53 0 built_arms
+
+# -- Half built: it must stand still, with the block at fault outlined in red (camera: tp @s 3240.5 -57 20.5 180 -8, facing north; from the side: tp @s 3264.5 -52 16.5 125 0;
+# from far away, with a render distance of at least 20: tp @s 3240.5 -40 300.5 180 0)
+gamemode creative @s
+time set 1000
+weather clear
+tp @s 3240.5 -57 20.5 180 -8
+fill 3240 -60 -2 3240 -53 -2 minecraft:oak_log
+setblock 3240 -53 -1 vailor_machina:shaft[axis=z]
+setblock 3240 -52 0 minecraft:white_wool
+setblock 3240 -51 0 minecraft:white_wool
+setblock 3240 -50 0 minecraft:white_wool
+setblock 3240 -49 0 minecraft:white_wool
+setblock 3240 -48 0 minecraft:white_wool
+setblock 3240 -54 0 minecraft:white_wool
+setblock 3240 -55 0 minecraft:white_wool
+setblock 3240 -56 0 minecraft:white_wool
+setblock 3240 -53 0 vailor_machina:mill_hub[facing=south]{start:1b}
+# At rest: data remove block 3240 -53 0 built_arms
+
+# -- Log stocks, broad blades and a tower (camera: tp @s 3060.5 -52 44.5 180 -6, facing north; from the side: tp @s 3084.5 -52 16.5 125 0;
+# from far away, with a render distance of at least 20: tp @s 3060.5 -30 300.5 180 2)
+gamemode creative @s
+time set 1000
+weather clear
+tp @s 3060.5 -52 44.5 180 -6
+fill 3057 -60 -9 3063 -55 -3 minecraft:cobblestone hollow
+fill 3058 -55 -8 3062 -45 -4 minecraft:white_terracotta hollow
+fill 3058 -54 -8 3058 -45 -8 minecraft:dark_oak_log
+fill 3058 -54 -4 3058 -45 -4 minecraft:dark_oak_log
+fill 3062 -54 -8 3062 -45 -8 minecraft:dark_oak_log
+fill 3062 -54 -4 3062 -45 -4 minecraft:dark_oak_log
+fill 3057 -55 -9 3063 -55 -3 minecraft:spruce_planks
+fill 3057 -44 -9 3063 -44 -3 minecraft:spruce_planks
+fill 3058 -43 -8 3062 -43 -4 minecraft:spruce_planks
+fill 3059 -42 -7 3061 -42 -5 minecraft:spruce_planks
+fill 3060 -59 -3 3060 -58 -3 minecraft:air
+setblock 3060 -51 -4 minecraft:glass
+setblock 3060 -58 -9 minecraft:glass
+fill 3060 -47 -5 3060 -47 -1 vailor_machina:shaft[axis=z]
+setblock 3060 -46 0 minecraft:spruce_log[axis=y]
+setblock 3060 -45 0 minecraft:spruce_log[axis=y]
+setblock 3060 -44 0 minecraft:spruce_log[axis=y]
+setblock 3060 -43 0 minecraft:spruce_log[axis=y]
+setblock 3060 -42 0 minecraft:spruce_log[axis=y]
+setblock 3060 -41 0 minecraft:spruce_log[axis=y]
+setblock 3060 -40 0 minecraft:spruce_log[axis=y]
+setblock 3060 -39 0 minecraft:spruce_log[axis=y]
+setblock 3060 -38 0 minecraft:spruce_log[axis=y]
+setblock 3060 -37 0 minecraft:spruce_log[axis=y]
+setblock 3060 -36 0 minecraft:spruce_log[axis=y]
+setblock 3061 -44 0 minecraft:red_wool
+setblock 3062 -44 0 minecraft:red_wool
+setblock 3063 -44 0 minecraft:spruce_fence
+setblock 3061 -43 0 minecraft:white_wool
+setblock 3062 -43 0 minecraft:white_wool
+setblock 3063 -43 0 minecraft:spruce_fence
+setblock 3061 -42 0 minecraft:white_wool
+setblock 3062 -42 0 minecraft:white_wool
+setblock 3063 -42 0 minecraft:spruce_fence
+setblock 3061 -41 0 minecraft:white_wool
+setblock 3062 -41 0 minecraft:white_wool
+setblock 3063 -41 0 minecraft:spruce_fence
+setblock 3061 -40 0 minecraft:white_wool
+setblock 3062 -40 0 minecraft:white_wool
+setblock 3063 -40 0 minecraft:spruce_fence
+setblock 3061 -39 0 minecraft:white_wool
+setblock 3062 -39 0 minecraft:white_wool
+setblock 3063 -39 0 minecraft:spruce_fence
+setblock 3061 -38 0 minecraft:white_wool
+setblock 3062 -38 0 minecraft:white_wool
+setblock 3063 -38 0 minecraft:spruce_fence
+setblock 3061 -37 0 minecraft:white_wool
+setblock 3062 -37 0 minecraft:white_wool
+setblock 3063 -37 0 minecraft:spruce_fence
+setblock 3061 -36 0 minecraft:red_wool
+setblock 3062 -36 0 minecraft:red_wool
+setblock 3063 -36 0 minecraft:spruce_fence
+setblock 3060 -46 1 minecraft:dark_oak_planks
+setblock 3061 -47 0 minecraft:spruce_log[axis=x]
+setblock 3062 -47 0 minecraft:spruce_log[axis=x]
+setblock 3063 -47 0 minecraft:spruce_log[axis=x]
+setblock 3064 -47 0 minecraft:spruce_log[axis=x]
+setblock 3065 -47 0 minecraft:spruce_log[axis=x]
+setblock 3066 -47 0 minecraft:spruce_log[axis=x]
+setblock 3067 -47 0 minecraft:spruce_log[axis=x]
+setblock 3068 -47 0 minecraft:spruce_log[axis=x]
+setblock 3069 -47 0 minecraft:spruce_log[axis=x]
+setblock 3070 -47 0 minecraft:spruce_log[axis=x]
+setblock 3071 -47 0 minecraft:spruce_log[axis=x]
+setblock 3063 -48 0 minecraft:red_wool
+setblock 3063 -49 0 minecraft:red_wool
+setblock 3063 -50 0 minecraft:spruce_fence
+setblock 3064 -48 0 minecraft:white_wool
+setblock 3064 -49 0 minecraft:white_wool
+setblock 3064 -50 0 minecraft:spruce_fence
+setblock 3065 -48 0 minecraft:white_wool
+setblock 3065 -49 0 minecraft:white_wool
+setblock 3065 -50 0 minecraft:spruce_fence
+setblock 3066 -48 0 minecraft:white_wool
+setblock 3066 -49 0 minecraft:white_wool
+setblock 3066 -50 0 minecraft:spruce_fence
+setblock 3067 -48 0 minecraft:white_wool
+setblock 3067 -49 0 minecraft:white_wool
+setblock 3067 -50 0 minecraft:spruce_fence
+setblock 3068 -48 0 minecraft:white_wool
+setblock 3068 -49 0 minecraft:white_wool
+setblock 3068 -50 0 minecraft:spruce_fence
+setblock 3069 -48 0 minecraft:white_wool
+setblock 3069 -49 0 minecraft:white_wool
+setblock 3069 -50 0 minecraft:spruce_fence
+setblock 3070 -48 0 minecraft:white_wool
+setblock 3070 -49 0 minecraft:white_wool
+setblock 3070 -50 0 minecraft:spruce_fence
+setblock 3071 -48 0 minecraft:red_wool
+setblock 3071 -49 0 minecraft:red_wool
+setblock 3071 -50 0 minecraft:spruce_fence
+setblock 3061 -47 1 minecraft:dark_oak_planks
+setblock 3060 -48 0 minecraft:spruce_log[axis=y]
+setblock 3060 -49 0 minecraft:spruce_log[axis=y]
+setblock 3060 -50 0 minecraft:spruce_log[axis=y]
+setblock 3060 -51 0 minecraft:spruce_log[axis=y]
+setblock 3060 -52 0 minecraft:spruce_log[axis=y]
+setblock 3060 -53 0 minecraft:spruce_log[axis=y]
+setblock 3060 -54 0 minecraft:spruce_log[axis=y]
+setblock 3060 -55 0 minecraft:spruce_log[axis=y]
+setblock 3060 -56 0 minecraft:spruce_log[axis=y]
+setblock 3060 -57 0 minecraft:spruce_log[axis=y]
+setblock 3060 -58 0 minecraft:spruce_log[axis=y]
+setblock 3059 -50 0 minecraft:red_wool
+setblock 3058 -50 0 minecraft:red_wool
+setblock 3057 -50 0 minecraft:spruce_fence
+setblock 3059 -51 0 minecraft:white_wool
+setblock 3058 -51 0 minecraft:white_wool
+setblock 3057 -51 0 minecraft:spruce_fence
+setblock 3059 -52 0 minecraft:white_wool
+setblock 3058 -52 0 minecraft:white_wool
+setblock 3057 -52 0 minecraft:spruce_fence
+setblock 3059 -53 0 minecraft:white_wool
+setblock 3058 -53 0 minecraft:white_wool
+setblock 3057 -53 0 minecraft:spruce_fence
+setblock 3059 -54 0 minecraft:white_wool
+setblock 3058 -54 0 minecraft:white_wool
+setblock 3057 -54 0 minecraft:spruce_fence
+setblock 3059 -55 0 minecraft:white_wool
+setblock 3058 -55 0 minecraft:white_wool
+setblock 3057 -55 0 minecraft:spruce_fence
+setblock 3059 -56 0 minecraft:white_wool
+setblock 3058 -56 0 minecraft:white_wool
+setblock 3057 -56 0 minecraft:spruce_fence
+setblock 3059 -57 0 minecraft:white_wool
+setblock 3058 -57 0 minecraft:white_wool
+setblock 3057 -57 0 minecraft:spruce_fence
+setblock 3059 -58 0 minecraft:red_wool
+setblock 3058 -58 0 minecraft:red_wool
+setblock 3057 -58 0 minecraft:spruce_fence
+setblock 3060 -48 1 minecraft:dark_oak_planks
+setblock 3059 -47 0 minecraft:spruce_log[axis=x]
+setblock 3058 -47 0 minecraft:spruce_log[axis=x]
+setblock 3057 -47 0 minecraft:spruce_log[axis=x]
+setblock 3056 -47 0 minecraft:spruce_log[axis=x]
+setblock 3055 -47 0 minecraft:spruce_log[axis=x]
+setblock 3054 -47 0 minecraft:spruce_log[axis=x]
+setblock 3053 -47 0 minecraft:spruce_log[axis=x]
+setblock 3052 -47 0 minecraft:spruce_log[axis=x]
+setblock 3051 -47 0 minecraft:spruce_log[axis=x]
+setblock 3050 -47 0 minecraft:spruce_log[axis=x]
+setblock 3049 -47 0 minecraft:spruce_log[axis=x]
+setblock 3057 -46 0 minecraft:red_wool
+setblock 3057 -45 0 minecraft:red_wool
+setblock 3057 -44 0 minecraft:spruce_fence
+setblock 3056 -46 0 minecraft:white_wool
+setblock 3056 -45 0 minecraft:white_wool
+setblock 3056 -44 0 minecraft:spruce_fence
+setblock 3055 -46 0 minecraft:white_wool
+setblock 3055 -45 0 minecraft:white_wool
+setblock 3055 -44 0 minecraft:spruce_fence
+setblock 3054 -46 0 minecraft:white_wool
+setblock 3054 -45 0 minecraft:white_wool
+setblock 3054 -44 0 minecraft:spruce_fence
+setblock 3053 -46 0 minecraft:white_wool
+setblock 3053 -45 0 minecraft:white_wool
+setblock 3053 -44 0 minecraft:spruce_fence
+setblock 3052 -46 0 minecraft:white_wool
+setblock 3052 -45 0 minecraft:white_wool
+setblock 3052 -44 0 minecraft:spruce_fence
+setblock 3051 -46 0 minecraft:white_wool
+setblock 3051 -45 0 minecraft:white_wool
+setblock 3051 -44 0 minecraft:spruce_fence
+setblock 3050 -46 0 minecraft:white_wool
+setblock 3050 -45 0 minecraft:white_wool
+setblock 3050 -44 0 minecraft:spruce_fence
+setblock 3049 -46 0 minecraft:red_wool
+setblock 3049 -45 0 minecraft:red_wool
+setblock 3049 -44 0 minecraft:spruce_fence
+setblock 3059 -47 1 minecraft:dark_oak_planks
+setblock 3060 -47 1 minecraft:stripped_dark_oak_log[axis=z]
+setblock 3060 -47 0 vailor_machina:mill_hub[facing=south]{start:1b}
+# At rest: data remove block 3060 -47 0 built_arms

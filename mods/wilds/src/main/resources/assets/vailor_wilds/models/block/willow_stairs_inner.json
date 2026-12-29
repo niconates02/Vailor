@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/inner_stairs",
+	"textures": {
+		"bottom": "vailor_wilds:block/willow_planks",
+		"top": "vailor_wilds:block/willow_planks",
+		"side": "vailor_wilds:block/willow_planks"
+	}
+}

@@ -1,0 +1,85 @@
+{
+	"variants": {
+		"cracks=0,eggs=1": [
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_1_cracks_0"
+			},
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_1_cracks_0",
+				"y": 90
+			}
+		],
+		"cracks=1,eggs=1": [
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_1_cracks_1"
+			},
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_1_cracks_1",
+				"y": 90
+			}
+		],
+		"cracks=2,eggs=1": [
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_1_cracks_2"
+			},
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_1_cracks_2",
+				"y": 90
+			}
+		],
+		"cracks=0,eggs=2": [
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_2_cracks_0"
+			},
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_2_cracks_0",
+				"y": 90
+			}
+		],
+		"cracks=1,eggs=2": [
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_2_cracks_1"
+			},
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_2_cracks_1",
+				"y": 90
+			}
+		],
+		"cracks=2,eggs=2": [
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_2_cracks_2"
+			},
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_2_cracks_2",
+				"y": 90
+			}
+		],
+		"cracks=0,eggs=3": [
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_3_cracks_0"
+			},
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_3_cracks_0",
+				"y": 90
+			}
+		],
+		"cracks=1,eggs=3": [
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_3_cracks_1"
+			},
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_3_cracks_1",
+				"y": 90
+			}
+		],
+		"cracks=2,eggs=3": [
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_3_cracks_2"
+			},
+			{
+				"model": "vailor_wilds:block/snapping_turtle_nest_3_cracks_2",
+				"y": 90
+			}
+		]
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:smelting",
+	"category": "food",
+	"cookingtime": 200,
+	"experience": 0.35,
+	"ingredient": "vailor_harvest:raw_wickroot_pottage",
+	"result": {
+		"id": "vailor_harvest:wickroot_pottage"
+	}
+}

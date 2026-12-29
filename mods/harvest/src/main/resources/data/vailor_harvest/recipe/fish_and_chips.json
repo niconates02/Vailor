@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:fried_fish",
+		"minecraft:baked_potato",
+		"#vailor_harvest:ingredients/salt",
+		"minecraft:bowl"
+	],
+	"result": {
+		"id": "vailor_harvest:fish_and_chips"
+	}
+}

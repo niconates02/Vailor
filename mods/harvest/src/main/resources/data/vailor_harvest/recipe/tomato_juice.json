@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#vailor_harvest:ingredients/tomato",
+		"#vailor_harvest:ingredients/tomato",
+		"#vailor_harvest:ingredients/salt",
+		"minecraft:glass_bottle"
+	],
+	"result": {
+		"id": "vailor_harvest:tomato_juice"
+	}
+}

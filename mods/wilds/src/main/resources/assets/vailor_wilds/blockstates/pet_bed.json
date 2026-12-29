@@ -1,0 +1,52 @@
+{
+	"variants": {
+		"color=white": {
+			"model": "vailor_wilds:block/pet_bed_white"
+		},
+		"color=orange": {
+			"model": "vailor_wilds:block/pet_bed_orange"
+		},
+		"color=magenta": {
+			"model": "vailor_wilds:block/pet_bed_magenta"
+		},
+		"color=light_blue": {
+			"model": "vailor_wilds:block/pet_bed_light_blue"
+		},
+		"color=yellow": {
+			"model": "vailor_wilds:block/pet_bed_yellow"
+		},
+		"color=lime": {
+			"model": "vailor_wilds:block/pet_bed_lime"
+		},
+		"color=pink": {
+			"model": "vailor_wilds:block/pet_bed_pink"
+		},
+		"color=gray": {
+			"model": "vailor_wilds:block/pet_bed_gray"
+		},
+		"color=light_gray": {
+			"model": "vailor_wilds:block/pet_bed_light_gray"
+		},
+		"color=cyan": {
+			"model": "vailor_wilds:block/pet_bed_cyan"
+		},
+		"color=purple": {
+			"model": "vailor_wilds:block/pet_bed_purple"
+		},
+		"color=blue": {
+			"model": "vailor_wilds:block/pet_bed_blue"
+		},
+		"color=brown": {
+			"model": "vailor_wilds:block/pet_bed_brown"
+		},
+		"color=green": {
+			"model": "vailor_wilds:block/pet_bed_green"
+		},
+		"color=red": {
+			"model": "vailor_wilds:block/pet_bed_red"
+		},
+		"color=black": {
+			"model": "vailor_wilds:block/pet_bed_black"
+		}
+	}
+}

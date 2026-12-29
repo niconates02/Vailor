@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:ingredients/cabbage",
+		"#vailor_harvest:ingredients/cabbage",
+		"#vailor_harvest:ingredients/cabbage",
+		"#vailor_harvest:ingredients/salt"
+	],
+	"result": {
+		"id": "vailor_harvest:sauerkraut"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:glass_bottle"
+	},
+	"cooking_time": 400
+}

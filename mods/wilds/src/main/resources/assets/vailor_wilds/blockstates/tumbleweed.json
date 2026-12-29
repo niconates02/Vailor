@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_wilds:block/tumbleweed"
+			},
+			{
+				"model": "vailor_wilds:block/tumbleweed",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/tumbleweed",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/tumbleweed",
+				"y": 270
+			}
+		]
+	}
+}

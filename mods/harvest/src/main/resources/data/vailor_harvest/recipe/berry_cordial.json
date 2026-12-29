@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#c:foods/berry",
+		"#c:foods/berry",
+		"minecraft:sugar",
+		"minecraft:glass_bottle"
+	],
+	"result": {
+		"id": "vailor_harvest:berry_cordial"
+	}
+}

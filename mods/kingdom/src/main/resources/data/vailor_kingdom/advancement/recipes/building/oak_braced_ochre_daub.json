@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "vailor_kingdom:oak_braced_ochre_daub"
+			}
+		},
+		"has_material": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_kingdom:ochre_daub"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_material"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"vailor_kingdom:oak_braced_ochre_daub"
+		]
+	}
+}

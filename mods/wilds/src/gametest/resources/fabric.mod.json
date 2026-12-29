@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_wilds_test",
+	"version": "1.0.0",
+	"name": "Vailor: Wilds tests",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.wilds.gametest.animals.TestPony$Setup"], "fabric-gametest": ["com.vailor.wilds.gametest.WildsGameTest", "com.vailor.wilds.gametest.animals.GrabTest", "com.vailor.wilds.gametest.animals.RiverTest", "com.vailor.wilds.gametest.animals.WetlandTest", "com.vailor.wilds.gametest.animals.CensusTest", "com.vailor.wilds.gametest.animals.SurveyTest", "com.vailor.wilds.gametest.animals.SpawnBalanceTest", "com.vailor.wilds.gametest.animals.DesertTest", "com.vailor.wilds.gametest.animals.OceanTest", "com.vailor.wilds.gametest.animals.OceanLifeTest", "com.vailor.wilds.gametest.animals.ColdCoastTest", "com.vailor.wilds.gametest.animals.ShoreTest", "com.vailor.wilds.gametest.animals.KitTest", "com.vailor.wilds.gametest.animals.ElephantTest", "com.vailor.wilds.gametest.animals.SavannaTest", "com.vailor.wilds.gametest.animals.MountTest", "com.vailor.wilds.gametest.animals.ForestTest", "com.vailor.wilds.gametest.animals.ForestSmallTest", "com.vailor.wilds.gametest.animals.PetsTest", "com.vailor.wilds.gametest.animals.PetKeepingTest", "com.vailor.wilds.gametest.animals.PetDogsTest", "com.vailor.wilds.gametest.animals.PetSmallTest", "com.vailor.wilds.gametest.animals.PetTravelTest", "com.vailor.wilds.gametest.animals.PetJourneysTest", "com.vailor.wilds.gametest.animals.PetHomeTest", "com.vailor.wilds.gametest.animals.JungleTest", "com.vailor.wilds.gametest.animals.HiddenPlayerTest", "com.vailor.wilds.gametest.animals.GuardedGroundTest", "com.vailor.wilds.plants.gametest.PlantDataTest", "com.vailor.wilds.plants.gametest.PlantBehaviourTest", "com.vailor.wilds.plants.gametest.PlantGrowthTest", "com.vailor.wilds.plants.gametest.TreeTest"] },
+	"depends": { "vailor_wilds": "*" }
+}

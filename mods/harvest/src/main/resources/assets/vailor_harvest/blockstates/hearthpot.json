@@ -1,0 +1,49 @@
+{
+	"variants": {
+		"contents=empty,facing=north": {
+			"model": "vailor_harvest:block/hearthpot"
+		},
+		"contents=raw,facing=north": {
+			"model": "vailor_harvest:block/hearthpot_raw"
+		},
+		"contents=cooked,facing=north": {
+			"model": "vailor_harvest:block/hearthpot_cooked"
+		},
+		"contents=empty,facing=east": {
+			"model": "vailor_harvest:block/hearthpot",
+			"y": 90
+		},
+		"contents=raw,facing=east": {
+			"model": "vailor_harvest:block/hearthpot_raw",
+			"y": 90
+		},
+		"contents=cooked,facing=east": {
+			"model": "vailor_harvest:block/hearthpot_cooked",
+			"y": 90
+		},
+		"contents=empty,facing=south": {
+			"model": "vailor_harvest:block/hearthpot",
+			"y": 180
+		},
+		"contents=raw,facing=south": {
+			"model": "vailor_harvest:block/hearthpot_raw",
+			"y": 180
+		},
+		"contents=cooked,facing=south": {
+			"model": "vailor_harvest:block/hearthpot_cooked",
+			"y": 180
+		},
+		"contents=empty,facing=west": {
+			"model": "vailor_harvest:block/hearthpot",
+			"y": 270
+		},
+		"contents=raw,facing=west": {
+			"model": "vailor_harvest:block/hearthpot_raw",
+			"y": 270
+		},
+		"contents=cooked,facing=west": {
+			"model": "vailor_harvest:block/hearthpot_cooked",
+			"y": 270
+		}
+	}
+}

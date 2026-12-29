@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:all_of",
+	"definitions": [
+		"vailor_wilds_test:night",
+		{
+			"type": "minecraft:game_rules",
+			"rules": { "minecraft:mob_griefing": false }
+		}
+	]
+}

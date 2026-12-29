@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:unbaked_meat_pie",
+	"result": {
+		"id": "vailor_harvest:meat_pie"
+	},
+	"cooking_time": 200
+}

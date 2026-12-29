@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:unbaked_carrot_cake",
+	"result": {
+		"id": "vailor_harvest:carrot_cake"
+	},
+	"cooking_time": 200
+}

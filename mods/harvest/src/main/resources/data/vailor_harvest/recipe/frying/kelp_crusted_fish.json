@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:frying",
+	"ingredient": "vailor_harvest:raw_kelp_crusted_fish",
+	"result": {
+		"id": "vailor_harvest:kelp_crusted_fish"
+	},
+	"cooking_time": 100
+}

@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:raw_vegetable_tray",
+	"result": {
+		"id": "vailor_harvest:roast_vegetables"
+	},
+	"cooking_time": 200
+}

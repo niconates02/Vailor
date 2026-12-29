@@ -1,0 +1,13 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#c:buckets/milk",
+		"#c:buckets/milk",
+		"#vailor_harvest:ingredients/salt"
+	],
+	"result": {
+		"id": "vailor_harvest:cheese"
+	},
+	"portions": 2,
+	"cooking_time": 400
+}

@@ -1,0 +1,3 @@
+{ "values": ["minecraft:wheat", "minecraft:beetroot",
+		{"id": "vailor_harvest:cabbage", "required": false}
+	] }

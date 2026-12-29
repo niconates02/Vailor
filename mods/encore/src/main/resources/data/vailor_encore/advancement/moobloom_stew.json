@@ -1,0 +1,31 @@
+{
+	"parent": "minecraft:husbandry/root",
+	"display": {
+		"icon": {
+			"id": "minecraft:suspicious_stew"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.moobloom_stew.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.moobloom_stew.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:player_interacted_with_entity",
+			"conditions": {
+				"item": {
+					"items": "minecraft:bowl"
+				},
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "vailor_encore:moobloom"
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,58 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "vailor_harvest:corn_crop",
+				"state": {
+					"age": "3"
+				}
+			},
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:corn",
+					"modifier": [
+						{
+							"type": "vailor_harvest:soil_yield",
+							"part": "produce",
+							"crop": "corn"
+						},
+						{
+							"type": "minecraft:explosion_decay"
+						}
+					]
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_harvest:corn_kernels",
+					"modifier": [
+						{
+							"type": "vailor_harvest:soil_yield",
+							"part": "seeds",
+							"crop": "corn",
+							"condition": {
+								"type": "minecraft:match_block",
+								"blocks": "vailor_harvest:corn_crop",
+								"state": {
+									"age": "3"
+								}
+							}
+						},
+						{
+							"type": "minecraft:explosion_decay"
+						}
+					]
+				}
+			]
+		}
+	],
+	"random_sequence": "vailor_harvest:blocks/corn_crop"
+}

@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"lit=false": {
+			"model": "vailor_kingdom:block/hearthstone"
+		},
+		"lit=true": {
+			"model": "vailor_kingdom:block/hearthstone_lit"
+		}
+	}
+}

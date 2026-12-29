@@ -1,0 +1,18 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"vailor_harvest:pumpkin_slice",
+		"vailor_harvest:pumpkin_slice",
+		"vailor_harvest:pumpkin_slice",
+		"#vailor_harvest:ingredients/onion",
+		"#vailor_harvest:ingredients/butter"
+	],
+	"result": {
+		"id": "vailor_harvest:pumpkin_soup"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

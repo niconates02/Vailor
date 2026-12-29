@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/slab",
+	"textures": {
+		"bottom": "vailor_kingdom:block/dark_shingles",
+		"top": "vailor_kingdom:block/dark_shingles",
+		"side": "vailor_kingdom:block/dark_shingles"
+	}
+}

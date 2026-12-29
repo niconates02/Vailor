@@ -1,0 +1,14 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": {
+		"fabric:type": "fabric:difference",
+		"base": "#vailor_harvest:ingredients/whole_fish",
+		"subtracted": "#c:foods/food_poisoning"
+	},
+	"results": [
+		{
+			"id": "vailor_harvest:fish_fillet",
+			"count": 2
+		}
+	]
+}

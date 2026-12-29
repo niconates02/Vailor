@@ -1,0 +1,6 @@
+{
+	"parent": "vailor_wilds:block/snapping_turtle_nest_3",
+	"textures": {
+		"eggs": "vailor_wilds:block/snapping_turtle_eggs_1"
+	}
+}

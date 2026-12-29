@@ -1,0 +1,10 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_core_test",
+	"version": "1.0.0",
+	"name": "Vailor: Core tests",
+	"environment": "*",
+	"entrypoints": { "fabric-gametest": ["com.vailor.core.gametest.CoreGameTest", "com.vailor.core.gametest.LandRightsTest"] },
+	"mixins": ["vailor_core_test.mixins.json"],
+	"depends": { "vailor_core": "*" }
+}

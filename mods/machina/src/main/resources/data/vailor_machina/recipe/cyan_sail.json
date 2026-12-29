@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"key": {
+		"S": "#vailor_machina:sails",
+		"D": "minecraft:cyan_dye"
+	},
+	"pattern": [
+		"SSS",
+		"SDS",
+		"SSS"
+	],
+	"result": {
+		"id": "vailor_machina:cyan_sail",
+		"count": 8
+	}
+}

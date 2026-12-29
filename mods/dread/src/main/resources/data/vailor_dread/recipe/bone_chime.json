@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"key": {
+		"I": "minecraft:stick",
+		"S": "minecraft:string",
+		"B": "minecraft:bone"
+	},
+	"pattern": [
+		" I ",
+		"SSS",
+		"BBB"
+	],
+	"result": {
+		"id": "vailor_dread:bone_chime"
+	}
+}

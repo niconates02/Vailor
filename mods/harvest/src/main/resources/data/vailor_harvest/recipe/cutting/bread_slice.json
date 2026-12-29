@@ -1,0 +1,10 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": "minecraft:bread",
+	"results": [
+		{
+			"id": "vailor_harvest:bread_slice",
+			"count": 2
+		}
+	]
+}

@@ -1,0 +1,13 @@
+{
+	"occasion": "feast_dance",
+	"lines": [
+		{"text": "Mind your feet!", "when": ["doing.feast", "voice.plain"]},
+		{"text": "Come on, {ruler}! Dance with us!", "when": ["doing.feast", "voice.warm"]},
+		{"text": "I do not dance. This is walking.", "when": ["doing.feast", "voice.gruff"]},
+		{"text": "Behold! The finest legs in {realm}!", "when": ["doing.feast", "voice.grand"]},
+		{"text": "Do not look at me. Please.", "when": ["doing.feast", "voice.shy"]},
+		{"text": "Faster!", "when": ["doing.feast", "trait.brisk"]},
+		{"text": "Is it over soon? My knees...", "when": ["doing.feast", "age.old"]},
+		{"text": "I could do this all night!", "when": ["doing.feast", "trait.night_owl"]}
+	]
+}

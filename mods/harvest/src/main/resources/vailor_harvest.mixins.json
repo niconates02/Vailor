@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "com.vailor.harvest.infrastructure.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": ["FoodPropertiesMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

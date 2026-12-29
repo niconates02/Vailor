@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:unbaked_eggs",
+	"result": {
+		"id": "vailor_harvest:baked_eggs"
+	},
+	"cooking_time": 200
+}

@@ -1,0 +1,10 @@
+{
+	"occasion": "treated",
+	"lines": [
+		{"text": "How did you know? That is my favourite!", "when": ["voice.warm"]},
+		{"text": "Now that is what I call food.", "when": ["voice.gruff"]},
+		{"text": "Oh! My favourite. I will not share it.", "when": ["voice.shy"]},
+		{"text": "I shall speak of this meal for years.", "when": ["voice.grand"]},
+		{"text": "My favourite. Thank you, {ruler}. Truly.", "when": ["voice.plain"]}
+	]
+}

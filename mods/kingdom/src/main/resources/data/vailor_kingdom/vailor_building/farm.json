@@ -1,0 +1,46 @@
+{
+	"setting": "staked",
+	"priority": 10,
+	"requirements": [
+		{
+			"what": "stake",
+			"amount": 3
+		},
+		{
+			"what": "soil",
+			"amount": 8
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "farmer",
+			"places": 2,
+			"from": 6.5,
+			"until": 17.5,
+			"sleep": 21,
+			"wake": 6,
+			"suits": [
+				"hard_working",
+				"early_riser",
+				"loves_rain"
+			],
+			"unsuited": [
+				"hates_rain",
+				"idle"
+			],
+			"work": {
+				"way": "farm",
+				"tool": "#minecraft:hoes",
+				"tool_name": "a hoe",
+				"uses": [
+					"#vailor_kingdom:farm_seeds"
+				]
+			}
+		}
+	],
+	"goods": "sent"
+}

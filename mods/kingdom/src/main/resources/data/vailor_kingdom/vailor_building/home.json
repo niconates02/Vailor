@@ -1,0 +1,24 @@
+{
+	"setting": "enclosed",
+	"housing": true,
+	"priority": 0,
+	"requirements": [
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "bed",
+			"amount": 1
+		},
+		{
+			"what": "floor",
+			"amount": 6
+		},
+		{
+			"what": "light",
+			"amount": 4
+		}
+	],
+	"posts": []
+}

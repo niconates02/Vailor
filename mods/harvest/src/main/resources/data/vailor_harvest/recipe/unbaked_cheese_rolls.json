@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#vailor_harvest:ingredients/dough",
+		"#vailor_harvest:ingredients/cheese"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_cheese_rolls"
+	}
+}

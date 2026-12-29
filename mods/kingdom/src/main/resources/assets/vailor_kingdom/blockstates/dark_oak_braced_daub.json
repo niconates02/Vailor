@@ -1,0 +1,32 @@
+{
+	"variants": {
+		"axis=z,brace=rising": {
+			"model": "vailor_kingdom:block/dark_oak_braced_daub_rising"
+		},
+		"axis=x,brace=rising": {
+			"model": "vailor_kingdom:block/dark_oak_braced_daub_rising",
+			"y": 90
+		},
+		"axis=z,brace=falling": {
+			"model": "vailor_kingdom:block/dark_oak_braced_daub_falling"
+		},
+		"axis=x,brace=falling": {
+			"model": "vailor_kingdom:block/dark_oak_braced_daub_falling",
+			"y": 90
+		},
+		"axis=z,brace=cross": {
+			"model": "vailor_kingdom:block/dark_oak_braced_daub_cross"
+		},
+		"axis=x,brace=cross": {
+			"model": "vailor_kingdom:block/dark_oak_braced_daub_cross",
+			"y": 90
+		},
+		"axis=z,brace=upright": {
+			"model": "vailor_kingdom:block/dark_oak_braced_daub_upright"
+		},
+		"axis=x,brace=upright": {
+			"model": "vailor_kingdom:block/dark_oak_braced_daub_upright",
+			"y": 90
+		}
+	}
+}

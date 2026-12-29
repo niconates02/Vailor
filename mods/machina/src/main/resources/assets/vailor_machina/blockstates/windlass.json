@@ -1,0 +1,11 @@
+{
+	"variants": {
+		"axis=x": {
+			"model": "vailor_machina:block/windlass"
+		},
+		"axis=z": {
+			"model": "vailor_machina:block/windlass",
+			"y": 90
+		}
+	}
+}

@@ -1,0 +1,577 @@
+{
+	"entity.tuff_golem.wake": {
+		"subtitle": "subtitles.vailor_encore.entity.tuff_golem.wake",
+		"sounds": [
+			"vailor_encore:entity/tuff_golem/wake1",
+			"vailor_encore:entity/tuff_golem/wake2"
+		]
+	},
+	"entity.tuff_golem.settle": {
+		"subtitle": "subtitles.vailor_encore.entity.tuff_golem.settle",
+		"sounds": [
+			"vailor_encore:entity/tuff_golem/settle"
+		]
+	},
+	"entity.tuff_golem.nod": {
+		"subtitle": "subtitles.vailor_encore.entity.tuff_golem.nod",
+		"sounds": [
+			"vailor_encore:entity/tuff_golem/nod"
+		]
+	},
+	"entity.tuff_golem.take": {
+		"subtitle": "subtitles.vailor_encore.entity.tuff_golem.take",
+		"sounds": [
+			"vailor_encore:entity/tuff_golem/take"
+		]
+	},
+	"entity.tuff_golem.give": {
+		"subtitle": "subtitles.vailor_encore.entity.tuff_golem.give",
+		"sounds": [
+			"vailor_encore:entity/tuff_golem/give"
+		]
+	},
+	"entity.tuff_golem.step": {
+		"subtitle": "subtitles.vailor_encore.entity.tuff_golem.step",
+		"sounds": [
+			"vailor_encore:entity/tuff_golem/step1",
+			"vailor_encore:entity/tuff_golem/step2",
+			"vailor_encore:entity/tuff_golem/step3"
+		]
+	},
+	"entity.tuff_golem.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.tuff_golem.hurt",
+		"sounds": [
+			"vailor_encore:entity/tuff_golem/hurt1",
+			"vailor_encore:entity/tuff_golem/hurt2"
+		]
+	},
+	"entity.tuff_golem.death": {
+		"subtitle": "subtitles.vailor_encore.entity.tuff_golem.death",
+		"sounds": [
+			"vailor_encore:entity/tuff_golem/death"
+		]
+	},
+	"entity.glare.ambient": {
+		"subtitle": "subtitles.vailor_encore.entity.glare.ambient",
+		"sounds": [
+			"vailor_encore:entity/glare/ambient1",
+			"vailor_encore:entity/glare/ambient2",
+			"vailor_encore:entity/glare/ambient3"
+		]
+	},
+	"entity.glare.grumble": {
+		"subtitle": "subtitles.vailor_encore.entity.glare.grumble",
+		"sounds": [
+			"vailor_encore:entity/glare/grumble1",
+			"vailor_encore:entity/glare/grumble2",
+			"vailor_encore:entity/glare/grumble3"
+		]
+	},
+	"entity.glare.eat": {
+		"subtitle": "subtitles.vailor_encore.entity.glare.eat",
+		"sounds": [
+			"vailor_encore:entity/glare/eat"
+		]
+	},
+	"entity.glare.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.glare.hurt",
+		"sounds": [
+			"vailor_encore:entity/glare/hurt1",
+			"vailor_encore:entity/glare/hurt2"
+		]
+	},
+	"entity.glare.death": {
+		"subtitle": "subtitles.vailor_encore.entity.glare.death",
+		"sounds": [
+			"vailor_encore:entity/glare/death"
+		]
+	},
+	"entity.moobloom.ambient": {
+		"subtitle": "subtitles.vailor_encore.entity.moobloom.ambient",
+		"sounds": [
+			"vailor_encore:entity/moobloom/ambient1",
+			"vailor_encore:entity/moobloom/ambient2",
+			"vailor_encore:entity/moobloom/ambient3"
+		]
+	},
+	"entity.moobloom.bloom": {
+		"subtitle": "subtitles.vailor_encore.entity.moobloom.bloom",
+		"sounds": [
+			"vailor_encore:entity/moobloom/bloom"
+		]
+	},
+	"entity.moobloom.shear": {
+		"subtitle": "subtitles.vailor_encore.entity.moobloom.shear",
+		"sounds": [
+			"vailor_encore:entity/moobloom/shear"
+		]
+	},
+	"entity.moobloom.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.moobloom.hurt",
+		"sounds": [
+			"vailor_encore:entity/moobloom/hurt1",
+			"vailor_encore:entity/moobloom/hurt2"
+		]
+	},
+	"entity.moobloom.death": {
+		"subtitle": "subtitles.vailor_encore.entity.moobloom.death",
+		"sounds": [
+			"vailor_encore:entity/moobloom/death"
+		]
+	},
+	"entity.rascal.giggle": {
+		"subtitle": "subtitles.vailor_encore.entity.rascal.giggle",
+		"sounds": [
+			"vailor_encore:entity/rascal/giggle1",
+			"vailor_encore:entity/rascal/giggle2",
+			"vailor_encore:entity/rascal/giggle3"
+		]
+	},
+	"entity.rascal.tell": {
+		"subtitle": "subtitles.vailor_encore.entity.rascal.tell",
+		"sounds": [
+			"vailor_encore:entity/rascal/tell"
+		]
+	},
+	"entity.rascal.found": {
+		"subtitle": "subtitles.vailor_encore.entity.rascal.found",
+		"sounds": [
+			"vailor_encore:entity/rascal/found1",
+			"vailor_encore:entity/rascal/found2"
+		]
+	},
+	"entity.rascal.present": {
+		"subtitle": "subtitles.vailor_encore.entity.rascal.present",
+		"sounds": [
+			"vailor_encore:entity/rascal/present"
+		]
+	},
+	"entity.rascal.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.rascal.hurt",
+		"sounds": [
+			"vailor_encore:entity/rascal/hurt1",
+			"vailor_encore:entity/rascal/hurt2"
+		]
+	},
+	"entity.rascal.death": {
+		"subtitle": "subtitles.vailor_encore.entity.rascal.death",
+		"sounds": [
+			"vailor_encore:entity/rascal/death"
+		]
+	},
+	"entity.meerkat.ambient": {
+		"subtitle": "subtitles.vailor_encore.entity.meerkat.ambient",
+		"sounds": [
+			"vailor_encore:entity/meerkat/ambient1",
+			"vailor_encore:entity/meerkat/ambient2",
+			"vailor_encore:entity/meerkat/ambient3"
+		]
+	},
+	"entity.meerkat.alarm": {
+		"subtitle": "subtitles.vailor_encore.entity.meerkat.alarm",
+		"sounds": [
+			"vailor_encore:entity/meerkat/alarm1",
+			"vailor_encore:entity/meerkat/alarm2"
+		]
+	},
+	"entity.meerkat.dig": {
+		"subtitle": "subtitles.vailor_encore.entity.meerkat.dig",
+		"sounds": [
+			"vailor_encore:entity/meerkat/dig1",
+			"vailor_encore:entity/meerkat/dig2"
+		]
+	},
+	"entity.meerkat.eat": {
+		"subtitle": "subtitles.vailor_encore.entity.meerkat.eat",
+		"sounds": [
+			"vailor_encore:entity/meerkat/eat"
+		]
+	},
+	"entity.meerkat.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.meerkat.hurt",
+		"sounds": [
+			"vailor_encore:entity/meerkat/hurt1",
+			"vailor_encore:entity/meerkat/hurt2"
+		]
+	},
+	"entity.meerkat.death": {
+		"subtitle": "subtitles.vailor_encore.entity.meerkat.death",
+		"sounds": [
+			"vailor_encore:entity/meerkat/death"
+		]
+	},
+	"entity.iceologer.ambient": {
+		"subtitle": "subtitles.vailor_encore.entity.iceologer.ambient",
+		"sounds": [
+			"vailor_encore:entity/iceologer/ambient1",
+			"vailor_encore:entity/iceologer/ambient2",
+			"vailor_encore:entity/iceologer/ambient3"
+		]
+	},
+	"entity.iceologer.cast": {
+		"subtitle": "subtitles.vailor_encore.entity.iceologer.cast",
+		"sounds": [
+			"vailor_encore:entity/iceologer/cast"
+		]
+	},
+	"entity.iceologer.ice_rise": {
+		"subtitle": "subtitles.vailor_encore.entity.iceologer.ice_rise",
+		"sounds": [
+			"vailor_encore:entity/iceologer/ice_rise"
+		]
+	},
+	"entity.iceologer.ice_crack": {
+		"subtitle": "subtitles.vailor_encore.entity.iceologer.ice_crack",
+		"sounds": [
+			"vailor_encore:entity/iceologer/ice_crack"
+		]
+	},
+	"entity.iceologer.ice_fall": {
+		"subtitle": "subtitles.vailor_encore.entity.iceologer.ice_fall",
+		"sounds": [
+			"vailor_encore:entity/iceologer/ice_fall"
+		]
+	},
+	"entity.iceologer.ice_break": {
+		"subtitle": "subtitles.vailor_encore.entity.iceologer.ice_break",
+		"sounds": [
+			"vailor_encore:entity/iceologer/ice_break1",
+			"vailor_encore:entity/iceologer/ice_break2"
+		]
+	},
+	"entity.iceologer.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.iceologer.hurt",
+		"sounds": [
+			"vailor_encore:entity/iceologer/hurt1",
+			"vailor_encore:entity/iceologer/hurt2"
+		]
+	},
+	"entity.iceologer.death": {
+		"subtitle": "subtitles.vailor_encore.entity.iceologer.death",
+		"sounds": [
+			"vailor_encore:entity/iceologer/death"
+		]
+	},
+	"entity.wildfire.ambient": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.ambient",
+		"sounds": [
+			"vailor_encore:entity/wildfire/ambient1",
+			"vailor_encore:entity/wildfire/ambient2",
+			"vailor_encore:entity/wildfire/ambient3"
+		]
+	},
+	"entity.wildfire.call": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.call",
+		"sounds": [
+			"vailor_encore:entity/wildfire/call"
+		]
+	},
+	"entity.wildfire.clang": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.clang",
+		"sounds": [
+			"vailor_encore:entity/wildfire/clang1",
+			"vailor_encore:entity/wildfire/clang2"
+		]
+	},
+	"entity.wildfire.shield_break": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.shield_break",
+		"sounds": [
+			"vailor_encore:entity/wildfire/shield_break"
+		]
+	},
+	"entity.wildfire.reel": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.reel",
+		"sounds": [
+			"vailor_encore:entity/wildfire/reel"
+		]
+	},
+	"entity.wildfire.warn_wave": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.warn_wave",
+		"sounds": [
+			"vailor_encore:entity/wildfire/warn_wave"
+		]
+	},
+	"entity.wildfire.wave": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.wave",
+		"sounds": [
+			"vailor_encore:entity/wildfire/wave"
+		]
+	},
+	"entity.wildfire.warn_volley": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.warn_volley",
+		"sounds": [
+			"vailor_encore:entity/wildfire/warn_volley"
+		]
+	},
+	"entity.wildfire.shoot": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.shoot",
+		"sounds": [
+			"vailor_encore:entity/wildfire/shoot1",
+			"vailor_encore:entity/wildfire/shoot2"
+		]
+	},
+	"entity.wildfire.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.hurt",
+		"sounds": [
+			"vailor_encore:entity/wildfire/hurt1",
+			"vailor_encore:entity/wildfire/hurt2"
+		]
+	},
+	"entity.wildfire.death": {
+		"subtitle": "subtitles.vailor_encore.entity.wildfire.death",
+		"sounds": [
+			"vailor_encore:entity/wildfire/death"
+		]
+	},
+	"entity.barnacle.ambient": {
+		"subtitle": "subtitles.vailor_encore.entity.barnacle.ambient",
+		"sounds": [
+			"vailor_encore:entity/barnacle/ambient1",
+			"vailor_encore:entity/barnacle/ambient2",
+			"vailor_encore:entity/barnacle/ambient3"
+		]
+	},
+	"entity.barnacle.gape": {
+		"subtitle": "subtitles.vailor_encore.entity.barnacle.gape",
+		"sounds": [
+			"vailor_encore:entity/barnacle/gape"
+		]
+	},
+	"entity.barnacle.lash": {
+		"subtitle": "subtitles.vailor_encore.entity.barnacle.lash",
+		"sounds": [
+			"vailor_encore:entity/barnacle/lash"
+		]
+	},
+	"entity.barnacle.catch": {
+		"subtitle": "subtitles.vailor_encore.entity.barnacle.catch",
+		"sounds": [
+			"vailor_encore:entity/barnacle/catch"
+		]
+	},
+	"entity.barnacle.snap": {
+		"subtitle": "subtitles.vailor_encore.entity.barnacle.snap",
+		"sounds": [
+			"vailor_encore:entity/barnacle/snap"
+		]
+	},
+	"entity.barnacle.bite": {
+		"subtitle": "subtitles.vailor_encore.entity.barnacle.bite",
+		"sounds": [
+			"vailor_encore:entity/barnacle/bite"
+		]
+	},
+	"entity.barnacle.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.barnacle.hurt",
+		"sounds": [
+			"vailor_encore:entity/barnacle/hurt1",
+			"vailor_encore:entity/barnacle/hurt2"
+		]
+	},
+	"entity.barnacle.death": {
+		"subtitle": "subtitles.vailor_encore.entity.barnacle.death",
+		"sounds": [
+			"vailor_encore:entity/barnacle/death"
+		]
+	},
+	"entity.great_hunger.ambient": {
+		"subtitle": "subtitles.vailor_encore.entity.great_hunger.ambient",
+		"sounds": [
+			"vailor_encore:entity/great_hunger/ambient1",
+			"vailor_encore:entity/great_hunger/ambient2"
+		]
+	},
+	"entity.great_hunger.gape": {
+		"subtitle": "subtitles.vailor_encore.entity.great_hunger.gape",
+		"sounds": [
+			"vailor_encore:entity/great_hunger/gape"
+		]
+	},
+	"entity.great_hunger.snap": {
+		"subtitle": "subtitles.vailor_encore.entity.great_hunger.snap",
+		"sounds": [
+			"vailor_encore:entity/great_hunger/snap1",
+			"vailor_encore:entity/great_hunger/snap2"
+		]
+	},
+	"entity.great_hunger.chew": {
+		"subtitle": "subtitles.vailor_encore.entity.great_hunger.chew",
+		"sounds": [
+			"vailor_encore:entity/great_hunger/chew1",
+			"vailor_encore:entity/great_hunger/chew2"
+		]
+	},
+	"entity.great_hunger.burp": {
+		"subtitle": "subtitles.vailor_encore.entity.great_hunger.burp",
+		"sounds": [
+			"vailor_encore:entity/great_hunger/burp"
+		]
+	},
+	"entity.great_hunger.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.great_hunger.hurt",
+		"sounds": [
+			"vailor_encore:entity/great_hunger/hurt1",
+			"vailor_encore:entity/great_hunger/hurt2"
+		]
+	},
+	"entity.great_hunger.death": {
+		"subtitle": "subtitles.vailor_encore.entity.great_hunger.death",
+		"sounds": [
+			"vailor_encore:entity/great_hunger/death"
+		]
+	},
+	"entity.termite.ambient": {
+		"subtitle": "subtitles.vailor_encore.entity.termite.ambient",
+		"sounds": [
+			"vailor_encore:entity/termite/ambient1",
+			"vailor_encore:entity/termite/ambient2",
+			"vailor_encore:entity/termite/ambient3"
+		]
+	},
+	"entity.termite.gnaw": {
+		"subtitle": "subtitles.vailor_encore.entity.termite.gnaw",
+		"sounds": [
+			"vailor_encore:entity/termite/gnaw1",
+			"vailor_encore:entity/termite/gnaw2"
+		]
+	},
+	"entity.termite.store": {
+		"subtitle": "subtitles.vailor_encore.entity.termite.store",
+		"sounds": [
+			"vailor_encore:entity/termite/store"
+		]
+	},
+	"entity.termite.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.termite.hurt",
+		"sounds": [
+			"vailor_encore:entity/termite/hurt1",
+			"vailor_encore:entity/termite/hurt2"
+		]
+	},
+	"entity.termite.death": {
+		"subtitle": "subtitles.vailor_encore.entity.termite.death",
+		"sounds": [
+			"vailor_encore:entity/termite/death"
+		]
+	},
+	"entity.firefly.ambient": {
+		"subtitle": "subtitles.vailor_encore.entity.firefly.ambient",
+		"sounds": [
+			"vailor_encore:entity/firefly/ambient1",
+			"vailor_encore:entity/firefly/ambient2"
+		]
+	},
+	"entity.firefly.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.firefly.hurt",
+		"sounds": [
+			"vailor_encore:entity/firefly/hurt"
+		]
+	},
+	"entity.firefly.catch": {
+		"subtitle": "subtitles.vailor_encore.entity.firefly.catch",
+		"sounds": [
+			"vailor_encore:entity/firefly/catch"
+		]
+	},
+	"entity.firefly.release": {
+		"subtitle": "subtitles.vailor_encore.entity.firefly.release",
+		"sounds": [
+			"vailor_encore:entity/firefly/release"
+		]
+	},
+	"entity.penguin.bray": {
+		"subtitle": "subtitles.vailor_encore.entity.penguin.bray",
+		"sounds": [
+			"vailor_encore:entity/penguin/bray1",
+			"vailor_encore:entity/penguin/bray2",
+			"vailor_encore:entity/penguin/bray3"
+		]
+	},
+	"entity.penguin.cheep": {
+		"subtitle": "subtitles.vailor_encore.entity.penguin.cheep",
+		"sounds": [
+			"vailor_encore:entity/penguin/cheep1",
+			"vailor_encore:entity/penguin/cheep2"
+		]
+	},
+	"entity.penguin.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.penguin.hurt",
+		"sounds": [
+			"vailor_encore:entity/penguin/hurt"
+		]
+	},
+	"entity.penguin.death": {
+		"subtitle": "subtitles.vailor_encore.entity.penguin.death",
+		"sounds": [
+			"vailor_encore:entity/penguin/death"
+		]
+	},
+	"entity.ostrich.boom": {
+		"subtitle": "subtitles.vailor_encore.entity.ostrich.boom",
+		"sounds": [
+			"vailor_encore:entity/ostrich/boom"
+		]
+	},
+	"entity.ostrich.hiss": {
+		"subtitle": "subtitles.vailor_encore.entity.ostrich.hiss",
+		"sounds": [
+			"vailor_encore:entity/ostrich/hiss"
+		]
+	},
+	"entity.ostrich.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.ostrich.hurt",
+		"sounds": [
+			"vailor_encore:entity/ostrich/hurt"
+		]
+	},
+	"entity.ostrich.death": {
+		"subtitle": "subtitles.vailor_encore.entity.ostrich.death",
+		"sounds": [
+			"vailor_encore:entity/ostrich/death"
+		]
+	},
+	"entity.vulture.hiss": {
+		"subtitle": "subtitles.vailor_encore.entity.vulture.hiss",
+		"sounds": [
+			"vailor_encore:entity/vulture/hiss"
+		]
+	},
+	"entity.vulture.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.vulture.hurt",
+		"sounds": [
+			"vailor_encore:entity/vulture/hurt"
+		]
+	},
+	"entity.vulture.death": {
+		"subtitle": "subtitles.vailor_encore.entity.vulture.death",
+		"sounds": [
+			"vailor_encore:entity/vulture/death"
+		]
+	},
+	"entity.crab.click": {
+		"subtitle": "subtitles.vailor_encore.entity.crab.click",
+		"sounds": [
+			"vailor_encore:entity/crab/click1",
+			"vailor_encore:entity/crab/click2",
+			"vailor_encore:entity/crab/click3"
+		]
+	},
+	"entity.crab.pinch": {
+		"subtitle": "subtitles.vailor_encore.entity.crab.pinch",
+		"sounds": [
+			"vailor_encore:entity/crab/pinch"
+		]
+	},
+	"entity.crab.hurt": {
+		"subtitle": "subtitles.vailor_encore.entity.crab.hurt",
+		"sounds": [
+			"vailor_encore:entity/crab/hurt"
+		]
+	},
+	"entity.crab.death": {
+		"subtitle": "subtitles.vailor_encore.entity.crab.death",
+		"sounds": [
+			"vailor_encore:entity/crab/death"
+		]
+	}
+}

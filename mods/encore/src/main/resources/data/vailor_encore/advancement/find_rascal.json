@@ -1,0 +1,19 @@
+{
+	"parent": "minecraft:adventure/root",
+	"display": {
+		"icon": {
+			"id": "vailor_encore:rascal_spawn_egg"
+		},
+		"title": {
+			"translate": "advancements.vailor_encore.find_rascal.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_encore.find_rascal.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

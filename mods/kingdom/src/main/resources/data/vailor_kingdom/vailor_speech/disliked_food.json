@@ -1,0 +1,10 @@
+{
+	"occasion": "disliked_food",
+	"lines": [
+		{"text": "Ah. That. I will be polite about it.", "when": ["voice.plain"]},
+		{"text": "It is kind of you. I will find someone who likes it.", "when": ["voice.warm"]},
+		{"text": "I cannot stand the stuff.", "when": ["voice.gruff"]},
+		{"text": "Even kings make mistakes, {ruler}.", "when": ["voice.grand"]},
+		{"text": "Um. Thank you. I will eat it later.", "when": ["voice.shy"]}
+	]
+}

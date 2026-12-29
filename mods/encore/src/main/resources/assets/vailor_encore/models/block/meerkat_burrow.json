@@ -1,0 +1,364 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"sand": "vailor_encore:block/meerkat_burrow",
+		"hole": "vailor_encore:block/meerkat_burrow_hole",
+		"particle": "vailor_encore:block/meerkat_burrow"
+	},
+	"elements": [
+		{
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				15,
+				1,
+				15
+			],
+			"faces": {
+				"north": {
+					"texture": "#sand",
+					"uv": [
+						1,
+						15,
+						15,
+						16
+					]
+				},
+				"south": {
+					"texture": "#sand",
+					"uv": [
+						1,
+						15,
+						15,
+						16
+					]
+				},
+				"east": {
+					"texture": "#sand",
+					"uv": [
+						1,
+						15,
+						15,
+						16
+					]
+				},
+				"west": {
+					"texture": "#sand",
+					"uv": [
+						1,
+						15,
+						15,
+						16
+					]
+				},
+				"up": {
+					"texture": "#sand",
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				3,
+				1,
+				2
+			],
+			"to": [
+				13,
+				3,
+				4
+			],
+			"faces": {
+				"north": {
+					"texture": "#sand",
+					"uv": [
+						3,
+						13,
+						13,
+						15
+					]
+				},
+				"south": {
+					"texture": "#sand",
+					"uv": [
+						3,
+						13,
+						13,
+						15
+					]
+				},
+				"east": {
+					"texture": "#sand",
+					"uv": [
+						2,
+						13,
+						4,
+						15
+					]
+				},
+				"west": {
+					"texture": "#sand",
+					"uv": [
+						2,
+						13,
+						4,
+						15
+					]
+				},
+				"up": {
+					"texture": "#sand",
+					"uv": [
+						3,
+						2,
+						13,
+						4
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				2,
+				1,
+				4
+			],
+			"to": [
+				5,
+				4,
+				12
+			],
+			"faces": {
+				"north": {
+					"texture": "#sand",
+					"uv": [
+						2,
+						12,
+						5,
+						15
+					]
+				},
+				"south": {
+					"texture": "#sand",
+					"uv": [
+						2,
+						12,
+						5,
+						15
+					]
+				},
+				"east": {
+					"texture": "#sand",
+					"uv": [
+						4,
+						12,
+						12,
+						15
+					]
+				},
+				"west": {
+					"texture": "#sand",
+					"uv": [
+						4,
+						12,
+						12,
+						15
+					]
+				},
+				"up": {
+					"texture": "#sand",
+					"uv": [
+						2,
+						4,
+						5,
+						12
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				11,
+				1,
+				4
+			],
+			"to": [
+				14,
+				3,
+				12
+			],
+			"faces": {
+				"north": {
+					"texture": "#sand",
+					"uv": [
+						11,
+						13,
+						14,
+						15
+					]
+				},
+				"south": {
+					"texture": "#sand",
+					"uv": [
+						11,
+						13,
+						14,
+						15
+					]
+				},
+				"east": {
+					"texture": "#sand",
+					"uv": [
+						4,
+						13,
+						12,
+						15
+					]
+				},
+				"west": {
+					"texture": "#sand",
+					"uv": [
+						4,
+						13,
+						12,
+						15
+					]
+				},
+				"up": {
+					"texture": "#sand",
+					"uv": [
+						11,
+						4,
+						14,
+						12
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				3,
+				1,
+				12
+			],
+			"to": [
+				13,
+				2,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#sand",
+					"uv": [
+						3,
+						14,
+						13,
+						15
+					]
+				},
+				"south": {
+					"texture": "#sand",
+					"uv": [
+						3,
+						14,
+						13,
+						15
+					]
+				},
+				"east": {
+					"texture": "#sand",
+					"uv": [
+						12,
+						14,
+						14,
+						15
+					]
+				},
+				"west": {
+					"texture": "#sand",
+					"uv": [
+						12,
+						14,
+						14,
+						15
+					]
+				},
+				"up": {
+					"texture": "#sand",
+					"uv": [
+						3,
+						12,
+						13,
+						14
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				5,
+				1,
+				4
+			],
+			"to": [
+				11,
+				1.05,
+				12
+			],
+			"faces": {
+				"north": {
+					"texture": "#sand",
+					"uv": [
+						5,
+						14.95,
+						11,
+						15
+					]
+				},
+				"south": {
+					"texture": "#sand",
+					"uv": [
+						5,
+						14.95,
+						11,
+						15
+					]
+				},
+				"east": {
+					"texture": "#sand",
+					"uv": [
+						4,
+						14.95,
+						12,
+						15
+					]
+				},
+				"west": {
+					"texture": "#sand",
+					"uv": [
+						4,
+						14.95,
+						12,
+						15
+					]
+				},
+				"up": {
+					"texture": "#hole",
+					"uv": [
+						5,
+						4,
+						11,
+						12
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"axis=x": {
+			"model": "vailor_wilds:block/stripped_baobab_wood",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y": {
+			"model": "vailor_wilds:block/stripped_baobab_wood"
+		},
+		"axis=z": {
+			"model": "vailor_wilds:block/stripped_baobab_wood",
+			"x": 90
+		}
+	}
+}

@@ -1,0 +1,15 @@
+# output name, model class, layer method, texture
+scorpion desert.ScorpionModel createLayer scorpion
+scorpion_black desert.ScorpionModel createLayer scorpion_black
+rattlesnake desert.RattlesnakeModel createLayer rattlesnake
+roadrunner desert.RoadrunnerModel createLayer roadrunner
+lizard desert.LizardModel createLayer lizard
+lizard_olive desert.LizardModel createLayer lizard_olive
+lizard_collared desert.LizardModel createLayer lizard_collared
+snail desert.SnailModel createLayer snail
+snail_yellow desert.SnailModel createLayer snail_yellow
+beetle_ladybird desert.BeetleModel createLayer beetle_ladybird
+beetle_stag desert.BeetleModel createLayer beetle_stag
+beetle_rhinoceros desert.BeetleModel createLayer beetle_rhinoceros
+beetle_jewel desert.BeetleModel createLayer beetle_jewel
+beetle_scarab desert.BeetleModel createLayer beetle_scarab

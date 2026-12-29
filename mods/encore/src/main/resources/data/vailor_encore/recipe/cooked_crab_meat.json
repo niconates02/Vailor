@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:smelting",
+	"category": "food",
+	"cookingtime": 200,
+	"experience": 0.35,
+	"ingredient": "vailor_encore:crab_meat",
+	"result": {
+		"id": "vailor_encore:cooked_crab_meat"
+	}
+}

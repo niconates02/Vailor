@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cube_all",
+	"textures": {
+		"all": "vailor_kingdom:block/weathered_shingles"
+	}
+}

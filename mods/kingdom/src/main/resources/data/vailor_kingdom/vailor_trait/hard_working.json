@@ -1,0 +1,20 @@
+{
+	"clashes": [
+		"idle"
+	],
+	"leanings": [
+		{
+			"toward": "work",
+			"when": "always",
+			"pull": 0.3
+		},
+		{
+			"toward": "wander",
+			"when": "always",
+			"pull": -0.05
+		}
+	],
+	"needs": {
+		"purpose": 1.5
+	}
+}

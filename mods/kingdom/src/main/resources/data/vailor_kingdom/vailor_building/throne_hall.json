@@ -1,0 +1,27 @@
+{
+	"setting": "enclosed",
+	"priority": 90,
+	"goods": "rulers",
+	"requirements": [
+		{
+			"what": "throne",
+			"amount": 1
+		},
+		{
+			"what": "banner",
+			"amount": 1
+		},
+		{
+			"what": "floor",
+			"amount": 16
+		},
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "light",
+			"amount": 1
+		}
+	]
+}

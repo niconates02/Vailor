@@ -1,0 +1,79 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_kingdom:block/dark_oak_timber",
+		"leaf": "vailor_kingdom:block/dark_oak_shutter",
+		"wide": "vailor_kingdom:block/dark_oak_shutter_wide",
+		"edge": "vailor_kingdom:block/dark_oak_timber"
+	},
+	"elements": [
+		{
+			"from": [
+				-16,
+				0,
+				14.25
+			],
+			"to": [
+				0,
+				16,
+				15.75
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#wide"
+				},
+				"south": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": "#wide"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						16
+					],
+					"texture": "#edge"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						16
+					],
+					"texture": "#edge"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						1.5
+					],
+					"texture": "#edge"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						1.5
+					],
+					"texture": "#edge"
+				}
+			}
+		}
+	]
+}

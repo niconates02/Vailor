@@ -1,0 +1,14 @@
+{
+	"occasion": "arrival",
+	"lines": [
+		{"text": "Is this {realm}? I heard there was a bed going.", "when": ["has_bed"]},
+		{"text": "I saw the light of your hearthstone from the hills.", "when": ["voice.grand"]},
+		{"text": "Hello. I hope I am in the right place.", "when": ["voice.shy"]},
+		{"text": "Long road. Where do I put my things?", "when": ["voice.gruff"]},
+		{"text": "What a lovely place! Did you build it all yourself?", "when": ["voice.warm"]},
+		{"text": "I am looking for somewhere to live. This looks like somewhere.", "when": ["voice.plain"]},
+		{"text": "I kept to the open road the whole way. I do not like woods.", "when": ["trait.timid"]},
+		{"text": "I walked through the night to get here. It was no trouble.", "when": ["trait.brave"]},
+		{"text": "Do you have anything to eat? I finished my pack at the river.", "when": ["trait.gluttonous"]}
+	]
+}

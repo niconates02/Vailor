@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_kingdom_test",
+	"version": "1.0.0",
+	"name": "Vailor: Kingdom tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.vailor.kingdom.gametest.KingdomGameTest",
+			"com.vailor.kingdom.gametest.MedievalTownGameTest",
+			"com.vailor.kingdom.gametest.StyleGameTest",
+			"com.vailor.kingdom.gametest.BuildingGameTest",
+			"com.vailor.kingdom.gametest.PeopleGameTest",
+			"com.vailor.kingdom.gametest.HarmGameTest",
+			"com.vailor.kingdom.gametest.DefenceGameTest",
+			"com.vailor.kingdom.gametest.WorkGameTest",
+			"com.vailor.kingdom.gametest.GatherGameTest",
+			"com.vailor.kingdom.gametest.PhotoGameTest",
+			"com.vailor.kingdom.gametest.DaysGameTest",
+			"com.vailor.kingdom.gametest.RoofGameTest",
+			"com.vailor.kingdom.gametest.LifeGameTest",
+			"com.vailor.kingdom.gametest.WayGameTest",
+			"com.vailor.kingdom.gametest.CrowdGameTest"
+		]
+	},
+	"depends": { "vailor_kingdom": "*" }
+}

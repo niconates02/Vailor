@@ -1,0 +1,40 @@
+{
+	"variants": {
+		"axis=y,bitten=0": {
+			"model": "vailor_encore:block/dead_log"
+		},
+		"axis=z,bitten=0": {
+			"model": "vailor_encore:block/dead_log",
+			"x": 90
+		},
+		"axis=x,bitten=0": {
+			"model": "vailor_encore:block/dead_log",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y,bitten=1": {
+			"model": "vailor_encore:block/dead_log_bitten1"
+		},
+		"axis=z,bitten=1": {
+			"model": "vailor_encore:block/dead_log_bitten1",
+			"x": 90
+		},
+		"axis=x,bitten=1": {
+			"model": "vailor_encore:block/dead_log_bitten1",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y,bitten=2": {
+			"model": "vailor_encore:block/dead_log_bitten2"
+		},
+		"axis=z,bitten=2": {
+			"model": "vailor_encore:block/dead_log_bitten2",
+			"x": 90
+		},
+		"axis=x,bitten=2": {
+			"model": "vailor_encore:block/dead_log_bitten2",
+			"x": 90,
+			"y": 90
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"retire": 1.25,
+	"leanings": [
+		{
+			"toward": "wander",
+			"when": "night",
+			"pull": 0.4
+		}
+	]
+}

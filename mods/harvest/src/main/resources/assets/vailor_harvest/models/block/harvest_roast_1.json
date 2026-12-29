@@ -1,0 +1,39 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"side": "vailor_harvest:block/harvest_roast_side",
+		"top": "vailor_harvest:block/harvest_roast_top",
+		"particle": "vailor_harvest:block/harvest_roast_top"
+	},
+	"elements": [
+		{
+			"from": [
+				6,
+				1,
+				2
+			],
+			"to": [
+				10,
+				5,
+				8
+			],
+			"faces": {
+				"north": {
+					"texture": "#side"
+				},
+				"south": {
+					"texture": "#side"
+				},
+				"east": {
+					"texture": "#side"
+				},
+				"west": {
+					"texture": "#side"
+				},
+				"up": {
+					"texture": "#top"
+				}
+			}
+		}
+	]
+}

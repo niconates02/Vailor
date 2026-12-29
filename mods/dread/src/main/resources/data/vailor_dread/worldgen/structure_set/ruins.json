@@ -1,0 +1,22 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"salt": 71280426,
+		"spacing": 32,
+		"separation": 14
+	},
+	"structures": [
+		{
+			"structure": "vailor_dread:watchers_camp",
+			"weight": 1
+		},
+		{
+			"structure": "vailor_dread:barred_cellar",
+			"weight": 1
+		},
+		{
+			"structure": "vailor_dread:lantern_shrine",
+			"weight": 1
+		}
+	]
+}

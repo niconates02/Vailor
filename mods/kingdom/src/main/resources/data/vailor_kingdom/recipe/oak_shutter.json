@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "shutters",
+	"pattern": [
+		"P P",
+		"PIP",
+		"P P"
+	],
+	"key": {
+		"P": "minecraft:oak_planks",
+		"I": "minecraft:iron_nugget"
+	},
+	"result": {
+		"id": "vailor_kingdom:oak_shutter",
+		"count": 4
+	}
+}

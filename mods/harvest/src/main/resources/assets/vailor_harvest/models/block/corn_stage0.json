@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "vailor_harvest:block/corn_stage0"
+	}
+}

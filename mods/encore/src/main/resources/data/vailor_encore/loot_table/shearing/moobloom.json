@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:shearing",
+	"pools": [
+		{
+			"rolls": 5,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:dandelion"
+				}
+			]
+		}
+	],
+	"random_sequence": "vailor_encore:shearing/moobloom"
+}

@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_encore_test",
+	"version": "1.0.0",
+	"name": "Vailor: Encore tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.vailor.encore.gametest.EncoreGameTest",
+			"com.vailor.encore.gametest.TuffGolemTest",
+			"com.vailor.encore.gametest.GlareTest",
+			"com.vailor.encore.gametest.MoobloomTest",
+			"com.vailor.encore.gametest.GoldenMilkTest",
+			"com.vailor.encore.gametest.PetTravelTest",
+			"com.vailor.encore.gametest.PetJourneysTest",
+			"com.vailor.encore.gametest.SpawnWeightsTest",
+			"com.vailor.encore.gametest.RascalTest",
+			"com.vailor.encore.gametest.MeerkatTest",
+			"com.vailor.encore.gametest.IceologerTest",
+			"com.vailor.encore.gametest.WildfireTest",
+			"com.vailor.encore.gametest.BarnacleTest",
+			"com.vailor.encore.gametest.GreatHungerTest",
+			"com.vailor.encore.gametest.TermiteTest",
+			"com.vailor.encore.gametest.FirefliesTest",
+			"com.vailor.encore.gametest.PenguinTest",
+			"com.vailor.encore.gametest.OstrichTest",
+			"com.vailor.encore.gametest.VultureTest",
+			"com.vailor.encore.gametest.CrabTest",
+			"com.vailor.encore.gametest.MovedFromWildsTest",
+			"com.vailor.encore.gametest.GuardedGroundTest"
+		]
+	},
+	"depends": {
+		"vailor_encore": "*"
+	}
+}

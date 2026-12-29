@@ -1,0 +1,217 @@
+# Commands that set up the creatures for photographs, in the form ScreenshotTour runs them.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player, by day, with no other mobs about.
+
+gamemode creative @s
+time set 2000
+weather clear
+
+# -- Tuff golems as statues: five cloaks, four treasures (camera: tp @s 600.5 -60 604.5 0 15, facing south)
+tp @s 600.5 -60 604.5 0 15
+summon vailor_encore:tuff_golem 596.5 -60 609.5 {NoAI:1b,Rotation:[180f,0f],cloak:"red",equipment:{mainhand:{id:"minecraft:diamond_sword",count:1}}}
+summon vailor_encore:tuff_golem 598.5 -60 609.5 {NoAI:1b,Rotation:[180f,0f],cloak:"yellow",equipment:{mainhand:{id:"minecraft:clock",count:1}}}
+summon vailor_encore:tuff_golem 600.5 -60 609.5 {NoAI:1b,Rotation:[180f,0f],cloak:"blue",equipment:{mainhand:{id:"minecraft:gold_block",count:1}}}
+summon vailor_encore:tuff_golem 602.5 -60 609.5 {NoAI:1b,Rotation:[180f,0f],cloak:"lime",equipment:{mainhand:{id:"minecraft:poppy",count:1}}}
+summon vailor_encore:tuff_golem 604.5 -60 609.5 {NoAI:1b,Rotation:[180f,0f],cloak:"black"}
+
+# -- Its walk, treasure on its head, for 45 seconds. Stay within 16 blocks. Photograph after 60 to 200 ticks.
+#    (camera: tp @s 630.5 -60 604.5 0 15)
+tp @s 630.5 -60 604.5 0 15
+summon vailor_encore:tuff_golem 630.5 -60 609.5 {cloak:"magenta",statue_stage:"OUT",statue_ticks:900,equipment:{mainhand:{id:"minecraft:cake",count:1}}}
+
+# -- Glare, content (camera: tp @s 660.5 -60 604.5 0 5)
+tp @s 660.5 -60 604.5 0 5
+summon vailor_encore:glare 660.5 -59 608.5 {NoAI:1b,Rotation:[180f,0f]}
+
+# -- Glare, grumpy in a dark box; night vision so that the picture shows something. Photograph 100 to 300 ticks later.
+#    (camera: tp @s 690.5 -60 602.5 0 5)
+tp @s 690.5 -60 602.5 0 5
+fill 685 -61 600 697 -56 612 minecraft:stone hollow
+effect give @s minecraft:night_vision 600 0 true
+summon vailor_encore:glare 690.5 -58 607.5
+
+# -- Moobloom, a calf, and bees that circle it within a minute (camera: tp @s 720.5 -60 602.5 0 10)
+tp @s 720.5 -60 602.5 0 10
+effect clear @s
+summon vailor_encore:moobloom 718.5 -60 608.5 {NoAI:1b,Rotation:[150f,0f]}
+summon vailor_encore:moobloom 721.5 -60 608.5 {NoAI:1b,Rotation:[200f,0f],Age:-24000}
+summon minecraft:bee 718.5 -57 608.5
+summon minecraft:bee 719.5 -57 609.5
+# This one is ready to leave its first flower and does so within seconds.
+summon vailor_encore:moobloom 724.5 -60 610.5 {trail_ticks:2400,trail_walked:12.0d}
+
+# -- Moobloom after the visit of a bee, golden pollen over its flowers, beside one without, and a bucket of its golden
+#    milk on the ground. Photograph after 60 ticks. (camera: tp @s 720.5 -60 632.5 0 10)
+tp @s 720.5 -60 632.5 0 10
+summon vailor_encore:moobloom 718.5 -60 637.5 {NoAI:1b,Rotation:[150f,0f]}
+summon vailor_encore:moobloom 722.5 -60 637.5 {NoAI:1b,Rotation:[210f,0f],pollinated:1b}
+summon minecraft:item 720.5 -60 635.5 {Item:{id:"vailor_encore:golden_milk_bucket",count:1},PickupDelay:32767}
+
+# -- Rascals: hiding, and one that has given its present (camera: tp @s 750.5 -60 604.5 0 15)
+tp @s 750.5 -60 604.5 0 15
+summon vailor_encore:rascal 749.5 -60 608.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:rascal 752.0 -60 608.5 {NoAI:1b,Rotation:[150f,0f],present_given:1b}
+
+# -- Rascal, its trick: the camera finds it by looking at it, it hops and points for 50 ticks, then runs behind a wall.
+#    Photograph 25 ticks after the summon (holding out a pickaxe) and 60 to 80 ticks after (running). (camera: tp @s 780.5 -60 604.5 0 15)
+tp @s 780.5 -60 604.5 0 15
+fill 772 -60 612 789 -58 612 minecraft:deepslate_bricks
+summon vailor_encore:rascal 780.5 -60 608.0 {Rotation:[180f,0f]}
+
+# -- Meerkats: one foraging, a pup, a burrow. The guard stands up within a few seconds: photograph after 200 ticks.
+#    (camera: tp @s 810.5 -60 603.5 0 15)
+tp @s 810.5 -60 603.5 0 15
+fill 804 -61 604 817 -61 614 minecraft:sand
+setblock 812 -60 608 vailor_encore:meerkat_burrow
+summon vailor_encore:meerkat 808.5 -60 607.5 {NoAI:1b,Rotation:[130f,0f]}
+summon vailor_encore:meerkat 814.0 -60 608.5 {NoAI:1b,Rotation:[200f,0f],Age:-24000}
+summon vailor_encore:meerkat 810.5 -60 608.0 {on_watch:1b,watch_ticks:0}
+
+# -- Meerkats, their trick: the guard sees a monster, calls, and the monster is outlined; the other goes down the burrow.
+#    Photograph 40 to 90 ticks after the husk. (camera: tp @s 840.5 -60 602.5 0 15)
+tp @s 840.5 -60 602.5 0 15
+fill 832 -61 603 849 -61 618 minecraft:sand
+setblock 842 -60 607 vailor_encore:meerkat_burrow
+summon vailor_encore:meerkat 839.5 -60 607.5 {on_watch:1b,watch_ticks:0}
+summon vailor_encore:meerkat 843.5 -60 608.5 {home_pos:[I;842,-60,607],home_radius:14}
+summon minecraft:husk 841.5 -60 616.5 {NoAI:1b,Rotation:[180f,0f]}
+
+# -- Iceologer at rest (camera: tp @s 870.5 -60 604.5 0 5)
+tp @s 870.5 -60 604.5 0 5
+fill 862 -61 600 879 -61 614 minecraft:snow_block
+summon vailor_encore:iceologer 870.5 -60 608.5 {NoAI:1b,Rotation:[180f,0f]}
+
+# -- Iceologer, its trick: ice over a villager. Within 20 to 40 ticks its arms go up; about 60 ticks later the ice hangs still
+#    over a dark shadow, 20 ticks after that it falls. Photograph every 15 ticks. (camera: tp @s 902.5 -58 598.5 0 15)
+tp @s 902.5 -58 598.5 0 15
+fill 890 -61 598 915 -61 616 minecraft:snow_block
+summon minecraft:villager 906.5 -60 607.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:iceologer 898.5 -60 607.5
+
+# -- The camp of an iceologer, with a vindicator and a pillager (camera: tp @s 936.5 -57 597.5 0 20)
+tp @s 936.5 -57 597.5 0 20
+fill 926 -61 598 947 -61 616 minecraft:snow_block
+place feature vailor_encore:iceologer_camp 936 -60 606
+
+# -- Wildfires at rest: with four shields, with two, with none (camera: tp @s 966.5 -60 602.0 0 0)
+tp @s 966.5 -60 602.0 0 0
+fill 956 -61 600 977 -61 616 minecraft:nether_bricks
+summon vailor_encore:wildfire 962.5 -60 608.5 {NoAI:1b,Rotation:[180f,0f],shields:4}
+summon vailor_encore:wildfire 966.5 -60 608.5 {NoAI:1b,Rotation:[180f,0f],shields:2}
+summon vailor_encore:wildfire 970.5 -60 608.5 {NoAI:1b,Rotation:[180f,0f],shields:0}
+
+# -- Wildfire, its wave: the villager "hits" it, so that it fights back. From 50 ticks after the last command the shields
+#    are lifted and the ring on the ground glows, at 80 the ring of fire runs outward for 18 ticks. Photograph at 65, 75 and
+#    every 4 ticks from 80 to 100. (camera: tp @s 1002.5 -57 598.5 0 14)
+tp @s 1002.5 -57 598.5 0 14
+fill 988 -61 596 1017 -61 620 minecraft:nether_bricks
+summon minecraft:villager 1005.5 -60 610.5 {NoAI:1b,Rotation:[90f,0f],active_effects:[{id:"minecraft:resistance",amplifier:4,duration:-1}]}
+summon vailor_encore:wildfire 1001.5 -60 607.5
+damage @e[type=vailor_encore:wildfire,limit=1,sort=nearest] 1 minecraft:mob_attack by @e[type=minecraft:villager,limit=1,sort=nearest]
+
+# -- Wildfire, its volley: too far away for the wave. The shields part from 50 ticks after the last command, five shots
+#    follow from 81 to 105. Photograph at 70, 84, 92 and 100. (camera: tp @s 1041.5 -58 597.5 0 8)
+tp @s 1041.5 -58 597.5 0 8
+fill 1028 -61 596 1055 -61 616 minecraft:nether_bricks
+summon minecraft:villager 1050.5 -60 607.5 {NoAI:1b,Rotation:[90f,0f],active_effects:[{id:"minecraft:resistance",amplifier:4,duration:-1}]}
+summon vailor_encore:wildfire 1034.5 -60 607.5
+damage @e[type=vailor_encore:wildfire,limit=1,sort=nearest] 1 minecraft:mob_attack by @e[type=minecraft:villager,limit=1,sort=nearest]
+
+# -- Barnacle at rest, seen from the front and from the side, in a tank (camera: tp @s 1076.5 -60 602.5 0 0)
+tp @s 1076.5 -60 602.5 0 0
+fill 1070 -61 605 1083 -55 614 minecraft:glass
+fill 1071 -61 606 1082 -61 613 minecraft:sand
+fill 1071 -60 606 1082 -55 613 minecraft:water
+summon vailor_encore:barnacle 1074.5 -58.5 609.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:barnacle 1079.5 -58.5 609.5 {NoAI:1b,Rotation:[90f,0f]}
+
+# -- Barnacle, its trick, seen by the one it catches: it goes for players in survival only, so the camera is one, in the
+#    water, unable to be hurt. It gapes from about 5 ticks after the last command, the tongue comes at 35 and holds for up to
+#    100 ticks while it pulls the camera in. Photograph at 25, 38, 45, 60 and 80. The last line is for after the pictures.
+#    (camera: tp @s 1111.5 -58 605.0 0 15)
+tp @s 1111.5 -58 605.0 0 15
+fill 1104 -61 602 1119 -53 618 minecraft:glass
+fill 1105 -61 603 1118 -61 617 minecraft:sand
+fill 1105 -60 603 1118 -53 617 minecraft:water
+effect give @s minecraft:resistance 60 4 true
+effect give @s minecraft:water_breathing 60 0 true
+effect give @s minecraft:night_vision 60 0 true
+summon vailor_encore:barnacle 1111.5 -58.5 614.5 {Rotation:[180f,0f]}
+gamemode survival @s
+# after the pictures: gamemode creative @s
+
+# -- Great Hungers: one in the ground at the left, of which only a flat patch shows, in the colour of the grass, and one on its feet (camera: tp @s 1146.5 -59 603.5 0 20)
+tp @s 1146.5 -59 603.5 0 20
+fill 1138 -61 600 1155 -61 614 minecraft:grass_block
+summon vailor_encore:great_hunger 1144.5 -60 607.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:great_hunger 1148.5 -60 607.5 {NoAI:1b,Rotation:[180f,0f],hunger_stage:"WALKS"}
+
+# -- Great Hunger, its trick: only a flat patch at first. Within 5 ticks of the last command it rises and opens its eyes under
+#    a husk, from 20 its mouth, at 40 it snaps, and chews for 60. Photograph at 1, 14, 32, 43 and 60. (camera: tp @s 1176.5 -58 603.5 0 25)
+tp @s 1176.5 -58 603.5 0 25
+fill 1168 -61 600 1185 -61 614 minecraft:grass_block
+summon vailor_encore:great_hunger 1176.5 -60 607.5 {Rotation:[180f,0f]}
+summon minecraft:husk 1176.5 -60 607.5 {NoAI:1b,Rotation:[180f,0f]}
+
+# -- Great Hungers hidden in five grounds, from the left as seen: snow, moss, podzol, sand, grass. Each lies in the middle of its
+#    own ground and should be found only on a close look. (camera: tp @s 1146.5 -57 632.5 0 35)
+tp @s 1146.5 -57 632.5 0 35
+fill 1136 -61 632 1138 -61 642 minecraft:grass_block
+fill 1140 -61 632 1142 -61 642 minecraft:sand
+fill 1145 -61 632 1147 -61 642 minecraft:podzol
+fill 1150 -61 632 1152 -61 642 minecraft:moss_block
+fill 1154 -61 632 1156 -61 642 minecraft:snow_block
+summon vailor_encore:great_hunger 1137.5 -60 637.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:great_hunger 1141.5 -60 637.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:great_hunger 1146.5 -60 637.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:great_hunger 1151.5 -60 637.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:great_hunger 1155.5 -60 637.5 {NoAI:1b,Rotation:[180f,0f]}
+
+# -- Termites: a grown one, one with a chip, a young one, their mound, and a dead log whole, bitten once and bitten twice
+#    (camera: tp @s 1206.5 -59 603.5 0 20)
+tp @s 1206.5 -59 603.5 0 20
+fill 1206 -60 610 1206 -56 610 vailor_encore:termite_mound
+fill 1205 -60 610 1207 -59 610 vailor_encore:termite_mound
+setblock 1207 -58 610 vailor_encore:termite_mound
+setblock 1206 -60 609 vailor_encore:termite_mound
+setblock 1203 -60 609 vailor_encore:dead_log[axis=y,bitten=0]
+setblock 1202 -60 609 vailor_encore:dead_log[axis=y,bitten=1]
+setblock 1201 -60 609 vailor_encore:dead_log[axis=y,bitten=2]
+setblock 1210 -60 609 vailor_encore:dead_log[axis=x,bitten=0]
+setblock 1211 -60 609 vailor_encore:dead_log[axis=x,bitten=2]
+summon vailor_encore:termite 1205.8 -60 605.4 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_encore:termite 1206.5 -60 605.4 {NoAI:1b,Rotation:[215f,0f],carries_chip:1b}
+summon vailor_encore:termite 1207.2 -60 605.4 {NoAI:1b,Rotation:[180f,0f],Age:-24000}
+
+# -- Termites, their trick: they find their mound within 10 seconds, gnaw at the log and carry chips up the mound. The wild
+#    log is the only one they touch: the oak and the dead log at the left, as a player would place it, stay. Photograph at
+#    300, 500, 700 and 900 ticks. (camera: tp @s 1236.5 -58 602.5 0 20)
+tp @s 1236.5 -58 602.5 0 20
+fill 1239 -60 609 1239 -58 609 vailor_encore:termite_mound
+setblock 1233 -60 609 minecraft:oak_log
+setblock 1234 -60 609 vailor_encore:dead_log
+setblock 1236 -60 609 vailor_encore:dead_log[axis=x,wild=true]
+setblock 1237 -60 609 vailor_encore:dead_log[axis=x,wild=true]
+summon vailor_encore:termite 1235.5 -60 607.5
+summon vailor_encore:termite 1237.5 -60 607.5
+
+# -- A mound as the world makes it, with its logs and termites; the ground must be grass (camera: tp @s 1266.5 -57 600.5 0 25)
+tp @s 1266.5 -57 600.5 0 25
+place feature vailor_encore:termite_mound 1266 -60 609
+
+# -- Fireflies by night: two swarms in the air and two bottles on the ground. It is night from here on.
+#    Photograph at 40, 70 and 100 ticks: each time other lights are on. (camera: tp @s 1296.5 -60 603.5 0 0)
+time set 18000
+tp @s 1296.5 -60 603.5 0 0
+effect clear @s minecraft:night_vision
+setblock 1294 -60 607 vailor_encore:firefly_bottle
+setblock 1299 -60 608 vailor_encore:firefly_bottle
+summon vailor_encore:firefly 1295.5 -59 607.5 {NoAI:1b}
+summon vailor_encore:firefly 1298.5 -59 609.5 {NoAI:1b}
+
+# -- Fireflies, their trick: a frog sits right below a swarm and leaves it alone. Photograph at 60 and 200 ticks.
+#    (camera: tp @s 1326.5 -60 604.5 0 0)
+tp @s 1326.5 -60 604.5 0 0
+summon minecraft:frog 1326.5 -60 607.5 {Rotation:[180f,0f]}
+summon vailor_encore:firefly 1326.5 -59 607.8 {NoAI:1b}
+
+# after the pictures: time set 2000

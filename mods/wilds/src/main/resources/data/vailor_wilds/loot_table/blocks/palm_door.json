@@ -1,0 +1,25 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_wilds:palm_door",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "vailor_wilds:palm_door",
+						"state": {
+							"half": "lower"
+						}
+					}
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "vailor_wilds:blocks/palm_door"
+}

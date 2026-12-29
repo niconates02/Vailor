@@ -1,0 +1,15 @@
+// Lets preview.py compile the models by themselves: writes the client classpath to the file named by CLASSPATH_OUT.
+allprojects {
+	afterEvaluate { project ->
+		if (project.path == ':household') {
+			project.tasks.register('writeClientClasspath') {
+				dependsOn 'compileClientJava'
+				doLast {
+					def sets = project.sourceSets
+					def paths = sets.main.output.classesDirs.files + sets.client.runtimeClasspath.files
+					new File(System.getenv('CLASSPATH_OUT')).text = paths.unique().join(File.pathSeparator)
+				}
+			}
+		}
+	}
+}

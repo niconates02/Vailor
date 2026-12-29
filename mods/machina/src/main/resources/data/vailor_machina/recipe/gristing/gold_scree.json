@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:gristing",
+	"ingredient": "minecraft:raw_gold",
+	"result": {
+		"id": "vailor_machina:gold_scree",
+		"count": 2
+	},
+	"turns": 6
+}

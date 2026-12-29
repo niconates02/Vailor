@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:mutton",
+		"#vailor_harvest:ingredients/onion",
+		"minecraft:beetroot"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_mutton_joint"
+	}
+}

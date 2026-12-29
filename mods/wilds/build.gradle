@@ -1,0 +1,32 @@
+// Common setup lives in the root build.gradle. Add only what this context alone needs.
+
+// Own number: Encore refuses to start beside an older Wilds, whose penguin and others would claim the ids that Encore
+// keeps for old worlds. The same number stands in fabric.mod.json, which the root build fills in too early for this line.
+version = '0.2.0'
+
+// Draws every model listed in art/*.previews to art/<name>.preview.png: `./gradlew :wilds:previewModels`.
+sourceSets {
+	preview {
+		compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+		runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+	}
+}
+tasks.register('previewModels', JavaExec) {
+	group = 'verification'
+	description = 'Draws the animal models to PNG files without opening the game.'
+	classpath = sourceSets.preview.runtimeClasspath
+	mainClass = 'com.vailor.wilds.preview.PreviewModels'
+	// -Plooks=<folder> draws strips for art/looks there instead; -Ponly=bear,deer draws only those.
+	args projectDir.path, project.findProperty('looks') ?: '', project.findProperty('only') ?: ''
+	systemProperty 'java.awt.headless', 'true'
+	// For drawing again without a build after only a texture changed: java -cp @<this file> ...PreviewModels <project folder>
+	def paths = layout.buildDirectory.file('preview.classpath')
+	doFirst { paths.get().asFile.text = classpath.asPath }
+}
+
+// Runs only some in-game tests: `./gradlew :wilds:runGameTest --rerun -Ptests='grab_test_*'`.
+tasks.matching { it.name == 'runGameTest' }.configureEach {
+	if (project.hasProperty('tests')) {
+		jvmArgs "-Dfabric-api.gametest.filter=vailor_wilds_test:${project.property('tests')}"
+	}
+}

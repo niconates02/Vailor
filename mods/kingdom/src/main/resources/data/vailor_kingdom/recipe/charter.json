@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "minecraft:paper",
+		"I": "minecraft:ink_sac",
+		"S": "minecraft:stick"
+	},
+	"pattern": [
+		"PPP",
+		"PIP",
+		" S "
+	],
+	"result": {
+		"id": "vailor_kingdom:charter",
+		"count": 2
+	}
+}

@@ -1,0 +1,9 @@
+# name  model  layer method  texture
+lion savanna.LionModel createLayer lion
+lioness savanna.LionModel createLayer lioness variant=1
+zebra savanna.ZebraModel createLayer zebra saddled
+hyena savanna.HyenaModel createLayer hyena
+elephant savanna.ElephantModel createLayer elephant saddled
+elephant_matriarch savanna.ElephantModel createLayer elephant_matriarch variant=1
+giraffe savanna.GiraffeModel createLayer giraffe
+rhino savanna.RhinoModel createLayer rhino

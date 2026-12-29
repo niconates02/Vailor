@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:machina/mill_hub",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "#vailor_machina:sails"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:sail"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.sails.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.sails.description"
+		}
+	}
+}

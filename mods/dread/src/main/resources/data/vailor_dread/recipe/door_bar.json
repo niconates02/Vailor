@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"key": {
+		"L": "vailor_dread:worn_latch",
+		"P": "#minecraft:planks",
+		"N": "minecraft:iron_nugget"
+	},
+	"pattern": [
+		"NLN",
+		"PPP"
+	],
+	"result": {
+		"id": "vailor_dread:door_bar"
+	}
+}

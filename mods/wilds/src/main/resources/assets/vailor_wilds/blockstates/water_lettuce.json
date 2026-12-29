@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_wilds:block/water_lettuce"
+			},
+			{
+				"model": "vailor_wilds:block/water_lettuce",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/water_lettuce",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/water_lettuce",
+				"y": 270
+			}
+		]
+	}
+}

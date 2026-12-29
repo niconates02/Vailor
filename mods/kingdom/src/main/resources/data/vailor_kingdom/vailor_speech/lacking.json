@@ -1,0 +1,73 @@
+{
+	"occasion": "lacking",
+	"lines": [
+		{
+			"text": "I could do with {lack}, when you have it.",
+			"when": [
+				"voice.plain"
+			]
+		},
+		{
+			"text": "We are out of {lack}. I can wait. I have been waiting.",
+			"when": [
+				"voice.gruff"
+			]
+		},
+		{
+			"text": "You could not find {lack} somewhere, could you, dear?",
+			"when": [
+				"voice.warm"
+			]
+		},
+		{
+			"text": "A craftsman without {lack} is a poet without words!",
+			"when": [
+				"voice.grand"
+			]
+		},
+		{
+			"text": "Sorry to ask. Is there any chance of {lack}?",
+			"when": [
+				"voice.shy"
+			]
+		},
+		{
+			"text": "Give me {lack} and I will show you what I can do.",
+			"when": [
+				"snag.no_tool",
+				"skill.good"
+			]
+		},
+		{
+			"text": "How am I meant to learn this without {lack}?",
+			"when": [
+				"snag.no_tool",
+				"skill.new"
+			]
+		},
+		{
+			"text": "Nothing to work with. Only {lack} would help.",
+			"when": [
+				"snag.no_materials"
+			]
+		},
+		{
+			"text": "No {lack} again. I might as well have a lie down.",
+			"when": [
+				"trait.idle"
+			]
+		},
+		{
+			"text": "I hate standing still. Get me {lack} and I will make up for it.",
+			"when": [
+				"trait.hard_working"
+			]
+		},
+		{
+			"text": "There is nowhere to work here. The right bench is missing.",
+			"when": [
+				"snag.no_station"
+			]
+		}
+	]
+}

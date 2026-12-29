@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:gift",
+	"pools": [
+		{
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "vailor_dread:cortege_lantern"
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "vailor_dread:gameplay/cortege_gift"
+}

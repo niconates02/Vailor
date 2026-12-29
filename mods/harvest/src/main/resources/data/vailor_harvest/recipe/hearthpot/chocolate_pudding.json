@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"minecraft:cocoa_beans",
+		"minecraft:cocoa_beans",
+		"#c:buckets/milk",
+		"minecraft:sugar"
+	],
+	"result": {
+		"id": "vailor_harvest:chocolate_pudding"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"axis=x": {
+			"model": "vailor_wilds:block/willow_log_horizontal",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y": {
+			"model": "vailor_wilds:block/willow_log"
+		},
+		"axis=z": {
+			"model": "vailor_wilds:block/willow_log_horizontal",
+			"x": 90
+		}
+	}
+}

@@ -1,0 +1,159 @@
+{
+	"prices": [
+		{
+			"item": "#c:foods/bread",
+			"count": 6,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:foods/cooked_meat",
+			"count": 5,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:foods/cooked_fish",
+			"count": 5,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:foods/pie",
+			"count": 4,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:foods/cookie",
+			"count": 16,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:foods/soup",
+			"count": 4,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:foods",
+			"count": 10,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:wheat",
+			"count": 20,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:crops",
+			"count": 22,
+			"emeralds": 1
+		},
+		{
+			"item": "#minecraft:planks",
+			"count": 48,
+			"emeralds": 1
+		},
+		{
+			"item": "#minecraft:logs",
+			"count": 16,
+			"emeralds": 1
+		},
+		{
+			"item": "#minecraft:wool",
+			"count": 12,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:leather",
+			"count": 6,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:feather",
+			"count": 24,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:string",
+			"count": 14,
+			"emeralds": 1
+		},
+		{
+			"item": "#minecraft:coals",
+			"count": 14,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:cobblestones",
+			"count": 48,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:stones",
+			"count": 32,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:raw_materials/copper",
+			"count": 16,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:ingots/copper",
+			"count": 12,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:raw_materials/iron",
+			"count": 5,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:ingots/iron",
+			"count": 4,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:raw_materials/gold",
+			"count": 3,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:ingots/gold",
+			"count": 2,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:redstone",
+			"count": 12,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:lapis_lazuli",
+			"count": 8,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:glass",
+			"count": 10,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:brick",
+			"count": 10,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:clay_ball",
+			"count": 12,
+			"emeralds": 1
+		},
+		{
+			"item": "minecraft:flint",
+			"count": 12,
+			"emeralds": 1
+		},
+		{
+			"item": "#c:gems/diamond",
+			"count": 1,
+			"emeralds": 12
+		}
+	]
+}

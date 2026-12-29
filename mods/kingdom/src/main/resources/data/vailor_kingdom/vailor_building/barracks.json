@@ -1,0 +1,74 @@
+{
+	"setting": "enclosed",
+	"housing": true,
+	"quarters": true,
+	"priority": 15,
+	"requirements": [
+		{
+			"what": "entrance",
+			"amount": 1
+		},
+		{
+			"what": "floor",
+			"amount": 8
+		},
+		{
+			"what": "bed",
+			"amount": 2
+		},
+		{
+			"what": "light",
+			"amount": 4
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "guard",
+			"places": 3,
+			"from": 17.5,
+			"until": 6.5,
+			"sleep": 8,
+			"wake": 16,
+			"fights": true,
+			"suits": [
+				"brave",
+				"night_owl",
+				"stargazer",
+				"loyal"
+			],
+			"unsuited": [
+				"timid",
+				"afraid_of_dark",
+				"sleepyhead"
+			],
+			"work": {
+				"way": "patrol"
+			}
+		},
+		{
+			"id": "day_guard",
+			"places": 2,
+			"from": 5.5,
+			"until": 18.5,
+			"sleep": 21,
+			"wake": 5,
+			"fights": true,
+			"suits": [
+				"brave",
+				"early_riser",
+				"loyal"
+			],
+			"unsuited": [
+				"timid",
+				"sleepyhead"
+			],
+			"work": {
+				"way": "patrol"
+			}
+		}
+	]
+}

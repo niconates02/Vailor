@@ -1,0 +1,18 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:ingredients/meat",
+		"#vailor_harvest:ingredients/meat",
+		"#vailor_harvest:ingredients/meat",
+		"#c:crops/potato",
+		"#c:crops/carrot"
+	],
+	"result": {
+		"id": "vailor_harvest:drovers_stew"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

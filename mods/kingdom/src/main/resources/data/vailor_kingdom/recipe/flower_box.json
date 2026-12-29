@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"pattern": [
+		"SDS",
+		"SSS"
+	],
+	"key": {
+		"S": "#minecraft:wooden_slabs",
+		"D": "minecraft:dirt"
+	},
+	"result": {
+		"id": "vailor_kingdom:flower_box",
+		"count": 2
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"minecraft:beetroot",
+		"minecraft:beetroot",
+		"#vailor_harvest:ingredients/cabbage",
+		"#vailor_harvest:ingredients/onion"
+	],
+	"result": {
+		"id": "vailor_harvest:beetroot_broth"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

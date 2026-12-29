@@ -1,0 +1,22 @@
+{"order": 5, "needs": ["vailor_encore"], "icon": "vailor_encore:firefly_bottle", "pages": [
+	{"id": "start"},
+	{"id": "where"},
+	{"id": "where_far"},
+	{"id": "tuff_golem", "creature": "vailor_encore:tuff_golem"},
+	{"id": "glare", "creature": "vailor_encore:glare"},
+	{"id": "moobloom", "creature": "vailor_encore:moobloom"},
+	{"id": "golden_milk", "items": ["vailor_encore:golden_milk_bucket"]},
+	{"id": "rascal", "creature": "vailor_encore:rascal"},
+	{"id": "meerkat", "creature": "vailor_encore:meerkat"},
+	{"id": "ostrich", "creature": "vailor_encore:ostrich"},
+	{"id": "penguin", "creature": "vailor_encore:penguin"},
+	{"id": "crab", "creature": "vailor_encore:crab"},
+	{"id": "crab_claw", "items": ["vailor_encore:crab_claw"]},
+	{"id": "termite", "creature": "vailor_encore:termite"},
+	{"id": "fireflies", "items": ["vailor_encore:firefly_bottle"]},
+	{"id": "vulture", "creature": "vailor_encore:vulture"},
+	{"id": "great_hunger", "creature": "vailor_encore:great_hunger"},
+	{"id": "iceologer", "creature": "vailor_encore:iceologer"},
+	{"id": "barnacle", "creature": "vailor_encore:barnacle"},
+	{"id": "wildfire", "creature": "vailor_encore:wildfire"}
+]}

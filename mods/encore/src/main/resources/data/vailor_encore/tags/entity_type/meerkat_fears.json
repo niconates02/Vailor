@@ -1,0 +1,16 @@
+{
+	"values": [
+		{
+			"id": "vailor_wilds:eagle",
+			"required": false
+		},
+		{
+			"id": "vailor_wilds:rattlesnake",
+			"required": false
+		},
+		{
+			"id": "vailor_wilds:hyena",
+			"required": false
+		}
+	]
+}

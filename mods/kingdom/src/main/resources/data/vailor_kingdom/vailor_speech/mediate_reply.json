@@ -1,0 +1,11 @@
+{
+	"occasion": "mediate_reply",
+	"lines": [
+		{"text": "Perhaps you are right.", "when": ["voice.plain"]},
+		{"text": "You are a good friend, {other}.", "when": ["voice.warm"]},
+		{"text": "Hmph. Maybe.", "when": ["voice.gruff"]},
+		{"text": "For your sake, {other}, I shall be generous.", "when": ["voice.grand"]},
+		{"text": "I did not know how to begin.", "when": ["voice.shy"]},
+		{"text": "I would only do this for you, {other}.", "when": ["trait.grudge_keeper"]}
+	]
+}

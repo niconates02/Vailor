@@ -1,0 +1,20 @@
+{"order": 6, "needs": ["vailor_household"], "icon": "vailor_household:nook", "pages": [
+	{"id": "start"},
+	{"id": "finding"},
+	{"id": "elf_signs"},
+	{"id": "elf_kinds"},
+	{"id": "catching"},
+	{"id": "shackles", "recipe": "vailor_household:shackles"},
+	{"id": "nook", "recipe": "vailor_household:nook"},
+	{"id": "food"},
+	{"id": "slip", "recipe": "vailor_household:chore_slip"},
+	{"id": "carry", "items": ["vailor_household:chore_slip", "minecraft:chest"]},
+	{"id": "tend", "items": ["vailor_household:chore_slip", "minecraft:furnace"]},
+	{"id": "farm", "items": ["vailor_household:chore_slip", "minecraft:wheat"]},
+	{"id": "stock", "items": ["vailor_household:chore_slip", "minecraft:crafting_table"]},
+	{"id": "larder", "items": ["vailor_household:chore_slip", "minecraft:barrel"]},
+	{"id": "limits"},
+	{"id": "orders"},
+	{"id": "young", "items": ["vailor_harvest:golden_cheese"], "needs": ["vailor_harvest", "vailor_encore"]},
+	{"id": "free", "items": ["vailor_household:shackles"]}
+]}

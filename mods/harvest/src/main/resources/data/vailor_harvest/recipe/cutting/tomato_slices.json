@@ -1,0 +1,10 @@
+{
+	"type": "vailor_harvest:cutting",
+	"ingredient": "#c:crops/tomato",
+	"results": [
+		{
+			"id": "vailor_harvest:tomato_slices",
+			"count": 2
+		}
+	]
+}

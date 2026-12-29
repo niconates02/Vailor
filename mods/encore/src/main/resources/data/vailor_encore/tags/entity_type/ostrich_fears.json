@@ -1,0 +1,22 @@
+{
+	"values": [
+		"minecraft:wolf",
+		"minecraft:polar_bear",
+		{
+			"id": "vailor_wilds:alligator",
+			"required": false
+		},
+		{
+			"id": "vailor_wilds:lion",
+			"required": false
+		},
+		{
+			"id": "vailor_wilds:hyena",
+			"required": false
+		},
+		{
+			"id": "vailor_wilds:bear",
+			"required": false
+		}
+	]
+}

@@ -1,0 +1,94 @@
+{
+	"variants": {
+		"facing=north,fade=0,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints0"
+		},
+		"facing=east,fade=0,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints0",
+			"y": 90
+		},
+		"facing=south,fade=0,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints0",
+			"y": 180
+		},
+		"facing=west,fade=0,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints0",
+			"y": 270
+		},
+		"facing=north,fade=0,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints0_on_snow"
+		},
+		"facing=east,fade=0,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints0_on_snow",
+			"y": 90
+		},
+		"facing=south,fade=0,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints0_on_snow",
+			"y": 180
+		},
+		"facing=west,fade=0,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints0_on_snow",
+			"y": 270
+		},
+		"facing=north,fade=1,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints1"
+		},
+		"facing=east,fade=1,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints1",
+			"y": 90
+		},
+		"facing=south,fade=1,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints1",
+			"y": 180
+		},
+		"facing=west,fade=1,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints1",
+			"y": 270
+		},
+		"facing=north,fade=1,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints1_on_snow"
+		},
+		"facing=east,fade=1,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints1_on_snow",
+			"y": 90
+		},
+		"facing=south,fade=1,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints1_on_snow",
+			"y": 180
+		},
+		"facing=west,fade=1,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints1_on_snow",
+			"y": 270
+		},
+		"facing=north,fade=2,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints2"
+		},
+		"facing=east,fade=2,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints2",
+			"y": 90
+		},
+		"facing=south,fade=2,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints2",
+			"y": 180
+		},
+		"facing=west,fade=2,on_snow=false": {
+			"model": "vailor_dread:block/pale_footprints2",
+			"y": 270
+		},
+		"facing=north,fade=2,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints2_on_snow"
+		},
+		"facing=east,fade=2,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints2_on_snow",
+			"y": 90
+		},
+		"facing=south,fade=2,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints2_on_snow",
+			"y": 180
+		},
+		"facing=west,fade=2,on_snow=true": {
+			"model": "vailor_dread:block/pale_footprints2_on_snow",
+			"y": 270
+		}
+	}
+}

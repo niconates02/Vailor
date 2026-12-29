@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_arcana",
+	"version": "${version}",
+	"name": "Vailor: Arcana",
+	"description": "Rituals, spells and tiered progression.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.arcana.ArcanaMod"], "client": ["com.vailor.arcana.client.ArcanaClient"] },
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*", "vailor_core": "*"
+	}
+}

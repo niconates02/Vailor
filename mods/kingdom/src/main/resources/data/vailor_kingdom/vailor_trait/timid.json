@@ -1,0 +1,11 @@
+{
+	"nerve": -0.5,
+	"notice": 1.7,
+	"leanings": [
+		{
+			"toward": "shelter",
+			"when": "night",
+			"pull": 0.15
+		}
+	]
+}

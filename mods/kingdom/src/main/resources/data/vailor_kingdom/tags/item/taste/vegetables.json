@@ -1,0 +1,11 @@
+{
+	"values": [
+		"minecraft:carrot",
+		"minecraft:beetroot",
+		"minecraft:baked_potato",
+		{
+			"id": "#c:foods/vegetable",
+			"required": false
+		}
+	]
+}

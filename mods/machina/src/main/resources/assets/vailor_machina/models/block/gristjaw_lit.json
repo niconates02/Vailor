@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/orientable",
+	"textures": {
+		"front": "vailor_machina:block/gristjaw_front_lit",
+		"side": "vailor_machina:block/gristjaw_side",
+		"top": "vailor_machina:block/gristjaw_top"
+	}
+}

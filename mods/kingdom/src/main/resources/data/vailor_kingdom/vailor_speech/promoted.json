@@ -1,0 +1,10 @@
+{
+	"occasion": "promoted",
+	"lines": [
+		{"text": "Me? A {promoted}? Well. Thank you.", "when": ["voice.shy"]},
+		{"text": "{promoted}. About time.", "when": ["voice.gruff"]},
+		{"text": "A {promoted} of {realm}! They will sing of it.", "when": ["voice.grand"]},
+		{"text": "I will look after them all. I promise.", "when": ["voice.warm"]},
+		{"text": "A {promoted}. I had better polish something.", "when": ["voice.plain"]}
+	]
+}

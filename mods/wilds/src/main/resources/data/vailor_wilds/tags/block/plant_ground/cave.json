@@ -1,0 +1,10 @@
+{
+	"values": [
+		"#minecraft:supports_vegetation",
+		"#minecraft:base_stone_overworld",
+		"#minecraft:logs",
+		"minecraft:sculk",
+		"minecraft:dripstone_block",
+		"minecraft:calcite"
+	]
+}

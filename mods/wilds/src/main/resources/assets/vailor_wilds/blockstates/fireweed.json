@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"half=lower": {
+			"model": "vailor_wilds:block/fireweed_bottom"
+		},
+		"half=upper": {
+			"model": "vailor_wilds:block/fireweed_top"
+		}
+	}
+}

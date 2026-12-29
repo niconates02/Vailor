@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "wooden_stairs",
+	"key": {
+		"#": "vailor_wilds:willow_planks"
+	},
+	"pattern": [
+		"#  ",
+		"## ",
+		"###"
+	],
+	"result": {
+		"count": 4,
+		"id": "vailor_wilds:willow_stairs"
+	}
+}

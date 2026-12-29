@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:pumpkin_seeds",
+		"minecraft:pumpkin_seeds",
+		"minecraft:pumpkin_seeds",
+		"minecraft:pumpkin_seeds",
+		"minecraft:glass_bottle"
+	],
+	"result": {
+		"id": "vailor_harvest:cooking_oil"
+	}
+}

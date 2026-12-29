@@ -1,0 +1,18 @@
+{
+	"clashes": [
+		"grudge_keeper"
+	],
+	"warmth": 1.4,
+	"leanings": [
+		{
+			"toward": "help",
+			"when": "always",
+			"pull": 1.0
+		},
+		{
+			"toward": "talk",
+			"when": "grieving",
+			"pull": 0.2
+		}
+	]
+}

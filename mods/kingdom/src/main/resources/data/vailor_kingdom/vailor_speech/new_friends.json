@@ -1,0 +1,14 @@
+{
+	"occasion": "new_friends",
+	"lines": [
+		{"text": "You know what, {other}? You are all right.", "when": ["voice.plain"]},
+		{"text": "I am so glad you live here, {other}.", "when": ["voice.warm"]},
+		{"text": "Hm. I like you, {other}. Do not spread it.", "when": ["voice.gruff"]},
+		{"text": "Henceforth, {other}, my door is your door!", "when": ["voice.grand"]},
+		{"text": "I think we are friends, {other}. Are we friends?", "when": ["voice.shy"]},
+		{"text": "Same time tomorrow, {other}? I will keep you a seat.", "when": ["other.for.shared_meal"]},
+		{"text": "The day goes faster with you beside me, {other}.", "when": ["other.for.worked_together"]},
+		{"text": "I would have you at my back any day, {other}.", "when": ["other.for.stood_by"]},
+		{"text": "I will not forget what you did for me, {other}.", "when": ["other.for.rescued"]}
+	]
+}

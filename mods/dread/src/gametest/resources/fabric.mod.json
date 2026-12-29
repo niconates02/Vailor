@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_dread_test",
+	"version": "1.0.0",
+	"name": "Vailor: Dread tests",
+	"environment": "*",
+	"entrypoints": { "fabric-gametest": ["com.vailor.dread.gametest.DreadGameTest", "com.vailor.dread.gametest.SemblantGameTest", "com.vailor.dread.gametest.UndermireGameTest", "com.vailor.dread.gametest.TrophyGameTest", "com.vailor.dread.gametest.GuardGameTest", "com.vailor.dread.gametest.SignGameTest", "com.vailor.dread.gametest.NightBookGameTest", "com.vailor.dread.gametest.RuinGameTest", "com.vailor.dread.gametest.BarAndCandleGameTest", "com.vailor.dread.gametest.LatchwightGameTest", "com.vailor.dread.gametest.SnuffwickGameTest", "com.vailor.dread.gametest.CortegeGameTest"] },
+	"depends": { "vailor_dread": "*" }
+}

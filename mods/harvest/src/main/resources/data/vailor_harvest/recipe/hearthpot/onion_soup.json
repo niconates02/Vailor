@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:ingredients/onion",
+		"#vailor_harvest:ingredients/onion",
+		"#c:foods/bread",
+		"#vailor_harvest:ingredients/cheese"
+	],
+	"result": {
+		"id": "vailor_harvest:onion_soup"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"#c:flours/wheat",
+		"minecraft:carrot",
+		"minecraft:carrot",
+		"minecraft:sugar",
+		"#c:eggs"
+	],
+	"result": {
+		"id": "vailor_harvest:unbaked_carrot_cake"
+	}
+}

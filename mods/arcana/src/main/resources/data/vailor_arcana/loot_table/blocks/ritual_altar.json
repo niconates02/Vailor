@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vailor_arcana:ritual_altar"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vailor_arcana:blocks/ritual_altar"
+}

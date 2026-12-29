@@ -1,0 +1,45 @@
+{
+	"setting": "staked",
+	"priority": 36,
+	"goods": "sent",
+	"requirements": [
+		{
+			"what": "water",
+			"amount": 8
+		},
+		{
+			"what": "stake",
+			"amount": 3
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "fisher",
+			"places": 1,
+			"from": 6,
+			"until": 17,
+			"sleep": 21,
+			"wake": 5.5,
+			"suits": [
+				"unhurried",
+				"loves_rain",
+				"solitary",
+				"stargazer"
+			],
+			"unsuited": [
+				"restless",
+				"hates_rain"
+			],
+			"work": {
+				"way": "fish",
+				"tool": "minecraft:fishing_rod",
+				"tool_name": "a fishing rod",
+				"needs_tool": true
+			}
+		}
+	]
+}

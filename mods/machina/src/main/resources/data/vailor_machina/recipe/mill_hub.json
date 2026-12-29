@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"L": "#minecraft:logs",
+		"P": "#minecraft:planks",
+		"S": "vailor_machina:shaft",
+		"I": "minecraft:iron_ingot"
+	},
+	"pattern": [
+		"LPL",
+		"PIS",
+		"LPL"
+	],
+	"result": {
+		"id": "vailor_machina:mill_hub"
+	}
+}

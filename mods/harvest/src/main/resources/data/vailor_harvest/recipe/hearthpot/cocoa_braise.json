@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:ingredients/meat",
+		"#vailor_harvest:ingredients/meat",
+		"#c:crops/cocoa_bean",
+		"#c:mushrooms"
+	],
+	"result": {
+		"id": "vailor_harvest:cocoa_braise"
+	},
+	"portions": 2,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

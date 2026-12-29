@@ -1,0 +1,243 @@
+package com.vailor.wilds.gametest.animals;
+
+import static com.vailor.wilds.gametest.animals.Animals.DAY;
+import static com.vailor.wilds.gametest.animals.Animals.DUSK;
+import static com.vailor.wilds.gametest.animals.Animals.FAR_APART;
+import static com.vailor.wilds.gametest.animals.Animals.FIELD;
+import static com.vailor.wilds.gametest.animals.Animals.check;
+import static com.vailor.wilds.gametest.animals.Animals.fed;
+import static com.vailor.wilds.gametest.animals.Animals.fill;
+import static com.vailor.wilds.gametest.animals.Animals.riverbank;
+import static com.vailor.wilds.gametest.animals.Animals.spawn;
+
+import com.vailor.wilds.domain.animal.Appetite;
+import com.vailor.wilds.domain.HerdMood;
+import com.vailor.wilds.infrastructure.forest.Bear;
+import com.vailor.wilds.infrastructure.forest.Boar;
+import com.vailor.wilds.infrastructure.forest.Deer;
+import com.vailor.wilds.infrastructure.forest.ForestAnimals;
+import com.vailor.wilds.infrastructure.kit.WildAnimal;
+import java.util.List;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.bee.Bee;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.BeehiveBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FarmlandBlock;
+import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
+import net.minecraft.world.phys.Vec3;
+
+public final class ForestTest {
+	private static void field(GameTestHelper helper) {
+		fill(helper, 0, 0, 0, 31, 0, 23, Blocks.GRASS_BLOCK);
+	}
+
+	static void use(TestPlayer player, WildAnimal animal, ItemStack stack) {
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		player.interactOn(animal, InteractionHand.MAIN_HAND, Vec3.ZERO);
+	}
+
+	private static <T extends WildAnimal> T hungry(T animal) {
+		animal.setAppetite(new Appetite(0));
+		return animal;
+	}
+
+	// ---- Bear ----
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 1500)
+	public void aBearFishesForItselfAndATameOneForItsOwner(GameTestHelper helper) {
+		riverbank(helper);
+		Bear wild = hungry(spawn(helper, ForestAnimals.BEAR, 8.5, 4, 6.5));
+		Bear tame = hungry(spawn(helper, ForestAnimals.BEAR, 8.5, 4, 17.5));
+		TestPlayer owner = TestPlayer.join(helper, 9.5, 4, 17.5);
+		tame.tame(owner);
+		tame.setOrderedToSit(false);
+		wild.setNoAi(true);
+		helper.startSequence()
+				.thenWaitUntil(() -> check(helper, !tame.isHungry(), "the tame one caught nothing yet"))
+				.thenWaitUntil(() -> check(helper, fish(helper) == 1, fish(helper) + " fish on the bank"))
+				.thenExecute(() -> {
+					// Or the wild one, or the owner, may pick that one up.
+					tame.discard();
+					helper.killAllEntitiesOfClass(ItemEntity.class);
+					wild.setNoAi(false);
+				})
+				.thenWaitUntil(() -> check(helper, !wild.isHungry(), "the wild one caught nothing yet"))
+				.thenExecute(() -> {
+					check(helper, fish(helper) == 0, "the wild one left a fish lying");
+					owner.leave();
+				})
+				.thenSucceed();
+	}
+
+	private static int fish(GameTestHelper helper) {
+		return helper.getEntities(EntityTypes.ITEM, new BlockPos(14, 4, 12), 24).stream().map(ItemEntity::getItem)
+				.filter(stack -> stack.is(Items.SALMON) || stack.is(Items.COD)).mapToInt(ItemStack::getCount).sum();
+	}
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 2500)
+	public void aBearEmptiesAWildNestButHarmsNeitherNestNorBeesNorHives(GameTestHelper helper) {
+		field(helper);
+		BlockPos nest = new BlockPos(12, 3, 11);
+		BlockPos hive = new BlockPos(6, 2, 6);
+		helper.setBlock(nest.above(), Blocks.OAK_LOG);
+		helper.setBlock(nest, Blocks.BEE_NEST.defaultBlockState().setValue(BeehiveBlock.HONEY_LEVEL, 5));
+		helper.setBlock(hive, Blocks.BEEHIVE.defaultBlockState().setValue(BeehiveBlock.HONEY_LEVEL, 5));
+		BeehiveBlockEntity home = helper.getBlockEntity(nest, BeehiveBlockEntity.class);
+		for (int i = 0; i < 3; i++) {
+			home.addOccupant(helper.spawn(EntityTypes.BEE, new BlockPos(12, 2, 10)));
+		}
+		Bear bear = hungry(spawn(helper, ForestAnimals.BEAR, 8.5, 1, 11.5));
+		helper.startSequence()
+				.thenWaitUntil(() -> check(helper, helper.getBlockState(nest).getValue(BeehiveBlock.HONEY_LEVEL) == 0, "still full"))
+				.thenExecuteFor(200, () -> {
+					helper.assertBlockPresent(Blocks.BEE_NEST, nest);
+					check(helper, helper.getBlockState(hive).getValue(BeehiveBlock.HONEY_LEVEL) == 5, "robbed somebody's hive");
+					List<Bee> bees = helper.getEntities(EntityTypes.BEE, new BlockPos(12, 3, 11), 30);
+					check(helper, bees.size() + home.getOccupantCount() == 3, "bees died");
+					check(helper, bees.stream().noneMatch(Bee::isAngry), "angry bees");
+					check(helper, bear.getHealth() == bear.getMaxHealth() && !bear.isHungry(), "it paid for its honey");
+				})
+				.thenSucceed();
+	}
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 300)
+	public void aBearRearsUpAndLetsYouBackAway(GameTestHelper helper) {
+		field(helper);
+		Bear bear = fed(spawn(helper, ForestAnimals.BEAR, 5.5, 1, 11.5));
+		TestPlayer player = TestPlayer.join(helper, 9.5, 1, 11.5);
+		Vec3 far = helper.absoluteVec(new Vec3(22.5, 1, 11.5));
+		helper.startSequence()
+				.thenWaitUntil(() -> check(helper, bear.getTarget() == player, "does not mind"))
+				.thenExecuteFor(20, () -> check(helper, player.getHealth() == player.getMaxHealth(), "no warning"))
+				.thenExecute(() -> player.teleportTo(far.x, far.y, far.z))
+				.thenIdle(10)
+				.thenExecuteFor(60, () -> check(helper, bear.getTarget() == null, "hunts someone who backed away"))
+				.thenExecute(player::leave)
+				.thenSucceed();
+	}
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 300)
+	public void aRiddenBearFightsMonstersAndLeavesOthersAlone(GameTestHelper helper) {
+		field(helper);
+		TestPlayer rider = TestPlayer.join(helper, 7.5, 1, 11.5);
+		Bear bear = fed(spawn(helper, ForestAnimals.BEAR, 5.5, 1, 11.5));
+		bear.tame(rider);
+		bear.setOrderedToSit(false);
+		use(rider, bear, new ItemStack(Items.SADDLE));
+		use(rider, bear, ItemStack.EMPTY);
+		check(helper, bear.getControllingPassenger() == rider, "not riding");
+		LivingEntity cow = helper.spawnWithNoFreeWill(EntityTypes.COW, new BlockPos(5, 1, 9));
+		LivingEntity husk = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 13));
+		// Something at its back, or the first blow throws it out of reach.
+		fill(helper, 3, 1, 14, 7, 3, 14, Blocks.STONE);
+		helper.startSequence()
+				.thenWaitUntil(() -> check(helper, !husk.isAlive(), "the husk is still there with " + husk.getHealth()))
+				.thenExecute(() -> {
+					check(helper, cow.getHealth() == cow.getMaxHealth(), "it struck a cow");
+					rider.stopRiding();
+					rider.leave();
+				})
+				.thenSucceed();
+	}
+
+	// ---- Deer ----
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 400)
+	public void theHerdBoundsAwayAndTheFawnLiesStill(GameTestHelper helper) {
+		field(helper);
+		Deer doe = spawn(helper, ForestAnimals.DEER, 12.5, 1, 11.5);
+		// Not on the far side of the doe from the wolf: she would run into it and push it along.
+		Deer fawn = spawn(helper, ForestAnimals.DEER, 11, 1, 15.5);
+		fawn.setBaby(true);
+		Vec3[] lay = {null};
+		helper.onEachTick(() -> check(helper, lay[0] == null || fawn.isResting() && fawn.position().distanceTo(lay[0]) < 0.5,
+				"the fawn did not lie still: rests " + fawn.isResting() + ", lay at " + lay[0] + ", is at " + fawn.position()));
+		helper.startSequence()
+				.thenIdle(5)
+				.thenExecute(() -> {
+					fawn.bond().bornTo(doe);
+					helper.spawnWithNoFreeWill(EntityTypes.WOLF, new BlockPos(4, 1, 12));
+				})
+				.thenWaitUntil(() -> check(helper, fawn.isResting() && fawn.bond().mood() == HerdMood.FLEEING, "the fawn does not hide"))
+				.thenExecute(() -> lay[0] = fawn.position())
+				.thenWaitUntil(() -> check(helper, doe.distanceTo(fawn) > 7, "the doe has not run"))
+				.thenSucceed();
+	}
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DUSK, maxTicks = 6000)
+	public void stagsSparWithoutHurtingEachOther(GameTestHelper helper) {
+		field(helper);
+		Deer one = spawn(helper, ForestAnimals.DEER, 8.5, 1, 11.5);
+		Deer other = spawn(helper, ForestAnimals.DEER, 13.5, 1, 11.5);
+		Deer doe = spawn(helper, ForestAnimals.DEER, 11.5, 1, 15.5);
+		one.setVariant(Deer.STAG);
+		other.setVariant(Deer.STAG);
+		doe.setVariant(Deer.DOE);
+		helper.onEachTick(() -> check(helper, doe.rival() == null, "a doe spars"));
+		helper.startSequence()
+				.thenWaitUntil(() -> check(helper, one.rival() == other && other.rival() == one, "no contest"))
+				.thenWaitUntil(() -> check(helper, one.rival() == null && other.rival() == null, "still at it"))
+				.thenIdle(5)
+				.thenExecute(() -> {
+					check(helper, one.getHealth() == one.getMaxHealth() && other.getHealth() == other.getMaxHealth(), "somebody got hurt");
+					int pieces = helper.getEntities(EntityTypes.ITEM, new BlockPos(11, 1, 11), 24).stream()
+							.filter(item -> item.getItem().is(Items.BONE)).mapToInt(item -> item.getItem().getCount()).sum();
+					check(helper, pieces == 1 || pieces == 2, pieces + " pieces of antler");
+				})
+				.thenSucceed();
+	}
+
+	// ---- Boar ----
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 6000)
+	public void aBoarRootsUpOneFindADayAndSparesFields(GameTestHelper helper) {
+		field(helper);
+		fill(helper, 10, 0, 8, 14, 0, 14, Blocks.FARMLAND);
+		for (BlockPos pos : BlockPos.betweenClosed(10, 0, 8, 14, 0, 14)) {
+			helper.setBlock(pos, Blocks.FARMLAND.defaultBlockState().setValue(FarmlandBlock.MOISTURE, 7));
+			helper.setBlock(pos.above(), Blocks.CARROTS);
+		}
+		Boar boar = spawn(helper, ForestAnimals.BOAR, 6.5, 1, 11.5);
+		helper.startSequence()
+				.thenWaitUntil(() -> check(helper, !finds(helper).isEmpty(), "found nothing yet"))
+				.thenExecute(() -> check(helper, finds(helper).size() == 1, "too much at once"))
+				.thenExecuteFor(1200, () -> check(helper, finds(helper).size() == 1, "found more the same day"))
+				.thenExecute(() -> {
+					helper.assertBlockPresent(Blocks.CARROTS, new BlockPos(10, 1, 8));
+					helper.assertBlockPresent(Blocks.CARROTS, new BlockPos(14, 1, 14));
+					check(helper, boar.isAlive(), "gone");
+				})
+				.thenSucceed();
+	}
+
+	private static List<ItemEntity> finds(GameTestHelper helper) {
+		return helper.getEntities(EntityTypes.ITEM, new BlockPos(15, 1, 11), 32).stream().toList();
+	}
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 500)
+	public void aBoarGuardsItsPigletsWithOneAvoidableCharge(GameTestHelper helper) {
+		field(helper);
+		Boar sow = spawn(helper, ForestAnimals.BOAR, 5.5, 1, 11.5);
+		Boar piglet = spawn(helper, ForestAnimals.BOAR, 12.5, 1, 11.5);
+		piglet.setBaby(true);
+		piglet.setNoAi(true);
+		TestPlayer player = TestPlayer.join(helper, 11.5, 1, 13.5);
+		helper.startSequence()
+				.thenWaitUntil(() -> check(helper, sow.getTarget() == player, "does not mind"))
+				.thenExecuteFor(20, () -> check(helper, player.getHealth() == player.getMaxHealth(), "no warning"))
+				.thenWaitUntil(() -> check(helper, player.getHealth() < player.getMaxHealth(), "missed someone standing still"))
+				.thenExecute(() -> {
+					check(helper, player.getHealth() >= player.getMaxHealth() - 6, "too hard a blow");
+					player.leave();
+				})
+				.thenSucceed();
+	}
+}

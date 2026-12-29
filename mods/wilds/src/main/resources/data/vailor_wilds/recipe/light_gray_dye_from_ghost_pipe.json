@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "light_gray_dye",
+	"ingredients": [
+		"vailor_wilds:ghost_pipe"
+	],
+	"result": {
+		"count": 1,
+		"id": "minecraft:light_gray_dye"
+	}
+}

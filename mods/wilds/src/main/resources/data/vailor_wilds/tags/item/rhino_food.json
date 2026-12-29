@@ -1,0 +1,7 @@
+{
+	"values": [
+		"minecraft:wheat",
+		"minecraft:hay_block",
+		{"id": "vailor_harvest:cabbage", "required": false}
+	]
+}

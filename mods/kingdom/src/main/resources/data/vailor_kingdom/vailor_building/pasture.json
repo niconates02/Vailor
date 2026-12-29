@@ -1,0 +1,41 @@
+{
+	"setting": "staked",
+	"priority": 38,
+	"goods": "sent",
+	"requirements": [
+		{
+			"what": "stake",
+			"amount": 3
+		},
+		{
+			"what": "storage",
+			"amount": 1
+		}
+	],
+	"posts": [
+		{
+			"id": "herder",
+			"places": 1,
+			"from": 6.5,
+			"until": 18,
+			"sleep": 21,
+			"wake": 6,
+			"suits": [
+				"kind",
+				"unhurried",
+				"early_riser"
+			],
+			"unsuited": [
+				"brisk"
+			],
+			"work": {
+				"way": "herd",
+				"tool": "minecraft:shears",
+				"tool_name": "shears",
+				"uses": [
+					"#vailor_kingdom:herd_food"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"clashes": [
+		"early_riser"
+	],
+	"rise": 1.25,
+	"retire": -0.75,
+	"needs": {
+		"rest": 1.35
+	},
+	"leanings": [
+		{
+			"toward": "sleep",
+			"when": "tired",
+			"pull": 0.15
+		}
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:ingredients/meat",
+		"#vailor_harvest:ingredients/meat",
+		"vailor_harvest:chilli",
+		"#vailor_harvest:ingredients/tomato",
+		"#vailor_harvest:ingredients/onion"
+	],
+	"result": {
+		"id": "vailor_harvest:chilli_stew"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

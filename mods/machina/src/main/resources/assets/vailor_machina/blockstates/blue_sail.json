@@ -1,0 +1,18 @@
+{
+	"variants": {
+		"axis=z,upright=true": {
+			"model": "vailor_machina:block/blue_sail"
+		},
+		"axis=z,upright=false": {
+			"model": "vailor_machina:block/blue_sail_lying"
+		},
+		"axis=x,upright=true": {
+			"model": "vailor_machina:block/blue_sail",
+			"y": 90
+		},
+		"axis=x,upright=false": {
+			"model": "vailor_machina:block/blue_sail_lying",
+			"y": 90
+		}
+	}
+}

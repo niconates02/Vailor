@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"pattern": [
+		"DDD",
+		"D#D",
+		"DDD"
+	],
+	"key": {
+		"D": "vailor_kingdom:daub",
+		"#": "minecraft:red_dye"
+	},
+	"result": {
+		"id": "vailor_kingdom:faded_red_daub",
+		"count": 8
+	}
+}

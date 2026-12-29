@@ -1,0 +1,303 @@
+{
+	"ambient.heartbeat": {
+		"subtitle": "subtitles.vailor_dread.ambient.heartbeat",
+		"sounds": [
+			{ "name": "minecraft:block.note_block.basedrum", "type": "event", "volume": 0.9, "pitch": 0.5 }
+		]
+	},
+	"block.door_bar.hold": {
+		"subtitle": "subtitles.vailor_dread.block.door_bar.hold",
+		"sounds": [
+			{ "name": "minecraft:block.barrel.close", "type": "event", "volume": 0.8, "pitch": 0.7 },
+			{ "name": "minecraft:block.wooden_trapdoor.close", "type": "event", "volume": 0.6, "pitch": 0.6 }
+		]
+	},
+	"entity.latchwight.knock": {
+		"subtitle": "subtitles.vailor_dread.entity.latchwight.knock",
+		"sounds": [
+			{ "name": "minecraft:entity.zombie.attack_wooden_door", "type": "event", "volume": 0.6, "pitch": 0.5 }
+		]
+	},
+	"entity.latchwight.enter": {
+		"subtitle": "subtitles.vailor_dread.entity.latchwight.enter",
+		"sounds": [
+			{ "name": "minecraft:block.wooden_door.open", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.latchwight.enter_under": {
+		"sounds": [
+			{ "name": "minecraft:entity.creaking.activate", "type": "event", "volume": 0.8, "pitch": 0.5 }
+		]
+	},
+	"entity.latchwight.leave": {
+		"subtitle": "subtitles.vailor_dread.entity.latchwight.leave",
+		"sounds": [
+			{ "name": "minecraft:block.wooden_trapdoor.close", "type": "event", "volume": 0.5, "pitch": 0.5 },
+			{ "name": "minecraft:block.barrel.close", "type": "event", "volume": 0.7, "pitch": 0.5 }
+		]
+	},
+	"entity.latchwight.creak": {
+		"subtitle": "subtitles.vailor_dread.entity.latchwight.creak",
+		"sounds": [
+			{ "name": "minecraft:block.wooden_door.open", "type": "event", "volume": 0.6, "pitch": 0.45 },
+			{ "name": "minecraft:block.chest.open", "type": "event", "volume": 0.6, "pitch": 0.45 }
+		]
+	},
+	"entity.latchwight.step": {
+		"subtitle": "subtitles.vailor_dread.entity.latchwight.step",
+		"sounds": [
+			{ "name": "minecraft:block.wooden_button.click_on", "type": "event", "volume": 0.8, "pitch": 0.5 },
+			{ "name": "minecraft:block.wooden_pressure_plate.click_on", "type": "event", "volume": 0.8, "pitch": 0.5 }
+		]
+	},
+	"entity.latchwight.strike": {
+		"subtitle": "subtitles.vailor_dread.entity.latchwight.strike",
+		"sounds": [
+			{ "name": "minecraft:block.wooden_door.close", "type": "event", "volume": 1, "pitch": 0.5 },
+			{ "name": "minecraft:block.barrel.close", "type": "event", "volume": 1, "pitch": 0.6 }
+		]
+	},
+	"entity.latchwight.hurt": {
+		"subtitle": "subtitles.vailor_dread.entity.latchwight.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.zombie.attack_wooden_door", "type": "event", "volume": 0.6, "pitch": 0.8 },
+			{ "name": "minecraft:entity.armor_stand.hit", "type": "event", "volume": 1, "pitch": 0.6 }
+		]
+	},
+	"entity.latchwight.death": {
+		"subtitle": "subtitles.vailor_dread.entity.latchwight.death",
+		"sounds": [
+			{ "name": "minecraft:entity.zombie.break_wooden_door", "type": "event", "volume": 0.7, "pitch": 0.5 },
+			{ "name": "minecraft:entity.armor_stand.break", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.tarrier.creak": {
+		"subtitle": "subtitles.vailor_dread.entity.tarrier.creak",
+		"sounds": [
+			{ "name": "minecraft:entity.creaking.ambient", "type": "event", "volume": 0.5, "pitch": 0.6 },
+			{ "name": "minecraft:block.bamboo_wood_door.open", "type": "event", "volume": 0.35, "pitch": 0.5 }
+		]
+	},
+	"entity.tarrier.step": {
+		"subtitle": "subtitles.vailor_dread.entity.tarrier.step",
+		"sounds": [
+			{ "name": "minecraft:block.bamboo_wood_button.click_on", "type": "event", "volume": 0.8, "pitch": 0.6 },
+			{ "name": "minecraft:block.bamboo_wood_button.click_off", "type": "event", "volume": 0.8, "pitch": 0.55 }
+		]
+	},
+	"entity.tarrier.strike": {
+		"subtitle": "subtitles.vailor_dread.entity.tarrier.strike",
+		"sounds": [
+			{ "name": "minecraft:item.spear_wood.attack", "type": "event", "volume": 1, "pitch": 0.6 },
+			{ "name": "minecraft:entity.creaking.attack", "type": "event", "volume": 0.9, "pitch": 0.7 }
+		]
+	},
+	"entity.tarrier.hurt": {
+		"subtitle": "subtitles.vailor_dread.entity.tarrier.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.zombie.attack_wooden_door", "type": "event", "volume": 0.5, "pitch": 1.4 },
+			{ "name": "minecraft:item.spear_wood.hit", "type": "event", "volume": 1, "pitch": 0.7 }
+		]
+	},
+	"entity.tarrier.death": {
+		"subtitle": "subtitles.vailor_dread.entity.tarrier.death",
+		"sounds": [
+			{ "name": "minecraft:entity.zombie.break_wooden_door", "type": "event", "volume": 0.6, "pitch": 0.7 },
+			{ "name": "minecraft:entity.creaking.death", "type": "event", "volume": 1, "pitch": 0.7 }
+		]
+	},
+	"entity.semblant.shed": {
+		"subtitle": "subtitles.vailor_dread.entity.semblant.shed",
+		"sounds": [
+			{ "name": "minecraft:entity.sheep.shear", "type": "event", "volume": 1, "pitch": 0.5 },
+			{ "name": "minecraft:entity.bogged.shear", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.semblant.shed_under": {
+		"sounds": [
+			{ "name": "minecraft:entity.slime.squish", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.semblant.voice": {
+		"subtitle": "subtitles.vailor_dread.entity.semblant.voice",
+		"sounds": [
+			{ "name": "minecraft:entity.sheep.ambient", "type": "event", "volume": 0.8, "pitch": 0.45 },
+			{ "name": "minecraft:entity.hoglin.ambient", "type": "event", "volume": 0.6, "pitch": 1.5 },
+			{ "name": "minecraft:entity.goat.screaming.ambient", "type": "event", "volume": 0.5, "pitch": 0.5 }
+		]
+	},
+	"entity.semblant.strike": {
+		"subtitle": "subtitles.vailor_dread.entity.semblant.strike",
+		"sounds": [
+			{ "name": "minecraft:entity.phantom.bite", "type": "event", "volume": 1, "pitch": 0.7 },
+			{ "name": "minecraft:entity.hoglin.attack", "type": "event", "volume": 0.7, "pitch": 1.4 }
+		]
+	},
+	"entity.semblant.hurt": {
+		"subtitle": "subtitles.vailor_dread.entity.semblant.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.goat.screaming.hurt", "type": "event", "volume": 0.8, "pitch": 0.6 },
+			{ "name": "minecraft:entity.sheep.hurt", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.semblant.death": {
+		"subtitle": "subtitles.vailor_dread.entity.semblant.death",
+		"sounds": [
+			{ "name": "minecraft:entity.goat.screaming.death", "type": "event", "volume": 0.9, "pitch": 0.5 },
+			{ "name": "minecraft:entity.hoglin.death", "type": "event", "volume": 0.8, "pitch": 1.4 }
+		]
+	},
+	"entity.undermire.stir": {
+		"subtitle": "subtitles.vailor_dread.entity.undermire.stir",
+		"sounds": [
+			{ "name": "minecraft:block.bubble_column.upwards_inside", "type": "event", "volume": 0.6, "pitch": 0.5 }
+		]
+	},
+	"entity.undermire.gurgle": {
+		"subtitle": "subtitles.vailor_dread.entity.undermire.gurgle",
+		"sounds": [
+			{ "name": "minecraft:entity.drowned.ambient_water", "type": "event", "volume": 0.5, "pitch": 0.5 },
+			{ "name": "minecraft:block.bubble_column.whirlpool_ambient", "type": "event", "volume": 0.7, "pitch": 0.6 }
+		]
+	},
+	"entity.undermire.rise": {
+		"subtitle": "subtitles.vailor_dread.entity.undermire.rise",
+		"sounds": [
+			{ "name": "minecraft:entity.ravager.ambient", "type": "event", "volume": 0.8, "pitch": 0.5 },
+			{ "name": "minecraft:entity.sniffer.digging", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.undermire.rise_under": {
+		"sounds": [
+			{ "name": "minecraft:entity.player.splash.high_speed", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.undermire.slam": {
+		"subtitle": "subtitles.vailor_dread.entity.undermire.slam",
+		"sounds": [
+			{ "name": "minecraft:entity.ravager.attack", "type": "event", "volume": 0.8, "pitch": 0.5 },
+			{ "name": "minecraft:entity.goat.ram_impact", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.undermire.slam_under": {
+		"sounds": [
+			{ "name": "minecraft:entity.generic.splash", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.undermire.sink": {
+		"subtitle": "subtitles.vailor_dread.entity.undermire.sink",
+		"sounds": [
+			{ "name": "minecraft:block.bubble_column.whirlpool_inside", "type": "event", "volume": 0.8, "pitch": 0.6 }
+		]
+	},
+	"entity.undermire.hurt": {
+		"subtitle": "subtitles.vailor_dread.entity.undermire.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.drowned.hurt_water", "type": "event", "volume": 0.9, "pitch": 0.5 },
+			{ "name": "minecraft:entity.slime.hurt", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.undermire.death": {
+		"subtitle": "subtitles.vailor_dread.entity.undermire.death",
+		"sounds": [
+			{ "name": "minecraft:entity.ravager.death", "type": "event", "volume": 0.8, "pitch": 0.5 },
+			{ "name": "minecraft:entity.drowned.death_water", "type": "event", "volume": 1, "pitch": 0.45 }
+		]
+	},
+	"block.bone_chime.ring": {
+		"subtitle": "subtitles.vailor_dread.block.bone_chime.ring",
+		"sounds": [
+			{ "name": "minecraft:block.note_block.xylophone", "type": "event", "volume": 0.35, "pitch": 1 }
+		]
+	},
+	"entity.snuffwick.draw": {
+		"subtitle": "subtitles.vailor_dread.entity.snuffwick.draw",
+		"sounds": [
+			{ "name": "minecraft:block.fire.ambient", "type": "event", "volume": 0.5, "pitch": 0.5 },
+			{ "name": "minecraft:entity.breeze.inhale", "type": "event", "volume": 0.35, "pitch": 0.5 }
+		]
+	},
+	"entity.snuffwick.gutter": {
+		"subtitle": "subtitles.vailor_dread.entity.snuffwick.gutter",
+		"sounds": [
+			{ "name": "minecraft:block.candle.ambient", "type": "event", "volume": 1, "pitch": 0.6 }
+		]
+	},
+	"entity.snuffwick.snuff": {
+		"subtitle": "subtitles.vailor_dread.entity.snuffwick.snuff",
+		"sounds": [
+			{ "name": "minecraft:block.candle.extinguish", "type": "event", "volume": 1, "pitch": 0.55 },
+			{ "name": "minecraft:block.fire.extinguish", "type": "event", "volume": 0.25, "pitch": 0.6 }
+		]
+	},
+	"entity.snuffwick.drip": {
+		"subtitle": "subtitles.vailor_dread.entity.snuffwick.drip",
+		"sounds": [
+			{ "name": "minecraft:block.pointed_dripstone.drip_lava", "type": "event", "volume": 0.8, "pitch": 0.6 },
+			{ "name": "minecraft:block.honey_block.slide", "type": "event", "volume": 0.4, "pitch": 0.6 }
+		]
+	},
+	"entity.snuffwick.recoil": {
+		"subtitle": "subtitles.vailor_dread.entity.snuffwick.recoil",
+		"sounds": [
+			{ "name": "minecraft:block.fire.extinguish", "type": "event", "volume": 0.5, "pitch": 1.5 },
+			{ "name": "minecraft:entity.slime.squish_small", "type": "event", "volume": 1, "pitch": 0.6 }
+		]
+	},
+	"entity.snuffwick.touch": {
+		"subtitle": "subtitles.vailor_dread.entity.snuffwick.touch",
+		"sounds": [
+			{ "name": "minecraft:entity.slime.attack", "type": "event", "volume": 1, "pitch": 0.5 },
+			{ "name": "minecraft:entity.generic.burn", "type": "event", "volume": 0.4, "pitch": 0.6 }
+		]
+	},
+	"entity.snuffwick.hurt": {
+		"subtitle": "subtitles.vailor_dread.entity.snuffwick.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.slime.hurt_small", "type": "event", "volume": 1, "pitch": 0.6 },
+			{ "name": "minecraft:block.fire.extinguish", "type": "event", "volume": 0.3, "pitch": 1.8 }
+		]
+	},
+	"entity.snuffwick.death": {
+		"subtitle": "subtitles.vailor_dread.entity.snuffwick.death",
+		"sounds": [
+			{ "name": "minecraft:entity.slime.death_small", "type": "event", "volume": 1, "pitch": 0.5 },
+			{ "name": "minecraft:block.candle.extinguish", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"entity.cortege.turn": {
+		"subtitle": "subtitles.vailor_dread.entity.cortege.turn",
+		"sounds": [
+			{ "name": "minecraft:block.chain.step", "type": "event", "volume": 0.9, "pitch": 0.5 },
+			{ "name": "minecraft:block.lantern.place", "type": "event", "volume": 0.6, "pitch": 0.5 }
+		]
+	},
+	"entity.cortege.follow": {
+		"subtitle": "subtitles.vailor_dread.entity.cortege.follow",
+		"sounds": [
+			{ "name": "minecraft:block.chain.step", "type": "event", "volume": 0.4, "pitch": 0.6 },
+			{ "name": "minecraft:item.armor.equip_leather", "type": "event", "volume": 0.5, "pitch": 0.5 }
+		]
+	},
+	"entity.cortege.touch": {
+		"subtitle": "subtitles.vailor_dread.entity.cortege.touch",
+		"sounds": [
+			{ "name": "minecraft:entity.player.hurt_freeze", "type": "event", "volume": 0.6, "pitch": 0.5 },
+			{ "name": "minecraft:entity.breeze.inhale", "type": "event", "volume": 0.4, "pitch": 0.5 }
+		]
+	},
+	"entity.cortege.hurt": {
+		"subtitle": "subtitles.vailor_dread.entity.cortege.hurt",
+		"sounds": [
+			{ "name": "minecraft:block.wool.break", "type": "event", "volume": 1, "pitch": 0.5 },
+			{ "name": "minecraft:block.chain.hit", "type": "event", "volume": 0.5, "pitch": 0.6 }
+		]
+	},
+	"entity.cortege.fade": {
+		"subtitle": "subtitles.vailor_dread.entity.cortege.fade",
+		"sounds": [
+			{ "name": "minecraft:block.candle.extinguish", "type": "event", "volume": 0.8, "pitch": 0.5 },
+			{ "name": "minecraft:entity.breeze.idle_ground", "type": "event", "volume": 0.2, "pitch": 0.5 }
+		]
+	}
+}

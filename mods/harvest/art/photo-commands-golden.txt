@@ -1,0 +1,42 @@
+# Commands that set up the golden cheese for photographs, in the form ScreenshotTour runs them. Harvest and Encore are needed.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player, by day, with no other mobs about.
+
+gamemode creative @s
+time set 2000
+weather clear
+
+# -- Golden cheese beside ordinary cheese (camera: tp @s 9200.5 -60 2.5 0 -5, facing south). Left golden, right ordinary.
+#    Photograph after 20 ticks.
+tp @s 9200.5 -60 2.5 0 -5
+fill 9197 -60 5 9203 -57 5 minecraft:spruce_planks
+summon minecraft:item_frame 9201 -58 4 {Facing:2b,Item:{id:"vailor_harvest:golden_cheese",count:1}}
+summon minecraft:item_frame 9199 -58 4 {Facing:2b,Item:{id:"vailor_harvest:cheese",count:1}}
+
+# -- Hearthpot with golden milk (camera: tp @s 9230.5 -59 1.5 0 30, on a barrier, looking down into the pots, facing south)
+#    Left the raw one, with two golden milk and salt in it, which is done after 400 ticks. Right a finished one, with two cheeses and
+#    the two buckets still in it. Between them the milk and the salt on the ground. Photograph after 20 ticks, and again after 420.
+tp @s 9230.5 -59 1.5 0 30
+setblock 9230 -60 1 minecraft:barrier
+tp @s 9230.5 -59 1.5 0 30
+setblock 9231 -60 4 minecraft:campfire[lit=true]
+setblock 9231 -59 4 vailor_harvest:hearthpot[contents=raw,facing=north]{Items:[{Slot:0b,id:"vailor_encore:golden_milk_bucket",count:1},{Slot:1b,id:"vailor_encore:golden_milk_bucket",count:1},{Slot:2b,id:"vailor_harvest:salt",count:1}]}
+setblock 9229 -60 4 minecraft:campfire[lit=true]
+setblock 9229 -59 4 vailor_harvest:hearthpot[contents=cooked,facing=north]{portion:{id:"vailor_harvest:golden_cheese",count:1},portions:2,Items:[{Slot:8b,id:"minecraft:bucket",count:1},{Slot:9b,id:"minecraft:bucket",count:1}]}
+summon minecraft:item 9230.3 -60 3.4 {Item:{id:"vailor_encore:golden_milk_bucket",count:1},PickupDelay:32767}
+summon minecraft:item 9230.8 -60 3.2 {Item:{id:"vailor_harvest:salt",count:1},PickupDelay:32767}
+
+# -- A first taste of golden cheese, which writes its page (camera: tp @s 9260.5 -60 0.5 0 0). No command can write a page: what a
+#    cook knows stands with the player, not in the book. Hold the use key for 45 ticks to eat, then release it. The line
+#    "You have learned" stands above the hotbar for a moment.
+tp @s 9260.5 -60 0.5 0 0
+item replace entity @s weapon.mainhand with vailor_harvest:golden_cheese
+
+# -- Cookbook (camera: tp @s 9260.5 -60 0.5 0 0). Run it after the first taste. Press the use key: the book opens on page 1, the contents.
+#    More >:        press Page Down twice. Page 3 is Soups and Stews, with nine dishes and "< Back   More >" below them. Once more
+#                   Page Down is page 4, where More > leads.
+#    Golden cheese: page 91, by clicks. Reopen the book, click "Preserves 1/8" on page 1, then "Golden Cheese" on page 13, its last dish.
+#                   In GUI pixels, with w the width of the screen: Preserves at (w/2 - 45, 126), Golden Cheese at (w/2 - 45, 117). Times
+#                   the GUI scale gives window pixels. Without the mouse: Page Down 90 times from page 1.
+#                   It must show the recipe and the line on the moobloom and the bee. A page that says "Not yet known" means the taste failed.
+tp @s 9260.5 -60 0.5 0 0
+item replace entity @s weapon.mainhand with vailor_harvest:cookbook

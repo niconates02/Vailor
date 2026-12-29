@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_guide_test",
+	"version": "1.0.0",
+	"name": "Vailor: Guide tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["com.vailor.guide.gametest.GuideGameTest"]
+	},
+	"depends": { "vailor_guide": "*" }
+}
