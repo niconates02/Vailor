@@ -17,7 +17,7 @@ The server and all players need the same version. The server has to be Fabric; P
 |---|---|
 | Wilds | Animals, pets and mounts |
 | Harvest | Crops, cooking and a cookbook |
-| Machina | Gears, shafts, mills and windmills you build yourself |
+| Machina | Gears, shafts, mills and windmills you build yourself, and metallurgy: new ores, mixed metals and steel |
 | Household | House elves that work at your base and travel with you |
 | Encore | Creatures from Minecraft's votes and announcements |
 | Dread | Things that come at night |

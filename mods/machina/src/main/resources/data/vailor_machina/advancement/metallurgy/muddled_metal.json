@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/crucible",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:muddled_metal"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:muddled_metal"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.muddled_metal.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.muddled_metal.description"
+		}
+	}
+}

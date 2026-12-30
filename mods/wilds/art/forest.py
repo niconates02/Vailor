@@ -1,7 +1,7 @@
 """Textures of the forest and mountain animals. Run from mods/wilds: python art/forest.py"""
 import math
 from PIL import Image
-from animal_canvas import PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
 from savanna import BLACK, SIDES, WHITE, cloth, leather, save
 
 HORN = (206, 190, 160)
@@ -373,7 +373,7 @@ def raccoon():
                 return mask
             if y == 1 and out < 3 or y == 4 and out < 2:
                 return pale
-            return dark if out == 3 and y < 3 else pale if y > 2 else steps[2]
+            return dark if out == 3 and y < 2 else pale if y > 2 else steps[2]
         if face in SIDES:
             a = ahead(face, x, fw)
             if y in (2, 3) and a < 2:
@@ -556,7 +556,7 @@ def skunk():
     def head(face, x, y, fw, fh):
         a = ahead(face, x, fw)
         if face in SIDES and y == 1 and a in (0, 1):
-            return PUPIL if a == 0 else (170, 160, 150)
+            return PUPIL if a == 0 else EYE_LIGHT
         if x in (1, 2) and (face == "up" or face == "front" and y < 2) or face == "up" and y == 0:
             return white
         return steps[2] if y == 0 else steps[1]
@@ -600,34 +600,35 @@ def snake(name, back, side, belly, mark, zigzag, iris, seed):
             return mix(belly, side, 0.25 if y % 2 else 0)
         if face == "up":
             if zigzag:
-                return mark if x == ((y // 2) % 2 if fw == 2 else (0, 1, 2, 1)[y % 4]) else back
+                at = (y // 2) % 2 if fw == 2 else (0, 1, 2, 1)[y % 4]
+                return mark if x in (at, at + fw - 3) else back
             return mix(back, side, 0.5) if y % 4 == 1 else back
         if zigzag:
             return mark if y == 0 and a % 4 == 1 else side
         # Dark bars down the flanks.
         if y == 0 and a % 4 == 1:
             return mix(back, (30, 34, 24), 0.55)
-        return side if y == 0 or fh == 1 else mix(side, belly, 0.5)
+        return side if y < fh - 1 or fh == 1 else mix(side, belly, 0.5)
 
     def head(face, x, y, fw, fh):
         a = ahead(face, x, fw)
-        if face in SIDES and y == 0 and a < 2:
-            return PUPIL if a == 0 else iris
+        if face in SIDES and y == 0 and a in (1, 2):
+            return PUPIL if a == 1 else iris
         if face == "up":
-            marked = y == 0 and x in (0, 3) or y == 1 and x in (1, 2) if zigzag else y == 0
+            marked = y == 0 and x in (0, 4) or y == 1 and x in (1, 3) or y == 2 and x == 2 if zigzag else y == 0
             return mark if marked else back
-        if face in SIDES and a == 2:
+        if face in SIDES and a == 3:
             return mark
-        return belly if face == "down" or y == 1 else side
+        return belly if face == "down" or y == 2 else side
 
     s = Sheet(seed, 48, even=True)
-    s.box(0, 0, 2, 2, 4, scales)
-    s.box(12, 0, 2, 1, 4, scales)
-    s.box(24, 0, 1, 1, 4, lambda f, x, y, w, h: belly if f == "down" else side)
-    s.box(0, 13, 3, 2, 4, scales)
-    s.box(0, 6, 4, 2, 3, head)
-    s.box(24, 6, 3, 1, 2, lambda f, x, y, w, h: belly if f == "down" else side if f != "up" else back)
-    s.box(14, 6, 3, 0, 3, lambda f, x, y, w, h: (150, 38, 48) if (x == 1) != (y == 0) else None)
+    s.box(0, 0, 3, 3, 4, scales)
+    s.box(14, 0, 2, 2, 4, scales)
+    s.box(26, 0, 1, 1, 4, lambda f, x, y, w, h: belly if f == "down" else side)
+    s.box(0, 10, 4, 3, 4, scales)
+    s.box(0, 20, 5, 3, 4, head)
+    s.box(18, 20, 4, 2, 2, lambda f, x, y, w, h: back if f == "up" else belly if f == "down" or y else side)
+    s.box(18, 8, 3, 0, 3, lambda f, x, y, w, h: (150, 38, 48) if (x == 1) != (y == 0) else None)
     save(s, name, 32)
 
 
@@ -659,7 +660,7 @@ def duck(name, shades, flank, breast, head_colour, collar, bill, feet, seed):
     def head(face, x, y, fw, fh):
         a = ahead(face, x, fw)
         if face in SIDES and y == 1 and a in (1, 2):
-            return PUPIL if a == 1 else mix(head_colour, WHITE, 0.55)
+            return PUPIL if a == 1 else EYE_LIGHT
         if name == "duck_hen" and (face in SIDES and y == 1 or face == "up" and 0 < x < fw - 1):
             return mix(head_colour, dark, 0.6)
         return mix(head_colour, WHITE, 0.12) if y == 0 or face == "up" else head_colour

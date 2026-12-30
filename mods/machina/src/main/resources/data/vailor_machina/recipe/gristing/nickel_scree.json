@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:gristing",
+	"ingredient": "vailor_machina:raw_nickel",
+	"result": {
+		"id": "vailor_machina:nickel_scree",
+		"count": 2
+	},
+	"turns": 6
+}

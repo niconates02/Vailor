@@ -1,13 +1,14 @@
-"""Draws all five allays without starting the game: python preview.py -> allays_preview.png
+"""Draws all six allays without starting the game: python preview.py -> allays_preview.png
 
 The parts below are the boxes of the game's allay model, resting in the air, with the bare layout in grey beside them.
+The gray one droops as AllayModelMixin has it, and once more as it is while it watches somebody work.
 """
 from math import cos, pi, sin
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-from make_textures import ART, COLOURS, TEXTURES
+from make_textures import ART, AWAKE, COLOURS, TEXTURES
 
 # Box: texture corner, corner, size, shrunk by. Then where it hangs, how it is turned, and on what.
 HEAD, BODY, RIGHT, LEFT = (0, -3.99, 0), (0, -4, 0), (-1.75, .5, 0), (1.75, .5, 0)
@@ -41,20 +42,24 @@ def texels(sheet, corner, at, size, shrunk=0.0):
                     yield np.array([a, b, b + dv / nv, a + dv / nv]), colour
 
 
-def allay(sheet, holds=None, flap=.25):
+def allay(sheet, holds=None, flap=.25, droop=0):
     """The whole creature. Holding something, it stretches its arms out before it."""
     reach, spread, inward = (-1.047, .436, .28) if holds is not None else (0, .436, 0)
+    nod, spread = .4 * droop, spread + (.06 - spread) * droop * (holds is None)
+    reach -= .12 * droop * (holds is None)
+    lift, fold = WING + (-.45 - WING) * droop, (pi / 4 - flap) + (.35 - (pi / 4 - flap)) * .65 * droop
+    sunk = np.array((0, droop, 0))
     parts = [
-        (((0, 0), (-2.5, -5, -2.5), (5, 5, 5)), HEAD, {}, False),
+        (((0, 0), (-2.5, -5, -2.5), (5, 5, 5)), HEAD, dict(x=nod), False),
         (((0, 10), (-1.5, 0, -1), (3, 4, 2)), (0, 0, 0), {}, True),
         (((0, 16), (-1.5, 0, -1), (3, 5, 2), -.2), (0, 0, 0), {}, True),
         (((23, 0), (-.75, -.5, -1), (1, 4, 2)), RIGHT, dict(x=reach, y=inward, z=spread), True),
         (((23, 6), (-.25, -.5, -1), (1, 4, 2)), LEFT, dict(x=reach, y=-inward, z=-spread), True),
-        (((16, 14), (0, 1, 0), (0, 5, 8)), (-.5, 0, .6), dict(x=WING, y=-pi / 4 + flap), True),
-        (((16, 14), (0, 1, 0), (0, 5, 8)), (.5, 0, .6), dict(x=WING, y=pi / 4 - flap), True)]
+        (((16, 14), (0, 1, 0), (0, 5, 8)), (-.5, 0, .6), dict(x=lift, y=-fold), True),
+        (((16, 14), (0, 1, 0), (0, 5, 8)), (.5, 0, .6), dict(x=lift, y=fold), True)]
     for box, hangs, turn, on_body in parts:
         for square, colour in texels(sheet, *box):
-            yield turned(square, **turn) + hangs + (BODY if on_body else (0, 0, 0)), colour
+            yield turned(square, **turn) + hangs + (BODY if on_body else (0, 0, 0)) + sunk, colour
     if holds is not None:
         # About where the game puts it: flat, upright, between the hands.
         n, size = holds.shape[0], .42
@@ -65,10 +70,10 @@ def allay(sheet, holds=None, flap=.25):
                     yield np.array([[0, y, z], [0, y, z - size], [0, y + size, z - size], [0, y + size, z]], float) + BODY, holds[v, u]
 
 
-def view(sheet, yaw, holds=None, back=(150, 178, 204), dim=1.0, pitch=.14):
+def view(sheet, yaw, holds=None, back=(150, 178, 204), dim=1.0, pitch=.14, droop=0):
     big = Image.new("RGBA", CELL, (*back, 255))
     squares = []
-    for square, colour in allay(sheet, holds):
+    for square, colour in allay(sheet, holds, droop=droop):
         a, b, _, d = square
         normal = np.cross(b - a, d - a)
         normal = turned(normal / (np.linalg.norm(normal) or 1), y=yaw)
@@ -109,16 +114,17 @@ def amethyst():
 
 
 def sheet():
-    looks = {"layout": layout(), **{name: np.asarray(Image.open(TEXTURES / f"entity/allay/{name}.png").convert("RGBA")) for name in COLOURS}}
+    looks = {"layout": layout(), **{name: np.asarray(Image.open(TEXTURES / f"entity/allay/{name}.png").convert("RGBA")) for name in (*COLOURS, *AWAKE)}}
     views = [("front", 0), ("from the side", .7), ("side", pi / 2), ("back", pi), ("back, from the side", pi + .7)]
     wide, tall = CELL
     page = Image.new("RGB", (wide * (len(views) + 4), tall * len(looks)))
     pen = ImageDraw.Draw(page)
     for row, (name, look) in enumerate(looks.items()):
-        pictures = [(title, view(look, yaw)) for title, yaw in views]
-        pictures.append(("holding", view(look, .7, amethyst())))
-        pictures.append(("dusk", view(look, .5, back=(38, 44, 66), dim=.72)))
-        pictures.append(("no red or green", without_red_and_green(view(look, .5))))
+        droop = name == "gray"
+        pictures = [(title, view(look, yaw, droop=droop)) for title, yaw in views]
+        pictures.append(("holding", view(look, .7, amethyst(), droop=droop)))
+        pictures.append(("dusk", view(look, .5, back=(38, 44, 66), dim=.72, droop=droop)))
+        pictures.append(("no red or green", without_red_and_green(view(look, .5, droop=droop))))
         flat = Image.fromarray(look).resize((192, 192), Image.NEAREST)
         texture = Image.new("RGBA", CELL, (70, 70, 74, 255))
         texture.alpha_composite(flat, (36, 30))

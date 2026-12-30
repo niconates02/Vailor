@@ -1,6 +1,6 @@
 """Textures of the desert animals and small life. Run from mods/wilds: python art/desert.py"""
 from PIL import Image
-from animal_canvas import PUPIL, Sheet, TEXTURES, ahead, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, coat, mix, spawn_egg, tones
 
 WHITE = (238, 236, 226)
 SIDES = ("left", "right")
@@ -57,17 +57,22 @@ def rattlesnake():
         if face == "down":
             return mix(belly, side, 0.35 if y % 2 else 0)
         if face == "up":
-            return mark if y in (1, 2) else rim if y == 0 else back
+            # A dark diamond on every link with a pale rim.
+            wide = min(x, fw - 1 - x) > 0 or fw < 3
+            return mark if y in (1, 2) and wide else rim if y in (0, 1, 2) else back
         a = ahead(face, x, fw)
         return mark if y == 0 and a in (1, 2) else mix(side, belly, 0.5 if y else 0)
 
     def head(face, x, y, fw, fh):
         a = ahead(face, x, fw)
         if face in SIDES and y == 0:
-            return PUPIL if a == 0 else (232, 186, 66) if a == 1 else mark
+            return PUPIL if a == 1 else (232, 186, 66) if a == 2 else side
+        # A dark stripe from the eye to the corner of the mouth.
+        if face in SIDES and y == 1 and a > 1:
+            return mark
         if face == "up":
-            return mix(back, mark, 0.6 if y == 0 and x in (1, 2) else 0.1)
-        return belly if face == "down" or y else side
+            return mix(back, mark, 0.6 if y == 0 and x in (1, 3) or y == 1 and x == 2 else 0.1)
+        return belly if face == "down" or y == 2 else side
 
     def ringed(face, x, y, fw, fh):
         along = y if face in ("up", "down") else ahead(face, x, fw)
@@ -75,15 +80,15 @@ def rattlesnake():
 
     horn = (206, 178, 116)
     s = Sheet(71, 48, even=True)
-    s.box(0, 0, 2, 2, 4, scales)
-    s.box(12, 0, 2, 1, 4, scales)
-    s.box(24, 0, 1, 1, 4, ringed)
-    s.box(34, 0, 2, 1, 1, plain(horn))
-    s.box(34, 2, 1, 2, 2, lambda f, x, y, w, h: mix(horn, (120, 88, 48), 0.6 if (x if f in SIDES else y) % 2 else 0))
-    s.box(0, 13, 3, 2, 4, scales)
-    s.box(0, 6, 4, 2, 3, head)
-    s.box(24, 6, 3, 1, 2, lambda f, x, y, w, h: belly if f == "down" else side if f != "up" else back)
-    s.box(14, 6, 3, 0, 3, lambda f, x, y, w, h: (62, 34, 44) if (x == 1) != (y == 0) else None)
+    s.box(0, 0, 3, 3, 4, scales)
+    s.box(14, 0, 2, 2, 4, scales)
+    s.box(26, 0, 1, 1, 4, ringed)
+    s.box(36, 0, 2, 1, 1, plain(horn))
+    s.box(36, 2, 1, 2, 2, lambda f, x, y, w, h: mix(horn, (120, 88, 48), 0.6 if (x if f in SIDES else y) % 2 else 0))
+    s.box(0, 10, 4, 3, 4, scales)
+    s.box(0, 20, 5, 3, 4, head)
+    s.box(18, 20, 4, 2, 2, lambda f, x, y, w, h: belly if f == "down" or f != "up" and y else side if f != "up" else back)
+    s.box(18, 8, 3, 0, 3, lambda f, x, y, w, h: (62, 34, 44) if (x == 1) != (y == 0) else None)
     save(s, "rattlesnake", 32)
 
 
@@ -159,8 +164,8 @@ def lizard(name, back, side, belly, mark, seed, collar=None):
 
     def head(face, x, y, fw, fh):
         a = ahead(face, x, fw)
-        if face in SIDES and y == 0 and a == 1:
-            return (22, 18, 16)
+        if face in SIDES and y == 0 and a in (1, 2):
+            return PUPIL if a == 1 else (232, 192, 84)
         if collar and (face in SIDES and a == fw - 1 or face == "up" and y == 0):
             return WHITE
         return belly if face == "down" or y == 1 and face != "up" else mix(back, side, 0.4 if y else 0)
@@ -230,11 +235,11 @@ def beetle(name, cover, shine, dark, seed, spots=False, horn=None, jaws=None):
         return mix(cover, dark, 0.55) if inner else shine if face == "up" and y in (1, 2) else mix(cover, dark, 0.3 if y else 0)
 
     def head(face, x, y, fw, fh):
-        # The white patches sit on its cheeks. In front they look like eyes.
-        if spots and face in SIDES and y == 0:
+        # A pale eye on each corner with the pupil to the side; a ladybird has white cheeks instead.
+        if spots and y == 0 and (face in SIDES or face == "front" and x != 1):
             return WHITE
-        if face == "front" and y == 1 and x != 1:
-            return (236, 226, 170) if not spots else dark
+        if not spots and y == 1 and (face == "front" and x != 1 or face in SIDES):
+            return PUPIL if face in SIDES and ahead(face, x, fw) == 0 else (236, 226, 170) if face == "front" else mix(cover, dark, 0.5)
         return dark if spots else mix(cover, dark, 0.5)
 
     def horned(colour):

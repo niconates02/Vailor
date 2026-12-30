@@ -50,6 +50,7 @@ public final class Meetings {
 
 	private static boolean knows(ServerPlayer player, AdvancementHolder advancement, Color color) {
 		var met = player.getAdvancements().getOrStartProgress(advancement).getCriterion(color.id());
-		return met != null && met.isDone();
+		// Gray is no color, some say: the advancement does not ask for it.
+		return met == null || met.isDone();
 	}
 }

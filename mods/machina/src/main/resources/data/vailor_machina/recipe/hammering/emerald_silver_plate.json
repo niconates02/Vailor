@@ -1,0 +1,8 @@
+{
+	"type": "vailor_machina:hammering",
+	"ingredient": "#c:ingots/emerald_silver",
+	"result": {
+		"id": "vailor_machina:emerald_silver_plate"
+	},
+	"turns": 6
+}

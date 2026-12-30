@@ -1,14 +1,22 @@
 package com.vailor.stonewake.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.vailor.stonewake.StonewakeMod;
+import com.vailor.stonewake.domain.obsidian.Bulk;
+import com.vailor.stonewake.domain.obsidian.Look;
 import com.vailor.stonewake.infrastructure.obsidian.ObsidianGolem;
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import org.joml.Vector3fc;
 
 final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianGolemRenderState, ObsidianGolemModel> {
-	private static final String NAME = "obsidian_golem";
 	private static final float SWING_TICKS = 10;
 	/** Its arm needs longer to come back than the server counts. The next blow comes after 30. */
 	private static final float BLOW_TICKS = 24;
@@ -20,6 +28,7 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 	/** On average so many ticks from one tear to the next. */
 	private static final int TEAR_EVERY = 200;
 
+	private final Map<Look, ObsidianGolemModel> models = new EnumMap<>(Look.class);
 	private final Easing resting = new Easing();
 	private final Easing running = new Easing();
 	private final Easing covering = new Easing();
@@ -33,9 +42,33 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 		private float mended = Float.NEGATIVE_INFINITY;
 	}
 
-	ObsidianGolemRenderer(EntityRendererProvider.Context context) {
-		super(context, new ObsidianGolemModel(context.bakeLayer(ObsidianGolemModel.LAYER)), 0.6F, NAME);
-		addLayer(new Glow<>(this, NAME));
+	private ObsidianGolemRenderer(EntityRendererProvider.Context context, Bulk bulk, float shadow) {
+		super(context, model(context, Look.of(bulk).getFirst()), shadow, "obsidian_golem/" + Look.of(bulk).getFirst().id());
+		Look.of(bulk).forEach(look -> models.put(look, model(context, look)));
+		addLayer(new Glow<>(this, state -> texture(state.look, "_glow")));
+	}
+
+	static EntityRendererProvider<ObsidianGolem> of(Bulk bulk, float shadow) {
+		return context -> new ObsidianGolemRenderer(context, bulk, shadow);
+	}
+
+	private static ObsidianGolemModel model(EntityRendererProvider.Context context, Look look) {
+		return new ObsidianGolemModel(look, context.bakeLayer(ObsidianGolemModel.layer(look)));
+	}
+
+	private static Identifier texture(Look look, String what) {
+		return StonewakeMod.id("textures/entity/obsidian_golem/" + look.id() + what + ".png");
+	}
+
+	@Override
+	public Identifier getTextureLocation(ObsidianGolemRenderState state) {
+		return texture(state.look, "");
+	}
+
+	@Override
+	public void submit(ObsidianGolemRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
+		model = models.get(state.look);
+		super.submit(state, pose, collector, camera);
 	}
 
 	@Override
@@ -46,6 +79,7 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 	@Override
 	public void extractRenderState(ObsidianGolem golem, ObsidianGolemRenderState state, float partialTicks) {
 		super.extractRenderState(golem, state, partialTicks);
+		state.look = golem.look();
 		float age = state.ageInTicks;
 		state.resting = resting.towards(golem, golem.isResting(), SETTLES, age);
 		state.covering = covering.towards(golem, golem.isCovering(), BRACES, age);
@@ -81,12 +115,14 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 		return since > 0 && since < ticks ? since / ticks : 0;
 	}
 
-	/** From the lower end of the tear below its right eye. */
-	private static void weep(ObsidianGolem golem, ObsidianGolemRenderState state) {
-		float turned = (state.bodyRot + state.yRot * ObsidianGolemModel.LOOKS_ABOUT * (1 - state.resting)) * Mth.DEG_TO_RAD;
-		double ahead = 7.4 / 16;
-		double aside = 2.0 / 16;
-		double up = (22.3 - ObsidianGolemModel.SITS * state.resting) / 16;
+	/** From below its right eye. */
+	private void weep(ObsidianGolem golem, ObsidianGolemRenderState state) {
+		ObsidianGolemModel its = models.get(state.look);
+		Vector3fc tear = its.shape().tear();
+		float turned = (state.bodyRot + state.yRot * its.looksAbout() * (1 - state.resting)) * Mth.DEG_TO_RAD;
+		double ahead = tear.z() / 16;
+		double aside = tear.x() / 16;
+		double up = (tear.y() - its.shape().sits() * state.resting) / 16;
 		golem.level().addParticle(ParticleTypes.FALLING_OBSIDIAN_TEAR, golem.getX() - Mth.sin(turned) * ahead - Mth.cos(turned) * aside, golem.getY() + up,
 				golem.getZ() + Mth.cos(turned) * ahead - Mth.sin(turned) * aside, 0, 0, 0);
 	}

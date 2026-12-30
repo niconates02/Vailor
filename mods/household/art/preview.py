@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from canvas import ART, TEXTURES
-from make_textures import DAPPLED, EYES, PALE, SKINS
+from make_textures import CAVE_CLOTHS, CAVE_EYES, CAVE_SKINS, DAPPLED, EYES, HAIR, PALE, SKINS
 
 ROOT = ART.parents[2]
 MODELS = ART.parent / "src/client/java/com/vailor/household/client"
@@ -104,7 +104,7 @@ def view(pose, yaw, looks=PLAIN, width=330, height=320, pitch=0.2):
         depth[y, x] = z
         picture[y, x] = colours
 
-    names = [("skin", f"entity/elf/skin_{looks[0]}"), ("eyes", f"entity/elf/eyes_{looks[1]}"), ("cloth", f"entity/elf/cloth_{looks[2]}"), ("shackles", "entity/elf/shackles"), ("pack", "entity/elf/pack"), ("item", "item/chore_slip")]
+    names = [("skin", f"entity/elf/skin_{looks[0]}"), ("eyes", f"entity/elf/eyes_{looks[1]}"), ("cloth", f"entity/elf/cloth_{looks[2]}"), *([("hair", f"entity/elf/hair_{looks[3]}")] if len(looks) > 3 else []), ("shackles", "entity/elf/shackles"), ("pack", "entity/elf/pack"), ("item", "item/chore_slip")]
     drawn = [(name, polygon) for layer, name in names for polygon in polygons("asleep" if pose == "nook" else pose, layer)]
     if pose == "nook":
         drawn = [(name, points - [0, 2, 0, 0, 0]) for name, points in drawn] + cupboard()  # Where an elf is put to sleep.
@@ -147,6 +147,8 @@ if __name__ == "__main__":
     forests = [PLAIN] + [(skin, ("resin", "dull_resin")[i % 2], ("grey_bark", "hanging_moss", "withered_leaves")[i % 3]) for i, skin in enumerate(PALE)] \
         + [(skin, ("leaf_gold", "bark")[i % 2], ("orange_leaves", "red_leaves", "yellow_leaves", "poplar_bark")[i]) for i, skin in enumerate(DAPPLED)]
     Image.fromarray(np.vstack([np.hstack([view(pose, turned, looks) for looks in forests]) for pose, turned in (("wild", 0), ("wild", .6), ("wild", pi / 2), ("wild", pi), ("glad", .6))])).save(ART / "forests_preview.png")
+    caves = [(skins[which], CAVE_EYES[cave], CAVE_CLOTHS[cave][which % 2], *((HAIR[i],) if which == 1 or i in (2, 5) else ())) for which in (0, 1) for i, (cave, skins) in enumerate(CAVE_SKINS.items())]
+    Image.fromarray(np.vstack([np.hstack([view("glad", turned, looks) for looks in caves[row:row + 8]]) for row in (0, 8) for turned in (.5, pi - .5)])).save(ART / "caves_preview.png")
     for pose in sorted({picture[0] for row in VIEWS for picture in row if picture[0] != "nook"}):
         points = np.vstack(polygons(pose, "skin"))
         print(f"{pose}: {GROUND - points[:, 1].min():.1f} tall, lowest {GROUND - points[:, 1].max():.1f} above ground")

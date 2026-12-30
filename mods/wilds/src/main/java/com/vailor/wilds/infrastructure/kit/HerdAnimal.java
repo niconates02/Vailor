@@ -8,7 +8,8 @@ public interface HerdAnimal {
 	public enum Society {
 		ELEPHANTS,
 		GRAZERS,
-		DEER
+		DEER,
+		BISON
 	}
 
 	Society society();

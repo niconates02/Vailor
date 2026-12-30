@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "diamond_steel_ingot",
+	"key": {
+		"#": "vailor_machina:diamond_steel_nugget"
+	},
+	"pattern": [
+		"###",
+		"###",
+		"###"
+	],
+	"result": {
+		"id": "vailor_machina:diamond_steel_ingot"
+	}
+}

@@ -1,0 +1,43 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:tin_ore"
+					}
+				]
+			}
+		},
+		"has_1": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:deepslate_tin_ore"
+					}
+				]
+			}
+		},
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "vailor_machina:tin_ingot_from_blasting_ore"
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_item",
+			"has_1",
+			"has_the_recipe"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"vailor_machina:tin_ingot_from_blasting_ore"
+		]
+	}
+}

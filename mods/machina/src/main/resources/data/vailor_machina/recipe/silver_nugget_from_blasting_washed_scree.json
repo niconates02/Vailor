@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.45,
+	"ingredient": [
+		"vailor_machina:washed_silver_scree"
+	],
+	"result": {
+		"id": "vailor_machina:silver_nugget",
+		"count": 10
+	}
+}

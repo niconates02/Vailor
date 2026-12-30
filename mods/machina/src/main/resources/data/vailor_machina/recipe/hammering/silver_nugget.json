@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:hammering",
+	"ingredient": "#c:raw_materials/silver",
+	"result": {
+		"id": "vailor_machina:silver_nugget",
+		"count": 10
+	},
+	"turns": 6
+}

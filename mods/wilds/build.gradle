@@ -16,8 +16,9 @@ tasks.register('previewModels', JavaExec) {
 	description = 'Draws the animal models to PNG files without opening the game.'
 	classpath = sourceSets.preview.runtimeClasspath
 	mainClass = 'com.vailor.wilds.preview.PreviewModels'
+	// -Pfaces=<folder> draws only the faces, close up, there.
 	// -Plooks=<folder> draws strips for art/looks there instead; -Ponly=bear,deer draws only those.
-	args projectDir.path, project.findProperty('looks') ?: '', project.findProperty('only') ?: ''
+	args projectDir.path, project.findProperty('looks') ?: '', project.findProperty('only') ?: '', project.findProperty('faces') ?: ''
 	systemProperty 'java.awt.headless', 'true'
 	// For drawing again without a build after only a texture changed: java -cp @<this file> ...PreviewModels <project folder>
 	def paths = layout.buildDirectory.file('preview.classpath')

@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"X": "#c:ingots/blue_gold",
+		"#": "minecraft:stick"
+	},
+	"pattern": [
+		"XX",
+		" #",
+		" #"
+	],
+	"result": {
+		"id": "vailor_machina:blue_gold_hoe"
+	}
+}

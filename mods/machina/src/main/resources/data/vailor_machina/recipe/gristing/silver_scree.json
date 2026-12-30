@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:gristing",
+	"ingredient": "vailor_machina:raw_silver",
+	"result": {
+		"id": "vailor_machina:silver_scree",
+		"count": 2
+	},
+	"turns": 6
+}

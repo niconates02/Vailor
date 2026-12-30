@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "sterling_silver_ingot",
+	"key": {
+		"#": "vailor_machina:sterling_silver_nugget"
+	},
+	"pattern": [
+		"###",
+		"###",
+		"###"
+	],
+	"result": {
+		"id": "vailor_machina:sterling_silver_ingot"
+	}
+}

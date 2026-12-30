@@ -5,11 +5,14 @@ import com.vailor.household.domain.band.Journey;
 import com.vailor.household.domain.elf.Day;
 import com.vailor.household.domain.elf.Kind;
 import com.vailor.household.domain.elf.Looks;
+import com.vailor.household.domain.elf.Voice;
 import com.vailor.household.infrastructure.HouseholdContent;
 import com.vailor.household.infrastructure.band.Bands;
 import com.vailor.household.infrastructure.band.FireplaceBlock;
 import com.vailor.household.infrastructure.band.Land;
 import com.vailor.household.infrastructure.elf.Elf;
+import com.vailor.household.infrastructure.elf.ElfSounds;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -18,6 +21,7 @@ import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
@@ -25,6 +29,7 @@ import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
@@ -200,6 +205,94 @@ public final class HauntsGameTest {
 		List<Elf> below = come(t, MIDDLE, Haunt.CAVES);
 		helper.assertTrue(!below.isEmpty() && below.stream().allMatch(elf -> elf.looks().kind() == Kind.COMMON), "pale elves in a cave");
 		t.finish();
+	}
+
+	@GameTest(structure = TestHouse.YARD, environment = DAY, padding = TestHouse.APART, skyAccess = true, maxTicks = 300)
+	public void noFallHurtsAnElf(GameTestHelper helper) {
+		TestHouse t = yard(helper);
+		Elf wild = t.wild(helper.absoluteVec(new Vec3(10.5, 1, 10.5))), ours = t.wild(helper.absoluteVec(new Vec3(22.5, 1, 10.5)));
+		ours.putShacklesOn(t.owner, new ItemStack(HouseholdContent.SHACKLES));
+		var pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, new Vec3(16.5, 1, 22.5));
+		for (var one : List.of(wild, ours, pig)) {
+			one.teleportTo(one.getX(), one.getY() + 20, one.getZ());
+		}
+		t.until(200, () -> helper.assertTrue(pig.getHealth() < pig.getMaxHealth() || !pig.isAlive(), "the pig has not come down"), () -> t.after(20, () -> {
+			for (Elf elf : List.of(wild, ours)) {
+				helper.assertTrue(elf.isAlive() && elf.onGround() && elf.getHealth() == elf.getMaxHealth(), "it is hurt, or still up there: " + t.about(elf));
+			}
+			t.finish();
+		}));
+	}
+
+	/** Ten of them side by side for an hour of the game: a noise now and then, and never two at once. */
+	@GameTest(structure = TestHouse.YARD, environment = DAY, padding = TestHouse.APART, skyAccess = true, maxTicks = 100)
+	public void elvesAreSeldomHeard(GameTestHelper helper) {
+		TestHouse t = yard(helper);
+		for (Voice voice : Voice.values()) {
+			for (Voice.Noise noise : Voice.Noise.values()) {
+				String id = BuiltInRegistries.SOUND_EVENT.getKey(ElfSounds.of(voice, noise)).getPath(), file = "/assets/vailor_household/sounds/entity/elf/" + id.substring(11).replace('.', '/');
+				helper.assertTrue(Elf.class.getResource(file + ".ogg") != null || Elf.class.getResource(file + "1.ogg") != null, "no file for " + id);
+			}
+		}
+		var elves = new ArrayList<Elf>();
+		for (int i = 0; i < 10; i++) {
+			elves.add(t.wild(helper.absoluteVec(new Vec3(11.5 + i, 1, 16.5))));
+		}
+		int heard = 0, last = -Voice.SILENCE, hour = 72_000;
+		var dice = new Random(3);
+		for (int tick = 0; tick < hour; tick++) {
+			for (Elf elf : elves) {
+				// As the game does it for every animal.
+				if (dice.nextInt(1000) < elf.ambientSoundTime++) {
+					elf.playAmbientSound();
+					helper.assertTrue(tick - last > Voice.SILENCE / 2, "two spoke within " + (tick - last) + " ticks");
+					last = tick;
+					heard++;
+				}
+			}
+		}
+		System.out.printf("COMPLETE voices: ten elves were heard %d times in an hour%n", heard);
+		helper.assertTrue(heard > 25 && heard < 100, "heard " + heard + " times in an hour");
+		t.finish();
+	}
+
+	/** Each on the ground its cave is made of, as wild ones and out of an egg. */
+	@GameTest(structure = TestHouse.YARD, environment = DAY, padding = TestHouse.APART, skyAccess = true, maxTicks = 400)
+	public void everyCaveHasElvesOfItsOwn(GameTestHelper helper) {
+		TestHouse t = land(helper, Blocks.STONE, true);
+		cave(t, "plains", Blocks.STONE, Kind.STONE);
+		cave(t, "plains", Blocks.TUFF, Kind.DEEPSLATE);
+		cave(t, "plains", Blocks.DEEPSLATE, Kind.DEEPSLATE);
+		cave(t, "dripstone_caves", Blocks.DRIPSTONE_BLOCK, Kind.DRIPSTONE);
+		cave(t, "lush_caves", Blocks.MOSS_BLOCK, Kind.LUSH);
+		cave(t, "lush_caves", Blocks.CLAY, Kind.LUSH);
+		cave(t, "sulfur_caves", Blocks.SULFUR, Kind.SULFUR);
+		cave(t, "sulfur_caves", Blocks.CINNABAR, Kind.SULFUR);
+		cave(t, "ice_caves", Blocks.PACKED_ICE, Kind.ICE);
+		cave(t, "deep_dark", Blocks.SCULK, Kind.SCULK);
+		// Crystals speak louder than the cave around them.
+		helper.setBlock(MIDDLE.offset(4, 1, 0), Blocks.BUDDING_AMETHYST);
+		helper.assertValueEqual(Land.kindAt(t.level(), helper.absolutePos(MIDDLE)), Kind.AMETHYST, "who lives by crystals");
+		helper.setBlock(MIDDLE.offset(4, 1, 0), Blocks.AIR);
+		// Under a roof somebody has built they are like all others.
+		t.isIn("plains");
+		helper.setBlock(MIDDLE.below(), Blocks.OAK_PLANKS);
+		helper.assertValueEqual(Land.kindAt(t.level(), helper.absolutePos(MIDDLE)), Kind.COMMON, "who comes out of an egg in a house");
+		t.finish();
+	}
+
+	private static void cave(TestHouse t, String biome, Block ground, Kind kind) {
+		t.isIn(biome);
+		for (BlockPos pos : BlockPos.betweenClosed(MIDDLE.offset(-8, -1, -8), MIDDLE.offset(8, -1, 8))) {
+			t.helper.setBlock(pos, ground, Block.UPDATE_CLIENTS);
+		}
+		List<Elf> band = come(t, MIDDLE, Haunt.CAVES);
+		t.helper.assertTrue(!band.isEmpty() && band.stream().allMatch(elf -> elf.looks().kind() == kind && elf.dampensVibrations() == (kind == Kind.SCULK) && elf.canFreeze() == (kind != Kind.ICE)),
+				"on " + ground + " in " + biome + ": " + band.stream().map(Elf::looks).toList());
+		Elf again = t.reload(band.getFirst());
+		t.helper.assertTrue(again.looks().kind() == kind, "it is another elf after loading");
+		again.discard();
+		band.forEach(Elf::discard);
 	}
 
 	/** By itself, because reading the saved chunk disturbs the light in it. */

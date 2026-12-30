@@ -3,6 +3,9 @@ package com.vailor.stonewake.infrastructure.obsidian;
 import com.vailor.core.game.LandRights;
 import com.vailor.stonewake.domain.Order;
 import com.vailor.stonewake.domain.Footwork.Spot;
+import com.vailor.stonewake.domain.obsidian.Bulk;
+import com.vailor.stonewake.domain.obsidian.Look;
+import com.vailor.stonewake.infrastructure.StonewakeContent;
 import com.vailor.stonewake.infrastructure.StonewakeSounds;
 import com.vailor.stonewake.infrastructure.base.FollowOwnerGoal;
 import com.vailor.stonewake.infrastructure.base.GuardGolem;
@@ -15,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,14 +34,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/** As tall as a person, always near its owner, and between them and whatever wants to harm them. */
+/** Always near its owner, and between them and whatever wants to harm them. There are three, by how much obsidian went into them. */
 public final class ObsidianGolem extends GuardGolem {
 	private static final EntityDataAccessor<Boolean> DATA_COVERING = SynchedEntityData.defineId(ObsidianGolem.class, EntityDataSerializers.BOOLEAN);
-	private static final FollowOwnerGoal.Pace PACE = new FollowOwnerGoal.Pace(5, 3.3, 5.5, 1.3, 1.75);
+	private static final EntityDataAccessor<Integer> DATA_LOOK = SynchedEntityData.defineId(ObsidianGolem.class, EntityDataSerializers.INT);
 	private static final double GOES = 16;
 	/** Added to its fall in water or lava, each tick. */
 	private static final double SINKS = 0.05;
@@ -55,19 +61,50 @@ public final class ObsidianGolem extends GuardGolem {
 		setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, 0);
 		// It would wade through, but so slowly that nearly every way around is shorter.
 		setPathfindingMalus(PathType.LAVA, 16);
+		// Players' games are told which, but not if it is the first of all: they must not draw lots of their own.
+		if (!level.isClientSide()) {
+			setLook(Look.any(bulk(), getRandom().nextDouble()));
+		}
 	}
 
-	public static AttributeSupplier.Builder createAttributes() {
-		return createAttributes(80, 0.25)
-				.add(Attributes.ATTACK_DAMAGE, 10)
-				.add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
+	public static AttributeSupplier.Builder createAttributes(Bulk bulk) {
+		return createAttributes(bulk.health(), bulk.speed())
+				.add(Attributes.ATTACK_DAMAGE, bulk.blow())
+				.add(Attributes.KNOCKBACK_RESISTANCE, bulk.steadiness())
 				.add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1);
+	}
+
+	/** By its type, which is known even while it is still being made. */
+	public Bulk bulk() {
+		return getType() == StonewakeContent.SMALL_OBSIDIAN_GOLEM ? Bulk.SMALL : getType() == StonewakeContent.GREAT_OBSIDIAN_GOLEM ? Bulk.GREAT : Bulk.MIDDLE;
 	}
 
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder data) {
 		super.defineSynchedData(data);
 		data.define(DATA_COVERING, false);
+		data.define(DATA_LOOK, 0);
+	}
+
+	/** Which of the faces of its size it has. */
+	public Look look() {
+		return Look.values()[entityData.get(DATA_LOOK)];
+	}
+
+	public void setLook(Look look) {
+		entityData.set(DATA_LOOK, look.ordinal());
+	}
+
+	@Override
+	protected void addAdditionalSaveData(ValueOutput output) {
+		super.addAdditionalSaveData(output);
+		output.putString("look", look().id());
+	}
+
+	@Override
+	protected void readAdditionalSaveData(ValueInput input) {
+		super.readAdditionalSaveData(input);
+		setLook(Look.named(input.getStringOr("look", ""), bulk()));
 	}
 
 	@Override
@@ -116,7 +153,7 @@ public final class ObsidianGolem extends GuardGolem {
 
 	@Override
 	public FollowOwnerGoal.Pace pace() {
-		return PACE;
+		return new FollowOwnerGoal.Pace(bulk().followsFrom(), bulk().comesWithin(), bulk().followsFrom() + 0.5, 1.3, 1.75);
 	}
 
 	// ---- Whom it protects
@@ -159,10 +196,9 @@ public final class ObsidianGolem extends GuardGolem {
 		return false;
 	}
 
-	/** Slower than an iron golem. */
 	@Override
 	protected int blowEvery() {
-		return 30;
+		return bulk().blowEvery();
 	}
 
 	@Override
@@ -216,7 +252,7 @@ public final class ObsidianGolem extends GuardGolem {
 
 	@Override
 	protected int piecesToMend() {
-		return 4;
+		return bulk().piecesToMend();
 	}
 
 	@Override
@@ -224,9 +260,10 @@ public final class ObsidianGolem extends GuardGolem {
 		return true;
 	}
 
+	/** It does not breathe either: a great one set up against a wall is wider than its block. */
 	@Override
 	public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
-		return source.is(DamageTypeTags.IS_EXPLOSION) || super.isInvulnerableTo(level, source);
+		return source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypes.IN_WALL) || super.isInvulnerableTo(level, source);
 	}
 
 	/** Whether one of them stands between a blast and somebody, as a block of obsidian would. */
@@ -234,6 +271,11 @@ public final class ObsidianGolem extends GuardGolem {
 		Vec3 middle = somebody.getBoundingBox().getCenter();
 		return somebody instanceof LivingEntity && !(somebody instanceof ObsidianGolem) && !somebody.level()
 				.getEntitiesOfClass(ObsidianGolem.class, new AABB(blast, middle), one -> one.isAlive() && one.getBoundingBox().clip(blast, middle).isPresent()).isEmpty();
+	}
+
+	@Override
+	public float getVoicePitch() {
+		return super.getVoicePitch() * bulk().voice();
 	}
 
 	@Override

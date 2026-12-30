@@ -5,6 +5,7 @@ import com.vailor.household.domain.chore.Chore;
 import com.vailor.household.infrastructure.band.FireplaceBlock;
 import com.vailor.household.infrastructure.elf.Elf;
 import com.vailor.household.infrastructure.elf.ElfMenu;
+import com.vailor.household.infrastructure.elf.ElfSounds;
 import com.vailor.household.infrastructure.elf.GlowBlock;
 import com.vailor.household.infrastructure.nook.NookBlock;
 import com.vailor.household.infrastructure.nook.NookBlockEntity;
@@ -99,6 +100,7 @@ public final class HouseholdContent {
 	}
 
 	public static void register() {
+		ElfSounds.register();
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HouseholdMod.id("household"), FabricCreativeModeTab.builder()
 				.title(Component.translatable("itemGroup.vailor_household"))
 				.icon(NOOK_ITEM::getDefaultInstance)

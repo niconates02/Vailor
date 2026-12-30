@@ -1,0 +1,8 @@
+{
+	"type": "vailor_machina:rolling",
+	"ingredient": "#c:ingots/copper",
+	"result": {
+		"id": "vailor_machina:copper_plate"
+	},
+	"turns": 2
+}

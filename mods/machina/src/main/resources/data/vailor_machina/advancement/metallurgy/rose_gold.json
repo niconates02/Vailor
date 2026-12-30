@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/bronze",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:rose_gold_ingot"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:rose_gold_ingot"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.rose_gold.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.rose_gold.description"
+		}
+	}
+}

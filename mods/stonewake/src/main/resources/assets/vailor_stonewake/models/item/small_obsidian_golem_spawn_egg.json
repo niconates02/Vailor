@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "vailor_stonewake:item/small_obsidian_golem_spawn_egg"
+	}
+}

@@ -32,7 +32,9 @@ public record MachineRecipe(Kind kind, Ingredient ingredient, ItemStackTemplate 
 	/** One kind for each machine. The names are recipe type ids. */
 	public enum Kind {
 		GRISTING("gristing"),
-		MILLING("milling");
+		MILLING("milling"),
+		HAMMERING("hammering"),
+		ROLLING("rolling");
 
 		private final String id;
 		private final RecipeType<MachineRecipe> type;
@@ -72,7 +74,7 @@ public record MachineRecipe(Kind kind, Ingredient ingredient, ItemStackTemplate 
 		}
 	}
 
-	static Optional<WorkingBlockEntity.Work> work(Kind kind, Level level, ItemStack input) {
+	public static Optional<WorkingBlockEntity.Work> work(Kind kind, Level level, ItemStack input) {
 		return level.recipeAccess().getSynchronizedRecipes().getFirstMatch(kind.type, new SingleRecipeInput(input), level)
 				.map(found -> new WorkingBlockEntity.Work(
 						new Job(found.id().identifier().toString(), found.value().turns()), 1, found.value().result().create()));

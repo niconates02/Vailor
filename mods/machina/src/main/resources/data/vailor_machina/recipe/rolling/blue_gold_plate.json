@@ -1,0 +1,8 @@
+{
+	"type": "vailor_machina:rolling",
+	"ingredient": "#c:ingots/blue_gold",
+	"result": {
+		"id": "vailor_machina:blue_gold_plate"
+	},
+	"turns": 2
+}

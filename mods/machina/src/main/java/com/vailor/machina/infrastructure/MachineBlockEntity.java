@@ -95,6 +95,11 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
 		return turning.forClients();
 	}
 
+	/** Call when {@link #part()} may have changed. Cheap if it did not. */
+	protected void partChanged() {
+		Drives.changed(this);
+	}
+
 	protected void showRunning(ServerLevel level, boolean active) {
 		boolean lit = light.update(active);
 		BlockState state = getBlockState();

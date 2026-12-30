@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/crucible",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:trip_hammer"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:trip_hammer"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.trip_hammer.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.trip_hammer.description"
+		}
+	}
+}

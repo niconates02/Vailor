@@ -28,6 +28,7 @@ class RarityTest {
 		assertEquals(List.of(Color.GREEN), Haunt.LUSH_CAVES.colors());
 		assertEquals(List.of(Color.RED, Color.ORANGE, Color.PINK), Haunt.DAPPLED_FOREST.colors());
 		assertEquals(List.of(Color.YELLOW), Haunt.FLOWERS.colors());
+		assertEquals(List.of(Color.GRAY), Haunt.CAVES.colors());
 	}
 
 	@Test
@@ -41,8 +42,9 @@ class RarityTest {
 
 	@Test
 	void greenIsTheEasiestAndPinkTheRarest() {
-		assertTrue(Arrays.stream(Color.values()).allMatch(color -> color == Color.GREEN || Rarity.GREEN_A_DAY > 5 * Rarity.aDay(color)));
+		assertTrue(Arrays.stream(Color.values()).allMatch(color -> color == Color.GREEN || color == Color.GRAY || Rarity.GREEN_A_DAY > 5 * Rarity.aDay(color)));
 		assertTrue(Arrays.stream(Color.values()).allMatch(color -> color == Color.PINK || Rarity.PINK_A_DAY < Rarity.aDay(color)));
+		assertTrue(Rarity.GRAY_A_DAY < Rarity.GREEN_A_DAY);
 		assertEquals(Rarity.RED_A_DAY, Rarity.ORANGE_A_DAY);
 		// A fifth of red and orange together, as the days in the brief have it.
 		assertEquals(.2, Rarity.PINK_A_DAY / (Rarity.RED_A_DAY + Rarity.ORANGE_A_DAY), .02);
@@ -74,7 +76,7 @@ class RarityTest {
 
 	@Test
 	void colorsAreFoundByTheNameTheyAreSavedUnder() {
-		assertEquals(List.of("green", "red", "orange", "pink", "yellow"), Arrays.stream(Color.values()).map(Color::id).toList());
+		assertEquals(List.of("green", "red", "orange", "pink", "yellow", "gray"), Arrays.stream(Color.values()).map(Color::id).toList());
 		assertEquals(Optional.of(Color.PINK), Color.of("pink"));
 		assertEquals(Optional.empty(), Color.of("blue"));
 		assertEquals(Optional.empty(), Color.of("PINK"));

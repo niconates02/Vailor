@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -36,6 +37,9 @@ public final class Land {
 		}
 	}
 
+	/** Caves that belong to others: green ones, or something worse. */
+	private static final TagKey<Biome> NO_CAVES = TagKey.create(Registries.BIOME, RefrainMod.id("no_gray_allays"));
+
 	private Land() {
 	}
 
@@ -43,7 +47,7 @@ public final class Land {
 	public static @Nullable Haunt around(ServerLevel level, ServerPlayer player) {
 		BlockPos at = player.blockPosition();
 		for (Haunt haunt : Haunt.values()) {
-			if (isThere(level, at, haunt) && (haunt.underground() || at.getY() >= ground(level, at) - Rarity.IN_A_HOLE)) {
+			if (isThere(level, at, haunt) && (haunt == Haunt.CAVES ? isDeep(level, at) : haunt.underground() || at.getY() >= ground(level, at) - Rarity.IN_A_HOLE)) {
 				return haunt;
 			}
 		}
@@ -100,11 +104,17 @@ public final class Land {
 
 	private static boolean isFit(ServerLevel level, BlockPos pos, Haunt haunt) {
 		return isFree(level, pos) && isFree(level, pos.above()) && isThere(level, pos, haunt) && level.getWorldBorder().isWithinBounds(pos)
-				&& !(haunt.underground() && level.canSeeSky(pos)) && !isSeen(level, pos, haunt) && hasRoom(level, pos);
+				&& !(haunt.underground() && level.canSeeSky(pos)) && (haunt != Haunt.CAVES || isDeep(level, pos) && level.getBrightness(LightLayer.BLOCK, pos) == 0) && !isSeen(level, pos, haunt) && hasRoom(level, pos);
 	}
 
 	private static boolean isThere(ServerLevel level, BlockPos pos, Haunt haunt) {
-		return level.getBiome(pos).is(BIOMES.get(haunt));
+		var biome = level.getBiome(pos);
+		return biome.is(BIOMES.get(haunt)) && (haunt != Haunt.CAVES || !biome.is(NO_CAVES));
+	}
+
+	/** Well under the land, where no daylight comes. Most caves have the biome of the land above them. */
+	private static boolean isDeep(ServerLevel level, BlockPos pos) {
+		return pos.getY() < ground(level, pos) - Rarity.UNDER_THE_LAND && level.getBrightness(LightLayer.SKY, pos) == 0;
 	}
 
 	private static int ground(ServerLevel level, BlockPos pos) {

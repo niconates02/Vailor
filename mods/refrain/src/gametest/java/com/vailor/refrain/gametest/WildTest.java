@@ -124,6 +124,47 @@ public final class WildTest {
 		comes(helper, "grotto", Haunt.LUSH_CAVES, new Vec3(1000.5, FLOOR, .5));
 	}
 
+	@GameTest(environment = WILD, maxTicks = 2400)
+	public void grayComesInAnyDarkCave(GameTestHelper helper) {
+		comes(helper, "deep", Haunt.CAVES, new Vec3(1000.5, FLOOR, .5));
+	}
+
+	/** Not on the land, in a cellar, in a cave with lamps, in a lush one or in the deep dark. */
+	@GameTest(environment = WILD, maxTicks = 2400)
+	public void grayComesNowhereElse(GameTestHelper helper) {
+		ServerLevel deep = Scene.land(helper, "deep"), sculk = Scene.land(helper, "sculk"), grotto = Scene.land(helper, "grotto");
+		TestPlayer above = TestPlayer.join(deep, new Vec3(2000.5, 64, .5)), cellar = TestPlayer.join(deep, new Vec3(2300.5, 58, .5));
+		TestPlayer lit = TestPlayer.join(deep, new Vec3(2600.5, FLOOR, .5)), dark = TestPlayer.join(deep, new Vec3(2900.5, FLOOR, .5));
+		TestPlayer inSculk = TestPlayer.join(sculk, new Vec3(1000.5, FLOOR, .5)), inMoss = TestPlayer.join(grotto, new Vec3(6000.5, FLOOR, .5));
+		dig(deep, cellar.blockPosition(), 2, 3);
+		for (TestPlayer player : List.of(lit, dark, inSculk, inMoss)) {
+			dig(player.level(), player.blockPosition(), 24, 6);
+			BlockPos.betweenClosed(player.blockPosition().offset(-10, 0, 3), player.blockPosition().offset(10, 5, 3)).forEach(pos -> player.level().setBlock(pos, Blocks.STONE.defaultBlockState(), 2));
+		}
+		for (int x = -24; x <= 24; x += 8) {
+			for (int z = -24; z <= 24; z += 8) {
+				deep.setBlock(lit.blockPosition().offset(x, -1, z), Blocks.GLOWSTONE.defaultBlockState(), 2);
+			}
+		}
+		List<TestPlayer> all = List.of(above, cellar, lit, dark, inSculk, inMoss);
+		helper.startSequence().thenWaitUntil(() -> all.forEach(player -> awake(helper, player.level(), player.position()))).thenIdle(40).thenExecute(() -> {
+			List<Haunt> haunts = new ArrayList<>();
+			all.forEach(player -> haunts.add(com.vailor.refrain.infrastructure.Land.around(player.level(), player)));
+			helper.assertValueEqual(haunts.toString(), "[null, null, CAVES, CAVES, null, LUSH_CAVES]", "haunts above, in a cellar, among lamps, in the dark, in the deep dark and in moss");
+			var dice = new java.util.SplittableRandom(4);
+			for (TestPlayer player : all) {
+				int came = 0;
+				for (int i = 0; i < 20; i++) {
+					List<Allay> them = WildAllays.bring(player.level(), player.blockPosition(), Haunt.CAVES, Color.GRAY, dice);
+					came += them.size();
+					them.forEach(Allay::discard);
+				}
+				check(helper, player == dark ? came > 10 : came == 0, came + " gray ones at " + player.position());
+			}
+			all.forEach(TestPlayer::leave);
+		}).thenSucceed();
+	}
+
 	/** A cave behind solid rock is no use to anybody, one behind a tunnel is. */
 	@GameTest(environment = WILD, maxTicks = 2400)
 	public void greenComesOnlyWhereOneCanGo(GameTestHelper helper) {

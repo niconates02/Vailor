@@ -1,4 +1,4 @@
-"""Draws the five allays, pixel by pixel, on the layout of the game's allay model: python make_textures.py
+"""Draws the six allays, pixel by pixel, on the layout of the game's allay model: python make_textures.py
 
 Every letter is a colour of that allay's own list. The parts and where they lie on the sheet are at the bottom.
 """
@@ -11,6 +11,7 @@ TEXTURES = ART.parent / "src/main/resources/assets/vailor_refrain/textures"
 
 # 0 darkest to 4 lightest is the skin; w is the eyes, plain and white as those of the game's allay; a to d are what makes this one itself.
 # A fourth number is how solid it is. Red is the darkest and yellow the lightest: they are told apart without the hue.
+# e is a lid, half over the eye: a paler one, so that the eye is still as large as that of the others.
 COLOURS = {
     "green": {"0": (48, 92, 58), "1": (74, 128, 72), "2": (104, 164, 88), "3": (138, 194, 108), "4": (182, 222, 142),
               "a": (62, 108, 46), "b": (92, 146, 60), "c": (196, 226, 120), "w": (255, 255, 255)},
@@ -22,6 +23,8 @@ COLOURS = {
              "a": (228, 112, 156), "b": (255, 240, 244), "c": (244, 208, 116), "w": (255, 255, 255)},
     "yellow": {"0": (196, 146, 42), "1": (226, 182, 58), "2": (246, 214, 84), "3": (254, 234, 124), "4": (255, 248, 184),
                "a": (150, 98, 26), "b": (232, 160, 30), "c": (255, 252, 220), "w": (255, 255, 255)},
+    "gray": {"0": (98, 102, 115), "1": (126, 131, 144), "2": (156, 162, 175), "3": (182, 188, 199), "4": (208, 213, 222),
+             "a": (100, 108, 132), "b": (126, 136, 162), "c": (178, 188, 208), "e": (214, 219, 229), "w": (255, 255, 255)},
 }
 # How solid the wings are, from the root to the tip.
 WING = (235, 225, 215, 205, 195, 185, 175, 165)
@@ -115,7 +118,18 @@ LOOKS = {
         "ARM": {"side": "23|23|12|bb", "edge": "3|2|1|b"},
         "WING": "..344b..|.34444b.|23444c4b|.344b4b.|..344b..",
     },
+    # The plainest of them: a wisp of mist at the hem and on the wings, and a tear's trace under each eye. Its lids are heavy.
+    "gray": {
+        "CROWN": "12221|23332|23432|23332|12221",
+        "FACE": "12221|23332|2e2e2|2w2w2|1b2b1",
+        "BODY": {"front": "232|232|121|1a1", "back": "232|121|121|1a1", "side": "12|12|11|1a"},
+        "HEM": "aba",
+        "ARM": {"side": "23|12|12|bb", "edge": "2|2|1|b"},
+        "WING": "..233...|.2333cb.|b333ccbb|.223bb..|..12b...",
+    },
 }
+# The same one while it watches somebody work.
+AWAKE = {"gray_awake": ("gray", {"FACE": "12221|23332|2w2w2|2w2w2|12221"})}
 
 
 # One egg for all: two wings folded over it, and a face. The letters are those above, x is the outline.
@@ -154,7 +168,8 @@ def rows(text):
 
 
 def draw(name):
-    colours, look = COLOURS[name], LOOKS[name]
+    base, changes = AWAKE.get(name, (name, {}))
+    colours, look = COLOURS[base], {**LOOKS[base], **changes}
     sheet = Image.new("RGBA", (32, 32))
 
     def put(text, x, y, solid=255, mirrored=False):
@@ -201,3 +216,5 @@ if __name__ == "__main__":
     for name in COLOURS:
         draw(name).save(folder / f"{name}.png")
         egg(name).save(TEXTURES / f"item/{name}_allay_spawn_egg.png")
+    for name in AWAKE:
+        draw(name).save(folder / f"{name}.png")

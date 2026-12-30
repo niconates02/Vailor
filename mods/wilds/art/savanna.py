@@ -2,7 +2,7 @@
 import math
 import random
 from PIL import Image
-from animal_canvas import PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
 
 SIDES = ("left", "right")
 BLACK, WHITE = (24, 22, 22), (236, 232, 222)
@@ -15,11 +15,11 @@ def save(sheet, name, height):
     sheet.save(name)
 
 
-def eye(face, x, y, fw, at_x, at_y, white=(212, 202, 176)):
+def eye(face, x, y, fw, at_x, at_y, white=EYE_LIGHT):
     """Two pixels on each side of the head, the pupil in front."""
     a = ahead(face, x, fw)
     if face in SIDES and y == at_y and a in (at_x, at_x + 1):
-        return BLACK if a == at_x else white
+        return PUPIL if a == at_x else white
     return None
 
 
@@ -69,7 +69,7 @@ def elephant(name, shades, seed):
     def head(face, x, y, fw, fh):
         a = ahead(face, x, fw)
         if face in SIDES and y == 6 and a in (3, 4):
-            return PUPIL if a == 3 else (176, 128, 74)
+            return PUPIL if a == 3 else EYE_LIGHT
         if face in SIDES and (y == 5 and 2 <= a <= 5 or y == 7 and a in (3, 4)):
             return steps[0]
         if face in SIDES and a > 6 and 3 < y < 10:
@@ -274,9 +274,10 @@ def zebra():
     def head(face, x, y, fw, fh):
         a = ahead(face, x, fw)
         if face in SIDES:
+            # A pale patch round the eye, or it is lost among the stripes.
             if y == 2 and a in (1, 2):
-                return PUPIL if a == 1 else (120, 92, 72)
-            if y in (1, 3) and a in (1, 2):
+                return PUPIL if a == 1 else (150, 98, 56)
+            if y in (1, 2, 3) and a < 4:
                 return light
             return stripe(a + y * 0.7 + 1.4, 3)
         return light if face == "down" else dark if x % 2 == 0 else light
@@ -352,14 +353,16 @@ def giraffe():
         return small(x + {"left": 0, "right": 9, "front": 20, "back": 30}.get(face, 40), y)
 
     def head(face, x, y, fw, fh):
-        found = eye(face, x, y, fw, 1, 2, horn)
+        found = eye(face, x, y, fw, 1, 2)
         if found:
             return found
+        if face in SIDES and y == 1 and ahead(face, x, fw) in (1, 2):
+            return horn
         return mix(patch, line, 0.35) if face == "up" else mix(line, patch, 0.25 if y < 2 else 0.08)
 
     def nose(face, x, y, fw, fh):
         if face == "front":
-            return horn if y == 0 and x in (0, fw - 1) else mix(line, WHITE, 0.3)
+            return mix(horn, line, 0.35) if y == 1 and x in (1, fw - 2) else mix(line, WHITE, 0.3)
         a = ahead(face, x, fw) if face in SIDES else 9
         return mix((150, 116, 92), line, 0.3) if a < 2 or face == "up" and y > fh - 3 else line
 
@@ -409,7 +412,7 @@ def rhino():
     def head(face, x, y, fw, fh):
         a = ahead(face, x, fw)
         if face in SIDES and y == 3 and a in (1, 2):
-            return PUPIL if a == 1 else (168, 128, 88)
+            return PUPIL if a == 1 else EYE_LIGHT
         if face in SIDES and (y == 2 and a < 4 or y == 4 and a in (1, 2)):
             return steps[0] if y == 2 else steps[1]
         return hide(0, 10)(face, x, y, fw, fh)
@@ -456,6 +459,80 @@ def rhino():
     save(s, "rhino", 88)
 
 
+def bison(name, wool, hide, horn=(196, 184, 156), calf=False):
+    """wool in front and on the head, hide behind and on the hind legs. Each is dark, middle and light."""
+    front, back = tones(*wool), tones(*hide)
+    hoof = mix(front[0], BLACK, 0.5)
+
+    def woolly(start, span, seed=61):
+        """Tufts in staggered rows, lighter along the hump."""
+        def paint(face, x, y, fw, fh):
+            if face == "down":
+                return front[0]
+            row = (y + x // 3 % 2) // 3
+            tuft = chance(x // 3, row, seed, len(face))
+            down = 0 if face == "up" else (start + y) / span
+            tone = 3.4 - 2.7 * down + (tuft - 0.5) * 1.3 - (0.6 if (y + x // 3 % 2) % 3 == 2 and tuft > 0.35 else 0)
+            return front[max(0, min(4, round(tone)))]
+        return paint
+
+    def shoulders(face, x, y, fw, fh):
+        # The wool ends in a ragged edge halfway along.
+        if face in SIDES and ahead(face, x, fw) > fw - 3 + chance(y // 2, 5) * 3 and y > 3:
+            return back[2]
+        return woolly(0, 18)(face, x, y, fw, fh)
+
+    rear = coat(back, 62, 0.6, -1.1, 0, 12, 0.5, belly=back[1])
+
+    def head(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face in SIDES and y == 4 and a in (1, 2):
+            return PUPIL if a == 1 else EYE_LIGHT
+        return woolly(5, 17, 63)(face, x, y, fw, fh)
+
+    def muzzle(face, x, y, fw, fh):
+        # Low and soft: two dark dots higher up look like eyes.
+        if face == "front" and y == 2 and x in (1, fw - 2):
+            return mix(front[0], BLACK, 0.7)
+        return mix(front[0], BLACK, 0.45 if y < 2 or face == "up" else 0.2)
+
+    def leg(steps, start):
+        skin = coat(steps, 64, -0.2, -1.3, start, 14, 0.4, belly=hoof)
+        return lambda f, x, y, w, h: hoof if y > 9 and f != "up" else skin(f, x, y, w, h)
+
+    def chaps(face, x, y, fw, fh):
+        # Long hair hangs down unevenly.
+        if face not in ("up", "down") and y >= fh - 1 - (chance(x, 9, len(face)) > 0.5):
+            return None
+        return None if face == "down" else woolly(9, 17, 65)(face, x, y, fw, fh)
+
+    def beard(face, x, y, fw, fh):
+        if face not in ("up", "down") and y >= fh - 2 + (x % 2):
+            return None
+        return None if face == "down" else front[0] if (x + y) % 3 else front[1]
+
+    def tip(face, x, y, fw, fh):
+        return mix(horn, BLACK, 0.75 if y == 0 or face == "up" else 0.25)
+
+    s = Sheet(61, even=True)
+    s.box(0, 0, 14, 18, 12, shoulders)
+    s.box(52, 0, 12, 12, 12, rear)
+    s.box(52, 24, 10, 3, 10, woolly(-2, 18))
+    s.box(0, 30, 8, 9, 8, head)
+    s.box(12, 48, 6, 4, 3, muzzle)
+    s.box(32, 37, 9, 4, 5, woolly(2 if calf else 7, 18, 66))
+    s.box(32, 46, 4, 5, 3, (lambda *a: None) if calf else beard)
+    s.box(46, 46, 3, 2, 2, (lambda *a: None) if calf else lambda *a: mix(horn, BLACK, 0.45))
+    s.box(46, 50, 2, 3, 2, (lambda *a: None) if calf else tip)
+    s.box(46, 55, 3, 2, 1, lambda f, x, y, w, h: (150, 112, 100) if f == "front" and 0 < x < w - 1 else front[1])
+    s.box(0, 48, 1, 7, 1, lambda *a: back[1])
+    s.box(4, 48, 2, 3, 2, lambda *a: front[0])
+    s.box(64, 37, 4, 12, 4, leg(front, 2))
+    s.box(80, 37, 4, 12, 4, leg(back, 2))
+    s.box(96, 37, 5, 6, 5, (lambda *a: None) if calf else chaps)
+    save(s, name, 64)
+
+
 def hyena():
     steps = tones((128, 100, 68), (182, 150, 104), (210, 182, 134))
     pale, spot, dark = (218, 196, 154), (84, 61, 45), (52, 42, 38)
@@ -479,11 +556,12 @@ def hyena():
         a = ahead(face, x, fw)
         out = min(x, fw - 1 - x)
         if face == "front":
-            if y == 2 and out in (0, 1):
-                return PUPIL if out == 1 else (150, 98, 48)
-            return mix(steps[1], dark, 0.45) if y > 2 and out > 0 or y == 1 and out < 2 else steps[2]
+            # Above the muzzle, which hides everything lower down.
+            if y == 1 and out in (0, 1):
+                return PUPIL if out == 1 else EYE_LIGHT
+            return mix(steps[1], dark, 0.45) if y > 1 and out > 0 or y == 0 and out < 2 else steps[2]
         if face in SIDES:
-            return PUPIL if y == 2 and a == 0 else mix(steps[1], dark, 0.35) if a < 2 and y > 0 else steps[1] if y == 0 else steps[2]
+            return mix(steps[1], dark, 0.35) if a < 2 and y > 1 else steps[1] if y == 0 else steps[2]
         return pale if face == "down" else steps[1] if x % 3 == 0 else steps[2]
 
     def muzzle(face, x, y, fw, fh):
@@ -536,6 +614,11 @@ if __name__ == "__main__":
     giraffe()
     rhino()
     hyena()
+    bison("bison", ((58, 40, 31), (100, 70, 49), (140, 102, 70)), ((98, 68, 44), (146, 104, 67), (174, 131, 89)))
+    bison("bison_dark", ((42, 32, 29), (74, 54, 45), (106, 80, 64)), ((68, 49, 38), (108, 78, 57), (134, 103, 76)))
+    bison("bison_white", ((166, 154, 138), (212, 203, 188), (238, 232, 220)), ((178, 166, 148), (222, 213, 198), (240, 235, 225)), (120, 108, 92))
+    bison("bison_calf", ((122, 72, 40), (172, 108, 62), (204, 142, 88)), ((130, 80, 46), (182, 118, 70), (210, 150, 96)), calf=True)
+    spawn_egg("bison", (108, 76, 52), (48, 33, 27), seed=7)
     spawn_egg("elephant", (134, 128, 126), (206, 196, 170), seed=1)
     spawn_egg("lion", (204, 158, 88), (122, 68, 30), seed=2)
     spawn_egg("zebra", (232, 226, 212), (34, 30, 32), seed=3)

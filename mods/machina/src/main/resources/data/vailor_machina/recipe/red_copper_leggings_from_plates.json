@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "red_copper_leggings",
+	"key": {
+		"P": "#c:plates/red_copper"
+	},
+	"pattern": [
+		"P P",
+		"P P",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:red_copper_leggings"
+	}
+}

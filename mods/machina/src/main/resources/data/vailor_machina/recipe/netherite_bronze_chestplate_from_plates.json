@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "netherite_bronze_chestplate",
+	"key": {
+		"P": "#c:plates/netherite_bronze"
+	},
+	"pattern": [
+		"P P",
+		"PPP",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:netherite_bronze_chestplate"
+	}
+}

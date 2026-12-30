@@ -1,0 +1,8 @@
+{
+	"type": "vailor_machina:hammering",
+	"ingredient": "#c:ingots/gilded_netherite",
+	"result": {
+		"id": "vailor_machina:gilded_netherite_plate"
+	},
+	"turns": 6
+}

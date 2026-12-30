@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"X": "#c:ingots/rose_gold"
+	},
+	"pattern": [
+		"X X",
+		"XXX",
+		"XXX"
+	],
+	"result": {
+		"id": "vailor_machina:rose_gold_chestplate"
+	}
+}

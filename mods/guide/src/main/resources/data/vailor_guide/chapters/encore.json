@@ -1,4 +1,4 @@
-{"order": 5, "needs": ["vailor_encore"], "icon": "vailor_encore:firefly_bottle", "pages": [
+{"order": 6, "needs": ["vailor_encore"], "icon": "vailor_encore:firefly_bottle", "pages": [
 	{"id": "start"},
 	{"id": "where"},
 	{"id": "where_far"},

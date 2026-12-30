@@ -1,4 +1,4 @@
-{"order": 7, "needs": ["vailor_stonewake"], "icon": "minecraft:carved_pumpkin", "pages": [
+{"order": 8, "needs": ["vailor_stonewake"], "icon": "minecraft:carved_pumpkin", "pages": [
 	{"id": "start"},
 	{"id": "build", "plan": {"key": {"h": "minecraft:hay_block", "p": "minecraft:carved_pumpkin[facing=south]", "g": "minecraft:grass_block"}, "steps": [[["", "", "", "ggg"], ["", " h", " h", "ggg"], ["", "", "", "ggg"]], [["", "", "", ""], [" p", "", "", ""]]]}},
 	{"id": "blocks", "items": ["minecraft:hay_block", "minecraft:clay", "minecraft:mossy_cobblestone", "minecraft:amethyst_block", "minecraft:obsidian", "minecraft:carved_pumpkin"]},
@@ -13,7 +13,9 @@
 	{"id": "clay_guard"},
 	{"id": "mossy_golem", "creature": "vailor_stonewake:mossy_golem"},
 	{"id": "healing"},
-	{"id": "obsidian_golem", "creature": "vailor_stonewake:obsidian_golem"},
+	{"id": "obsidian_golem", "creature": "vailor_stonewake:obsidian_golem{look:\"bull\"}"},
+	{"id": "obsidian_sizes", "items": ["minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:carved_pumpkin"]},
+	{"id": "great_golem", "plan": {"key": {"o": "minecraft:obsidian", "c": "minecraft:crying_obsidian", "p": "minecraft:carved_pumpkin[facing=south]", "g": "minecraft:grass_block"}, "steps": [[["", "", "", "ggg"], ["", "oco", " o", "ggg"], ["", "", "", "ggg"]], [["", "", "", ""], [" p", "", "", ""]]]}},
 	{"id": "bodyguard", "items": ["minecraft:obsidian"]},
 	{"id": "amethyst_golem", "creature": "vailor_stonewake:amethyst_golem"},
 	{"id": "elf_finder", "needs": ["vailor_household"]},

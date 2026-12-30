@@ -1,7 +1,7 @@
 """Textures of the sea animals. Run from mods/wilds: python art/ocean.py"""
 import random
 from PIL import Image
-from animal_canvas import PUPIL, TEXTURES, Sheet, ahead, chance, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, PUPIL, TEXTURES, Sheet, ahead, chance, mix, spawn_egg, tones
 
 TOOTH, GUM, BLACK = (236, 234, 226), (168, 92, 96), (16, 18, 22)
 
@@ -64,8 +64,8 @@ def great_white():
         return skin(face, x, y, fw, fh)
 
     def head(face, x, y, fw, fh):
-        if face in ("left", "right") and ahead(face, x, fw) == 2 and y in (2, 3):
-            return PUPIL
+        if face in ("left", "right") and ahead(face, x, fw) in (2, 3) and y in (2, 3):
+            return PUPIL if ahead(face, x, fw) == 2 else mix(top, belly, 0.55)
         return GUM if face == "down" else shaded(top, belly, 4)(face, x, y, fw, fh)
 
     def snout(face, x, y, fw, fh):
@@ -178,8 +178,8 @@ def orca():
             back = ahead(face, x, fw)
             if 3 <= back <= 8 and 2 <= y <= 4 and not (back in (3, 8) and y != 3) or back == 7 and y == 2:
                 return white
-            if back == 1 and y == 6:
-                return (96, 78, 70)
+            if back in (1, 2) and y == 6:
+                return PUPIL if back == 1 else grey
             return white if y >= fh - 1 else dark(face, x, y, fw, fh)
         return GUM if face == "down" else dark(face, x, y, fw, fh)
 
@@ -347,7 +347,7 @@ def stingray():
 
     s = Sheet(61, grain=0.06)
     s.box(0, 0, 8, 3, 15, top)
-    s.box(0, 18, 2, 1, 2, lambda f, x, y, w, h: (22, 20, 22) if f in ("left", "right", "front") else dark)
+    s.box(0, 18, 2, 1, 2, lambda f, x, y, w, h: PUPIL if f == "front" or f in ("left", "right") and ahead(f, x, w) == 0 else (214, 180, 92) if f in ("left", "right") else dark)
     s.box(46, 0, 5, 2, 12, top)
     s.box(46, 14, 5, 1, 7, top)
     s.box(0, 24, 2, 2, 8, lambda f, x, y, w, h: belly if f == "down" else mix(sand, dark, 0.4))
@@ -380,11 +380,9 @@ def walrus(name, hide, belly, seed, calf=False):
         a = ahead(face, x, fw)
         if face in ("left", "right"):
             if y == 3 and a in (1, 2):
-                return PUPIL if a == 1 else (196, 160, 140)
+                return PUPIL if a == 1 else EYE_LIGHT
             if y == 2 and a in (0, 1, 2) or y == 4 and a == 1 or a == 7 and y in (4, 5):
                 return crease
-        if face == "front" and y in (2, 3) and x in (0, fw - 1):
-            return PUPIL if y == 3 else crease
         return skin(0, 3)(face, x, y, fw, fh)
 
     def muzzle(face, x, y, fw, fh):

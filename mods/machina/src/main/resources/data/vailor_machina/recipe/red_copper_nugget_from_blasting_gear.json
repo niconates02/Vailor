@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.1,
+	"ingredient": [
+		"vailor_machina:red_copper_sword",
+		"vailor_machina:red_copper_spear",
+		"vailor_machina:red_copper_pickaxe",
+		"vailor_machina:red_copper_axe",
+		"vailor_machina:red_copper_shovel",
+		"vailor_machina:red_copper_hoe",
+		"vailor_machina:red_copper_helmet",
+		"vailor_machina:red_copper_chestplate",
+		"vailor_machina:red_copper_leggings",
+		"vailor_machina:red_copper_boots"
+	],
+	"result": {
+		"id": "vailor_machina:red_copper_nugget"
+	}
+}

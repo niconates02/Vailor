@@ -4,6 +4,7 @@ import com.vailor.refrain.infrastructure.Colors;
 import com.vailor.refrain.infrastructure.Eggs;
 import com.vailor.refrain.infrastructure.Loaded;
 import com.vailor.refrain.infrastructure.Meetings;
+import com.vailor.refrain.infrastructure.Watchers;
 import com.vailor.refrain.infrastructure.WildAllays;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
@@ -26,6 +27,7 @@ public final class RefrainMod implements ModInitializer {
 		Loaded.register();
 		WildAllays.register();
 		Meetings.register();
+		Watchers.register();
 		LOGGER.info("Refrain ready");
 	}
 }

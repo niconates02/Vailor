@@ -1,12 +1,15 @@
 package com.vailor.machina.infrastructure;
 
 import com.vailor.machina.domain.drive.Part;
+import com.vailor.machina.infrastructure.metal.BloomeryBlock;
+import com.vailor.machina.infrastructure.metal.TowerHearthBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -23,6 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -77,8 +81,10 @@ public final class BellowsBlock extends DriveBlock {
 		super.animateTick(state, level, pos, random);
 		Direction facing = state.getValue(FACING);
 		BlockState fire = level.getBlockState(pos.relative(facing));
+		boolean furnace = fire.getBlock() instanceof AbstractFurnaceBlock || fire.getBlock() instanceof BloomeryBlock || fire.getBlock() instanceof TowerHearthBlock
+				|| fire.is(BlockTags.CAMPFIRES);
 		if (!(level.getBlockEntity(pos) instanceof DrivePart part) || part.turning().speed() == 0
-				|| !(fire.getBlock() instanceof AbstractFurnaceBlock) || !fire.getValue(AbstractFurnaceBlock.LIT)) {
+				|| !furnace || !fire.getValueOrElse(BlockStateProperties.LIT, false)) {
 			return;
 		}
 		double x = pos.getX() + 0.5 + facing.getStepX();

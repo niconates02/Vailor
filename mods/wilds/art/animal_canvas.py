@@ -68,6 +68,8 @@ class Sheet:
 
 # One eye for every animal: a dark pupil with a pixel of white or iris beside it. Used for nothing else, so that it can be shut.
 PUPIL = (22, 20, 21)
+# The pixel of white beside it. An animal has two eyes: paint them on the front or on the sides, not on both unless they meet at the corner.
+EYE_LIGHT = (229, 224, 213)
 
 
 def chance(*numbers):

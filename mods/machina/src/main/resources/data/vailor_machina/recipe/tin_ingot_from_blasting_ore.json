@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.4,
+	"group": "tin_ingot",
+	"ingredient": [
+		"vailor_machina:tin_ore",
+		"vailor_machina:deepslate_tin_ore"
+	],
+	"result": {
+		"id": "vailor_machina:tin_ingot"
+	}
+}

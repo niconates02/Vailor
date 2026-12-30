@@ -1,7 +1,7 @@
 """Textures of the pets and of what players make for them. Run from mods/wilds: python art/pets.py"""
 import random
 from PIL import Image
-from animal_canvas import TEXTURES, Sheet, ahead, chance, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, TEXTURES, Sheet, ahead, chance, coat, mix, spawn_egg, tones
 
 SIDES = ("left", "right")
 DYES = {"white": (233, 236, 236), "orange": (240, 118, 19), "magenta": (189, 68, 179), "light_blue": (58, 175, 217),
@@ -95,6 +95,9 @@ def dog(name, build, seed, back, side, belly, bib, face, muzzle, ear, leg, sock,
             row = 2 if fh > 4 else 1
             if y == row and mid == (at_eye if fw % 2 == 0 else fw // 2 - 0):
                 return eye
+            # White on the outer side, as the wolf has it, so that dark eyes show in dark fur.
+            if y == row and fw > 5 and mid == at_eye + 1:
+                return EYE_LIGHT
             if brow and y == row - 1 and mid >= fw / 2 - 2 and mid > 0.6:
                 return brow
             if blaze and mid <= 0.5:
@@ -166,7 +169,7 @@ def dog(name, build, seed, back, side, belly, bib, face, muzzle, ear, leg, sock,
     box(0, 34, (3, 6, 7), bag)
     box(24, 34, (build["chest"][0] + 1, 1, 5), lambda f, x, y, w, h: strap if y % 4 == 0 else leather)
     s.save(name)
-    s.save_asleep(name, eye)
+    s.save_asleep(name, eye, EYE_LIGHT)
 
 
 def dogs():

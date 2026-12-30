@@ -59,6 +59,12 @@ if __name__ == "__main__":
     save("rhino", "hurt", ms.voice(0.5, [170, 130, 90], DEEP, 0.01, 0.3, 0.14, 0.5, 31), 0.7)
     save("rhino", "death", ms.voice(1.7, [140, 100, 66, 40], DEEP, 0.03, 1.1, 0.1, 0.5, 18), 0.7)
 
+    for i, pitch in enumerate(([88, 76, 62], [74, 82, 58], [96, 70, 64, 56])):
+        save("bison", f"grunt{i + 1}", ms.voice(0.5 + 0.15 * i, pitch, DEEP, 0.04, 0.25, 0.14, 0.6, 24), 0.5)
+    save("bison", "snort", add(noise(0.4, 6, 0.01, 0.3, 0.3, 36), 0.4 * ms.voice(0.5, [92, 64], DEEP, 0.02, 0.3, 0.12, 0.5, 26)), 0.75)
+    save("bison", "hurt", ms.voice(0.5, [190, 150, 104], DEEP, 0.01, 0.3, 0.14, 0.5, 30), 0.7)
+    save("bison", "death", ms.voice(1.6, [160, 118, 76, 46], DEEP, 0.03, 1.0, 0.12, 0.5, 19), 0.7)
+
     save("hyena", "whoop", ms.voice(1.5, [230, 260, 330, 620, 540], CLEAR, 0.1, 0.35, 0.03, 0.08, 9), 0.5)
     save("hyena", "laugh1", laugh(520, 8, 0.5, 1), 0.55)
     save("hyena", "laugh2", laugh(600, 11, 0.35, 2), 0.55)

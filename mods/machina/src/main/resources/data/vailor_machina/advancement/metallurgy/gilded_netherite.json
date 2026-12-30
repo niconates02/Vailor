@@ -1,0 +1,32 @@
+{
+	"parent": "vailor_machina:metallurgy/netherite_alloy",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:gilded_netherite_ingot"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:gilded_netherite_ingot"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.gilded_netherite.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.gilded_netherite.description"
+		},
+		"frame": "challenge"
+	}
+}

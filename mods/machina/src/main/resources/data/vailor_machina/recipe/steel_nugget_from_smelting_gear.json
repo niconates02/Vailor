@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.1,
+	"ingredient": [
+		"vailor_machina:steel_sword",
+		"vailor_machina:steel_spear",
+		"vailor_machina:steel_pickaxe",
+		"vailor_machina:steel_axe",
+		"vailor_machina:steel_shovel",
+		"vailor_machina:steel_hoe",
+		"vailor_machina:steel_helmet",
+		"vailor_machina:steel_chestplate",
+		"vailor_machina:steel_leggings",
+		"vailor_machina:steel_boots"
+	],
+	"result": {
+		"id": "vailor_machina:steel_nugget"
+	}
+}

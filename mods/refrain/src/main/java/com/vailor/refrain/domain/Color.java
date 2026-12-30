@@ -4,9 +4,9 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Optional;
 
-/** The colors an allay can have beside the blue one of the game, which has none of these. Saved by name: a name never changes. */
+/** The colors an allay can have beside the blue one of the game, which has none of these. Saved by name and sent by place: a name never changes, and a new one goes last. */
 public enum Color {
-	GREEN, RED, ORANGE, PINK, YELLOW;
+	GREEN, RED, ORANGE, PINK, YELLOW, GRAY;
 
 	public String id() {
 		return name().toLowerCase(Locale.ROOT);

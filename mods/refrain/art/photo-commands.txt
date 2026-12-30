@@ -30,6 +30,27 @@ summon minecraft:allay 1880.5 -59 1802.2 {NoAI:1b,Rotation:[150f,0f],equipment:{
 summon minecraft:allay 1890.5 -59 1802.2 {NoAI:1b,Rotation:[150f,0f],equipment:{mainhand:{id:"minecraft:pink_petals",count:1}},"fabric:attachments":{"vailor_refrain:color":"pink"}}
 summon minecraft:allay 1900.5 -59 1802.2 {NoAI:1b,Rotation:[150f,0f],equipment:{mainhand:{id:"minecraft:honeycomb",count:1}},"fabric:attachments":{"vailor_refrain:color":"yellow"}}
 
+# -- Blue, gray at rest and gray cheered, side by side (camera: tp @s 1920.5 -60 1800.5 0 12). "cheer" is what the mod writes on one that watches somebody at work.
+tp @s 1920.5 -60 1800.5 0 12
+summon minecraft:allay 1921.6 -59.2 1802.4 {NoAI:1b,Rotation:[165f,0f]}
+summon minecraft:allay 1920.5 -59.2 1802.4 {NoAI:1b,Rotation:[165f,0f],"fabric:attachments":{"vailor_refrain:color":"gray"}}
+summon minecraft:allay 1919.4 -59.2 1802.4 {NoAI:1b,Rotation:[165f,0f],"fabric:attachments":{"vailor_refrain:color":"gray","vailor_refrain:cheer":{up:1b,since:0L}}}
+
+# -- A gray one watches an elf in a cave (needs Household. camera: tp @s 1970.5 -60 1799.5 0 8)
+tp @s 1970.5 -60 1799.5 0 8
+fill 1961 -61 1796 1980 -52 1812 minecraft:stone
+fill 1962 -60 1797 1979 -55 1811 minecraft:cave_air
+fill 1962 -60 1810 1979 -58 1811 minecraft:stone
+fill 1962 -60 1808 1965 -57 1811 minecraft:andesite
+fill 1976 -60 1807 1979 -56 1811 minecraft:tuff
+setblock 1968 -60 1806 minecraft:barrel[facing=up]
+setblock 1967 -60 1806 minecraft:barrel[facing=south]
+setblock 1973 -60 1807 minecraft:coal_ore
+setblock 1974 -60 1807 minecraft:stone
+setblock 1974 -59 1807 minecraft:lantern
+summon vailor_household:elf 1969.7 -60 1804.2 {NoAI:1b,Rotation:[120f,0f]}
+summon minecraft:allay 1971.7 -58.7 1804.6 {NoAI:1b,Rotation:[100f,25f],"fabric:attachments":{"vailor_refrain:color":"gray","vailor_refrain:cheer":{up:1b,since:0L}}}
+
 # -- At dusk: can they still be told apart? (camera: tp @s 1800.5 -60 1800.5 0 5, after the first picture)
 time set 13000
 

@@ -63,7 +63,7 @@ page("small_pets", "More small pets", """*Gecko* and *hedgehog* eat pests.
 page("fennec", "Fennec fox", """Desert, by night. Likes berries, rabbit and eggs. It hears what moves under the ground and points its nose there. Dig with care: it may be a monster.""", creature=W+"fennec")
 page("woods", "Where: woods", """*Forest:* deer, boar, bear, raccoon, owl, skunk, snake, hedgehog.
 *Taiga:* bear, moose, deer, owl, ferret.
-*Plains and meadow:* thrumhorn, hedgehog, ferret, duck, snake.
+*Plains and meadow:* bison, thrumhorn, hedgehog, ferret, duck, snake.
 *Mountains:* eagle, guinea pig.
 *Cherry grove:* red panda, guinea pig, butterfly.""")
 page("thrumhorn", "Thrumhorn", """Plains and savanna. The herd hums while all is well. If the hum stops, danger is near: look around. Likes wheat and beetroot.""", creature=W+"thrumhorn")

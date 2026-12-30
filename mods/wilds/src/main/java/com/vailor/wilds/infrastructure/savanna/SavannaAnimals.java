@@ -30,6 +30,11 @@ public final class SavannaAnimals {
 			.sized(1.4F, 3.9F, 3.7F).grown(1.15F)
 			.attributes(Giraffe.createAttributes())
 			.placed(Spawning.ON_LAND, SavannaAnimals::withRoom).spawning(4, 2, 3).register();
+	/** Of the plains rather than the savanna. */
+	public static final EntityType<Bison> BISON = AnimalType.of("bison", Bison::new, MobCategory.CREATURE)
+			.sized(1.4F, 1.9F, 1.3F)
+			.attributes(Bison.createAttributes())
+			.placed(Spawning.ON_LAND, SavannaAnimals::withRoom).spawning(4, 4, 6).register();
 	public static final EntityType<Rhino> RHINO = AnimalType.of("rhino", Rhino::new, MobCategory.CREATURE)
 			.sized(1.46F, 1.7F, 1.2F).grown(1.35F)
 			.attributes(Rhino.createAttributes())

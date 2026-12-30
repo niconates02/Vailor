@@ -43,13 +43,16 @@ public final class PlansGameTest {
 		for (Chapter chapter : Library.written()) {
 			for (Page page : chapter.pages()) {
 				// A golem is a plan too, and gone from the ground the moment its head is on.
-				if (page.kind() == Page.Kind.PLAN && page.plan().after(page.plan().steps().size() - 1).stream().anyMatch(block -> block.state().startsWith("vailor_machina:"))) {
+				if (page.kind() == Page.Kind.PLAN && page.plan().after(page.plan().steps().size() - 1).stream().anyMatch(block -> block.state().startsWith("vailor_machina:") && !STANDS_STILL.contains(block.state().split("\\[")[0]))) {
 					plans.add(new Building(chapter.id() + "/" + page.id(), page.plan()));
 				}
 			}
 		}
 		return plans;
 	}
+
+	/** Machina blocks without a shaft: a plan of nothing else has nothing to turn. */
+	private static final java.util.Set<String> STANDS_STILL = java.util.Set.of("vailor_machina:crucible", "vailor_machina:bloomery", "vailor_machina:tower_hearth", "vailor_machina:tower_mouth");
 
 	private static BlockState state(GameTestHelper helper, String written) {
 		try {

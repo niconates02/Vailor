@@ -16,7 +16,8 @@
 			"com.vailor.stonewake.gametest.AmethystTest",
 			"com.vailor.stonewake.gametest.HayGolemTest",
 			"com.vailor.stonewake.gametest.ClayGolemTest",
-			"com.vailor.stonewake.gametest.ObsidianGolemTest"
+			"com.vailor.stonewake.gametest.ObsidianGolemTest",
+			"com.vailor.stonewake.gametest.ObsidianSizesTest"
 		]
 	},
 	"depends": {

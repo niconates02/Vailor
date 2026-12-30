@@ -11,6 +11,8 @@ public final class Rarity {
 	public static final double ORANGE_A_DAY = .21;
 	public static final double PINK_A_DAY = .084;
 	public static final double YELLOW_A_DAY = .18;
+	/** Caves are everywhere, and whoever mines spends days in them. Fewer than half are met. */
+	public static final double GRAY_A_DAY = 1;
 
 	/** The dice are thrown this often for each player, or once for all who are together. */
 	public static final int THROWN_EVERY = 200;
@@ -32,6 +34,8 @@ public final class Rarity {
 	public static final int CAVES = 12_000;
 	/** Under the open sky, how far below the ground a player still counts as being there. */
 	public static final int IN_A_HOLE = 6;
+	/** So far below the open land a cave begins. Nearer to it are cellars. */
+	public static final int UNDER_THE_LAND = 8;
 	/** How many places are tried. */
 	public static final int TRIES = 40;
 	/** Blocks of air that a wild one can fly about in. What has less room than that is somebody's cage. */
@@ -59,6 +63,7 @@ public final class Rarity {
 			case ORANGE -> ORANGE_A_DAY;
 			case PINK -> PINK_A_DAY;
 			case YELLOW -> YELLOW_A_DAY;
+			case GRAY -> GRAY_A_DAY;
 		};
 	}
 }

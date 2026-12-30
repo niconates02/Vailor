@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.35,
+	"group": "nickel_ingot",
+	"ingredient": [
+		"vailor_machina:nickel_scree"
+	],
+	"result": {
+		"id": "vailor_machina:nickel_ingot"
+	}
+}

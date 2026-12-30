@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * {@code public static Map<String, AnimalRenderState> previewPoses()}.
  * With a second argument it draws a strip for {@code art/looks} into that folder instead: every side, a silhouette,
  * the silhouette as it looks from about 20 blocks away, and all poses and gestures. A third argument, names with
- * commas between them, draws only those.
+ * commas between them, draws only those. A fourth, a folder, gets only the faces, close up: front, askew and side.
  * Ground squares are one block. Animals too large for a cell get a larger one, and then a smaller scale.
  */
 public final class PreviewModels {
@@ -70,6 +70,8 @@ public final class PreviewModels {
 			new Pose("resting", s -> s.rest = 1),
 			new Pose("in water", s -> { s.isInWater = true; s.swimming = true; s.walkAnimationSpeed = 0.6F; }));
 
+	private static @Nullable Path portraits;
+
 	private PreviewModels() {
 	}
 
@@ -79,6 +81,7 @@ public final class PreviewModels {
 		Path textures = Path.of(args[0], "src/main/resources/assets/vailor_wilds/textures/entity");
 		Path strips = args.length > 1 && !args[1].isEmpty() ? Path.of(args[1]) : null;
 		List<String> only = args.length > 2 && !args[2].isEmpty() ? List.of(args[2].split(",")) : List.of();
+		portraits = args.length > 3 && !args[3].isEmpty() ? Files.createDirectories(Path.of(args[3])) : null;
 		if (strips != null) {
 			Files.createDirectories(strips);
 		}
@@ -153,6 +156,12 @@ public final class PreviewModels {
 	@SuppressWarnings("unchecked")
 	private static void draw(Path out, Path textures, String[] words, boolean strip) throws Exception {
 		if (words[1].equals("ThrumhornModel")) {
+			if (portraits != null) {
+				ModelPart root = ThrumhornModel.createLayer(false).bakeRoot();
+				new ThrumhornModel(root).setupAnim(new ThrumhornRenderState());
+				portrait(words[0], root, read(textures.resolve(words[3] + ".png")));
+				return;
+			}
 			strip(out, words[0], thrumhorn(read(textures.resolve(words[3] + ".png"))));
 			return;
 		}
@@ -182,6 +191,13 @@ public final class PreviewModels {
 
 		ModelPart adult = layer.bakeRoot();
 		AnimalModel model = (AnimalModel) type.getConstructor(ModelPart.class).newInstance(adult);
+		if (portraits != null) {
+			AnimalRenderState state = new AnimalRenderState();
+			state.variant = variant;
+			posed(model, adult, state, null);
+			portrait(words[0], adult, skin);
+			return;
+		}
 		List<Row> rows = new ArrayList<>();
 		for (Pose pose : POSES) {
 			AnimalRenderState state = new AnimalRenderState();
@@ -248,6 +264,40 @@ public final class PreviewModels {
 		g.dispose();
 		ImageIO.write(sheet, "png", out.toFile());
 		System.out.println("drew " + out);
+	}
+
+	private static void portrait(String name, ModelPart root, BufferedImage skin) throws Exception {
+		List<Face> all = new ArrayList<>();
+		collect(root, new PoseStack(), all);
+		List<Face> head = new ArrayList<>();
+		collectHead(root, new PoseStack(), head);
+		Frame frame = Frame.tight(head.isEmpty() ? all : head, 300, 0);
+		BufferedImage sheet = new BufferedImage(900, 300, BufferedImage.TYPE_INT_RGB);
+		float[][] views = {{0, 4}, {40, 14}, {90, 4}};
+		for (int i = 0; i < views.length; i++) {
+			sheet.getGraphics().drawImage(render(all, skin, views[i], frame), i * 300, 0, null);
+		}
+		ImageIO.write(sheet, "png", portraits.resolve(name + ".png").toFile());
+	}
+
+	/** The part called head, without ears, horns and the like, which would only make the face smaller. */
+	@SuppressWarnings("unchecked")
+	private static void collectHead(ModelPart part, PoseStack stack, List<Face> faces) throws ReflectiveOperationException {
+		stack.pushPose();
+		part.translateAndRotate(stack);
+		for (var child : ((Map<String, ModelPart>) inside(part, "children")).entrySet()) {
+			if (child.getKey().equals("head")) {
+				stack.pushPose();
+				child.getValue().translateAndRotate(stack);
+				for (ModelPart.Cube cube : (List<ModelPart.Cube>) inside(child.getValue(), "cubes")) {
+					addFaces(cube, stack.last(), faces);
+				}
+				stack.popPose();
+			} else {
+				collectHead(child.getValue(), stack, faces);
+			}
+		}
+		stack.popPose();
 	}
 
 	/** Older than the kit, with a state of its own. */

@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:hammering",
+	"ingredient": "#c:raw_materials/nickel",
+	"result": {
+		"id": "vailor_machina:nickel_nugget",
+		"count": 10
+	},
+	"turns": 6
+}

@@ -26,7 +26,7 @@ RENTED SERVER INSTEAD
 In the control panel choose Fabric, Minecraft {minecraft}, loader {loader} or newer. Stop the server, upload everything from the "mods"
 folder here into its "mods" folder, set simulation-distance to 6, and start with a new world.
 
-UPDATING FROM TEST VERSION 2
+UPDATING FROM AN OLDER TEST VERSION
 Your world carries over, with your elves and pets. Do this in one go:
 1. Everybody leaves the game. Type stop in the server window.
 2. Copy the "world" folder somewhere safe. There is no way back to the old version without that copy.

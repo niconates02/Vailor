@@ -147,6 +147,48 @@
 				}
 			}
 		},
+		"vailor_refrain_test:deep": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:flat",
+				"settings": {
+					"biome": "minecraft:plains",
+					"features": false,
+					"lakes": false,
+					"layers": [
+						{
+							"block": "minecraft:bedrock",
+							"height": 1
+						},
+						{
+							"block": "minecraft:stone",
+							"height": 127
+						}
+					]
+				}
+			}
+		},
+		"vailor_refrain_test:sculk": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:flat",
+				"settings": {
+					"biome": "minecraft:deep_dark",
+					"features": false,
+					"lakes": false,
+					"layers": [
+						{
+							"block": "minecraft:bedrock",
+							"height": 1
+						},
+						{
+							"block": "minecraft:stone",
+							"height": 127
+						}
+					]
+				}
+			}
+		},
 		"vailor_refrain_test:real": {
 			"type": "minecraft:overworld",
 			"generator": {

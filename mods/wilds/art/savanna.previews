@@ -7,3 +7,7 @@ elephant savanna.ElephantModel createLayer elephant saddled
 elephant_matriarch savanna.ElephantModel createLayer elephant_matriarch variant=1
 giraffe savanna.GiraffeModel createLayer giraffe
 rhino savanna.RhinoModel createLayer rhino
+bison savanna.BisonModel createLayer bison
+bison_dark savanna.BisonModel createLayer bison_dark
+bison_white savanna.BisonModel createLayer bison_white
+bison_calf savanna.BisonModel createLayer bison_calf

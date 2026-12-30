@@ -64,6 +64,9 @@ final class ModelDump {
 		write(pose, "skin", skin.root(), "");
 		write(pose, "eyes", skin.root(), asleep ? "/" : "");
 		write(pose, "cloth", cloth.root(), "");
+		var hair = new ElfModel(ElfModel.createHairLayer().bakeRoot());
+		hair.setupAnim(state);
+		write(pose, "hair", hair.root(), "");
 		try (var out = file(pose, "item")) {
 			if (holds) {
 				var at = new PoseStack();

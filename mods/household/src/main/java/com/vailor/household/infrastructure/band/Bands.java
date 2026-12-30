@@ -88,7 +88,7 @@ public final class Bands {
 	}
 
 	/** By what grows on top, in the order of {@link Kind}. */
-	private static final List<List<Haunt>> OVERWORLD = Arrays.stream(Kind.values()).map(kind -> List.of(Haunt.of(kind), Haunt.CAVES, Haunt.GEODE)).toList();
+	private static final List<List<Haunt>> OVERWORLD = Arrays.stream(Kind.values()).filter(kind -> !kind.isOfCaves()).map(kind -> List.of(Haunt.of(kind), Haunt.CAVES, Haunt.GEODE)).toList();
 	private static final List<Haunt> NETHER = List.of(Haunt.NETHER), END = List.of(Haunt.END);
 
 	/** The middle of a chunk speaks for all of it. */

@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/bronze_gear",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:raw_silver"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:raw_silver"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.silver.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.silver.description"
+		}
+	}
+}

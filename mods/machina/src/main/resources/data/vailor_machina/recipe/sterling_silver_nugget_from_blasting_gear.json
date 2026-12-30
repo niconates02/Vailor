@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.1,
+	"ingredient": [
+		"vailor_machina:sterling_silver_sword",
+		"vailor_machina:sterling_silver_spear",
+		"vailor_machina:sterling_silver_pickaxe",
+		"vailor_machina:sterling_silver_axe",
+		"vailor_machina:sterling_silver_shovel",
+		"vailor_machina:sterling_silver_hoe",
+		"vailor_machina:sterling_silver_helmet",
+		"vailor_machina:sterling_silver_chestplate",
+		"vailor_machina:sterling_silver_leggings",
+		"vailor_machina:sterling_silver_boots"
+	],
+	"result": {
+		"id": "vailor_machina:sterling_silver_nugget"
+	}
+}

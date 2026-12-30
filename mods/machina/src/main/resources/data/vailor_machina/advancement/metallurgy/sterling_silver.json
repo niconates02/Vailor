@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/silver",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:sterling_silver_ingot"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:sterling_silver_ingot"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.sterling_silver.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.sterling_silver.description"
+		}
+	}
+}

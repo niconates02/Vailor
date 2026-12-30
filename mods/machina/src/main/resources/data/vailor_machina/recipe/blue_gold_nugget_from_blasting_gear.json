@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.1,
+	"ingredient": [
+		"vailor_machina:blue_gold_sword",
+		"vailor_machina:blue_gold_spear",
+		"vailor_machina:blue_gold_pickaxe",
+		"vailor_machina:blue_gold_axe",
+		"vailor_machina:blue_gold_shovel",
+		"vailor_machina:blue_gold_hoe",
+		"vailor_machina:blue_gold_helmet",
+		"vailor_machina:blue_gold_chestplate",
+		"vailor_machina:blue_gold_leggings",
+		"vailor_machina:blue_gold_boots"
+	],
+	"result": {
+		"id": "vailor_machina:blue_gold_nugget"
+	}
+}

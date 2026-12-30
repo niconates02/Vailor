@@ -16,6 +16,7 @@ public final class HouseholdClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(ElfModel.CLOTH_LAYER, ElfModel::createClothLayer);
 		ModelLayerRegistry.registerModelLayer(ElfModel.SHACKLES_LAYER, ShacklesModel::createLayer);
 		ModelLayerRegistry.registerModelLayer(ElfModel.PACK_LAYER, ElfModel::createPackLayer);
+		ModelLayerRegistry.registerModelLayer(ElfModel.HAIR_LAYER, ElfModel::createHairLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, HouseholdContent.ELF, ElfRenderer::new);
 
 		var screens = (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;

@@ -1,7 +1,7 @@
 """Draws the real models in their real poses beside a player, without starting the game: python preview.py [golem ...]
 
 Compiles the model classes together with ModelDump.java, which writes each pose as polygons, then draws those with the
-current textures: art/<golem>_preview.png for each, and art/golems_preview.png with all six. art/local/family.png shows the small ones next to the
+current textures: art/<golem>_preview.png for each, and art/golems_preview.png with the others. art/local/family.png shows the small ones next to the
 game's copper golem, whose texture is read from the game's jar: it stays on this PC. Needs numpy and Pillow, and a JDK 25 in JAVA_HOME or ~/.jdks.
 Pass --classpath after dependencies change: it asks Gradle again.
 """
@@ -21,7 +21,9 @@ from PIL import Image, ImageDraw
 from canvas import ART, TEXTURES, keep
 
 MODELS = ART.parent / "src/client/java/com/vailor/stonewake/client"
-GOLEMS = ["hay_golem", "clay_golem", "mossy_golem", "amethyst_golem", "obsidian_golem", "swamp_golem"]
+GOLEMS = ["hay_golem", "clay_golem", "mossy_golem", "amethyst_golem", "swamp_golem"]
+# The nine obsidian golems, by their looks.
+LOOKS = {"kid": 12, "cube": 12, "ramling": 12, "bull": 8, "stack": 8, "ram": 8, "longhorn": 5.4, "yoke": 5.4, "demon": 5.2}
 GAME = Path.home() / ".gradle/caches/fabric-loom/26.4.1/minecraft-client-only.jar"
 
 ROOT = ART.parents[2]
@@ -36,10 +38,10 @@ POSES = {
     "clay_golem": [("walk", .6), ("leads", -.6), ("striking", .7), ("resting", .5), ("standing", pi + .6)],
     "mossy_golem": [("walk", .6), ("healing", .7), ("resting", .5), ("standing", -.6), ("standing", pi + .6)],
     "amethyst_golem": [("walk", .6), ("humming", .3), ("resting", .5), ("standing", -.6), ("standing", pi + .6)],
-    "obsidian_golem": [("walk1", .6), ("run1", 1.2), ("blow12", .7), ("blow30", .7), ("covering", .5), ("resting", .5), ("mending", .6), ("standing", pi + .6)],
+    **dict.fromkeys(LOOKS, [("walk1", .6), ("run1", 1.2), ("blow12", .7), ("blow30", .7), ("covering", .5), ("resting", .5), ("mending", .6), ("standing", pi + .6)]),
     "swamp_golem": [("walk", .6), ("raised", .6), ("struck", .6), ("rising", .4), ("lurking", .4)],
 }
-SCALES = {"swamp_golem": 5.6, "obsidian_golem": 8}
+SCALES = {"swamp_golem": 5.6, **LOOKS}
 
 
 def tool(name):
@@ -155,9 +157,10 @@ def from_game(name):
 
 
 def thing(golem, pose, yaw, aside=0):
-    glow = f"entity/{golem}_glow.png"
-    if golem in GOLEMS:
-        skin, shine = texture(f"entity/{golem}.png"), texture(glow) if (TEXTURES / glow).exists() else None
+    name = f"obsidian_golem/{golem}" if golem in LOOKS else golem
+    glow = f"entity/{name}_glow.png"
+    if golem in GOLEMS or golem in LOOKS:
+        skin, shine = texture(f"entity/{name}.png"), texture(glow) if (TEXTURES / glow).exists() else None
     else:
         skin, shine = from_game(f"entity/{golem}/{golem}"), None
     return [(polygons(golem, pose), skin, shine, yaw, aside)]
@@ -174,16 +177,16 @@ def draw(golem):
     second = [picture(thing(golem, pose, yaw), scale * (.85 if golem == "swamp_golem" else 1), 300, 360, label=pose) for pose, yaw in POSES[golem]]
     if len(second) > len(first):
         first += [picture([], 1, 300, 360)] * (len(second) - len(first))
-    sheet([np.hstack(first), np.hstack(second)], f"{golem}_preview.png")
+    sheet([np.hstack(first), np.hstack(second)], f"local/pose_{golem}.png" if golem in LOOKS else f"{golem}_preview.png")
     for pose in ["standing"] + [pose for pose, _ in POSES[golem]]:
         points = np.vstack(polygons(golem, pose))
         print(f"{golem} {pose}: {GROUND - points[:, 1].min():.1f} high, lowest {GROUND - points[:, 1].max():.1f}, {np.ptp(points[:, 0]):.0f} wide")
 
 
 def draw_all():
-    places = dict(zip(GOLEMS, (-62, -35, -9, 14, 42, 76)))
+    places = dict(zip(GOLEMS, (-62, -35, -9, 14, 52)))
     row = lambda yaw: picture(sum((thing(golem, "standing", yaw, places[golem]) for golem in GOLEMS), [(player(), GREY, None, yaw, -92)]), 8, 1740, 460)
-    close = np.hstack([picture(thing(golem, "standing", .55), {"swamp_golem": 6.5, "obsidian_golem": 8.5}.get(golem, 12), 290, 390, label=golem) for golem in GOLEMS])
+    close = np.hstack([picture(thing(golem, "standing", .55), {"swamp_golem": 6.5}.get(golem, 12), 290, 390, label=golem) for golem in GOLEMS])
     sheet([row(0.0), row(pi + .5), close], "golems_preview.png")
 
 
@@ -197,8 +200,10 @@ def draw_family():
 if __name__ == "__main__":
     WORK.mkdir(exist_ok=True)
     dump()
-    for each in [name for name in sys.argv[1:] if not name.startswith("-")] or GOLEMS:
+    for each in [name for name in sys.argv[1:] if not name.startswith("-")] or [*GOLEMS, *LOOKS]:
         draw(each)
+    if sys.argv[1:]:
+        sys.exit()
     draw_all()
     if GAME.exists():
         draw_family()

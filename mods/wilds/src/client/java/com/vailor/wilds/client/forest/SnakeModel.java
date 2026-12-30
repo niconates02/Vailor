@@ -37,20 +37,20 @@ public class SnakeModel extends GestureModel {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
 		PartDefinition front = root.addOrReplaceChild("front", CubeListBuilder.create()
-				.texOffs(0, 0).addBox(-1, -1, 0, 2, 2, 4), PartPose.offset(0, 23, -12));
+				.texOffs(0, 0).addBox(-1.5F, -2, 0, 3, 3, 4), PartPose.offset(0, 23, -12));
 		PartDefinition head = front.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(0, 6).addBox(-2, -1.2F, -3, 4, 2, 3)
-				.texOffs(24, 6).addBox(-1.5F, -0.6F, -5, 3, 1, 2), PartPose.ZERO);
+				.texOffs(0, 20).addBox(-2.5F, -2.2F, -4, 5, 3, 4)
+				.texOffs(18, 20).addBox(-2, -1.4F, -6, 4, 2, 2), PartPose.ZERO);
 		head.addOrReplaceChild("tongue", CubeListBuilder.create()
-				.texOffs(14, 6).addBox(-1.5F, 0, -3, 3, 0, 3), PartPose.offset(0, 0.2F, -4.6F));
+				.texOffs(18, 8).addBox(-1.5F, 0, -3, 3, 0, 3), PartPose.offset(0, -0.2F, -5.6F));
 		PartDefinition link = front;
 		for (int i = 0; i < LINKS; i++) {
 			boolean last = i == LINKS - 1;
 			boolean thin = i >= LINKS - 2;
-			CubeListBuilder cubes = last ? CubeListBuilder.create().texOffs(24, 0).addBox(-0.5F, 0, 0, 1, 1, 4)
-					: thin ? CubeListBuilder.create().texOffs(12, 0).addBox(-1, 0, 0, 2, 1, 4)
-					: i < 3 ? CubeListBuilder.create().texOffs(0, 13).addBox(-1.5F, -1, 0, 3, 2, 4)
-					: CubeListBuilder.create().texOffs(0, 0).addBox(-1, -1, 0, 2, 2, 4);
+			CubeListBuilder cubes = last ? CubeListBuilder.create().texOffs(26, 0).addBox(-0.5F, 0, 0, 1, 1, 4)
+					: thin ? CubeListBuilder.create().texOffs(14, 0).addBox(-1, -1, 0, 2, 2, 4)
+					: i < 3 ? CubeListBuilder.create().texOffs(0, 10).addBox(-2, -2, 0, 4, 3, 4)
+					: CubeListBuilder.create().texOffs(0, 0).addBox(-1.5F, -2, 0, 3, 3, 4);
 			link = link.addOrReplaceChild("link" + i, cubes, PartPose.offset(0, 0, LENGTH - 0.3F));
 		}
 		return LayerDefinition.create(mesh, 48, 32);

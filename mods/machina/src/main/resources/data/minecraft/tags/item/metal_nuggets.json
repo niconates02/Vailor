@@ -1,0 +1,21 @@
+{
+	"values": [
+		"vailor_machina:tin_nugget",
+		"vailor_machina:nickel_nugget",
+		"vailor_machina:silver_nugget",
+		"vailor_machina:pig_iron_nugget",
+		"vailor_machina:steel_nugget",
+		"vailor_machina:bronze_nugget",
+		"vailor_machina:rose_gold_nugget",
+		"vailor_machina:sterling_silver_nugget",
+		"vailor_machina:red_copper_nugget",
+		"vailor_machina:blue_gold_nugget",
+		"vailor_machina:silicon_iron_nugget",
+		"vailor_machina:emerald_silver_nugget",
+		"vailor_machina:netherite_bronze_nugget",
+		"vailor_machina:netherite_silver_nugget",
+		"vailor_machina:gilded_netherite_nugget",
+		"vailor_machina:diamond_steel_nugget",
+		"vailor_machina:netherite_steel_nugget"
+	]
+}

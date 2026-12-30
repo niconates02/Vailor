@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "emerald_silver_chestplate",
+	"key": {
+		"P": "#c:plates/emerald_silver"
+	},
+	"pattern": [
+		"P P",
+		"PPP",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:emerald_silver_chestplate"
+	}
+}

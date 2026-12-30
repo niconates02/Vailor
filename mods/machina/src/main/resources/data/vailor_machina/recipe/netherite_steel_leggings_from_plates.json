@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "netherite_steel_leggings",
+	"key": {
+		"P": "#c:plates/netherite_steel"
+	},
+	"pattern": [
+		"P P",
+		"P P",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:netherite_steel_leggings"
+	}
+}

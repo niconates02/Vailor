@@ -8,7 +8,9 @@ import java.util.random.RandomGenerator;
 public enum Haunt {
 	LUSH_CAVES(true, Color.GREEN),
 	DAPPLED_FOREST(false, Color.RED, Color.ORANGE, Color.PINK),
-	FLOWERS(false, Color.YELLOW);
+	FLOWERS(false, Color.YELLOW),
+	/** Every dark cave but the lush ones and the deep dark. Comes last: under a forest one is here. */
+	CAVES(true, Color.GRAY);
 
 	private final boolean underground;
 	private final List<Color> colors;

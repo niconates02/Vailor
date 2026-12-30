@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/washed_scree",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "#vailor_machina:roasted_scree"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:roasted_iron_scree"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.roasted_scree.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.roasted_scree.description"
+		}
+	}
+}

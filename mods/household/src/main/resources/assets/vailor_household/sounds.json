@@ -1,0 +1,162 @@
+{
+	"entity.elf.hummer.mutter": {
+		"subtitle": "subtitles.vailor_household.entity.elf.mutter",
+		"sounds": [
+			"vailor_household:entity/elf/hummer/mutter1",
+			"vailor_household:entity/elf/hummer/mutter2",
+			"vailor_household:entity/elf/hummer/mutter3"
+		]
+	},
+	"entity.elf.hummer.job": {
+		"subtitle": "subtitles.vailor_household.entity.elf.job",
+		"sounds": [
+			"vailor_household:entity/elf/hummer/job1",
+			"vailor_household:entity/elf/hummer/job2"
+		]
+	},
+	"entity.elf.hummer.unhappy": {
+		"subtitle": "subtitles.vailor_household.entity.elf.unhappy",
+		"sounds": [
+			"vailor_household:entity/elf/hummer/unhappy1"
+		]
+	},
+	"entity.elf.hummer.content": {
+		"subtitle": "subtitles.vailor_household.entity.elf.content",
+		"sounds": [
+			"vailor_household:entity/elf/hummer/content1"
+		]
+	},
+	"entity.elf.hummer.hurt": {
+		"subtitle": "subtitles.vailor_household.entity.elf.hurt",
+		"sounds": [
+			"vailor_household:entity/elf/hummer/hurt1",
+			"vailor_household:entity/elf/hummer/hurt2"
+		]
+	},
+	"entity.elf.hummer.death": {
+		"subtitle": "subtitles.vailor_household.entity.elf.death",
+		"sounds": [
+			"vailor_household:entity/elf/hummer/death"
+		]
+	},
+	"entity.elf.mumbler.mutter": {
+		"subtitle": "subtitles.vailor_household.entity.elf.mutter",
+		"sounds": [
+			"vailor_household:entity/elf/mumbler/mutter1",
+			"vailor_household:entity/elf/mumbler/mutter2",
+			"vailor_household:entity/elf/mumbler/mutter3"
+		]
+	},
+	"entity.elf.mumbler.job": {
+		"subtitle": "subtitles.vailor_household.entity.elf.job",
+		"sounds": [
+			"vailor_household:entity/elf/mumbler/job1",
+			"vailor_household:entity/elf/mumbler/job2"
+		]
+	},
+	"entity.elf.mumbler.unhappy": {
+		"subtitle": "subtitles.vailor_household.entity.elf.unhappy",
+		"sounds": [
+			"vailor_household:entity/elf/mumbler/unhappy1"
+		]
+	},
+	"entity.elf.mumbler.content": {
+		"subtitle": "subtitles.vailor_household.entity.elf.content",
+		"sounds": [
+			"vailor_household:entity/elf/mumbler/content1"
+		]
+	},
+	"entity.elf.mumbler.hurt": {
+		"subtitle": "subtitles.vailor_household.entity.elf.hurt",
+		"sounds": [
+			"vailor_household:entity/elf/mumbler/hurt1",
+			"vailor_household:entity/elf/mumbler/hurt2"
+		]
+	},
+	"entity.elf.mumbler.death": {
+		"subtitle": "subtitles.vailor_household.entity.elf.death",
+		"sounds": [
+			"vailor_household:entity/elf/mumbler/death"
+		]
+	},
+	"entity.elf.gremlin.mutter": {
+		"subtitle": "subtitles.vailor_household.entity.elf.mutter",
+		"sounds": [
+			"vailor_household:entity/elf/gremlin/mutter1",
+			"vailor_household:entity/elf/gremlin/mutter2",
+			"vailor_household:entity/elf/gremlin/mutter3"
+		]
+	},
+	"entity.elf.gremlin.job": {
+		"subtitle": "subtitles.vailor_household.entity.elf.job",
+		"sounds": [
+			"vailor_household:entity/elf/gremlin/job1",
+			"vailor_household:entity/elf/gremlin/job2"
+		]
+	},
+	"entity.elf.gremlin.unhappy": {
+		"subtitle": "subtitles.vailor_household.entity.elf.unhappy",
+		"sounds": [
+			"vailor_household:entity/elf/gremlin/unhappy1"
+		]
+	},
+	"entity.elf.gremlin.content": {
+		"subtitle": "subtitles.vailor_household.entity.elf.content",
+		"sounds": [
+			"vailor_household:entity/elf/gremlin/content1"
+		]
+	},
+	"entity.elf.gremlin.hurt": {
+		"subtitle": "subtitles.vailor_household.entity.elf.hurt",
+		"sounds": [
+			"vailor_household:entity/elf/gremlin/hurt1",
+			"vailor_household:entity/elf/gremlin/hurt2"
+		]
+	},
+	"entity.elf.gremlin.death": {
+		"subtitle": "subtitles.vailor_household.entity.elf.death",
+		"sounds": [
+			"vailor_household:entity/elf/gremlin/death"
+		]
+	},
+	"entity.elf.wheezer.mutter": {
+		"subtitle": "subtitles.vailor_household.entity.elf.mutter",
+		"sounds": [
+			"vailor_household:entity/elf/wheezer/mutter1",
+			"vailor_household:entity/elf/wheezer/mutter2",
+			"vailor_household:entity/elf/wheezer/mutter3"
+		]
+	},
+	"entity.elf.wheezer.job": {
+		"subtitle": "subtitles.vailor_household.entity.elf.job",
+		"sounds": [
+			"vailor_household:entity/elf/wheezer/job1",
+			"vailor_household:entity/elf/wheezer/job2"
+		]
+	},
+	"entity.elf.wheezer.unhappy": {
+		"subtitle": "subtitles.vailor_household.entity.elf.unhappy",
+		"sounds": [
+			"vailor_household:entity/elf/wheezer/unhappy1"
+		]
+	},
+	"entity.elf.wheezer.content": {
+		"subtitle": "subtitles.vailor_household.entity.elf.content",
+		"sounds": [
+			"vailor_household:entity/elf/wheezer/content1"
+		]
+	},
+	"entity.elf.wheezer.hurt": {
+		"subtitle": "subtitles.vailor_household.entity.elf.hurt",
+		"sounds": [
+			"vailor_household:entity/elf/wheezer/hurt1",
+			"vailor_household:entity/elf/wheezer/hurt2"
+		]
+	},
+	"entity.elf.wheezer.death": {
+		"subtitle": "subtitles.vailor_household.entity.elf.death",
+		"sounds": [
+			"vailor_household:entity/elf/wheezer/death"
+		]
+	}
+}

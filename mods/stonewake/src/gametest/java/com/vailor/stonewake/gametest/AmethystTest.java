@@ -10,6 +10,7 @@ import static com.vailor.stonewake.gametest.Scene.golem;
 import static com.vailor.stonewake.gametest.Scene.meadow;
 import static com.vailor.stonewake.gametest.Scene.spawn;
 
+import com.vailor.stonewake.domain.amethyst.Trail;
 import com.vailor.stonewake.domain.Order;
 import com.vailor.stonewake.infrastructure.StonewakeContent;
 import com.vailor.stonewake.infrastructure.amethyst.AmethystGolem;
@@ -91,7 +92,7 @@ public final class AmethystTest {
 	}
 
 	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 900)
-	public void sixDanceAsLongAsItHumsAndNoLonger(GameTestHelper helper) {
+	public void aFullTrainDancesAsLongAsItHumsAndNoLonger(GameTestHelper helper) {
 		meadow(helper);
 		TestPlayer owner = TestPlayer.join(helper, 1.5, 1, 1.5);
 		AmethystGolem golem = amethyst(helper, owner, 15.5, 12.5);
@@ -110,7 +111,7 @@ public final class AmethystTest {
 			if (golem.isHumming()) {
 				hums[0]++;
 				if (hums[0] > 3) {
-					check(helper, dance == 6, dance + " dance, in tick " + hums[0]);
+					check(helper, dance == Trail.PLACES, dance + " dance, in tick " + hums[0]);
 				}
 				hums[1] = 0;
 			} else if (++hums[1] > 2) {

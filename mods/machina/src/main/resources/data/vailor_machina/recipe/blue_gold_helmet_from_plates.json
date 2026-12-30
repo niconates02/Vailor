@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "blue_gold_helmet",
+	"key": {
+		"P": "#c:plates/blue_gold"
+	},
+	"pattern": [
+		"PPP",
+		" P "
+	],
+	"result": {
+		"id": "vailor_machina:blue_gold_helmet"
+	}
+}

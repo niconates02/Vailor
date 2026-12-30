@@ -1,5 +1,5 @@
 H = "vailor_household:"
-CHAPTER = {"name": "Household", "about": "House elves", "order": 6, "needs": ["vailor_household"], "icon": H+"nook"}
+CHAPTER = {"name": "Household", "about": "House elves", "order": 7, "needs": ["vailor_household"], "icon": H+"nook"}
 page("start", "House elves", """Small people who carry, cook, craft and farm for you. First you must find a wild one.
 *1.* Make [shackles](household/shackles) and carry them with you.
 *2.* Look for [wild elves](household/finding). Try a Pale Garden first.
@@ -13,8 +13,18 @@ A cold little fire is a good sign too: its stick points the way they went.
 A lone elf has no fire and plays no music. It is the shyest.""")
 page("elf_kinds", "Kinds of elves", """*Pale elves* live in the Pale Garden. They have moss on their heads.
 *Dappled elves* live in the Dappled Forest. They wear leaves.
-All others are common elves. All kinds do the same work.
+*Cave elves* go in rags. [See them all](household/cave_elves).
+All others are common elves. All do the same work. Falls never hurt them.
 Two of one kind have a young one of that kind.""")
+page("cave_elves", "Cave elves", """All wear rags. Some have hair.
+*Stone:* freckles
+*Deepslate:* dark bands
+*Dripstone:* streaks
+*Lush:* green spots
+*Sulfur:* yellow crusts
+*Geode:* purple spots
+*Ice:* blue hands. Never freeze.
+*Deep dark:* dark veins. Walk silently.""")
 page("catching", "Catching one", """*1.* Crouch all the way. If you walk or run, they step away through the air.
 *2.* Best is late at night, when they sleep.
 *3.* Right-click a grown one with the shackles. It works every time. The others flee.

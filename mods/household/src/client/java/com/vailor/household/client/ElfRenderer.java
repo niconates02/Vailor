@@ -35,6 +35,7 @@ final class ElfRenderer extends MobRenderer<Elf, ElfRenderState, ElfModel> {
 		items = context.getItemModelResolver();
 		addLayer(new Eyes(this));
 		addLayer(new Cloth(this, new ElfModel(context.bakeLayer(ElfModel.CLOTH_LAYER))));
+		addLayer(new Hair(this, new ElfModel(context.bakeLayer(ElfModel.HAIR_LAYER))));
 		addLayer(new Extra(this, new ShacklesModel(context.bakeLayer(ElfModel.SHACKLES_LAYER)), "shackles", state -> state.shackles));
 		addLayer(new Extra(this, new ElfModel(context.bakeLayer(ElfModel.PACK_LAYER)), "pack", state -> state.pack));
 		addLayer(new Burden(this));
@@ -131,6 +132,22 @@ final class ElfRenderer extends MobRenderer<Elf, ElfRenderState, ElfModel> {
 		public void submit(PoseStack pose, SubmitNodeCollector collector, int light, ElfRenderState state, float yRot, float xRot) {
 			Looks.Cloth worn = state.looks.cloth();
 			coloredCutoutModelCopyLayerRender(cloth, texture("cloth", worn), pose, collector, light, state, -1, 1);
+		}
+	}
+
+	private static final class Hair extends RenderLayer<ElfRenderState, ElfModel> {
+		private final ElfModel hair;
+
+		Hair(ElfRenderer renderer, ElfModel hair) {
+			super(renderer);
+			this.hair = hair;
+		}
+
+		@Override
+		public void submit(PoseStack pose, SubmitNodeCollector collector, int light, ElfRenderState state, float yRot, float xRot) {
+			if (state.looks.hair() != Looks.Hair.NONE) {
+				coloredCutoutModelCopyLayerRender(hair, texture("hair", state.looks.hair()), pose, collector, light, state, -1, 1);
+			}
 		}
 	}
 

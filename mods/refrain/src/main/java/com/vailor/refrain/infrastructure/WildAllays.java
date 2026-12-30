@@ -178,7 +178,7 @@ public final class WildAllays {
 
 	/** Its own mind lets it drift anywhere. The game's home of a creature would do, but is saved, and would hold it there without this mod. */
 	private static void stayAbout(Allay allay, BlockPos home) {
-		if (!allay.blockPosition().closerThan(home, Rarity.ROAMS) && !allay.isPanicking()) {
+		if (!Watchers.isWatching(allay) && !allay.blockPosition().closerThan(home, Rarity.ROAMS) && !allay.isPanicking()) {
 			var going = allay.getBrain().getMemory(MemoryModuleType.WALK_TARGET);
 			if (going.isEmpty() || !going.get().getTarget().currentBlockPosition().closerThan(home, Rarity.ROAMS)) {
 				allay.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(home, 1, 4));

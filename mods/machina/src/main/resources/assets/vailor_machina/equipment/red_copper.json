@@ -1,0 +1,27 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "vailor_machina:red_copper"
+			}
+		],
+		"humanoid_baby": [
+			{
+				"texture": "vailor_machina:red_copper"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "vailor_machina:red_copper"
+			}
+		]
+	},
+	"trim_overrides": [
+		{
+			"palette": "vailor_machina:trim/red_copper_darker",
+			"when": {
+				"material": "vailor_machina:red_copper"
+			}
+		}
+	]
+}

@@ -1,0 +1,279 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_machina:block/bloomery_side",
+		"side": "vailor_machina:block/bloomery_shaft",
+		"top": "vailor_machina:block/bloomery_top",
+		"inside": "vailor_machina:block/bloomery_inside"
+	},
+	"elements": [
+		{
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				15,
+				16,
+				4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						15,
+						16
+					],
+					"texture": "#side"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						15,
+						16
+					],
+					"texture": "#inside"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						4,
+						16
+					],
+					"texture": "#side"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						15,
+						16
+					],
+					"texture": "#side"
+				},
+				"up": {
+					"uv": [
+						1,
+						1,
+						15,
+						4
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						1,
+						12,
+						15,
+						15
+					],
+					"texture": "#side"
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				0,
+				12
+			],
+			"to": [
+				15,
+				16,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						15,
+						16
+					],
+					"texture": "#inside"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						15,
+						16
+					],
+					"texture": "#side"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						15,
+						16
+					],
+					"texture": "#side"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						4,
+						16
+					],
+					"texture": "#side"
+				},
+				"up": {
+					"uv": [
+						1,
+						12,
+						15,
+						15
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						15,
+						4
+					],
+					"texture": "#side"
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				0,
+				4
+			],
+			"to": [
+				4,
+				16,
+				12
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						4,
+						0,
+						12,
+						16
+					],
+					"texture": "#side"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						12,
+						16
+					],
+					"texture": "#inside"
+				},
+				"up": {
+					"uv": [
+						1,
+						4,
+						4,
+						12
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						1,
+						4,
+						4,
+						12
+					],
+					"texture": "#side"
+				}
+			}
+		},
+		{
+			"from": [
+				12,
+				0,
+				4
+			],
+			"to": [
+				15,
+				16,
+				12
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						4,
+						0,
+						12,
+						16
+					],
+					"texture": "#inside"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						12,
+						16
+					],
+					"texture": "#side"
+				},
+				"up": {
+					"uv": [
+						12,
+						4,
+						15,
+						12
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						12,
+						4,
+						15,
+						12
+					],
+					"texture": "#side"
+				}
+			}
+		},
+		{
+			"from": [
+				4,
+				0,
+				4
+			],
+			"to": [
+				12,
+				3,
+				12
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#inside"
+				},
+				"down": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#side"
+				}
+			}
+		}
+	]
+}

@@ -14,6 +14,7 @@
 			"com.vailor.pack.gametest.WardGameTest",
 			"com.vailor.pack.gametest.GolemsTogetherGameTest",
 			"com.vailor.pack.gametest.AllaysTogetherGameTest",
+			"com.vailor.pack.gametest.GrayAllaysAndElvesGameTest",
 			"com.vailor.pack.gametest.AllaysAndGolemsGameTest",
 			"com.vailor.pack.gametest.GolemLoadGameTest"],
 		"fabric-client-gametest": ["com.vailor.pack.gametest.ScreenshotTour"] },

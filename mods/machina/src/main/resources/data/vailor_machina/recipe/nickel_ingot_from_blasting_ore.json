@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.7,
+	"group": "nickel_ingot",
+	"ingredient": [
+		"vailor_machina:nickel_ore",
+		"vailor_machina:deepslate_nickel_ore"
+	],
+	"result": {
+		"id": "vailor_machina:nickel_ingot"
+	}
+}

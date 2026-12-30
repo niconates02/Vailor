@@ -22,12 +22,14 @@ public enum Haunt {
 		this.roams = roams;
 	}
 
-	/** The open land where elves of a kind come. */
+	/** The land where elves of a kind come. */
 	public static Haunt of(Kind kind) {
 		return switch (kind) {
 			case COMMON -> SURFACE;
 			case PALE -> PALE_GARDEN;
 			case DAPPLED -> DAPPLED_FOREST;
+			case STONE, DEEPSLATE, DRIPSTONE, LUSH, SULFUR, ICE, SCULK -> CAVES;
+			case AMETHYST -> GEODE;
 		};
 	}
 

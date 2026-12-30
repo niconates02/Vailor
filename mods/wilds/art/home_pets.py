@@ -2,7 +2,7 @@
 import json
 import random
 from PIL import Image
-from animal_canvas import TEXTURES, Sheet, ahead, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, TEXTURES, Sheet, ahead, coat, mix, spawn_egg, tones
 from pets import EYE, NOSE, SIDES, tile
 
 WHITE, BLACK = (244, 240, 232), (38, 32, 34)
@@ -31,7 +31,7 @@ def red_panda(name, seed, back, dark, pale, ring):
             if y == 1 and mid in (2, 3) or y == 4 or y == 3 and mid == 3:
                 return pale
             if mid == 2 and y == 3 or mid == 1 and y == 3:
-                return mix(back, dark, 0.45)
+                return mix(back, dark, 0.25)
             return back
         if f in SIDES:
             return pale if ahead(f, x, fw) in (0, 1) and y >= 3 else dark if y == 4 else back
@@ -116,8 +116,8 @@ def tortoise(name, seed, shell, line, skin, rays=False):
         return plates(f, x, y, fw, fh, 4)
 
     def head(f, x, y, fw, fh):
-        if y == 1 and (f in SIDES and ahead(f, x, fw) == 1 or f == "front" and x in (0, 3)):
-            return BLACK
+        if y == 1 and f in SIDES and ahead(f, x, fw) in (1, 2):
+            return BLACK if ahead(f, x, fw) == 1 else EYE_LIGHT
         return mix(skin, BLACK, 0.35) if f == "front" and y == 2 else mix(skin, line, 0.25 * (x % 2))
 
     scaly = lambda f, x, y, w, h: mix(skin, BLACK, 0.3) if (x * 3 + y * 2) % 5 == 0 else skin
@@ -135,7 +135,7 @@ def tortoise(name, seed, shell, line, skin, rays=False):
         return None if edge else mix((122, 88, 60), (92, 66, 46), rnd.random())
     s.box(0, 46, 14, 2, 14, earth)
     s.save(name)
-    s.save_asleep(name, BLACK)
+    s.save_asleep(name, BLACK, EYE_LIGHT)
 
 
 def chameleon():
@@ -179,7 +179,7 @@ def gecko(name, seed, back, spot, belly, eye):
     s.save(name)
 
 
-def guinea_pig(name, seed, front, middle, rear, face, blaze=None, ear=(150, 104, 90)):
+def guinea_pig(name, seed, front, middle, rear, face, blaze=None, ear=(150, 104, 90), eye=EYE):
     s = Sheet(seed, 64, 0.09)
 
     def patched(f, x, y, fw, fh):
@@ -191,8 +191,10 @@ def guinea_pig(name, seed, front, middle, rear, face, blaze=None, ear=(150, 104,
         return front if along < 3 else middle if along < 6 else rear
 
     def head(f, x, y, fw, fh):
-        if y == 1 and (f in SIDES and ahead(f, x, fw) == 1 or f == "front" and x in (0, 3)):
-            return EYE
+        if y == 1 and f in SIDES and ahead(f, x, fw) in (0, 1):
+            return eye if ahead(f, x, fw) == 0 else EYE_LIGHT
+        if y == 1 and f == "front" and x in (0, 3):
+            return eye
         if f == "front":
             if y == 2 and x in (1, 2):
                 return (206, 138, 130)
@@ -205,7 +207,7 @@ def guinea_pig(name, seed, front, middle, rear, face, blaze=None, ear=(150, 104,
     s.box(48, 0, 1, 1, 2, lambda *a: (222, 172, 158))
     s.box(54, 0, 2, 1, 2, lambda *a: blaze or face)
     s.save(name)
-    s.save_asleep(name, EYE)
+    s.save_asleep(name, eye, EYE_LIGHT)
 
 
 def hamster(name, seed, back, belly, stripe=None):
@@ -276,7 +278,7 @@ def main():
     brown, cream = (168, 98, 52), (238, 214, 172)
     guinea_pig("guinea_pig_tricolour", 1, WHITE, brown, BLACK, brown, WHITE)
     guinea_pig("guinea_pig_golden", 2, (214, 148, 78), (214, 148, 78), (222, 162, 94), (208, 142, 74))
-    guinea_pig("guinea_pig_black", 3, BLACK, WHITE, BLACK, BLACK, WHITE, ear=(84, 66, 64))
+    guinea_pig("guinea_pig_black", 3, BLACK, WHITE, BLACK, BLACK, WHITE, ear=(84, 66, 64), eye=(178, 112, 62))
     guinea_pig("guinea_pig_grey", 4, (150, 142, 136), (164, 156, 148), cream, (142, 134, 130), cream)
     hamster("hamster_golden", 1, (212, 138, 66), (250, 240, 222))
     hamster("hamster_grey", 2, (150, 146, 148), (242, 240, 238), (78, 72, 76))

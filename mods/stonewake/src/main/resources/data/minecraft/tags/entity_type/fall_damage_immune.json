@@ -4,6 +4,8 @@
 		"vailor_stonewake:clay_golem",
 		"vailor_stonewake:mossy_golem",
 		"vailor_stonewake:amethyst_golem",
-		"vailor_stonewake:obsidian_golem"
+		"vailor_stonewake:small_obsidian_golem",
+		"vailor_stonewake:obsidian_golem",
+		"vailor_stonewake:great_obsidian_golem"
 	]
 }

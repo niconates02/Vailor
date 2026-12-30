@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/root",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "#vailor_machina:washed_scree"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:wash_trough"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.washed_scree.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.washed_scree.description"
+		}
+	}
+}

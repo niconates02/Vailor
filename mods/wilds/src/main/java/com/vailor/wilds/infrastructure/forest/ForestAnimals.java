@@ -42,7 +42,7 @@ public final class ForestAnimals {
 			.sized(0.6F, 0.5F, 0.35F)
 			.attributes(Skunk.createAttributes()).spawning(2, 1, 2).register();
 	public static final EntityType<Snake> SNAKE = AnimalType.of("snake", Snake::new, MobCategory.CREATURE)
-			.sized(0.7F, 0.25F, 0.15F)
+			.sized(0.7F, 0.3F, 0.2F)
 			.attributes(Snake.createAttributes()).spawning(2, 1, 1).register();
 	public static final EntityType<Duck> DUCK = AnimalType.of("duck", Duck::new, MobCategory.CREATURE)
 			.sized(0.5F, 0.6F, 0.5F)

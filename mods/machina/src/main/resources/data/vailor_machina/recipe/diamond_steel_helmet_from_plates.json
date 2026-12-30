@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "diamond_steel_helmet",
+	"key": {
+		"P": "#c:plates/diamond_steel"
+	},
+	"pattern": [
+		"PPP",
+		" P "
+	],
+	"result": {
+		"id": "vailor_machina:diamond_steel_helmet"
+	}
+}

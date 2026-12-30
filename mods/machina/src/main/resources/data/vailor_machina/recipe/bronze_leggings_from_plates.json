@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "bronze_leggings",
+	"key": {
+		"P": "#c:plates/bronze"
+	},
+	"pattern": [
+		"P P",
+		"P P",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:bronze_leggings"
+	}
+}

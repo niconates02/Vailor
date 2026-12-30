@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.45,
+	"group": "silver_ingot",
+	"ingredient": [
+		"vailor_machina:silver_scree"
+	],
+	"result": {
+		"id": "vailor_machina:silver_ingot"
+	}
+}

@@ -1,0 +1,50 @@
+package com.vailor.machina.infrastructure.metal;
+
+import com.vailor.machina.infrastructure.HandWorkedBlock;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** A heavy hammer that a cam on the shaft lifts and lets fall on an anvil at its front. */
+public final class TripHammerBlock extends HandWorkedBlock {
+	private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Shapes.or(
+			Block.box(0, 0, 0, 16, 4, 16), Block.box(4, 4, 1, 12, 13, 6), Block.box(2, 4, 6, 14, 15, 15)));
+
+	public TripHammerBlock(BlockBehaviour.Properties properties) {
+		super(properties, TripHammerBlockEntity::new);
+	}
+
+	@Override
+	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return SHAPES.get(state.getValue(FACING));
+	}
+
+	@Override
+	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+		super.animateTick(state, level, pos, random);
+		if (!state.getValue(LIT)) {
+			return;
+		}
+		Direction front = state.getValue(FACING);
+		double x = pos.getX() + 0.5 + front.getStepX() * 0.28;
+		double z = pos.getZ() + 0.5 + front.getStepZ() * 0.28;
+		for (int i = 0; i < 2; i++) {
+			level.addParticle(ParticleTypes.CRIT, x, pos.getY() + 0.45, z, random.nextGaussian() * 0.2, 0.2, random.nextGaussian() * 0.2);
+		}
+		if (random.nextInt(3) == 0) {
+			level.playLocalSound(x, pos.getY() + 0.5, z, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.2F, 0.7F + 0.1F * random.nextFloat(), false);
+		}
+	}
+}

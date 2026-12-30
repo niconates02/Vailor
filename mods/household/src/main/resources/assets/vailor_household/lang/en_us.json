@@ -140,5 +140,11 @@
 	"vailor_household.report.follow": "I go where you go.",
 	"vailor_household.report.nook_far_off": "My nook is in another world. Take me back there.",
 	"vailor_household.report.wait": "I wait here until you say otherwise.",
-	"block.vailor_household.elf_light": "Elf Light"
+	"block.vailor_household.elf_light": "Elf Light",
+	"subtitles.vailor_household.entity.elf.mutter": "Elf mutters",
+	"subtitles.vailor_household.entity.elf.job": "Elf answers",
+	"subtitles.vailor_household.entity.elf.unhappy": "Elf grumbles",
+	"subtitles.vailor_household.entity.elf.content": "Elf hums",
+	"subtitles.vailor_household.entity.elf.hurt": "Elf yelps",
+	"subtitles.vailor_household.entity.elf.death": "Elf dies"
 }

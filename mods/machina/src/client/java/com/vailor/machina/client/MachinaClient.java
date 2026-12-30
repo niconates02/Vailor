@@ -14,6 +14,10 @@ import com.vailor.machina.infrastructure.SawmillBlockEntity;
 import com.vailor.machina.infrastructure.TurningBlockEntity;
 import com.vailor.machina.infrastructure.WaterWheelBlockEntity;
 import com.vailor.machina.infrastructure.WindlassBlockEntity;
+import com.vailor.machina.infrastructure.metal.ConverterBlockEntity;
+import com.vailor.machina.infrastructure.metal.CrucibleBlockEntity;
+import com.vailor.machina.infrastructure.metal.RollingMillBlockEntity;
+import com.vailor.machina.infrastructure.metal.TripHammerBlockEntity;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -33,6 +37,7 @@ public final class MachinaClient implements ClientModInitializer {
 		MenuScreens.register(screens, MachinaContent.GRISTJAW_MENU, GristjawScreen::new);
 
 		MovingModels.register();
+		AlloyTrims.register();
 		renderer("turning", TurningRenderer.<TurningBlockEntity>big());
 		renderer("hand_crank", TurningRenderer.<HandCrankBlockEntity>small());
 		renderer("water_wheel", TurningRenderer.<WaterWheelBlockEntity>big());
@@ -45,6 +50,10 @@ public final class MachinaClient implements ClientModInitializer {
 		renderer("sawmill", TurningRenderer.<SawmillBlockEntity>small());
 		renderer("cinderwheel", TurningRenderer.<CinderwheelBlockEntity>small());
 		renderer("gristjaw", TurningRenderer.<GristjawBlockEntity>small());
+		renderer("crucible", (BlockEntityRendererProvider<CrucibleBlockEntity, CrucibleRenderer.State>) CrucibleRenderer::new);
+		renderer("trip_hammer", TurningRenderer.<TripHammerBlockEntity>small());
+		renderer("rolling_mill", TurningRenderer.<RollingMillBlockEntity>small());
+		renderer("converter", (BlockEntityRendererProvider<ConverterBlockEntity, ConverterRenderer.State>) context -> new ConverterRenderer());
 	}
 
 	/**

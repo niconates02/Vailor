@@ -24,6 +24,7 @@ class ElfModel extends EntityModel<ElfRenderState> {
 	static final ModelLayerLocation CLOTH_LAYER = new ModelLayerLocation(HouseholdMod.id("elf"), "cloth");
 	static final ModelLayerLocation SHACKLES_LAYER = new ModelLayerLocation(HouseholdMod.id("elf"), "shackles");
 	static final ModelLayerLocation PACK_LAYER = new ModelLayerLocation(HouseholdMod.id("elf"), "pack");
+	static final ModelLayerLocation HAIR_LAYER = new ModelLayerLocation(HouseholdMod.id("elf"), "hair");
 	static final float ANKLES = 3.3F;
 	private static final float HIPS = 19;
 	/** As player legs swing, only quicker, for they are short. */
@@ -73,6 +74,13 @@ class ElfModel extends EntityModel<ElfRenderState> {
 	static LayerDefinition createPackLayer() {
 		CubeListBuilder none = CubeListBuilder.create();
 		return bones(none, none, none, CubeListBuilder.create().texOffs(0, 0).addBox(-1.5F, -4.2F, 1.2F, 3, 3, 2).texOffs(0, 6).addBox(-2, -5.3F, 1.4F, 4, 1, 1, new CubeDeformation(0.1F)), none, none, none, none);
+	}
+
+	/** Close about its head, and a crest on top. The picture says which of it is there. */
+	static LayerDefinition createHairLayer() {
+		CubeListBuilder none = CubeListBuilder.create();
+		return bones(CubeListBuilder.create().texOffs(0, 0).addBox(-2.5F, -7, -4, 5, 7, 5, new CubeDeformation(0.1F, 0.35F, 0.1F)).texOffs(20, 0).addBox(0, -10, -4, 0, 3, 5),
+				none, none, none, none, none, none, none);
 	}
 
 	static LayerDefinition bones(CubeListBuilder head, CubeListBuilder rightEar, CubeListBuilder leftEar, CubeListBuilder body,

@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "silicon_iron_chestplate",
+	"key": {
+		"P": "#c:plates/silicon_iron"
+	},
+	"pattern": [
+		"P P",
+		"PPP",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:silicon_iron_chestplate"
+	}
+}

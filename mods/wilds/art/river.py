@@ -2,11 +2,11 @@
 from random import Random
 
 from PIL import Image
-from animal_canvas import PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
 
 # The lighter half of an eye. Of its own colour, so that it can be shut.
-OTTER_EYE = (148, 104, 72)
-CAPYBARA_EYE = (120, 82, 54)
+OTTER_EYE = EYE_LIGHT
+CAPYBARA_EYE = EYE_LIGHT
 
 
 def alligator(name, back, side, belly, mark, eye, seed, weed=None):
@@ -152,7 +152,7 @@ def hippo(name, shades, pink, seed):
     def eye(face, x, y, fw, fh):
         # The outer side is the left face on both, for one is the mirror of the other.
         if face == "left" and y == 0 and x < 2:
-            return PUPIL if x == 0 else (178, 118, 84)
+            return PUPIL if x == 0 else EYE_LIGHT
         return mix(steps[2], pink, 0.5) if y else steps[1]
 
     def upper_teeth(face, x, y, fw, fh):
@@ -275,8 +275,9 @@ def capybara(name, shades, belly, snout, seed):
         a = ahead(face, x, fw)
         mouth = mix(snout, (20, 12, 10), 0.55)
         if face == "front":
-            if y == 1 and x in (1, fw - 2):
-                return (30, 20, 18)
+            # Close together: far apart they look like a second pair of eyes.
+            if y == 1 and x in (2, fw - 3):
+                return mouth
             if y == 4 and 1 < x < fw - 2 or y in (2, 3) and x == fw // 2:
                 return mouth
             return mix(snout, steps[2], 0.45 if y > 4 else 0.1)
@@ -315,8 +316,8 @@ def heron(name, back, front, black, bill, leg, seed):
 
     def head(face, x, y, fw, fh):
         if face in ("left", "right"):
-            if y == 1 and ahead(face, x, fw) == 1:
-                return (232, 196, 66)
+            if y == 1 and ahead(face, x, fw) in (1, 2):
+                return PUPIL if ahead(face, x, fw) == 1 else (240, 204, 70)
             if y == 0 and ahead(face, x, fw) >= 1:
                 return black
         if face == "up" and x != 1:
@@ -442,8 +443,8 @@ def catfish(name, back, belly, dark, seed, scarred=False):
     def head(face, x, y, fw, fh):
         if face == "up" and y == fh - 3 and x in (0, fw - 1):
             return (230, 206, 120)
-        if face in ("left", "right") and y == 0 and ahead(face, x, fw) == 2:
-            return (18, 16, 14)
+        if face in ("left", "right") and y == 0 and ahead(face, x, fw) in (2, 3):
+            return PUPIL if ahead(face, x, fw) == 2 else (230, 206, 120)
         if scarred and face == "up" and x == y + 1:
             return (188, 160, 140)
         if face == "down":

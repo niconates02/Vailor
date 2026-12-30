@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "red_copper_helmet",
+	"key": {
+		"P": "#c:plates/red_copper"
+	},
+	"pattern": [
+		"PPP",
+		" P "
+	],
+	"result": {
+		"id": "vailor_machina:red_copper_helmet"
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": "minecraft:bricks",
+		"I": "#c:ingots/iron",
+		"F": "vailor_machina:bloomery"
+	},
+	"pattern": [
+		"BIB",
+		"BFB",
+		"BIB"
+	],
+	"result": {
+		"id": "vailor_machina:tower_hearth"
+	}
+}

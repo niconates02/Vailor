@@ -1,4 +1,4 @@
-{"order": 9, "needs": ["vailor_dread"], "icon": "vailor_dread:steadfast_candle", "pages": [
+{"order": 10, "needs": ["vailor_dread"], "icon": "vailor_dread:steadfast_candle", "pages": [
 	{"id": "start"},
 	{"id": "fear"},
 	{"id": "calm"},

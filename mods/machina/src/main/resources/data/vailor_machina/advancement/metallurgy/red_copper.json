@@ -1,0 +1,38 @@
+{
+	"parent": "vailor_machina:metallurgy/crucible",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"vailor_machina:red_copper_sword",
+							"vailor_machina:red_copper_spear",
+							"vailor_machina:red_copper_pickaxe",
+							"vailor_machina:red_copper_axe",
+							"vailor_machina:red_copper_shovel",
+							"vailor_machina:red_copper_hoe"
+						]
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:red_copper_pickaxe"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.red_copper.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.red_copper.description"
+		}
+	}
+}

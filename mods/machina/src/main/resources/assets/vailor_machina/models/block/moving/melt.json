@@ -1,0 +1,34 @@
+{
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "vailor_machina:block/melt",
+		"melt": "vailor_machina:block/melt"
+	},
+	"elements": [
+		{
+			"from": [
+				4,
+				0,
+				4
+			],
+			"to": [
+				12,
+				0.01,
+				12
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#melt",
+					"tintindex": 0
+				}
+			},
+			"shade": false
+		}
+	]
+}

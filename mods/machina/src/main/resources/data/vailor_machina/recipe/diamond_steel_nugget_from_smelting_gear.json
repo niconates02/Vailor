@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.1,
+	"ingredient": [
+		"vailor_machina:diamond_steel_sword",
+		"vailor_machina:diamond_steel_spear",
+		"vailor_machina:diamond_steel_pickaxe",
+		"vailor_machina:diamond_steel_axe",
+		"vailor_machina:diamond_steel_shovel",
+		"vailor_machina:diamond_steel_hoe",
+		"vailor_machina:diamond_steel_helmet",
+		"vailor_machina:diamond_steel_chestplate",
+		"vailor_machina:diamond_steel_leggings",
+		"vailor_machina:diamond_steel_boots"
+	],
+	"result": {
+		"id": "vailor_machina:diamond_steel_nugget"
+	}
+}

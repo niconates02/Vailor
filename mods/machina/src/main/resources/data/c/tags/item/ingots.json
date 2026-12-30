@@ -1,0 +1,21 @@
+{
+	"values": [
+		"#c:ingots/tin",
+		"#c:ingots/nickel",
+		"#c:ingots/silver",
+		"#c:ingots/pig_iron",
+		"#c:ingots/steel",
+		"#c:ingots/bronze",
+		"#c:ingots/rose_gold",
+		"#c:ingots/sterling_silver",
+		"#c:ingots/red_copper",
+		"#c:ingots/blue_gold",
+		"#c:ingots/silicon_iron",
+		"#c:ingots/emerald_silver",
+		"#c:ingots/netherite_bronze",
+		"#c:ingots/netherite_silver",
+		"#c:ingots/gilded_netherite",
+		"#c:ingots/diamond_steel",
+		"#c:ingots/netherite_steel"
+	]
+}

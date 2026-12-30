@@ -2,6 +2,7 @@ package com.vailor.stonewake.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.vailor.stonewake.StonewakeMod;
+import java.util.function.Function;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -39,17 +40,25 @@ abstract class GolemRenderer<T extends Mob, S extends LivingEntityRenderState, M
 
 	/** The parts that shine in the dark. */
 	static final class Glow<S extends LivingEntityRenderState, M extends EntityModel<? super S>> extends RenderLayer<S, M> {
-		private final Identifier texture;
+		private final Function<S, Identifier> texture;
 
 		Glow(RenderLayerParent<S, M> renderer, String name) {
+			this(renderer, always(StonewakeMod.id("textures/entity/" + name + "_glow.png")));
+		}
+
+		Glow(RenderLayerParent<S, M> renderer, Function<S, Identifier> texture) {
 			super(renderer);
-			texture = StonewakeMod.id("textures/entity/" + name + "_glow.png");
+			this.texture = texture;
+		}
+
+		private static <S> Function<S, Identifier> always(Identifier texture) {
+			return state -> texture;
 		}
 
 		@Override
 		public void submit(PoseStack pose, SubmitNodeCollector collector, int light, S state, float yRot, float xRot) {
 			if (!state.isInvisible) {
-				collector.order(1).submitModel(getParentModel(), state, pose, RenderTypes.entityTranslucentEmissive(texture), light, getOverlayCoords(state, 0), state.outlineColor);
+				collector.order(1).submitModel(getParentModel(), state, pose, RenderTypes.entityTranslucentEmissive(texture.apply(state)), light, getOverlayCoords(state, 0), state.outlineColor);
 			}
 		}
 	}

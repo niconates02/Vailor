@@ -1,8 +1,9 @@
-{"order": 6, "needs": ["vailor_household"], "icon": "vailor_household:nook", "pages": [
+{"order": 7, "needs": ["vailor_household"], "icon": "vailor_household:nook", "pages": [
 	{"id": "start"},
 	{"id": "finding"},
 	{"id": "elf_signs"},
 	{"id": "elf_kinds"},
+	{"id": "cave_elves"},
 	{"id": "catching"},
 	{"id": "shackles", "recipe": "vailor_household:shackles"},
 	{"id": "nook", "recipe": "vailor_household:nook"},

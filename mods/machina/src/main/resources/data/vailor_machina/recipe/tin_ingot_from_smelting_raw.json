@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.4,
+	"group": "tin_ingot",
+	"ingredient": [
+		"vailor_machina:raw_tin"
+	],
+	"result": {
+		"id": "vailor_machina:tin_ingot"
+	}
+}

@@ -194,9 +194,9 @@ setblock 850 -56 664 minecraft:pointed_dripstone[vertical_direction=down]
 setblock 847 -56 665 minecraft:pointed_dripstone[vertical_direction=down]
 setblock 854 -60 666 minecraft:glow_lichen[down=true]
 setblock 849 -60 665 vailor_household:elf_fireplace[lit=true,facing=west]
-summon vailor_household:elf 850.9 -60 665.5 {UUID:[I;0,0,0,1000],looks:131592,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
-summon vailor_household:elf 848.1 -60 665.5 {UUID:[I;0,0,0,1001],looks:65793,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
-summon vailor_household:elf 849.5 -60 664.1 {UUID:[I;0,0,0,1002],looks:263172,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 850.9 -60 665.5 {UUID:[I;0,0,0,1000],looks:985877,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 665.5 {UUID:[I;0,0,0,1001],looks:1051414,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 664.1 {UUID:[I;0,0,0,1002],looks:985879,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
 tp @s 849.5 -60 671.2 180 18
 
 # -- A band in the Nether (camera: as the last command leaves it. Wait 20 ticks)
@@ -918,9 +918,9 @@ setblock 851 -60 712 minecraft:large_amethyst_bud
 setblock 846 -58 714 minecraft:amethyst_cluster[facing=east]
 setblock 852 -57 714 minecraft:amethyst_cluster[facing=west]
 setblock 849 -60 714 vailor_household:elf_fireplace[lit=true,facing=west]
-summon vailor_household:elf 850.9 -60 714.5 {UUID:[I;0,0,0,1006],looks:131592,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
-summon vailor_household:elf 848.1 -60 714.5 {UUID:[I;0,0,0,1007],looks:65793,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
-summon vailor_household:elf 849.5 -60 713.1 {UUID:[I;0,0,0,1008],looks:263172,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 850.9 -60 714.5 {UUID:[I;0,0,0,1006],looks:1773863,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 714.5 {UUID:[I;0,0,0,1007],looks:1839400,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 713.1 {UUID:[I;0,0,0,1008],looks:1773865,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
 tp @s 849.5 -60 719.6 180 14
 
 # -- A band on an End island (camera: as the last command leaves it. Wait 20 ticks)
@@ -1006,3 +1006,292 @@ summon vailor_household:elf 848.2 -60 806.5 {UUID:[I;0,0,0,1030],looks:460300,Cu
 summon vailor_household:elf 849.5 -60 806.5 {UUID:[I;0,0,0,1031],looks:131592,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
 summon vailor_household:elf 850.8 -60 806.5 {UUID:[I;0,0,0,1032],looks:591886,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
 tp @s 849.5 -60 809 180 16
+
+# -- Cave elves 1 (camera: as the last command leaves it. From the left stone, deepslate, dripstone, lush. Wait 20 ticks)
+gamemode creative @s
+time set 6000
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 845 -61 828 846 -61 831 minecraft:stone
+fill 845 -60 828 846 -57 828 minecraft:stone
+summon vailor_household:elf 845.5 -60 830.5 {UUID:[I;0,0,0,1100],looks:854546,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 846.45 -60 830.5 {UUID:[I;0,0,0,1101],looks:34474515,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 846 -60 829.5 {UUID:[I;0,0,0,1102],looks:854548,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[165f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+fill 847 -61 828 848 -61 831 minecraft:deepslate
+fill 847 -60 828 848 -57 828 minecraft:deepslate
+summon vailor_household:elf 847.5 -60 830.5 {UUID:[I;0,0,0,1103],looks:985877,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 848.45 -60 830.5 {UUID:[I;0,0,0,1104],looks:51383062,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 848 -60 829.5 {UUID:[I;0,0,0,1105],looks:985879,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[165f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+fill 849 -61 828 850 -61 831 minecraft:dripstone_block
+fill 849 -60 828 850 -57 828 minecraft:dripstone_block
+summon vailor_household:elf 849.5 -60 830.5 {UUID:[I;0,0,0,1106],looks:1117208,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 850.45 -60 830.5 {UUID:[I;0,0,0,1107],looks:68291609,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 850 -60 829.5 {UUID:[I;0,0,0,1108],looks:1117210,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[165f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+fill 851 -61 828 852 -61 831 minecraft:moss_block
+fill 851 -60 828 852 -57 828 minecraft:moss_block
+summon vailor_household:elf 851.5 -60 830.5 {UUID:[I;0,0,0,1109],looks:1248539,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 852.45 -60 830.5 {UUID:[I;0,0,0,1110],looks:85200156,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 852 -60 829.5 {UUID:[I;0,0,0,1111],looks:1248541,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[165f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+tp @s 849 -60 833.6 180 16
+
+# -- Close to the elves of the stone caves (camera: as the last command leaves it, after the line of them. Wait 20 ticks)
+tp @s 846 -60 832.6 180 28
+
+# -- Close to the elves of the deepslate caves (camera: as the last command leaves it, after the line of them. Wait 20 ticks)
+tp @s 848 -60 832.6 180 28
+
+# -- Close to the elves of the dripstone caves (camera: as the last command leaves it, after the line of them. Wait 20 ticks)
+tp @s 850 -60 832.6 180 28
+
+# -- Close to the elves of the lush caves (camera: as the last command leaves it, after the line of them. Wait 20 ticks)
+tp @s 852 -60 832.6 180 28
+
+# -- Cave elves 2 (camera: as the last command leaves it. From the left sulfur, ice, sculk, amethyst. Wait 20 ticks)
+gamemode creative @s
+time set 6000
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 845 -61 848 846 -61 851 minecraft:sulfur
+fill 845 -60 848 846 -57 848 minecraft:sulfur
+summon vailor_household:elf 845.5 -60 850.5 {UUID:[I;0,0,0,1112],looks:1379870,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 846.45 -60 850.5 {UUID:[I;0,0,0,1113],looks:102108703,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 846 -60 849.5 {UUID:[I;0,0,0,1114],looks:1379872,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[165f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+fill 847 -61 848 848 -61 851 minecraft:packed_ice
+fill 847 -60 848 848 -57 848 minecraft:packed_ice
+summon vailor_household:elf 847.5 -60 850.5 {UUID:[I;0,0,0,1115],looks:1511201,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 848.45 -60 850.5 {UUID:[I;0,0,0,1116],looks:119017250,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 848 -60 849.5 {UUID:[I;0,0,0,1117],looks:1511203,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[165f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+fill 849 -61 848 850 -61 851 minecraft:sculk
+fill 849 -60 848 850 -57 848 minecraft:sculk
+summon vailor_household:elf 849.5 -60 850.5 {UUID:[I;0,0,0,1118],looks:1642532,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 850.45 -60 850.5 {UUID:[I;0,0,0,1119],looks:135925797,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 850 -60 849.5 {UUID:[I;0,0,0,1120],looks:1642534,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[165f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+fill 851 -61 848 852 -61 851 minecraft:amethyst_block
+fill 851 -60 848 852 -57 848 minecraft:amethyst_block
+summon vailor_household:elf 851.5 -60 850.5 {UUID:[I;0,0,0,1121],looks:1773863,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 852.45 -60 850.5 {UUID:[I;0,0,0,1122],looks:1839400,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 852 -60 849.5 {UUID:[I;0,0,0,1123],looks:1773865,CustomName:"Hob",food:1.0d,rest:1.0d,Rotation:[165f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+tp @s 849 -60 853.6 180 16
+
+# -- Close to the elves of the sulfur caves (camera: as the last command leaves it, after the line of them. Wait 20 ticks)
+tp @s 846 -60 852.6 180 28
+
+# -- Close to the elves of the ice caves (camera: as the last command leaves it, after the line of them. Wait 20 ticks)
+tp @s 848 -60 852.6 180 28
+
+# -- Close to the elves of the sculk caves (camera: as the last command leaves it, after the line of them. Wait 20 ticks)
+tp @s 850 -60 852.6 180 28
+
+# -- Close to the elves of the amethyst caves (camera: as the last command leaves it, after the line of them. Wait 20 ticks)
+tp @s 852 -60 852.6 180 28
+
+# -- A band of the stone caves (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 15500
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 842 -61 880 856 -54 892 minecraft:stone
+fill 844 -60 882 854 -56 892 minecraft:air
+fill 844 -59 881 854 -59 881 minecraft:andesite
+fill 846 -61 883 848 -61 883 minecraft:andesite
+setblock 845 -60 882 minecraft:cobblestone
+setblock 844 -60 883 minecraft:gravel
+setblock 854 -60 882 minecraft:coal_ore
+setblock 853 -60 882 minecraft:stone
+setblock 853 -59 882 minecraft:iron_ore
+setblock 846 -57 887 minecraft:light[level=15]
+setblock 849 -57 887 minecraft:light[level=15]
+setblock 852 -57 887 minecraft:light[level=15]
+setblock 849 -59 889 minecraft:light[level=15]
+setblock 849 -60 885 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 885.5 {UUID:[I;0,0,0,1060],looks:854546,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 885.5 {UUID:[I;0,0,0,1061],looks:34474515,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 884.1 {UUID:[I;0,0,0,1062],looks:854548,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 883.8 {UUID:[I;0,0,0,1063],looks:68028946,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 884 {UUID:[I;0,0,0,1064],looks:854547,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 888.7 180 22
+
+# -- A band of the deepslate caves (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 15500
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 842 -61 900 856 -54 912 minecraft:deepslate
+fill 844 -60 902 854 -56 912 minecraft:air
+fill 844 -59 901 854 -59 901 minecraft:tuff
+fill 846 -61 903 848 -61 903 minecraft:tuff
+setblock 845 -60 902 minecraft:deepslate_iron_ore
+setblock 844 -60 903 minecraft:tuff
+setblock 854 -60 902 minecraft:deepslate
+setblock 854 -59 902 minecraft:deepslate_gold_ore
+setblock 846 -57 907 minecraft:light[level=15]
+setblock 849 -57 907 minecraft:light[level=15]
+setblock 852 -57 907 minecraft:light[level=15]
+setblock 849 -59 909 minecraft:light[level=15]
+setblock 849 -60 905 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 905.5 {UUID:[I;0,0,0,1065],looks:985877,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 905.5 {UUID:[I;0,0,0,1066],looks:51383062,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 904.1 {UUID:[I;0,0,0,1067],looks:985879,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 903.8 {UUID:[I;0,0,0,1068],looks:84937493,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 904 {UUID:[I;0,0,0,1069],looks:985878,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 908.7 180 22
+
+# -- A band of the dripstone caves (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 15500
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 842 -61 920 856 -54 932 minecraft:dripstone_block
+fill 844 -60 922 854 -56 932 minecraft:air
+fill 844 -59 921 854 -59 921 minecraft:stone
+fill 846 -61 923 848 -61 923 minecraft:stone
+setblock 846 -56 923 minecraft:pointed_dripstone[vertical_direction=down]
+setblock 852 -56 924 minecraft:pointed_dripstone[vertical_direction=down]
+setblock 845 -60 923 minecraft:pointed_dripstone
+setblock 853 -60 923 minecraft:pointed_dripstone
+setblock 854 -60 924 minecraft:pointed_dripstone
+setblock 845 -60 922 minecraft:dripstone_block
+setblock 845 -59 922 minecraft:pointed_dripstone
+setblock 846 -57 927 minecraft:light[level=15]
+setblock 849 -57 927 minecraft:light[level=15]
+setblock 852 -57 927 minecraft:light[level=15]
+setblock 849 -59 929 minecraft:light[level=15]
+setblock 849 -60 925 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 925.5 {UUID:[I;0,0,0,1070],looks:1117208,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 925.5 {UUID:[I;0,0,0,1071],looks:68291609,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 924.1 {UUID:[I;0,0,0,1072],looks:1117210,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 923.8 {UUID:[I;0,0,0,1073],looks:101846040,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 924 {UUID:[I;0,0,0,1074],looks:1117209,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 928.7 180 22
+
+# -- A band of the lush caves (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 15500
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 842 -61 940 856 -54 952 minecraft:moss_block
+fill 844 -60 942 854 -56 952 minecraft:air
+fill 844 -59 941 854 -59 941 minecraft:clay
+fill 846 -61 943 848 -61 943 minecraft:clay
+setblock 845 -60 943 minecraft:flowering_azalea
+setblock 853 -60 943 minecraft:azalea
+setblock 844 -60 945 minecraft:moss_carpet
+setblock 846 -60 944 minecraft:short_grass
+setblock 852 -60 944 minecraft:moss_carpet
+setblock 846 -56 943 minecraft:cave_vines[berries=true]
+setblock 852 -56 943 minecraft:cave_vines[berries=true]
+setblock 850 -56 943 minecraft:spore_blossom
+setblock 846 -57 947 minecraft:light[level=15]
+setblock 849 -57 947 minecraft:light[level=15]
+setblock 852 -57 947 minecraft:light[level=15]
+setblock 849 -59 949 minecraft:light[level=15]
+setblock 849 -60 945 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 945.5 {UUID:[I;0,0,0,1075],looks:1248539,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 945.5 {UUID:[I;0,0,0,1076],looks:85200156,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 944.1 {UUID:[I;0,0,0,1077],looks:1248541,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 943.8 {UUID:[I;0,0,0,1078],looks:118754587,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 944 {UUID:[I;0,0,0,1079],looks:1248540,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 948.7 180 22
+
+# -- A band of the sulfur caves (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 15500
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 842 -61 960 856 -54 972 minecraft:sulfur
+fill 844 -60 962 854 -56 972 minecraft:air
+fill 844 -59 961 854 -59 961 minecraft:cinnabar
+fill 846 -61 963 848 -61 963 minecraft:cinnabar
+setblock 845 -60 963 minecraft:sulfur_spike
+setblock 853 -60 963 minecraft:sulfur_spike
+setblock 854 -60 964 minecraft:sulfur_spike
+setblock 845 -60 962 minecraft:cinnabar
+setblock 845 -59 962 minecraft:sulfur_spike
+setblock 846 -57 967 minecraft:light[level=15]
+setblock 849 -57 967 minecraft:light[level=15]
+setblock 852 -57 967 minecraft:light[level=15]
+setblock 849 -59 969 minecraft:light[level=15]
+setblock 849 -60 965 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 965.5 {UUID:[I;0,0,0,1080],looks:1379870,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 965.5 {UUID:[I;0,0,0,1081],looks:102108703,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 964.1 {UUID:[I;0,0,0,1082],looks:1379872,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 963.8 {UUID:[I;0,0,0,1083],looks:135663134,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 964 {UUID:[I;0,0,0,1084],looks:1379871,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 968.7 180 22
+
+# -- A band of the ice caves (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 15500
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 842 -61 980 856 -54 992 minecraft:packed_ice
+fill 844 -60 982 854 -56 992 minecraft:air
+fill 844 -59 981 854 -59 981 minecraft:calcite
+fill 846 -61 983 848 -61 983 minecraft:calcite
+setblock 845 -60 982 minecraft:blue_ice
+setblock 845 -59 982 minecraft:packed_ice
+setblock 853 -60 983 minecraft:snow[layers=3]
+setblock 854 -60 983 minecraft:snow[layers=5]
+setblock 845 -60 984 minecraft:snow[layers=2]
+setblock 846 -57 987 minecraft:light[level=15]
+setblock 849 -57 987 minecraft:light[level=15]
+setblock 852 -57 987 minecraft:light[level=15]
+setblock 849 -59 989 minecraft:light[level=15]
+setblock 849 -60 985 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 985.5 {UUID:[I;0,0,0,1085],looks:1511201,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 985.5 {UUID:[I;0,0,0,1086],looks:119017250,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 984.1 {UUID:[I;0,0,0,1087],looks:1511203,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 983.8 {UUID:[I;0,0,0,1088],looks:1576737,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 984 {UUID:[I;0,0,0,1089],looks:1511202,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 988.7 180 22
+
+# -- A band of the sculk caves (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 15500
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 842 -61 1000 856 -54 1012 minecraft:sculk
+fill 844 -60 1002 854 -56 1012 minecraft:air
+fill 844 -59 1001 854 -59 1001 minecraft:deepslate
+fill 846 -61 1003 848 -61 1003 minecraft:deepslate
+setblock 845 -60 1003 minecraft:sculk_sensor
+setblock 853 -60 1003 minecraft:sculk_catalyst
+setblock 854 -60 1004 minecraft:sculk_vein[down=true]
+setblock 845 -60 1002 minecraft:sculk
+setblock 846 -57 1007 minecraft:light[level=15]
+setblock 849 -57 1007 minecraft:light[level=15]
+setblock 852 -57 1007 minecraft:light[level=15]
+setblock 849 -59 1009 minecraft:light[level=15]
+setblock 849 -60 1005 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 1005.5 {UUID:[I;0,0,0,1090],looks:1642532,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 1005.5 {UUID:[I;0,0,0,1091],looks:135925797,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 1004.1 {UUID:[I;0,0,0,1092],looks:1642534,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 1003.8 {UUID:[I;0,0,0,1093],looks:18485284,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 1004 {UUID:[I;0,0,0,1094],looks:1642533,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 1008.7 180 22
+
+# -- A band of the amethyst caves (camera: as the last command leaves it. Wait 20 ticks)
+gamemode creative @s
+time set 15500
+weather clear
+item replace entity @s weapon.mainhand with minecraft:air
+fill 842 -61 1020 856 -54 1032 minecraft:amethyst_block
+fill 844 -60 1022 854 -56 1032 minecraft:air
+fill 844 -59 1021 854 -59 1021 minecraft:calcite
+fill 846 -61 1023 848 -61 1023 minecraft:calcite
+setblock 845 -60 1023 minecraft:amethyst_cluster
+setblock 853 -60 1023 minecraft:large_amethyst_bud
+setblock 854 -60 1024 minecraft:amethyst_cluster
+setblock 846 -60 1023 minecraft:medium_amethyst_bud
+setblock 845 -60 1022 minecraft:budding_amethyst
+setblock 846 -57 1027 minecraft:light[level=15]
+setblock 849 -57 1027 minecraft:light[level=15]
+setblock 852 -57 1027 minecraft:light[level=15]
+setblock 849 -59 1029 minecraft:light[level=15]
+setblock 849 -60 1025 vailor_household:elf_fireplace[lit=true,facing=west]
+summon vailor_household:elf 850.9 -60 1025.5 {UUID:[I;0,0,0,1095],looks:1773863,CustomName:"Yarrow",food:1.0d,rest:1.0d,Rotation:[90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 848.1 -60 1025.5 {UUID:[I;0,0,0,1096],looks:1839400,CustomName:"Bodkin",food:1.0d,rest:1.0d,Rotation:[-90f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 849.5 -60 1024.1 {UUID:[I;0,0,0,1097],looks:1773865,CustomName:"Moth",food:1.0d,rest:1.0d,Rotation:[0f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,sitting:1b}
+summon vailor_household:elf 851.6 -60 1023.8 {UUID:[I;0,0,0,1098],looks:35393831,CustomName:"Sorrel",food:1.0d,rest:1.0d,Rotation:[40f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L}
+summon vailor_household:elf 847.2 -60 1024 {UUID:[I;0,0,0,1099],looks:1773864,CustomName:"Clover",food:1.0d,rest:1.0d,Rotation:[-60f,0f],slips:[],NoAI:1b,band:[I;0,0,0,970],band_start:[I;822,-60,606],band_heading:0.0d,band_leaves:999999999L,asleep:1b}
+tp @s 849.5 -60 1028.7 180 22

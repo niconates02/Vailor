@@ -1,0 +1,313 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"half": "lower",
+				"facing": "north",
+				"lit": "false",
+				"done": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery"
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "north",
+				"lit": "true",
+				"done": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_lit"
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "north",
+				"lit": "false",
+				"done": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_done"
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "east",
+				"lit": "false",
+				"done": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "east",
+				"lit": "true",
+				"done": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_lit",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "east",
+				"lit": "false",
+				"done": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_done",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "south",
+				"lit": "false",
+				"done": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "south",
+				"lit": "true",
+				"done": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_lit",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "south",
+				"lit": "false",
+				"done": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_done",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "west",
+				"lit": "false",
+				"done": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "west",
+				"lit": "true",
+				"done": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_lit",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"half": "lower",
+				"facing": "west",
+				"lit": "false",
+				"done": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_done",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"half": "upper"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_shaft"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "1",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_layer_1"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "1",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_embers_1"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "2",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_layer_2"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "2",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_embers_2"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "3",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_layer_3"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "3",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_embers_3"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "4",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_layer_4"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "4",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_embers_4"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "5",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_layer_5"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "5",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_embers_5"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "6",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_layer_6"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "6",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_embers_6"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "7",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_layer_7"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "7",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_embers_7"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "8",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_layer_8"
+			}
+		},
+		{
+			"when": {
+				"half": "upper",
+				"layers": "8",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/bloomery_embers_8"
+			}
+		}
+	]
+}

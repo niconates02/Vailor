@@ -1,0 +1,27 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "vailor_machina:rose_gold"
+			}
+		],
+		"humanoid_baby": [
+			{
+				"texture": "vailor_machina:rose_gold"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "vailor_machina:rose_gold"
+			}
+		]
+	},
+	"trim_overrides": [
+		{
+			"palette": "vailor_machina:trim/rose_gold_darker",
+			"when": {
+				"material": "vailor_machina:rose_gold"
+			}
+		}
+	]
+}

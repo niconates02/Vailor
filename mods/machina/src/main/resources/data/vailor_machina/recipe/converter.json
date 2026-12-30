@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"I": "#c:ingots/iron",
+		"S": "vailor_machina:shaft",
+		"C": "vailor_machina:crucible"
+	},
+	"pattern": [
+		"I I",
+		"SCS",
+		"III"
+	],
+	"result": {
+		"id": "vailor_machina:converter"
+	}
+}

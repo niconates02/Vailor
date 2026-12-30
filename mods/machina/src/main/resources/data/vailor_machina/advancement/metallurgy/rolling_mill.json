@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/plates",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:rolling_mill"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:rolling_mill"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.rolling_mill.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.rolling_mill.description"
+		}
+	}
+}

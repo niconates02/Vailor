@@ -1,0 +1,13 @@
+id	melts_at	parts	shades
+bronze	950	copper:3 tin:1	472608 744417 9e6424 c4873a e2b15f fae0a2
+rose_gold	920	gold:3 copper:1	6b2a33 9f4c54 cb7072 ea9c92 fac5b6 ffece2
+sterling_silver	893	silver:3 copper:1	45343f 75606b a08b95 cbbac0 ebdfe0 fffcfa
+red_copper	1060	copper:3 redstone:1	3f0a0e 6e1516 a02420 cc3b2c ec6a4a ffb48c
+blue_gold	1000	gold:3 lapis:1	14205a 253d92 3a5fc4 5b88e6 93bcfa e6f3ff
+silicon_iron	1420	iron:3 quartz:1	1c2428 323f45 4c5e66 6b818a 93aab2 cfe0e4
+emerald_silver	980	silver:3 emerald:1	0e3f2b 1c6b48 37996a 66c592 a4e8be e8fff0
+netherite_bronze	1700	bronze:3 netherite:1	170c0b 351a18 5a2d25 7a4030 a8603f d99a6c
+netherite_silver	1750	sterling_silver:3 netherite:1	1b1528 32294a 4d416d 6d5f92 a898c8 e6dcf8
+gilded_netherite	1950	netherite:3 gold:1	120e0f 262022 3b3235 4d4140 d2a91c fff06a
+diamond_steel	1560	steel:3 diamond:1	14242e 25475a 3a7086 5aa3b4 92dbe0 e6ffff
+netherite_steel	1800	steel:3 netherite:1	0d0e13 191c25 282d3a 3b4354 5f6b82 a9b8d6

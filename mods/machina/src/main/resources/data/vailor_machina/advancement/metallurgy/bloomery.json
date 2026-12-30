@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/root",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:bloomery"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:bloomery"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.bloomery.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.bloomery.description"
+		}
+	}
+}

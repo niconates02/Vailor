@@ -1,0 +1,8 @@
+{
+	"type": "vailor_machina:rolling",
+	"ingredient": "#c:ingots/silicon_iron",
+	"result": {
+		"id": "vailor_machina:silicon_iron_plate"
+	},
+	"turns": 2
+}

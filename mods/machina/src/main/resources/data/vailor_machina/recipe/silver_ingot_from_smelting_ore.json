@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.9,
+	"group": "silver_ingot",
+	"ingredient": [
+		"vailor_machina:silver_ore",
+		"vailor_machina:deepslate_silver_ore"
+	],
+	"result": {
+		"id": "vailor_machina:silver_ingot"
+	}
+}

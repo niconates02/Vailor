@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "vailor_machina:block/converter"
+		},
+		"facing=east": {
+			"model": "vailor_machina:block/converter",
+			"y": 90
+		},
+		"facing=south": {
+			"model": "vailor_machina:block/converter",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "vailor_machina:block/converter",
+			"y": 270
+		}
+	}
+}

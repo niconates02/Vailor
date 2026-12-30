@@ -1,0 +1,42 @@
+{
+	"parent": "vailor_machina:metallurgy/bronze",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"vailor_machina:bronze_sword",
+							"vailor_machina:bronze_spear",
+							"vailor_machina:bronze_pickaxe",
+							"vailor_machina:bronze_axe",
+							"vailor_machina:bronze_shovel",
+							"vailor_machina:bronze_hoe",
+							"vailor_machina:bronze_helmet",
+							"vailor_machina:bronze_chestplate",
+							"vailor_machina:bronze_leggings",
+							"vailor_machina:bronze_boots"
+						]
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:bronze_pickaxe"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.bronze_gear.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.bronze_gear.description"
+		}
+	}
+}

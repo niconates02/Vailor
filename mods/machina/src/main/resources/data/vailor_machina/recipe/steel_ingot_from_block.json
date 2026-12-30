@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "steel_ingot",
+	"ingredients": [
+		"vailor_machina:steel_block"
+	],
+	"result": {
+		"id": "vailor_machina:steel_ingot",
+		"count": 9
+	}
+}

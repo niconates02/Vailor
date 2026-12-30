@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "gilded_netherite_helmet",
+	"key": {
+		"P": "#c:plates/gilded_netherite"
+	},
+	"pattern": [
+		"PPP",
+		" P "
+	],
+	"result": {
+		"id": "vailor_machina:gilded_netherite_helmet"
+	}
+}

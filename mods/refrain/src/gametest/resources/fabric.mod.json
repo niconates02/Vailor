@@ -10,6 +10,7 @@
 			"com.vailor.refrain.gametest.ColorTest",
 			"com.vailor.refrain.gametest.WildTest",
 			"com.vailor.refrain.gametest.MeetingTest",
+			"com.vailor.refrain.gametest.WatchTest",
 			"com.vailor.refrain.gametest.CostTest",
 			"com.vailor.refrain.gametest.RatesTest"
 		]

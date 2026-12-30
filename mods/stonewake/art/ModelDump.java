@@ -1,6 +1,7 @@
 package com.vailor.stonewake.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.vailor.stonewake.domain.obsidian.Look;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Path;
@@ -48,17 +49,19 @@ final class ModelDump {
 		amethyst("walk", 3, 0.6F, 0, 0);
 		amethyst("humming", 0, 0, 0, 1);
 		amethyst("resting", 0, 0, 1, 0);
-		obsidian("standing", 0, 0, state -> { });
-		for (int i = 0; i < 4; i++) {
-			obsidian("walk" + i, 3.14F * i, 0.6F, state -> { });
-			obsidian("run" + i, 3.14F * i, 1, state -> state.running = 1);
+		for (Look look : Look.values()) {
+			obsidian(look, "standing", 0, 0, state -> { });
+			for (int i = 0; i < 4; i++) {
+				obsidian(look, "walk" + i, 3.14F * i, 0.6F, state -> { });
+				obsidian(look, "run" + i, 3.14F * i, 1, state -> state.running = 1);
+			}
+			for (int i : new int[] {5, 12, 20, 30, 60}) {
+				obsidian(look, "blow" + i, 0, 0, state -> state.blow = i / 100F);
+			}
+			obsidian(look, "covering", 0, 0, state -> state.covering = 1);
+			obsidian(look, "resting", 0, 0, state -> state.resting = 1);
+			obsidian(look, "mending", 0, 0, state -> state.mending = 0.3F);
 		}
-		for (int i : new int[] {5, 12, 20, 30, 60}) {
-			obsidian("blow" + i, 0, 0, state -> state.blow = i / 100F);
-		}
-		obsidian("covering", 0, 0, state -> state.covering = 1);
-		obsidian("resting", 0, 0, state -> state.resting = 1);
-		obsidian("mending", 0, 0, state -> state.mending = 0.3F);
 		swamp("standing", 0, 0, 0, 0);
 		swamp("walk", 3, 0.6F, 0, 0);
 		swamp("raised", 0, 0, 0, 12.8F);
@@ -116,13 +119,13 @@ final class ModelDump {
 		write("amethyst_golem", pose, model);
 	}
 
-	private static void obsidian(String pose, float walk, float speed, Consumer<ObsidianGolemRenderState> more) throws IOException {
+	private static void obsidian(Look look, String pose, float walk, float speed, Consumer<ObsidianGolemRenderState> more) throws IOException {
 		var state = new ObsidianGolemRenderState();
 		moving(state, walk, speed);
 		more.accept(state);
-		var model = new ObsidianGolemModel(ObsidianGolemModel.createLayer().bakeRoot());
+		var model = new ObsidianGolemModel(look, ObsidianGolemShapes.ALL.get(look).layer().bakeRoot());
 		model.setupAnim(state);
-		write("obsidian_golem", pose, model);
+		write(look.id(), pose, model);
 	}
 
 	private static void moving(LivingEntityRenderState state, float walk, float speed) {

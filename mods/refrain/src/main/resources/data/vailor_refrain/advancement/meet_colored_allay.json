@@ -29,6 +29,9 @@
 		},
 		"yellow": {
 			"trigger": "minecraft:impossible"
+		},
+		"gray": {
+			"trigger": "minecraft:impossible"
 		}
 	},
 	"requirements": [
@@ -37,7 +40,8 @@
 			"red",
 			"orange",
 			"pink",
-			"yellow"
+			"yellow",
+			"gray"
 		]
 	]
 }

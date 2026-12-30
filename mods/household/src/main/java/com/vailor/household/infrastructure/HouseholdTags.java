@@ -25,6 +25,12 @@ public final class HouseholdTags {
 	/** Forests whose elves are a people of their own. */
 	public static final TagKey<Biome> PALE_ELVES = biome("pale_elves");
 	public static final TagKey<Biome> DAPPLED_ELVES = biome("dappled_elves");
+	/** Caves whose elves are a people of their own. */
+	public static final TagKey<Biome> DRIPSTONE_ELVES = biome("dripstone_elves");
+	public static final TagKey<Biome> LUSH_ELVES = biome("lush_elves");
+	public static final TagKey<Biome> SULFUR_ELVES = biome("sulfur_elves");
+	public static final TagKey<Biome> ICE_ELVES = biome("ice_elves");
+	public static final TagKey<Biome> SCULK_ELVES = biome("sculk_elves");
 	/** Burnt without being asked. Whatever else burns has to be named on the slip. */
 	public static final TagKey<Item> FUEL = item("fuel");
 	/** Given to two house elves, it makes them court. Other mods add to it. */

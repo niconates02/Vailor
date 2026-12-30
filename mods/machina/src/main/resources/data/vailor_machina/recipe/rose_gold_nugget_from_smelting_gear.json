@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.1,
+	"ingredient": [
+		"vailor_machina:rose_gold_sword",
+		"vailor_machina:rose_gold_spear",
+		"vailor_machina:rose_gold_pickaxe",
+		"vailor_machina:rose_gold_axe",
+		"vailor_machina:rose_gold_shovel",
+		"vailor_machina:rose_gold_hoe",
+		"vailor_machina:rose_gold_helmet",
+		"vailor_machina:rose_gold_chestplate",
+		"vailor_machina:rose_gold_leggings",
+		"vailor_machina:rose_gold_boots"
+	],
+	"result": {
+		"id": "vailor_machina:rose_gold_nugget"
+	}
+}

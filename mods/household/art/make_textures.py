@@ -32,6 +32,25 @@ DAPPLED = {
     "loam": ((60, 46, 36), (96, 76, 60), (118, 96, 76), (78, 58, 46)),
     "honey": ((130, 100, 62), (180, 146, 100), (202, 170, 122), (144, 112, 76)),
 }
+# What the caves are made of: dark, middle, light, and something bright in it.
+CAVES = {
+    "stone": ((92, 92, 92), (122, 122, 122), (146, 146, 146), (54, 54, 56)),
+    "deepslate": ((50, 50, 55), (74, 74, 78), (102, 102, 104), (130, 132, 126)),
+    "dripstone": ((96, 70, 62), (131, 99, 86), (160, 134, 110), (184, 158, 130)),
+    "lush": ((62, 82, 36), (82, 107, 45), (110, 134, 52), (238, 158, 60)),
+    "sulfur": ((166, 144, 84), (194, 179, 107), (212, 208, 104), (146, 82, 76)),
+    "ice": ((134, 170, 226), (168, 200, 246), (212, 228, 248), (240, 246, 250)),
+    "sculk": ((10, 24, 30), (14, 42, 50), (20, 70, 82), (42, 150, 160)),
+    "amethyst": ((92, 66, 146), (130, 98, 188), (170, 128, 226), (220, 184, 246)),
+}
+# The people of the caves have the skins of the others, one light, one between and one dark, with a breath of their rock.
+CAVE_SKINS = {
+    "stone": ("flint", "gravel", "cobble"), "deepslate": ("slate", "tuff", "soot"), "dripstone": ("clay", "rust", "silt"), "lush": ("mossy", "root", "fern"),
+    "sulfur": ("brimstone", "ochre", "cinnabar"), "ice": ("frost", "rime", "sleet"), "sculk": ("gloam", "hush", "murk"), "amethyst": ("geode", "quartz", "lilac"),
+}
+CAVE_CLOTHS = {"stone": ("torn_sack", "striped_rag"), "deepslate": ("black_rag", "tied_scraps"), "dripstone": ("rust_rag", "patched_rag"), "lush": ("green_rag", "frayed_net"), "sulfur": ("yellowed_rag", "stained_linen"), "ice": ("pale_rag", "fur_scraps"), "sculk": ("blue_rag", "shroud"), "amethyst": ("faded_velvet", "checked_rag")}
+CAVE_EYES = {"stone": "pebble", "deepslate": "pale_slate", "dripstone": "drip", "lush": "glow_berry", "sulfur": "sulfur", "ice": "ice_blue", "sculk": "echo", "amethyst": "violet"}
+CAVE_OF = {skin: cave for cave, skins in CAVE_SKINS.items() for skin in skins}
 # Of the blocks themselves: dark, middle, light.
 PALE_MOSS = ((106, 112, 104), (129, 137, 127), (137, 146, 135))
 HANGING = ((81, 85, 81), (98, 103, 97), (119, 125, 116))
@@ -50,6 +69,14 @@ EYES = {
     "dull_resin": (187, 88, 38),
     "leaf_gold": (236, 180, 84),
     "bark": (79, 60, 42),
+    "pebble": (92, 94, 98),
+    "pale_slate": (150, 156, 160),
+    "drip": (120, 84, 66),
+    "glow_berry": (238, 158, 60),
+    "sulfur": (206, 190, 70),
+    "ice_blue": (110, 164, 240),
+    "echo": (40, 176, 186),
+    "violet": (150, 100, 220),
 }
 # Long, with a nick or two, from the tip to the head.
 EARS = (("0001110", "0111111", "1111111", "0010111"), ("0010110", "0111111", "1111111", "0001111"))
@@ -60,12 +87,44 @@ def mix(one, other, part):
     return tuple(int(a + (b - a) * part) for a, b in zip(one, other))
 
 
+def cave_tones(name):
+    """Close to the common skins, and a fifth of the way to the rock."""
+    cave = CAVE_OF[name]
+    base = SKINS[("greige", "tan", "dust")[CAVE_SKINS[cave].index(name)]]
+    rock = CAVES[cave]
+    return tuple(mix(tone, rock[min(i, 2)], .2 if i < 3 else .15) for i, tone in enumerate(base))
+
+
+def cave_mark(cave, part, face, x, y, colour):
+    """In the skin itself, and never over the brow, the eyes and the mouth."""
+    rock = CAVES[cave]
+    if part == "head" and face == "front" and 0 < x < 4 and y > 0 or face == "bottom":
+        return colour
+    at = x * 5 + y * 3 + {"top": 1, "back": 4, "left": 2, "right": 6, "front": 0}[face] + {"head": 0, "arm": 2, "leg": 5, "ear": 1}[part]
+    end = part == "arm" and y > 4 or part == "leg" and y > 2 or part == "ear" and (x < 2 or x > 4)
+    if cave == "stone":  # Freckled like granite.
+        return mix(colour, rock[0] if at % 2 else rock[2], 0.33) if at % 7 in (0, 3) else colour
+    if cave == "deepslate":  # Dark in bands.
+        return mix(colour, rock[0], 0.3) if y % 3 == 1 and at % 5 else colour
+    if cave == "dripstone":  # As if water had run down it for years.
+        return mix(colour, rock[0] if x % 4 == 0 else rock[2], 0.3) if x % 2 == 0 and y < 6 - at % 3 else colour
+    if cave == "lush":  # Green in the folds.
+        return mix(colour, rock[1], 0.3) if at % 11 in (0, 1, 5) or end and at % 2 else colour
+    if cave == "sulfur":  # Crusted, and red where it itches.
+        return mix(colour, rock[2], 0.33) if at % 8 in (0, 3) else mix(colour, rock[3], 0.3) if at % 13 == 6 else colour
+    if cave == "ice":  # Blue at the ends, where it is coldest.
+        return mix(colour, rock[0], 0.33) if end else mix(colour, rock[3], 0.3) if at % 9 == 0 else colour
+    if cave == "sculk":  # Veins, and here and there a spark in them.
+        return mix(colour, rock[3], 0.42) if at % 17 == 4 else mix(colour, rock[1], 0.36) if at % 6 in (0, 1) or end and at % 3 == 0 else colour
+    return mix(colour, rock[3], 0.33) if at % 12 == 5 else mix(colour, rock[1], 0.27) if (x + y) % 4 == 0 else colour  # Facets, as amethyst has.
+
+
 def skin(name, tones):
     """Broad shades and hardly a spot, as on the people of the villages. Its age is in the lines of its face."""
     dark, base, light, flesh = tones
     shade, lines, deep = mix(base, dark, .35), mix(base, dark, .6), mix(dark, (40, 32, 36), .3)
     img = Image.new("RGBA", (64, 32))
-    pale, dappled = name in PALE, name in DAPPLED
+    pale, dappled, cave = name in PALE, name in DAPPLED, CAVE_OF.get(name)
     sun, shadow = mix(light, (244, 206, 130), .4), mix(dark, base, .25)
 
     def marked(part, paint):
@@ -78,6 +137,8 @@ def skin(name, tones):
                 on = part == "head" and (face == "top" and (x * 3 + y * 5) % 7 < 5 or face == "back" and y < (2, 3, 1, 3, 2)[x % 5] or face in ("left", "right") and y < (1, 2, 1, 1, 0)[x if face == "left" else 4 - x])
                 on = on or part == "arm" and (face == "top" or y == 0 and face != "front")
                 return PALE_MOSS[(x * 5 + y * 3) % 3] if on else colour
+            if cave:
+                return cave_mark(cave, part, face, x, y, colour)
             if dappled and not (part == "head" and face == "front" and 1 < y < 5):
                 spot = (x * 5 + y * 3 + {"top": 1, "back": 4, "left": 2, "right": 6, "front": 0, "bottom": 3}[face] + {"head": 0, "arm": 2, "leg": 5, "ear": 1}[part]) % 11
                 return sun if spot in (0, 5) else shadow if spot == 8 else colour
@@ -134,7 +195,7 @@ def eyes(name, iris):
     img = Image.new("RGBA", (64, 32))
     white = mix(SCLERA, (120, 120, 118), .35) if "resin" in name else SCLERA
     # Gold lies on the darkest skins, and has to be seen there.
-    iris = mix(iris, (30, 26, 26), .15 if name == "leaf_gold" else .45)
+    iris = mix(iris, (30, 26, 26), .15 if name in ("leaf_gold", *CAVE_EYES.values()) else .45)
     for x, colour in ((0, white), (1, iris), (3, iris), (4, white)):
         img.putpixel((5 + x, 5 + 3), (*colour, 255))
     save(img, f"entity/elf/eyes_{name}.png")
@@ -192,23 +253,83 @@ def cloth(name):
     def poplar_bark(face, x, y):
         return LEAVES["red"][x % 2] if y == 3 else bark(POPLAR_LOG)(face, x, y)
 
+    def plain(dark, light, spots=None, every=9):
+        """Coarse stuff, with darns and stains."""
+        return lambda face, x, y: spots if spots and (x * 5 + y * 3 + len(face)) % every == 0 else mix(dark, light, ((x * 3 + y * 5 + len(face)) % 4) / 3)
+
+    def striped(one, other, across=False):
+        return lambda face, x, y: one if (y if across else x + len(face)) % 2 else other
+
+    def pieces(*colours):
+        """Sewn together from what was there."""
+        return lambda face, x, y: colours[((x + 1) // 2 + (y // 2) * 2 + len(face)) % len(colours)]
+
+    rags = {
+        "torn_sack": plain((124, 108, 84), (146, 128, 102), (92, 78, 60)), "striped_rag": striped((122, 118, 112), (92, 88, 88), True),
+        "black_rag": plain((54, 52, 54), (72, 70, 72), (104, 100, 96)), "tied_scraps": pieces((92, 78, 66), (70, 68, 72), (112, 100, 86), (82, 62, 52)),
+        "rust_rag": plain((112, 70, 52), (134, 88, 66), (84, 52, 42)), "patched_rag": pieces((130, 112, 92), (108, 84, 70), (142, 126, 106), (94, 80, 72)),
+        "green_rag": plain((84, 66, 48), (104, 84, 62), (74, 88, 48)), "frayed_net": lambda face, x, y: None if (x + y) % 3 == 0 and y > 1 else (168, 156, 124) if (x + y) % 2 else (142, 130, 100),
+        "yellowed_rag": plain((88, 78, 68), (110, 98, 86), (168, 152, 84)), "stained_linen": plain((168, 156, 130), (186, 176, 150), (138, 84, 74), 7),
+        "pale_rag": plain((86, 96, 108), (106, 116, 126), (150, 158, 164)), "fur_scraps": pieces((178, 174, 166), (148, 136, 122), (194, 192, 186), (126, 112, 100)),
+        "blue_rag": plain((104, 114, 122), (126, 136, 142), (78, 88, 98)), "shroud": striped((108, 110, 108), (126, 128, 124)),
+        "faded_velvet": plain((94, 76, 104), (114, 94, 122), (74, 60, 84)), "checked_rag": lambda face, x, y: ((172, 164, 160), (96, 82, 104))[(x // 2 + y // 2 + len(face)) % 2],
+    }
     if name in ("grey_bark", "hanging_moss", "withered_leaves"):
         grime = (92, 90, 88)
     pattern = {"grey_bark": grey_bark, "hanging_moss": hanging_moss, "withered_leaves": leaves(PALE_LEAVES), "poplar_bark": poplar_bark,
                **{f"{colour}_leaves": leaves(tones) for colour, tones in LEAVES.items()},
                "flour_sack": flour_sack, "old_curtain": old_curtain, "patched_apron": patched_apron, "tea_towel": tea_towel, "quilt": quilt,
-               "potato_sacking": potato_sacking}[name]
+               "potato_sacking": potato_sacking, **rags}[name]
 
     hem = {"front": "101", "back": "110", "left": "10", "right": "01"}
+    # A rag ends anywhere, has lost its shoulders on one side and has a hole or two.
+    torn = sum(map(ord, name))
+    ends = {side: [6 - (torn + 3 * i + 5 * x) % 4 % 3 for x in range(3)] for i, side in enumerate(("front", "back", "left", "right"))}
+    holes = {("front", torn % 3, 2 + torn % 2), ("back", (torn + 1) % 3, 1 + torn % 3), ("front" if torn % 2 else "back", 2 * (torn // 2 % 2), 0)}
 
     def worn(face, x, y):
         """Washed too often and still not clean, most of all towards the hem, which was never sewn."""
-        if face == "bottom" or face in hem and y == 5 and hem[face][x] == "0":
+        if name in rags and (face == "bottom" or face != "top" and y >= ends[face][x] or (face, x, y) in holes):
+            return None
+        if name in rags and pattern(face, x, y) is None:
+            return None
+        if name not in rags and face == "bottom" or name not in rags and face in hem and y == 5 and hem[face][x] == "0":
             return None
         return mix(pattern(face, x, y), grime, .06 + .05 * y)
 
     box(img, 0, 0, 3, 6, 2, worn)
     save(img, f"entity/elf/cloth_{name}.png")
+
+
+HAIRS = {"grey": ((92, 90, 90), (122, 120, 118), (146, 144, 140)), "white": ((166, 164, 158), (192, 190, 184), (212, 210, 204)), "dark": ((44, 38, 36), (62, 54, 50), (80, 70, 64))}
+HAIR = ("grey_wisps", "white_wisps", "dark_lank", "grey_lank", "white_lank", "dark_tuft", "grey_ring", "white_ring")
+
+
+def hair(name):
+    """Thin, uncombed, and never in front of its eyes."""
+    colour, style = name.split("_")
+    tones, img = HAIRS[colour], Image.new("RGBA", (64, 32))
+
+    def strands(face, x, y):
+        tone = tones[(x * 2 + y // 3 + len(face)) % 3]
+        side = x if face == "right" else 4 - x  # From the back of its head to the front.
+        if face == "bottom":
+            return None
+        if style == "wisps":
+            here = face == "top" and (x + 2 * y) % 5 in (0, 2) or face == "back" and x % 2 == 0 and y < (4, 0, 2, 0, 5)[x] or face in ("left", "right") and side in (0, 2) and y < 3 - side // 2 * 2
+        elif style == "lank":
+            here = face == "top" and not (y > 3 and x == 2) or face == "back" and y < (6, 7, 5, 7, 6)[x] or face in ("left", "right") and y < (7, 6, 1, 1, 3)[side] or face == "front" and (x, y) in ((0, 0), (4, 0), (0, 1))
+        elif style == "ring":
+            here = face == "back" and 1 < y < (6, 5, 6, 5, 6)[x] or face in ("left", "right") and side < 2 and 1 < y < 5 - side
+        else:
+            here = face == "top" and x == 2 or face == "back" and x == 2 and y < 3
+        return tone if here else None
+
+    box(img, 0, 0, 5, 7, 5, strands)
+    if style == "tuft":
+        rows = (".c.b.", "cbcab", "babab")
+        box(img, 20, 0, 0, 3, 5, lambda face, x, y: None if rows[y][x if face == "right" else 4 - x] == "." else tones["abc".index(rows[y][x if face == "right" else 4 - x])])
+    save(img, f"entity/elf/hair_{name}.png")
 
 
 def pack():
@@ -405,6 +526,13 @@ if __name__ == "__main__":
         old.unlink()
     for name, tones in {**SKINS, **PALE, **DAPPLED}.items():
         skin(name, tones)
+    for name in CAVE_OF:
+        skin(name, cave_tones(name))
+    for cave, names in CAVE_CLOTHS.items():
+        for name in names:
+            cloth(name)
+    for name in HAIR:
+        hair(name)
     for name, tones in EYES.items():
         eyes(name, tones)
     for name in ("flour_sack", "old_curtain", "patched_apron", "tea_towel", "quilt", "potato_sacking", "grey_bark", "hanging_moss", "withered_leaves", "orange_leaves", "red_leaves", "yellow_leaves", "poplar_bark"):

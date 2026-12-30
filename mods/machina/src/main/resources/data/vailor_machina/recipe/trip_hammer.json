@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"P": "#minecraft:planks",
+		"I": "minecraft:iron_block",
+		"S": "vailor_machina:shaft",
+		"#": "#c:ingots/iron",
+		"B": "#minecraft:stone_crafting_materials"
+	},
+	"pattern": [
+		"PPI",
+		"S#S",
+		"BBB"
+	],
+	"result": {
+		"id": "vailor_machina:trip_hammer"
+	}
+}

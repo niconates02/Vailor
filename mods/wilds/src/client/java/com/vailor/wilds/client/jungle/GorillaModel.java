@@ -44,7 +44,7 @@ public class GorillaModel extends PetModel {
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(50, 0).addBox(-4, -6, -5, 8, 9, 7)
 				.texOffs(80, 10).addBox(-4, -3.2F, -5.8F, 8, 2, 1)
-				.texOffs(106, 0).addBox(-2.5F, -0.6F, -6.8F, 5, 4, 2)
+				.texOffs(106, 0).addBox(-2.5F, 0, -6.8F, 5, 4, 2)
 				.texOffs(106, 6).addBox(4, -2, -1, 1, 2, 2)
 				.texOffs(106, 6).mirror().addBox(-5, -2, -1, 1, 2, 2),
 				PartPose.offsetAndRotation(0, -5, -17, -SLOPE, 0, 0));

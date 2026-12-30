@@ -1,0 +1,42 @@
+{
+	"sources": [
+		{
+			"type": "minecraft:paletted_permutations",
+			"palette_key": "minecraft:trim_base",
+			"permutations": {
+				"vailor_bronze": "vailor_machina:trim/bronze",
+				"vailor_bronze_darker": "vailor_machina:trim/bronze_darker",
+				"vailor_rose_gold": "vailor_machina:trim/rose_gold",
+				"vailor_rose_gold_darker": "vailor_machina:trim/rose_gold_darker",
+				"vailor_sterling_silver": "vailor_machina:trim/sterling_silver",
+				"vailor_sterling_silver_darker": "vailor_machina:trim/sterling_silver_darker",
+				"vailor_red_copper": "vailor_machina:trim/red_copper",
+				"vailor_red_copper_darker": "vailor_machina:trim/red_copper_darker",
+				"vailor_blue_gold": "vailor_machina:trim/blue_gold",
+				"vailor_blue_gold_darker": "vailor_machina:trim/blue_gold_darker",
+				"vailor_silicon_iron": "vailor_machina:trim/silicon_iron",
+				"vailor_silicon_iron_darker": "vailor_machina:trim/silicon_iron_darker",
+				"vailor_emerald_silver": "vailor_machina:trim/emerald_silver",
+				"vailor_emerald_silver_darker": "vailor_machina:trim/emerald_silver_darker",
+				"vailor_netherite_bronze": "vailor_machina:trim/netherite_bronze",
+				"vailor_netherite_bronze_darker": "vailor_machina:trim/netherite_bronze_darker",
+				"vailor_netherite_silver": "vailor_machina:trim/netherite_silver",
+				"vailor_netherite_silver_darker": "vailor_machina:trim/netherite_silver_darker",
+				"vailor_gilded_netherite": "vailor_machina:trim/gilded_netherite",
+				"vailor_gilded_netherite_darker": "vailor_machina:trim/gilded_netherite_darker",
+				"vailor_steel": "vailor_machina:trim/steel",
+				"vailor_steel_darker": "vailor_machina:trim/steel_darker",
+				"vailor_diamond_steel": "vailor_machina:trim/diamond_steel",
+				"vailor_diamond_steel_darker": "vailor_machina:trim/diamond_steel_darker",
+				"vailor_netherite_steel": "vailor_machina:trim/netherite_steel",
+				"vailor_netherite_steel_darker": "vailor_machina:trim/netherite_steel_darker"
+			},
+			"textures": [
+				"minecraft:trims/items/helmet_trim",
+				"minecraft:trims/items/chestplate_trim",
+				"minecraft:trims/items/leggings_trim",
+				"minecraft:trims/items/boots_trim"
+			]
+		}
+	]
+}

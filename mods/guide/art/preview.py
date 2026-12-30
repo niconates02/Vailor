@@ -335,7 +335,8 @@ def recipe(canvas, x, y, at):
 
 # Creatures whose preview holds several, or begins with another picture: what is cut out of which file.
 STONEWAKE, REFRAIN = "stonewake/art/%s_preview.png", "refrain/art/allays_preview.png"
-CELLS = {**{f"vailor_stonewake:{name}": (STONEWAKE % name, (900, 16, 1195, 350)) for name in ("hay_golem", "clay_golem", "mossy_golem", "amethyst_golem", "obsidian_golem")},
+CELLS = {**{f"vailor_stonewake:{name}": (STONEWAKE % name, (900, 16, 1195, 350)) for name in ("hay_golem", "clay_golem", "mossy_golem", "amethyst_golem")},
+         'vailor_stonewake:obsidian_golem{look:"bull"}': (STONEWAKE % "obsidian_golem", (900, 16, 1195, 350)),
          "vailor_stonewake:swamp_golem": (STONEWAKE % "swamp_golem", (1210, 376, 1500, 715)),
          "vailor_stonewake:swamp_golem{lurking:0b}": (STONEWAKE % "swamp_golem", (900, 16, 1195, 350)),
          **{'minecraft:allay{"fabric:attachments":{"vailor_refrain:color":"%s"}}' % color: (REFRAIN, (270, 236 * row + 20, 526, 236 * row + 230))

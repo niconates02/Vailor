@@ -51,7 +51,13 @@ enum MovingModels {
 	BELLOWS_FOLD("bellows_fold"),
 	BELLOWS_LID("bellows_lid"),
 	WINDLASS_DRUM("windlass_drum"),
-	ROPE("rope");
+	ROPE("rope"),
+	CONVERTER_VESSEL("converter_vessel"),
+	HAMMER("hammer"),
+	HAMMER_CAM("hammer_cam"),
+	ROLLER("roller"),
+	/** The top of what is in a crucible, tinted. The only one with a corner of the block for its origin. */
+	MELT("melt");
 
 	private final ExtraModelKey<BlockStateModel> key;
 	private final String file;

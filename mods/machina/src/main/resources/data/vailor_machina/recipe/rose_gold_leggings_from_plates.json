@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "rose_gold_leggings",
+	"key": {
+		"P": "#c:plates/rose_gold"
+	},
+	"pattern": [
+		"P P",
+		"P P",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:rose_gold_leggings"
+	}
+}

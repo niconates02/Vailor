@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:hammering",
+	"ingredient": "#c:raw_materials/tin",
+	"result": {
+		"id": "vailor_machina:tin_nugget",
+		"count": 10
+	},
+	"turns": 6
+}

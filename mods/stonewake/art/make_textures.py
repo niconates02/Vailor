@@ -31,7 +31,6 @@ MUD = [(44, 41, 44), (55, 51, 55), (64, 60, 62), (73, 68, 66), (82, 77, 73)]
 PACKED = [(82, 66, 56), (97, 76, 62), (110, 85, 67), (122, 94, 73)]
 ROOT = [(60, 47, 32), (78, 62, 38), (94, 76, 46)]
 LEAD = [(88, 62, 42), (122, 90, 60), (146, 112, 78)]
-OBSIDIAN = [(20, 15, 31), (32, 25, 48), (45, 36, 67), (61, 49, 89), (82, 67, 117), (112, 95, 152)]
 
 
 def dice(*key):
@@ -329,42 +328,6 @@ def amethyst():
         "cluster": cluster, "bud": bud}, {"cluster", "bud", eyes}
 
 
-# ---- Obsidian: its own, as tall as a player
-
-def obsidian():
-    def glass(key, middle=2.7):
-        """It breaks in broad flat planes: a face has two or three, each one tone, with a bright line where they meet."""
-        def plane(face, x, y, wide, tall):
-            cut = (dice(key, face) * .5 + .3) * (wide + tall * .7)
-            return (x + y * .7 > cut) + (x + y * .7 > cut + max(4, wide * .55))
-
-        def shade(face, x, y, wide, tall):
-            if face == "bottom":
-                return OBSIDIAN[0]
-            here = plane(face, x, y, wide, tall)
-            tone = middle + (.5, -.8, .4)[here] * (1 if dice(key, face, "way") > .4 else -1)
-            if face == "top":
-                tone = middle + 1 + (here == 1) * .8
-            elif y == 0:
-                tone = middle + 2
-            elif y == tall - 1:
-                tone = .5
-            elif min(wide, tall) > 4 and plane(face, x - 1, y, wide, tall) != here and dice(key, face, y // 3) > .35:
-                tone += 1.2
-            return pick(tone, OBSIDIAN)
-        return shade
-    look = "........... ........... bbbbb.bbbbb ooooo.ooooo oooEo.oEooo ...t....... ...t....... ........... ..........."
-    crack = ".............. ..........s... .........st... .........t.... .......stt.... ......tt.ts... ..sstts...s... ....s.t....... ......ts...... .......s...... .............. .............."
-    eyes, tear, seam = (208, 178, 250), (150, 84, 222), (104, 50, 168)
-    inks = {"o": (9, 6, 15), "E": eyes, "b": OBSIDIAN[5], "t": tear, "s": seam}
-
-    def nose(face, x, y, wide, tall):
-        return OBSIDIAN[2] if face in ("left", "right", "bottom") or y == tall - 1 else OBSIDIAN[5] if y == 0 else OBSIDIAN[4]
-    return {"body": (0, 0, 14, 13, 9), "head": (46, 0, 11, 10, 10), "arm": (88, 0, 4, 17, 6), "nose": (108, 0, 3, 6, 2), "leg": (46, 20, 4, 7, 5), "hump": (64, 20, 8, 3, 3)}, (128, 32), {
-        "body": marks(glass("body"), "front", crack, inks), "head": marks(glass("head", 3), "front", look, inks), "arm": glass("arm", 2.3), "nose": nose,
-        "leg": glass("leg", 1.9), "hump": glass("hump", 3)}, {eyes, tear, seam}, 165
-
-
 def draw(golem, spots, size, shades, glowing, strength=255):
     """glowing: what shines, by the name of its box or by its colour. strength: how much of it stays in the dark, up to 255."""
     glowing = {glowing} if isinstance(glowing, tuple) else glowing or set()
@@ -389,5 +352,5 @@ def draw(golem, spots, size, shades, glowing, strength=255):
 
 
 if __name__ == "__main__":
-    for each in (hay, clay, mossy, amethyst, obsidian, swamp):
+    for each in (hay, clay, mossy, amethyst, swamp):
         draw(f"{each.__name__}_golem", *each())

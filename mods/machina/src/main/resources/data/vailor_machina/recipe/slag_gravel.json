@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "building",
+	"ingredients": [
+		"vailor_machina:slag",
+		"minecraft:gravel"
+	],
+	"result": {
+		"id": "vailor_machina:slag_gravel",
+		"count": 2
+	}
+}

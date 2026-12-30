@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "red_copper_chestplate",
+	"key": {
+		"P": "#c:plates/red_copper"
+	},
+	"pattern": [
+		"P P",
+		"PPP",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:red_copper_chestplate"
+	}
+}

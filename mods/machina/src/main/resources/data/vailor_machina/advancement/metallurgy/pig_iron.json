@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/slag",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:pig_iron_ingot"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:tower_hearth"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.pig_iron.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.pig_iron.description"
+		}
+	}
+}

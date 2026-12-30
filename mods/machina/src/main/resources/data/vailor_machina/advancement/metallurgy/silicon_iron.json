@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/red_copper",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:silicon_iron_ingot"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:silicon_iron_boots"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.silicon_iron.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.silicon_iron.description"
+		}
+	}
+}

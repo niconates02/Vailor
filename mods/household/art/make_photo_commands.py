@@ -45,8 +45,8 @@ def nook(number, x, z, *shelf, more=""):
 
 def code(look):
     """Skin, eyes and cloth by their places in the lists of Looks. One number means a common elf with what goes with it."""
-    skin, eyes, cloth = look if isinstance(look, tuple) else (look, look % 6, look % 6)
-    return skin | eyes << 8 | cloth << 16
+    skin, eyes, cloth, *hair = look if isinstance(look, tuple) else (look, look % 6, look % 6)
+    return skin | eyes << 8 | cloth << 16 | (hair or [0])[0] << 24
 
 
 def elf(number, look, name, x, z, y=Y, home=None, turned=0, still=True, food=1.0, rest=1.0, slips=(), more="", owned=True):
@@ -200,13 +200,13 @@ say("time set 1000", "setblock 832 -60 600 vailor_household:elf_fireplace[lit=fa
 
 
 
-def camp(first, x, z, fire=True):
+def camp(first, x, z, looks=(8, 1, 4), fire=True):
     """Two sit by their fire and a third stands by."""
     if fire:
         say(f"setblock {x} {Y} {z} vailor_household:elf_fireplace[lit=true,facing=west]")
-    wild(first, 8, "Yarrow", x + 1.9, z + .5, turned=90, y=Y, still=True, more=",sitting:1b")
-    wild(first + 1, 1, "Bodkin", x - .9, z + .5, turned=-90, y=Y, still=True, more=",sitting:1b")
-    wild(first + 2, 4, "Moth", x + .5, z - .9, y=Y, still=True)
+    wild(first, looks[0], "Yarrow", x + 1.9, z + .5, turned=90, y=Y, still=True, more=",sitting:1b")
+    wild(first + 1, looks[1], "Bodkin", x - .9, z + .5, turned=-90, y=Y, still=True, more=",sitting:1b")
+    wild(first + 2, looks[2], "Moth", x + .5, z - .9, y=Y, still=True)
 
 
 def hollow(x, z, wide, deep, high, block):
@@ -221,7 +221,7 @@ say(*(f"setblock {x} {y} {z} minecraft:{block}" for x, y, z, block in (
     (845, Y, 662, "deepslate"), (844, Y, 662, "deepslate"), (844, Y, 663, "tuff"), (844, Y + 1, 662, "tuff"), (853, Y, 662, "deepslate_iron_ore"), (854, Y, 662, "deepslate"),
     (854, Y + 1, 662, "deepslate"), (851, Y + 2, 661, "deepslate_copper_ore"), (846, Y + 3, 662, "deepslate"), (852, Y + 4, 663, "tuff"), (850, Y + 4, 664, "pointed_dripstone[vertical_direction=down]"),
     (847, Y + 4, 665, "pointed_dripstone[vertical_direction=down]"), (854, Y, 666, "glow_lichen[down=true]"))))
-camp(1000, 849, 665)
+camp(1000, 849, 665, ((21, 11, 15), (22, 11, 16), (23, 11, 15)))
 say(f"tp @s 849.5 {Y} 671.2 180 18")
 
 head("A band in the Nether (camera: as the last command leaves it. Wait 20 ticks)")
@@ -242,7 +242,7 @@ for x, y, z in rounds:
         block = "calcite" if far >= 5.5 else "budding_amethyst" if (x + z) % 4 == 0 and y > -3 else "amethyst_block"
         say(f"setblock {849 + x} {Y + 2 + y} {714 + z} minecraft:{block}")
 say(f"setblock 847 {Y} 712 minecraft:amethyst_cluster", f"setblock 851 {Y} 712 minecraft:large_amethyst_bud", f"setblock 846 {Y + 2} 714 minecraft:amethyst_cluster[facing=east]", f"setblock 852 {Y + 3} 714 minecraft:amethyst_cluster[facing=west]")
-camp(1006, 849, 714)
+camp(1006, 849, 714, ((39, 17, 27), (40, 17, 28), (41, 17, 27)))
 say(f"tp @s 849.5 {Y} 719.6 180 14")
 
 head("A band on an End island (camera: as the last command leaves it. Wait 20 ticks)")
@@ -294,5 +294,55 @@ wild(1030, (12, 6, 7), "Moth", 848.2, 806.5, y=Y, still=True)
 wild(1031, 8, "Hob", 849.5, 806.5, y=Y, still=True)
 wild(1032, (14, 8, 9), "Sorrel", 850.8, 806.5, y=Y, still=True)
 say(f"tp @s 849.5 {Y} 809 180 16")
+
+
+
+CAVES = ("stone", "deepslate", "dripstone", "lush", "sulfur", "ice", "sculk", "amethyst")
+ROCK = {"stone": "stone", "deepslate": "deepslate", "dripstone": "dripstone_block", "lush": "moss_block", "sulfur": "sulfur", "ice": "packed_ice", "sculk": "sculk", "amethyst": "amethyst_block"}
+
+
+def of_cave(cave, i):
+    """The looks of the i-th of a cave, by their places in the lists of Looks."""
+    which = CAVES.index(cave)
+    return 18 + 3 * which + i % 3, 10 + which, 13 + 2 * which + i % 2, (which + 1 + i) % 9 if i % 2 else 0
+
+
+for part, four in enumerate((CAVES[:4], CAVES[4:])):
+    z = 830 + 20 * part
+    head(f"Cave elves {part + 1} (camera: as the last command leaves it. From the left {', '.join(four)}. Wait 20 ticks)")
+    say("gamemode creative @s", "time set 6000", "weather clear", "item replace entity @s weapon.mainhand with minecraft:air")
+    for i, cave in enumerate(four):
+        x = 845 + 2 * i
+        say(f"fill {x} {Y - 1} {z - 2} {x + 1} {Y - 1} {z + 1} minecraft:{ROCK[cave]}", f"fill {x} {Y} {z - 2} {x + 1} {Y + 3} {z - 2} minecraft:{ROCK[cave]}")
+        for j, (dx, dz, turned) in enumerate(((.5, .5, 0), (1.45, .5, 0), (1, -.5, 165))):
+            wild(1100 + 12 * part + 3 * i + j, of_cave(cave, j), "Hob", x + dx, z + dz, turned=turned, y=Y, still=True)
+    say(f"tp @s 849 {Y} {z + 3.6} 180 16")
+    for i, cave in enumerate(four):
+        head(f"Close to the elves of the {cave} caves (camera: as the last command leaves it, after the line of them. Wait 20 ticks)")
+        say(f"tp @s {846 + 2 * i} {Y} {z + 2.6} 180 28")
+
+DRESS = {
+    "stone": ("andesite", ("3 0 2 cobblestone", "2 0 3 gravel", "12 0 2 coal_ore", "11 0 2 stone", "11 1 2 iron_ore")),
+    "deepslate": ("tuff", ("3 0 2 deepslate_iron_ore", "2 0 3 tuff", "12 0 2 deepslate", "12 1 2 deepslate_gold_ore")),
+    "dripstone": ("stone", ("4 4 3 pointed_dripstone[vertical_direction=down]", "10 4 4 pointed_dripstone[vertical_direction=down]", "3 0 3 pointed_dripstone", "11 0 3 pointed_dripstone", "12 0 4 pointed_dripstone", "3 0 2 dripstone_block", "3 1 2 pointed_dripstone")),
+    "lush": ("clay", ("3 0 3 flowering_azalea", "11 0 3 azalea", "2 0 5 moss_carpet", "4 0 4 short_grass", "10 0 4 moss_carpet", "4 4 3 cave_vines[berries=true]", "10 4 3 cave_vines[berries=true]", "8 4 3 spore_blossom")),
+    "sulfur": ("cinnabar", ("3 0 3 sulfur_spike", "11 0 3 sulfur_spike", "12 0 4 sulfur_spike", "3 0 2 cinnabar", "3 1 2 sulfur_spike")),
+    "ice": ("calcite", ("3 0 2 blue_ice", "3 1 2 packed_ice", "11 0 3 snow[layers=3]", "12 0 3 snow[layers=5]", "3 0 4 snow[layers=2]")),
+    "sculk": ("deepslate", ("3 0 3 sculk_sensor", "11 0 3 sculk_catalyst", "12 0 4 sculk_vein[down=true]", "3 0 2 sculk")),
+    "amethyst": ("calcite", ("3 0 3 amethyst_cluster", "11 0 3 large_amethyst_bud", "12 0 4 amethyst_cluster", "4 0 3 medium_amethyst_bud", "3 0 2 budding_amethyst")),
+}
+for i, cave in enumerate(CAVES):
+    z = 880 + 20 * i
+    head(f"A band of the {cave} caves (camera: as the last command leaves it. Wait 20 ticks)")
+    say("gamemode creative @s", "time set 15500", "weather clear", "item replace entity @s weapon.mainhand with minecraft:air")
+    hollow(842, z, 14, 12, 4, ROCK[cave])
+    other, things = DRESS[cave]
+    say(f"fill 844 {Y + 1} {z + 1} 854 {Y + 1} {z + 1} minecraft:{other}", f"fill 846 {Y - 1} {z + 3} 848 {Y - 1} {z + 3} minecraft:{other}")
+    for thing in things:
+        x, y, dz, block = thing.split(" ", 3)
+        say(f"setblock {842 + int(x)} {Y + int(y)} {z + int(dz)} minecraft:{block}")
+    say(*(f"setblock {x} {Y + 3} {z + 7} minecraft:light[level=15]" for x in (846, 849, 852)), f"setblock 849 {Y + 1} {z + 9} minecraft:light[level=15]")
+    group(1060 + 5 * i, 849, z + 5, tuple(of_cave(cave, one) for one in range(5)))
+    say(f"tp @s 849.5 {Y} {z + 8.7} 180 22")
 
 Path(__file__).with_name("photo-commands.txt").write_text("\n".join(lines) + "\n", encoding="utf8", newline="\n")

@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "vailor_machina:item/netherite_silver_boots",
+		"layer1": "minecraft:trims/items/boots_trim_lapis"
+	}
+}

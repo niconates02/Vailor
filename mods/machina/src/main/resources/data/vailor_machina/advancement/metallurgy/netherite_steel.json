@@ -1,0 +1,32 @@
+{
+	"parent": "vailor_machina:metallurgy/diamond_steel",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:netherite_steel_ingot"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:netherite_steel_ingot"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.netherite_steel.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.netherite_steel.description"
+		},
+		"frame": "challenge"
+	}
+}

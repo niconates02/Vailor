@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "diamond_steel_leggings",
+	"key": {
+		"P": "#c:plates/diamond_steel"
+	},
+	"pattern": [
+		"P P",
+		"P P",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:diamond_steel_leggings"
+	}
+}

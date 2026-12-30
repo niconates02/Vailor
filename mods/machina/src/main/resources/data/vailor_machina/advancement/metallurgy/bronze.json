@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/crucible",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:bronze_ingot"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:bronze_ingot"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.bronze.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.bronze.description"
+		}
+	}
+}

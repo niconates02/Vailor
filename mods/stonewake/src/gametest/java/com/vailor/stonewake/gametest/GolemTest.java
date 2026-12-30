@@ -37,8 +37,9 @@ import net.minecraft.world.phys.Vec3;
 /** What the golems that people build share. */
 public final class GolemTest {
 	private static final List<EntityType<? extends Golem>> ALL = List.of(StonewakeContent.HAY_GOLEM, StonewakeContent.CLAY_GOLEM, StonewakeContent.MOSSY_GOLEM, StonewakeContent.AMETHYST_GOLEM,
-			StonewakeContent.OBSIDIAN_GOLEM);
+			StonewakeContent.OBSIDIAN_GOLEM, StonewakeContent.SMALL_OBSIDIAN_GOLEM, StonewakeContent.GREAT_OBSIDIAN_GOLEM);
 	private static final Map<EntityType<? extends Golem>, Item> MATERIAL = Map.of(StonewakeContent.HAY_GOLEM, Items.WHEAT, StonewakeContent.CLAY_GOLEM, Items.CLAY_BALL,
+			StonewakeContent.SMALL_OBSIDIAN_GOLEM, Items.OBSIDIAN, StonewakeContent.GREAT_OBSIDIAN_GOLEM, Items.OBSIDIAN,
 			StonewakeContent.MOSSY_GOLEM, Items.VINE, StonewakeContent.AMETHYST_GOLEM, Items.AMETHYST_SHARD, StonewakeContent.OBSIDIAN_GOLEM, Items.OBSIDIAN);
 
 	@GameTest(padding = 8)
@@ -72,7 +73,7 @@ public final class GolemTest {
 		for (EntityType<? extends Golem> type : ALL) {
 			Golem golem = spawn(helper, type, 3.5, 1, 3.5);
 			golem.setHealth(1);
-			for (Item item : MATERIAL.values()) {
+			for (Item item : Set.copyOf(MATERIAL.values())) {
 				Scene.hold(player, new ItemStack(item, 8));
 				float before = golem.getHealth();
 				Scene.use(player, golem);
@@ -115,7 +116,7 @@ public final class GolemTest {
 			check(helper, Scene.lying(helper, Items.WHEAT) >= 5 && Scene.lying(helper, Items.WHEAT) < 18, "wheat: " + Scene.lying(helper, Items.WHEAT));
 			check(helper, Scene.lying(helper, Items.CLAY_BALL) >= 2 && Scene.lying(helper, Items.CLAY_BALL) < 8, "clay");
 			check(helper, Scene.lying(helper, Items.MOSSY_COBBLESTONE) == 1, "cobblestone");
-			check(helper, Scene.lying(helper, Items.OBSIDIAN) == 1 || Scene.lying(helper, Items.OBSIDIAN) == 2, "obsidian: " + Scene.lying(helper, Items.OBSIDIAN));
+			check(helper, Scene.lying(helper, Items.OBSIDIAN) >= 2 && Scene.lying(helper, Items.OBSIDIAN) <= 6 && Scene.lying(helper, Items.CRYING_OBSIDIAN) == 1, "obsidian: " + Scene.lying(helper, Items.OBSIDIAN));
 			check(helper, Scene.lying(helper, Items.AMETHYST_SHARD) >= 2 && Scene.lying(helper, Items.AMETHYST_SHARD) < 8, "shards");
 			helper.succeed();
 		});

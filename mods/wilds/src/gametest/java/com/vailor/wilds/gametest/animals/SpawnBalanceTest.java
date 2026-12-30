@@ -28,6 +28,7 @@ public final class SpawnBalanceTest {
 	/** Other groups may add animals of their own; these have to be there with these weights. */
 	@GameTest
 	public void balancedBiomesKeepTheirAnimals(GameTestHelper helper) {
+		expect(helper, "bison 4", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
 		expect(helper, "thrumhorn 4", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.WINDSWEPT_HILLS, Biomes.SAVANNA,
 				Biomes.SAVANNA_PLATEAU);
 		expect(helper, "deer 1, duck 0, eagle 1, ferret 1, hedgehog 0, snake 0, thrumhorn 2", Biomes.MEADOW);

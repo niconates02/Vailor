@@ -1,0 +1,9 @@
+{
+	"type": "minecraft:smoking",
+	"cookingtime": 100,
+	"experience": 0.1,
+	"ingredient": "vailor_machina:washed_silver_scree",
+	"result": {
+		"id": "vailor_machina:roasted_silver_scree"
+	}
+}

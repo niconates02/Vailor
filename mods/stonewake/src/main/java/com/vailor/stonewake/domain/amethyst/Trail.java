@@ -7,7 +7,7 @@ import java.util.List;
 
 /** The way somebody came, for a train that floats along behind them. */
 public final class Trail {
-	public static final int PLACES = 6;
+	public static final int PLACES = 7;
 	private static final int STEPS_APART = 2;
 
 	public record Step(double x, double y, double z) {

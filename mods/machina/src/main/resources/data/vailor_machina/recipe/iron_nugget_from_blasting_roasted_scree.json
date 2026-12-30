@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.35,
+	"ingredient": [
+		"vailor_machina:roasted_iron_scree"
+	],
+	"result": {
+		"id": "minecraft:iron_nugget",
+		"count": 12
+	}
+}

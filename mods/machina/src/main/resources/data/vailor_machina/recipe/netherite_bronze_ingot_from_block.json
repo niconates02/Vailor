@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "netherite_bronze_ingot",
+	"ingredients": [
+		"vailor_machina:netherite_bronze_block"
+	],
+	"result": {
+		"id": "vailor_machina:netherite_bronze_ingot",
+		"count": 9
+	}
+}

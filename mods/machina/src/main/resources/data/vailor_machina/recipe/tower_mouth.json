@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": "minecraft:bricks",
+		"I": "#c:ingots/iron"
+	},
+	"pattern": [
+		"I I",
+		"B B",
+		"B B"
+	],
+	"result": {
+		"id": "vailor_machina:tower_mouth"
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"X": "#c:ingots/silicon_iron",
+		"#": "minecraft:stick"
+	},
+	"pattern": [
+		"X",
+		"X",
+		"#"
+	],
+	"result": {
+		"id": "vailor_machina:silicon_iron_sword"
+	}
+}

@@ -1,0 +1,159 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_machina:block/slag_bricks",
+		"brick": "vailor_machina:block/slag_bricks",
+		"iron": "vailor_machina:block/converter_rim",
+		"side": "vailor_machina:block/converter_side",
+		"wood": "vailor_machina:block/gear_wood",
+		"dark": "vailor_machina:block/dark_wood",
+		"roller": "vailor_machina:block/roller"
+	},
+	"elements": [
+		{
+			"from": [
+				5.5,
+				2.5,
+				5.5
+			],
+			"to": [
+				10.5,
+				13.5,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5.5,
+						2.5,
+						10.5,
+						13.5
+					],
+					"texture": "#roller"
+				},
+				"south": {
+					"uv": [
+						5.5,
+						2.5,
+						10.5,
+						13.5
+					],
+					"texture": "#roller"
+				},
+				"west": {
+					"uv": [
+						5.5,
+						2.5,
+						10.5,
+						13.5
+					],
+					"texture": "#roller"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						2.5,
+						10.5,
+						13.5
+					],
+					"texture": "#roller"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						5.5,
+						10.5,
+						10.5
+					],
+					"texture": "#roller"
+				},
+				"down": {
+					"uv": [
+						5.5,
+						5.5,
+						10.5,
+						10.5
+					],
+					"texture": "#roller"
+				}
+			}
+		},
+		{
+			"from": [
+				5.5,
+				2.5,
+				5.5
+			],
+			"to": [
+				10.5,
+				13.5,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5.5,
+						2.5,
+						10.5,
+						13.5
+					],
+					"texture": "#roller"
+				},
+				"south": {
+					"uv": [
+						5.5,
+						2.5,
+						10.5,
+						13.5
+					],
+					"texture": "#roller"
+				},
+				"west": {
+					"uv": [
+						5.5,
+						2.5,
+						10.5,
+						13.5
+					],
+					"texture": "#roller"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						2.5,
+						10.5,
+						13.5
+					],
+					"texture": "#roller"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						5.5,
+						10.5,
+						10.5
+					],
+					"texture": "#roller"
+				},
+				"down": {
+					"uv": [
+						5.5,
+						5.5,
+						10.5,
+						10.5
+					],
+					"texture": "#roller"
+				}
+			},
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			}
+		}
+	]
+}

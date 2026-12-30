@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/bloomery",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:slag"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:slag"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.slag.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.slag.description"
+		}
+	}
+}

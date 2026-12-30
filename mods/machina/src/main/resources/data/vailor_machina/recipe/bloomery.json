@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": "minecraft:bricks",
+		"F": "minecraft:furnace"
+	},
+	"pattern": [
+		"B B",
+		"B B",
+		"BFB"
+	],
+	"result": {
+		"id": "vailor_machina:bloomery"
+	}
+}

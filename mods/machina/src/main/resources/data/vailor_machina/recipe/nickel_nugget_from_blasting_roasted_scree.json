@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.35,
+	"ingredient": [
+		"vailor_machina:roasted_nickel_scree"
+	],
+	"result": {
+		"id": "vailor_machina:nickel_nugget",
+		"count": 12
+	}
+}

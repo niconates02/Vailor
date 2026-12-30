@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/trip_hammer",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "#c:plates"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:iron_plate"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.plates.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.plates.description"
+		}
+	}
+}

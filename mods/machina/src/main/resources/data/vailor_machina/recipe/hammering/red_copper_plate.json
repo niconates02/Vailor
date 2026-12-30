@@ -1,0 +1,8 @@
+{
+	"type": "vailor_machina:hammering",
+	"ingredient": "#c:ingots/red_copper",
+	"result": {
+		"id": "vailor_machina:red_copper_plate"
+	},
+	"turns": 6
+}

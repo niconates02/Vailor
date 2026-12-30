@@ -1,0 +1,51 @@
+{
+	"parent": "vailor_machina:metallurgy/sterling_silver",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "#minecraft:sensitive_to_smite"
+					}
+				},
+				"killing_blow": {
+					"direct_entity": {
+						"minecraft:entity_type": "minecraft:player",
+						"minecraft:equipment": {
+							"mainhand": {
+								"items": [
+									"vailor_machina:sterling_silver_sword",
+									"vailor_machina:sterling_silver_spear",
+									"vailor_machina:sterling_silver_pickaxe",
+									"vailor_machina:sterling_silver_axe",
+									"vailor_machina:sterling_silver_shovel",
+									"vailor_machina:sterling_silver_hoe"
+								]
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:sterling_silver_sword"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.undead.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.undead.description"
+		},
+		"frame": "goal"
+	}
+}

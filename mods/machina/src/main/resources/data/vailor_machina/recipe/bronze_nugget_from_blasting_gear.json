@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 100,
+	"experience": 0.1,
+	"ingredient": [
+		"vailor_machina:bronze_sword",
+		"vailor_machina:bronze_spear",
+		"vailor_machina:bronze_pickaxe",
+		"vailor_machina:bronze_axe",
+		"vailor_machina:bronze_shovel",
+		"vailor_machina:bronze_hoe",
+		"vailor_machina:bronze_helmet",
+		"vailor_machina:bronze_chestplate",
+		"vailor_machina:bronze_leggings",
+		"vailor_machina:bronze_boots"
+	],
+	"result": {
+		"id": "vailor_machina:bronze_nugget"
+	}
+}

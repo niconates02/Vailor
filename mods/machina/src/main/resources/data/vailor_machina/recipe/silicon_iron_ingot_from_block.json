@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "silicon_iron_ingot",
+	"ingredients": [
+		"vailor_machina:silicon_iron_block"
+	],
+	"result": {
+		"id": "vailor_machina:silicon_iron_ingot",
+		"count": 9
+	}
+}

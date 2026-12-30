@@ -1,0 +1,32 @@
+{
+	"textures": {
+		"particle": "vailor_machina:block/bloomery_embers",
+		"all": "vailor_machina:block/bloomery_embers"
+	},
+	"elements": [
+		{
+			"from": [
+				3,
+				4,
+				3
+			],
+			"to": [
+				13,
+				13,
+				13
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						3,
+						3,
+						13,
+						13
+					],
+					"texture": "#all"
+				}
+			},
+			"light_emission": 15
+		}
+	]
+}

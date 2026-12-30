@@ -1,0 +1,14 @@
+id	trait	level	durability	speed	damage	enchant	axe	hoe	spear	armor_durability	armor	armor_enchant	toughness	knockback	equip_sound	piglins_calm
+bronze	none	stone	375	5.0	1.5	12	6.5 -3.15	-1.5 -1.5	0.9 0.88 0.62 3.25 11.5 7.5 5.1 11.75 4.6	18	1 4 5 2 4	10	0	0	copper	no
+rose_gold	none	stone	190	8.0	1.0	20	6.0 -3.1	-1.0 -1.5	0.95 0.8 0.65 3.0 12.0 7.5 5.1 12.5 4.6	14	1 4 5 2 7	22	0	0	gold	yes
+sterling_silver	silver	iron	230	6.0	1.5	14	6.5 -3.1	-1.5 -1.0	0.95 0.9 0.6 2.75 11.0 7.0 5.1 11.25 4.6	14	2 4 5 2 5	14	0	0	iron	no
+red_copper	momentum	stone	220	5.0	1.0	13	6.5 -3.15	-1.0 -1.5	0.9 0.85 0.62 3.25 11.5 7.5 5.1 11.75 4.6	13	1 4 5 2 4	10	0	0	copper	no
+blue_gold	lore	stone	210	8.0	1.0	28	6.0 -3.1	-1.0 -1.5	0.95 0.8 0.65 3.0 12.0 7.5 5.1 12.5 4.6	14	1 4 5 2 7	28	0	0	gold	yes
+silicon_iron	spring	iron	700	6.0	2.0	12	6.0 -3.1	-2.0 -1.0	0.95 0.95 0.6 2.5 11.0 6.75 5.1 11.25 4.6	24	2 5 6 2 5	9	0	0	iron	no
+emerald_silver	luck	iron	280	6.5	1.5	18	6.5 -3.1	-1.5 -1.0	0.95 0.9 0.6 2.75 11.0 7.0 5.1 11.25 4.6	16	2 4 5 2 5	16	0	0	iron	no
+netherite_bronze	lasting	netherite	3200	8.0	3.0	11	5.5 -3.0	-3.0 0.0	1.05 1.075 0.5 3.0 10.0 6.5 5.1 10.0 4.6	36	3 6 7 3 15	11	2.0	0.05	netherite	no
+netherite_silver	bane	netherite	1800	8.0	3.5	15	5.5 -3.0	-3.0 0.0	1.1 1.1 0.45 2.75 9.5 6.0 5.1 9.5 4.6	35	3 6 7 3 15	15	2.0	0.05	netherite	no
+gilded_netherite	gilded	netherite	1900	9.0	4.0	22	5.0 -3.0	-4.0 0.0	1.15 1.2 0.4 2.5 9.0 5.5 5.1 8.75 4.6	36	3 6 8 3 19	25	3.0	0.1	netherite	no
+steel	none	iron	900	7.0	2.5	11	5.5 -3.05	-2.5 -0.5	1.0 1.01 0.55 2.75 10.5 6.6 5.1 10.6 4.6	25	2 5 7 3 8	9	1.0	0	iron	no
+diamond_steel	none	diamond	1300	7.5	2.75	10	5.25 -3.0	-2.75 0.0	1.03 1.05 0.52 2.9 10.2 6.5 5.1 10.2 4.6	30	3 6 7 3 10	9	1.5	0	diamond	no
+netherite_steel	none	netherite	1950	8.5	3.75	13	5.0 -3.0	-3.75 0.0	1.12 1.15 0.43 2.6 9.3 5.8 5.1 9.2 4.6	36	3 6 8 3 17	13	2.5	0.05	netherite	no

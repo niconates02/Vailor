@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.2,
+	"ingredient": [
+		"vailor_machina:washed_tin_scree"
+	],
+	"result": {
+		"id": "vailor_machina:tin_nugget",
+		"count": 10
+	}
+}

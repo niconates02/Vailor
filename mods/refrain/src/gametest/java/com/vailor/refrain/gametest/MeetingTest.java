@@ -49,6 +49,19 @@ public final class MeetingTest {
 		}).thenSucceed();
 	}
 
+	/** It is an allay that is not blue, but nobody has to find it to have them all. */
+	@GameTest(maxTicks = 1200)
+	public void aGrayOneIsMetToo(GameTestHelper helper) {
+		ServerLevel level = Scene.land(helper, "waste");
+		Vec3 at = new Vec3(22_000.5, -60, .5);
+		TestPlayer player = TestPlayer.join(level, at);
+		helper.startSequence().thenIdle(30).thenExecute(() -> still(level, at.add(0, 1, 4), Color.GRAY)).thenIdle(25).thenExecute(() -> {
+			check(helper, Scene.has(player, FIRST) && !Scene.has(player, ALL), "not met, or all are");
+			Scene.allays(level, at, 10).forEach(Allay::discard);
+			player.leave();
+		}).thenSucceed();
+	}
+
 	@GameTest(maxTicks = 1200)
 	public void allFiveOneAfterTheOther(GameTestHelper helper) {
 		ServerLevel level = Scene.land(helper, "waste");
@@ -56,6 +69,9 @@ public final class MeetingTest {
 		TestPlayer player = TestPlayer.join(level, at);
 		var sequence = helper.startSequence().thenIdle(30);
 		for (Color color : Color.values()) {
+			if (color == Color.GRAY) {
+				continue;
+			}
 			sequence.thenExecute(() -> {
 				check(helper, !Scene.has(player, ALL), "all met before " + color);
 				still(level, at.add(0, 1, 4), color);

@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.35,
+	"ingredient": [
+		"vailor_machina:washed_copper_scree"
+	],
+	"result": {
+		"id": "minecraft:copper_nugget",
+		"count": 10
+	}
+}

@@ -1,5 +1,5 @@
 G = "vailor_stonewake:"
-CHAPTER = {"name": "Golems Galore", "about": "Golems to build", "order": 7, "needs": ["vailor_stonewake"], "icon": "minecraft:carved_pumpkin"}
+CHAPTER = {"name": "Golems Galore", "about": "Golems to build", "order": 8, "needs": ["vailor_stonewake"], "icon": "minecraft:carved_pumpkin"}
 page("start", "Golems", """Five golems work for you, and you build them yourself. A sixth one is your enemy.
 *1.* Use shears on a pumpkin. Now it has a face.
 *2.* Beside your field, [build](stonewake/build) a [hay golem](stonewake/hay_golem).
@@ -12,7 +12,7 @@ page("blocks", "Which block?", """Two of one kind, and a carved pumpkin or a jac
 *Clay:* [clay golem](stonewake/clay_golem).
 *Mossy cobblestone:* [mossy golem](stonewake/mossy_golem).
 *Block of amethyst:* [amethyst golem](stonewake/amethyst_golem).
-*Obsidian:* [obsidian golem](stonewake/obsidian_golem).""", items=["minecraft:hay_block", "minecraft:clay", "minecraft:mossy_cobblestone", "minecraft:amethyst_block", "minecraft:obsidian", "minecraft:carved_pumpkin"])
+*Obsidian:* [obsidian golem](stonewake/obsidian_golem), in [three sizes](stonewake/obsidian_sizes).""", items=["minecraft:hay_block", "minecraft:clay", "minecraft:mossy_cobblestone", "minecraft:amethyst_block", "minecraft:obsidian", "minecraft:carved_pumpkin"])
 page("orders", "Golem orders", """Right-click it with an empty hand. Each click gives the next order:
 *Rest:* it stands still.
 *Follow:* it goes with you, through portals too. If it cannot, you are told where it waits.
@@ -23,7 +23,7 @@ page("mending", "Mending a golem", """Hold what it is made of and right-click it
 *Clay:* clay balls.
 *Mossy:* moss or vines.
 *Amethyst:* amethyst shards.
-*Obsidian:* obsidian, four blocks.""", items=["minecraft:wheat", "minecraft:clay_ball", "minecraft:moss_block", "minecraft:vine", "minecraft:amethyst_shard", "minecraft:obsidian"])
+*Obsidian:* obsidian. A small one needs two blocks, the next four, a great one eight.""", items=["minecraft:wheat", "minecraft:clay_ball", "minecraft:moss_block", "minecraft:vine", "minecraft:amethyst_shard", "minecraft:obsidian"])
 page("never", "What they never do", """Your golems never hit people, villagers, pets or other golems.
 They never go through a portal alone.
 They never work far from home. To move one, let it *follow* you. At the new place click until it *works* again.
@@ -51,7 +51,14 @@ page("healing", "How it heals", """Stand still beside it. After a few hearts it 
 It stays away from fights and heals nobody close to a monster. *Step back first*, then let it come.
 It never heals monsters.
 In the rain, or standing on moss, it mends itself.""")
-page("obsidian_golem", "Obsidian golem", """Your bodyguard, as tall as you. Build it from two blocks of obsidian. It follows you at once and steps between you and danger. Fire, lava and explosions do nothing to it.""", creature=G+"obsidian_golem")
+page("obsidian_golem", "Obsidian golem", """Your bodyguard, as tall as you. Build it from two blocks of obsidian. It follows you at once and steps between you and danger. Fire, lava and explosions do nothing to it.""", creature=G+"obsidian_golem{look:\"bull\"}")
+page("obsidian_sizes", "Three sizes", """More obsidian, bigger golem, bigger horns. Chance picks one of three faces.
+*One block:* small and quick.
+*Two blocks:* as tall as you. Fits through doors.
+*Four blocks:* a [great one](stonewake/great_golem), stronger than an iron golem.""", items=["minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:carved_pumpkin"])
+page("great_golem", "The great golem", "", plan={"key": {"o": "minecraft:obsidian", "c": "minecraft:crying_obsidian", "p": "minecraft:carved_pumpkin[facing=south]", "g": "minecraft:grass_block"},
+  "steps": [[["", "", "", "ggg"], ["", "oco", " o", "ggg"], ["", "", "", "ggg"]], [["", "", "", ""], [" p", "", "", ""]]]},
+  steps=["Three blocks of obsidian. *Crying obsidian* goes in the middle.", "Set the carved pumpkin on the crying one. Always place it last."])
 page("bodyguard", "How it protects you", """*Following*, it hits monsters that are after you, and what you hit.
 *At work* it guards you, villagers and golems within 12 blocks.
 *Resting*, it guards nobody.

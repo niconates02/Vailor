@@ -17,6 +17,7 @@ import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.stream.IntStream;
 import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -192,8 +193,11 @@ public final class GuideGameTest {
 			wrong.add(where + ": no creature " + written);
 		} else if (!shown.data().isEmpty()) {
 			ShownCreature plain = new ShownCreature(shown.type(), new CompoundTag());
-			CompoundTag one = saved(helper, plain);
-			if (!one.equals(saved(helper, plain)) || one.equals(saved(helper, shown))) {
+			CompoundTag one = saved(helper, shown);
+			// Some are born with looks chosen by chance, so one birth of each proves nothing.
+			boolean always = IntStream.range(0, 20).allMatch(i -> one.equals(saved(helper, shown)));
+			boolean anyway = IntStream.range(0, 20).allMatch(i -> one.equals(saved(helper, plain)));
+			if (!always || anyway) {
 				wrong.add(where + ": nothing comes of " + written);
 			}
 		}

@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "silicon_iron_ingot",
+	"key": {
+		"#": "vailor_machina:silicon_iron_nugget"
+	},
+	"pattern": [
+		"###",
+		"###",
+		"###"
+	],
+	"result": {
+		"id": "vailor_machina:silicon_iron_ingot"
+	}
+}

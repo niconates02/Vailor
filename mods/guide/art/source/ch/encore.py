@@ -1,5 +1,5 @@
 E = "vailor_encore:"
-CHAPTER = {"name": "Encore", "about": "New creatures", "order": 5, "needs": ["vailor_encore"], "icon": E+"firefly_bottle"}
+CHAPTER = {"name": "Encore", "about": "New creatures", "order": 6, "needs": ["vailor_encore"], "icon": E+"firefly_bottle"}
 page("start", "New creatures", """Fifteen creatures, and each has one good trick.
 *1.* Build a [tuff golem](encore/tuff_golem). You can do that at home.
 *2.* Catch [fireflies](encore/fireflies) in a swamp at night. All you need is a glass bottle.

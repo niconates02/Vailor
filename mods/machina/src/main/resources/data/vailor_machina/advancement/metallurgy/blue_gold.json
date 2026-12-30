@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/rose_gold",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:blue_gold_ingot"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:blue_gold_sword"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.blue_gold.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.blue_gold.description"
+		}
+	}
+}

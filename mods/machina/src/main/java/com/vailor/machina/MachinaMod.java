@@ -1,6 +1,7 @@
 package com.vailor.machina;
 
 import com.vailor.machina.infrastructure.MachinaContent;
+import com.vailor.machina.infrastructure.metal.MetalContent;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -18,6 +19,7 @@ public final class MachinaMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		MachinaContent.register();
+		MetalContent.register();
 		LOGGER.info("Machina ready");
 	}
 }

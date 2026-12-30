@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#minecraft:planks",
+		"S": "minecraft:string",
+		"L": "#minecraft:wooden_slabs"
+	},
+	"pattern": [
+		"P P",
+		"PSP",
+		"LLL"
+	],
+	"result": {
+		"id": "vailor_machina:wash_trough"
+	}
+}

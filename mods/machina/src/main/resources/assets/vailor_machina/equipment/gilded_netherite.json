@@ -1,0 +1,27 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "vailor_machina:gilded_netherite"
+			}
+		],
+		"humanoid_baby": [
+			{
+				"texture": "vailor_machina:gilded_netherite"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "vailor_machina:gilded_netherite"
+			}
+		]
+	},
+	"trim_overrides": [
+		{
+			"palette": "vailor_machina:trim/gilded_netherite_darker",
+			"when": {
+				"material": "vailor_machina:gilded_netherite"
+			}
+		}
+	]
+}

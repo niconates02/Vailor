@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/spear_in_hand",
+	"textures": {
+		"layer0": "vailor_machina:item/sterling_silver_spear_in_hand"
+	}
+}

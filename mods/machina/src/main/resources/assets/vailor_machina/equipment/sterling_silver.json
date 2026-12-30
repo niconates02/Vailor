@@ -1,0 +1,27 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "vailor_machina:sterling_silver"
+			}
+		],
+		"humanoid_baby": [
+			{
+				"texture": "vailor_machina:sterling_silver"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "vailor_machina:sterling_silver"
+			}
+		]
+	},
+	"trim_overrides": [
+		{
+			"palette": "vailor_machina:trim/sterling_silver_darker",
+			"when": {
+				"material": "vailor_machina:sterling_silver"
+			}
+		}
+	]
+}

@@ -1,0 +1,34 @@
+{
+	"variants": {
+		"facing=north,wet=false": {
+			"model": "vailor_machina:block/wash_trough"
+		},
+		"facing=north,wet=true": {
+			"model": "vailor_machina:block/wash_trough_wet"
+		},
+		"facing=east,wet=false": {
+			"model": "vailor_machina:block/wash_trough",
+			"y": 90
+		},
+		"facing=east,wet=true": {
+			"model": "vailor_machina:block/wash_trough_wet",
+			"y": 90
+		},
+		"facing=south,wet=false": {
+			"model": "vailor_machina:block/wash_trough",
+			"y": 180
+		},
+		"facing=south,wet=true": {
+			"model": "vailor_machina:block/wash_trough_wet",
+			"y": 180
+		},
+		"facing=west,wet=false": {
+			"model": "vailor_machina:block/wash_trough",
+			"y": 270
+		},
+		"facing=west,wet=true": {
+			"model": "vailor_machina:block/wash_trough_wet",
+			"y": 270
+		}
+	}
+}

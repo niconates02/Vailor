@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"group": "emerald_silver_ingot",
+	"key": {
+		"#": "vailor_machina:emerald_silver_nugget"
+	},
+	"pattern": [
+		"###",
+		"###",
+		"###"
+	],
+	"result": {
+		"id": "vailor_machina:emerald_silver_ingot"
+	}
+}

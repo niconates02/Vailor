@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.1,
+	"ingredient": [
+		"vailor_machina:gilded_netherite_sword",
+		"vailor_machina:gilded_netherite_spear",
+		"vailor_machina:gilded_netherite_pickaxe",
+		"vailor_machina:gilded_netherite_axe",
+		"vailor_machina:gilded_netherite_shovel",
+		"vailor_machina:gilded_netherite_hoe",
+		"vailor_machina:gilded_netherite_helmet",
+		"vailor_machina:gilded_netherite_chestplate",
+		"vailor_machina:gilded_netherite_leggings",
+		"vailor_machina:gilded_netherite_boots"
+	],
+	"result": {
+		"id": "vailor_machina:gilded_netherite_nugget"
+	}
+}

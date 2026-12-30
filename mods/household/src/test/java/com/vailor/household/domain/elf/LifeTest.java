@@ -6,9 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.vailor.household.domain.band.Haunt;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 class LifeTest {
@@ -79,7 +81,7 @@ class LifeTest {
 		var dice = new Random(4);
 		var seen = new HashSet<Looks>();
 		for (int i = 0; i < 100; i++) {
-			Looks looks = Looks.any(Kind.values()[i % 3], dice);
+			Looks looks = Looks.any(Kind.values()[i % Kind.values().length], dice);
 			assertEquals(looks, Looks.decode(looks.encode()));
 			seen.add(looks);
 		}
@@ -132,6 +134,46 @@ class LifeTest {
 			born.add(Looks.childOf(pale, common, dice));
 		}
 		assertEquals(Set.of(pale, common), born);
+	}
+
+	@Test
+	void whoeverIsOfACaveComesInCaves() {
+		for (Kind kind : Kind.values()) {
+			assertEquals(kind.isOfCaves(), !Haunt.of(kind).isOpen(), kind + " comes to " + Haunt.of(kind));
+		}
+		assertEquals(Haunt.GEODE, Haunt.of(Kind.AMETHYST));
+		// Saved in worlds by its place, so nobody may be put in between.
+		assertEquals(new Looks(Looks.Skin.FLINT, Looks.Eyes.PEBBLE, Looks.Cloth.TORN_SACK), Looks.decode(18 | 10 << 8 | 13 << 16));
+		assertEquals(new Looks(Looks.Skin.LILAC, Looks.Eyes.VIOLET, Looks.Cloth.CHECKED_RAG, Looks.Hair.WHITE_RING), Looks.decode(41 | 17 << 8 | 28 << 16 | 8 << 24));
+	}
+
+	@Test
+	void allFourVoicesAreAbout() {
+		var dice = new Random(7);
+		var heard = new int[4];
+		for (int i = 0; i < 4000; i++) {
+			var who = new UUID(dice.nextLong(), dice.nextLong());
+			heard[Voice.of(who).ordinal()]++;
+			float grown = Voice.pitch(who, false);
+			assertTrue(grown >= 0.92F && grown <= 1.081F && Voice.pitch(who, true) > 1.2F, "pitch " + grown);
+		}
+		for (int many : heard) {
+			assertTrue(many > 850 && many < 1150, many + " of 4000");
+		}
+		assertEquals(Voice.Noise.UNHAPPY, Voice.mood(0.1F, dice));
+		assertEquals(Voice.Noise.MUTTER, Voice.mood(0.5F, dice));
+	}
+
+	@Test
+	void onlySomeOfTheCavesHaveHair() {
+		var dice = new Random(12);
+		for (Kind kind : Kind.values()) {
+			int with = 0;
+			for (int i = 0; i < 1000; i++) {
+				with += Looks.any(kind, dice).hair() == Looks.Hair.NONE ? 0 : 1;
+			}
+			assertTrue(kind.isOfCaves() ? with > 430 && with < 640 : with == 0, with + " of a thousand of " + kind);
+		}
 	}
 
 	@Test

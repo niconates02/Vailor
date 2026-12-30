@@ -1,6 +1,7 @@
 package com.vailor.stonewake.infrastructure;
 
 import com.vailor.stonewake.StonewakeMod;
+import com.vailor.stonewake.domain.obsidian.Bulk;
 import com.vailor.stonewake.infrastructure.amethyst.AmethystGolem;
 import com.vailor.stonewake.infrastructure.base.GolemsComeAlong;
 import com.vailor.stonewake.infrastructure.clay.ClayGolem;
@@ -34,17 +35,24 @@ public final class StonewakeContent {
 	public static final EntityType<ClayGolem> CLAY_GOLEM = built("clay_golem", ClayGolem::new, ClayGolem::createAttributes, 0.9F, 1.15F, 1);
 	public static final EntityType<MossyGolem> MOSSY_GOLEM = built("mossy_golem", MossyGolem::new, MossyGolem::createAttributes, 0.8F, 1F, 0.75F);
 	public static final EntityType<AmethystGolem> AMETHYST_GOLEM = built("amethyst_golem", AmethystGolem::new, AmethystGolem::createAttributes, 0.49F, 0.98F, 0.81F);
-	public static final EntityType<ObsidianGolem> OBSIDIAN_GOLEM = obsidianGolem();
+	public static final EntityType<ObsidianGolem> SMALL_OBSIDIAN_GOLEM = obsidianGolem("small_obsidian_golem", Bulk.SMALL, 0.6F, 1.05F, 0.8F);
+	/** No wider than a person, or it would get stuck in every doorway: an open door leaves 0.8 of a block. Its arms stand out. */
+	public static final EntityType<ObsidianGolem> OBSIDIAN_GOLEM = obsidianGolem("obsidian_golem", Bulk.MIDDLE, 0.6F, 1.9F, 1.6F);
+	/** This one stays outside. */
+	public static final EntityType<ObsidianGolem> GREAT_OBSIDIAN_GOLEM = obsidianGolem("great_obsidian_golem", Bulk.GREAT, 1.4F, 2.7F, 2.35F);
 	public static final EntityType<SwampGolem> SWAMP_GOLEM = swampGolem();
 
 	public static final Item HAY_GOLEM_SPAWN_EGG = egg("hay_golem", HAY_GOLEM);
 	public static final Item CLAY_GOLEM_SPAWN_EGG = egg("clay_golem", CLAY_GOLEM);
 	public static final Item MOSSY_GOLEM_SPAWN_EGG = egg("mossy_golem", MOSSY_GOLEM);
 	public static final Item AMETHYST_GOLEM_SPAWN_EGG = egg("amethyst_golem", AMETHYST_GOLEM);
+	public static final Item SMALL_OBSIDIAN_GOLEM_SPAWN_EGG = egg("small_obsidian_golem", SMALL_OBSIDIAN_GOLEM);
 	public static final Item OBSIDIAN_GOLEM_SPAWN_EGG = egg("obsidian_golem", OBSIDIAN_GOLEM);
+	public static final Item GREAT_OBSIDIAN_GOLEM_SPAWN_EGG = egg("great_obsidian_golem", GREAT_OBSIDIAN_GOLEM);
 	public static final Item SWAMP_GOLEM_SPAWN_EGG = egg("swamp_golem", SWAMP_GOLEM);
 
-	private static final List<Item> TAB = List.of(HAY_GOLEM_SPAWN_EGG, CLAY_GOLEM_SPAWN_EGG, MOSSY_GOLEM_SPAWN_EGG, AMETHYST_GOLEM_SPAWN_EGG, OBSIDIAN_GOLEM_SPAWN_EGG, SWAMP_GOLEM_SPAWN_EGG);
+	private static final List<Item> TAB = List.of(HAY_GOLEM_SPAWN_EGG, CLAY_GOLEM_SPAWN_EGG, MOSSY_GOLEM_SPAWN_EGG, AMETHYST_GOLEM_SPAWN_EGG, SMALL_OBSIDIAN_GOLEM_SPAWN_EGG,
+			OBSIDIAN_GOLEM_SPAWN_EGG, GREAT_OBSIDIAN_GOLEM_SPAWN_EGG, SWAMP_GOLEM_SPAWN_EGG);
 
 	private StonewakeContent() {
 	}
@@ -64,13 +72,12 @@ public final class StonewakeContent {
 				.build(key));
 	}
 
-	/** No wider than a person, or it would get stuck in every doorway: an open door leaves 0.8 of a block. Its arms stand out. */
-	private static EntityType<ObsidianGolem> obsidianGolem() {
-		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, StonewakeMod.id("obsidian_golem"));
+	private static EntityType<ObsidianGolem> obsidianGolem(String name, Bulk bulk, float wide, float high, float eyes) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, StonewakeMod.id(name));
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, FabricEntityType.Builder.<ObsidianGolem>createMob(ObsidianGolem::new, MobCategory.MISC, mob -> mob
-						.defaultAttributes(ObsidianGolem::createAttributes))
-				.sized(0.6F, 1.9F)
-				.eyeHeight(1.6F)
+						.defaultAttributes(() -> ObsidianGolem.createAttributes(bulk)))
+				.sized(wide, high)
+				.eyeHeight(eyes)
 				.clientTrackingRange(10)
 				.fireImmune()
 				.build(key));

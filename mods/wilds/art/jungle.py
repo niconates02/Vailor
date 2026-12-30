@@ -1,5 +1,5 @@
 """Textures of the jungle animals. Run from mods/wilds: python art/jungle.py"""
-from animal_canvas import PUPIL, Sheet, ahead, chance, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, ahead, chance, coat, mix, spawn_egg, tones
 
 SIDES = ("left", "right")
 BLACK = (24, 22, 24)
@@ -206,7 +206,7 @@ def tiger(name, shades, white, stripe, eye, nose, seed):
                 return PUPIL if out == 1 else eye
             if y == 1 and out in (1, 2) or y == 3 and out in (1, 2):
                 return white
-            if y == 0 and out in (1, 3) or y == 1 and out == 4 or y in (2, 4) and out == 0:
+            if y == 0 and out in (1, 3) or y == 1 and out == 4 or y == 4 and out == 0:
                 return stripe
             return white if y > 3 else orange
         if face == "down":
@@ -301,7 +301,7 @@ def gorilla(name, silver, seed):
         if face == "front":
             out = min(x, fw - 1 - x)
             if y == 5 and out in (1, 2):
-                return PUPIL if out == 2 else (196, 124, 60)
+                return PUPIL if out == 2 else (214, 140, 66)
             if y >= 3 and out >= 1:
                 return skin
         if face in SIDES and ahead(face, x, fw) == 0 and y > 4:
@@ -379,8 +379,8 @@ def anaconda():
         return (150, 82, 80) if face == "down" else side
 
     s.box(0, 0, 6, 2, 8, head)
-    s.box(28, 0, 4, 2, 2, lambda f, x, y, w, h: blotch if f == "front" and y == 0 and x in (0, 3) else (150, 82, 80) if f == "down" else olive)
-    s.box(40, 0, 1, 1, 2, lambda f, x, y, w, h: blotch if f == "up" else eye)
+    s.box(28, 0, 4, 2, 2, lambda f, x, y, w, h: mix(olive, blotch, 0.5) if f == "front" and y == 0 and x in (1, 2) else (150, 82, 80) if f == "down" else olive)
+    s.box(40, 0, 1, 1, 2, lambda f, x, y, w, h: blotch if f == "up" else PUPIL if f == "front" or f in SIDES and ahead(f, x, w) == 0 else eye)
     s.box(48, 0, 5, 1, 8, lambda f, x, y, w, h: (190, 116, 108) if f == "up" else belly)
     for i in range(9):
         s.box(*at[i], width[i], height[i], 9, trunk(i))

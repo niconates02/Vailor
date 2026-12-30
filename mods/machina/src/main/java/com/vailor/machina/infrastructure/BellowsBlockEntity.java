@@ -5,6 +5,7 @@ import com.vailor.core.game.Positions;
 import com.vailor.core.published.NoiseMade;
 import com.vailor.machina.domain.drive.Part;
 import com.vailor.machina.domain.forge.Draught;
+import com.vailor.machina.infrastructure.metal.AirFed;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-/** Blows into the furnace before it while that burns, and loads the shaft only then. */
+/** Blows into the furnace, bloomery or crucible fire before it while that burns, and loads the shaft only then. */
 public final class BellowsBlockEntity extends TurningBlockEntity {
 	public static final int LOAD = 4;
 	private static final int TICKS_BETWEEN_NOISES = 20;
@@ -44,16 +45,27 @@ public final class BellowsBlockEntity extends TurningBlockEntity {
 	void serverTick(ServerLevel level) {
 		BlockPos fire = getBlockPos().relative(getBlockState().getValue(BellowsBlock.FACING));
 		AbstractFurnaceBlockEntity furnace = burningAt(level, fire);
-		if (working != (furnace != null)) {
-			working = furnace != null;
+		AirFed fed = furnace != null ? null : AirFed.at(level, fire).filter(AirFed::burns).orElse(null);
+		boolean blowing = furnace != null || fed != null;
+		if (working != blowing) {
+			working = blowing;
 			Drives.changed(this);
 		}
-		if (furnace == null || turning().speed() == 0) {
+		if (!blowing || turning().speed() == 0) {
+			return;
+		}
+		if (fed != null) {
+			fed.blow(Math.abs(turning().speed()) / Draught.SPEED_TO_DOUBLE);
+			noise(level);
 			return;
 		}
 		for (int extra = draught.blow(turning().speed()); extra > 0 && burningAt(level, fire) == furnace; extra--) {
 			AbstractFurnaceBlockEntity.serverTick(level, fire, level.getBlockState(fire), furnace);
 		}
+		noise(level);
+	}
+
+	private void noise(ServerLevel level) {
 		if (Math.floorMod(level.getGameTime() + getBlockPos().asLong(), TICKS_BETWEEN_NOISES) == 0) {
 			CoreMod.bus().publish(new NoiseMade(Positions.of(level, getBlockPos()), NOISE_REACH));
 		}

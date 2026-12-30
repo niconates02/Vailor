@@ -1,0 +1,36 @@
+{
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:brick",
+							"vailor_machina:raw_tin"
+						]
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:crucible"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.root.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.root.description"
+		},
+		"background": "vailor_machina:block/slag_bricks",
+		"announce_to_chat": false,
+		"show_toast": false
+	}
+}

@@ -1,0 +1,35 @@
+{
+	"parent": "vailor_machina:metallurgy/silicon_iron",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"vailor_machina:netherite_bronze_ingot",
+							"vailor_machina:netherite_silver_ingot"
+						]
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:netherite_bronze_ingot"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.netherite_alloy.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.netherite_alloy.description"
+		},
+		"frame": "goal"
+	}
+}

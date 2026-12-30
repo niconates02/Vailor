@@ -1,0 +1,21 @@
+{
+	"values": [
+		"#c:nuggets/tin",
+		"#c:nuggets/nickel",
+		"#c:nuggets/silver",
+		"#c:nuggets/pig_iron",
+		"#c:nuggets/steel",
+		"#c:nuggets/bronze",
+		"#c:nuggets/rose_gold",
+		"#c:nuggets/sterling_silver",
+		"#c:nuggets/red_copper",
+		"#c:nuggets/blue_gold",
+		"#c:nuggets/silicon_iron",
+		"#c:nuggets/emerald_silver",
+		"#c:nuggets/netherite_bronze",
+		"#c:nuggets/netherite_silver",
+		"#c:nuggets/gilded_netherite",
+		"#c:nuggets/diamond_steel",
+		"#c:nuggets/netherite_steel"
+	]
+}

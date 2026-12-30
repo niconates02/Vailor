@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"P": "#c:plates/iron",
+		"I": "#c:ingots/steel",
+		"S": "vailor_machina:shaft",
+		"B": "vailor_machina:slag_bricks"
+	},
+	"pattern": [
+		"PIP",
+		"SIS",
+		"BBB"
+	],
+	"result": {
+		"id": "vailor_machina:rolling_mill"
+	}
+}

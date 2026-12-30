@@ -83,6 +83,16 @@ public final class RatesTest {
 		live(helper, Haunt.LUSH_CAVES, 14, 4 * VISIT, 1);
 	}
 
+	@GameTest(environment = WALK, maxTicks = 100_000)
+	public void sampleCaves(GameTestHelper helper) {
+		sample(helper, Haunt.CAVES, 14, 3);
+	}
+
+	@GameTest(environment = WALK, maxTicks = 200_000)
+	public void liveCaves(GameTestHelper helper) {
+		live(helper, Haunt.CAVES, 14, 4 * VISIT, 1);
+	}
+
 	private static void sample(GameTestHelper helper, Haunt haunt, int places, int episodes) {
 		if (!isAskedFor("sample")) {
 			helper.succeed();

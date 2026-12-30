@@ -1,4 +1,4 @@
-{"order": 10, "needs": [], "icon": "minecraft:cake", "pages": [
+{"order": 11, "needs": [], "icon": "minecraft:cake", "pages": [
 	{"id": "start"},
 	{"id": "bread", "needs": ["vailor_harvest", "vailor_machina"]},
 	{"id": "cheese", "needs": ["vailor_encore", "vailor_harvest", "vailor_household"]},

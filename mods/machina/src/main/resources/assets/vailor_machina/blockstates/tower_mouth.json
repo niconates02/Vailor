@@ -1,0 +1,72 @@
+{
+	"multipart": [
+		{
+			"apply": {
+				"model": "vailor_machina:block/tower_mouth"
+			}
+		},
+		{
+			"when": {
+				"fill": "0",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/tower_embers_0"
+			}
+		},
+		{
+			"when": {
+				"fill": "1",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/tower_charge_1"
+			}
+		},
+		{
+			"when": {
+				"fill": "1",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/tower_embers_1"
+			}
+		},
+		{
+			"when": {
+				"fill": "2",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/tower_charge_2"
+			}
+		},
+		{
+			"when": {
+				"fill": "2",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/tower_embers_2"
+			}
+		},
+		{
+			"when": {
+				"fill": "3",
+				"lit": "false"
+			},
+			"apply": {
+				"model": "vailor_machina:block/tower_charge_3"
+			}
+		},
+		{
+			"when": {
+				"fill": "3",
+				"lit": "true"
+			},
+			"apply": {
+				"model": "vailor_machina:block/tower_embers_3"
+			}
+		}
+	]
+}

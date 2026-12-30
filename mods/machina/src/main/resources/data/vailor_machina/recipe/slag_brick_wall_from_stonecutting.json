@@ -1,0 +1,7 @@
+{
+	"type": "minecraft:stonecutting",
+	"ingredient": "vailor_machina:slag_bricks",
+	"result": {
+		"id": "vailor_machina:slag_brick_wall"
+	}
+}

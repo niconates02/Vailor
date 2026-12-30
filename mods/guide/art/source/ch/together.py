@@ -1,4 +1,4 @@
-CHAPTER = {"name": "Together", "about": "All mods as one", "order": 10, "needs": [], "icon": "minecraft:cake"}
+CHAPTER = {"name": "Together", "about": "All mods as one", "order": 11, "needs": [], "icon": "minecraft:cake"}
 page("start", "Better together", """What you make in one chapter helps you in another.
 *1.* Choose one chain. Each of the next pages is one.
 *2.* Do the first step only. The blue words lead to it.

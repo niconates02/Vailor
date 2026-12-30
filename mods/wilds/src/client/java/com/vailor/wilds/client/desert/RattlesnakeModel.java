@@ -34,8 +34,8 @@ public class RattlesnakeModel extends SnakeModel {
 				link = link.getChild("link" + i);
 			}
 			link.addOrReplaceChild("rattle", CubeListBuilder.create()
-					.texOffs(34, 0).addBox(-1, -0.5F, 0, 2, 1, 1)
-					.texOffs(34, 2).addBox(-0.5F, -1, 0.7F, 1, 2, 2), PartPose.offset(0, 0.5F, 3.6F));
+					.texOffs(36, 0).addBox(-1, -0.5F, 0, 2, 1, 1)
+					.texOffs(36, 2).addBox(-0.5F, -1, 0.7F, 1, 2, 2), PartPose.offset(0, 0.5F, 3.6F));
 			return mesh;
 		});
 	}

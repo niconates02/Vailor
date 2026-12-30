@@ -15,6 +15,7 @@ import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.random.RandomGenerator;
 import net.minecraft.core.BlockPos;
@@ -22,11 +23,15 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -49,6 +54,10 @@ public final class Land {
 	private static final int ROOM_IN_A_GEODE = 5;
 	/** So far below the open land a cave begins. */
 	private static final int DEEP = 10;
+	/** From anywhere in a geode to one of its crystals. */
+	private static final int HOLLOW = 5;
+	private static final Map<Kind, TagKey<Biome>> CAVES = Map.of(Kind.SCULK, HouseholdTags.SCULK_ELVES, Kind.LUSH, HouseholdTags.LUSH_ELVES, Kind.DRIPSTONE, HouseholdTags.DRIPSTONE_ELVES,
+			Kind.SULFUR, HouseholdTags.SULFUR_ELVES, Kind.ICE, HouseholdTags.ICE_ELVES);
 
 	private Land() {
 	}
@@ -126,9 +135,32 @@ public final class Land {
 		return pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
 	}
 
-	/** Which elves call a place their own. Underground they are the same everywhere. */
+	/** Which elves call a place their own. */
 	public static Kind kindAt(ServerLevel level, BlockPos pos) {
-		return pos.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ()) ? Kind.COMMON : kind(level.getBiome(pos));
+		int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
+		return pos.getY() >= top ? kind(level.getBiome(pos)) : level.dimension() == Level.OVERWORLD ? kindBelow(level, pos, top) : Kind.COMMON;
+	}
+
+	/** By the cave, and where that has no name by its rock. Who is only under somebody's roof is of no cave. */
+	private static Kind kindBelow(ServerLevel level, BlockPos pos, int top) {
+		if (BlockPos.betweenClosedStream(pos.offset(-HOLLOW, -HOLLOW, -HOLLOW), pos.offset(HOLLOW, HOLLOW, HOLLOW)).anyMatch(there -> level.isLoaded(there) && level.getBlockState(there).is(Blocks.BUDDING_AMETHYST))) {
+			return Kind.AMETHYST;
+		}
+		Holder<Biome> cave = level.getBiome(pos);
+		for (var one : CAVES.entrySet()) {
+			if (cave.is(one.getValue())) {
+				return one.getKey();
+			}
+		}
+		BlockState rock = level.getBlockState(pos.below());
+		if (rock.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES) || rock.is(Blocks.TUFF)) {
+			return Kind.DEEPSLATE;
+		}
+		if (rock.is(BlockTags.BASE_STONE_OVERWORLD)) {
+			return Kind.STONE;
+		}
+		// Gravel and earth lie in both.
+		return pos.getY() >= top - DEEP ? Kind.COMMON : pos.getY() < 0 ? Kind.DEEPSLATE : Kind.STONE;
 	}
 
 	/** Asked of every chunk that is thrown, so it looks no farther than that. */

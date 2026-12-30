@@ -13,6 +13,7 @@ import com.vailor.household.domain.elf.Kind;
 import com.vailor.household.domain.elf.Looks;
 import com.vailor.household.domain.elf.Names;
 import com.vailor.household.domain.elf.Spirits;
+import com.vailor.household.domain.elf.Voice;
 import com.vailor.household.domain.elf.Wish;
 import com.vailor.household.domain.talk.Request;
 import com.vailor.household.infrastructure.HouseholdContent;
@@ -169,6 +170,8 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 		if (getNavigation() instanceof GroundPathNavigation feet) {
 			feet.setCanOpenDoors(true);
 		}
+		// Not all at once, when a house full of them is loaded.
+		ambientSoundTime = -random.nextInt(Voice.SILENCE, Voice.MOST_REST);
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -212,6 +215,19 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 		RandomGenerator dice = RandomGenerator.of("L64X128MixRandom");
 		looks(Looks.any(kind, dice));
 		setCustomName(Component.literal(Names.any(dice, namesTaken)));
+	}
+
+	// ---- What its cave has taught it
+
+	/** Who lives in the deep dark walks without a sound. */
+	@Override
+	public boolean dampensVibrations() {
+		return looks().kind() == Kind.SCULK || super.dampensVibrations();
+	}
+
+	@Override
+	public boolean canFreeze() {
+		return looks().kind() != Kind.ICE && super.canFreeze();
 	}
 
 	// ---- The shackles on its ankles
@@ -1099,6 +1115,9 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 		} else {
 			player.sendOverlayMessage(Words.text("elf.takes_slip", getName()));
 			playSound(SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 0.7F, 1.6F);
+			if (random.nextInt(Voice.ANSWERS) == 0) {
+				playSound(sound(Voice.Noise.JOB), 0.5F, getVoicePitch());
+			}
 		}
 	}
 
@@ -1175,12 +1194,44 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.BAT_HURT;
+		return sound(Voice.Noise.HURT);
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.BAT_DEATH;
+		return sound(Voice.Noise.DEATH);
+	}
+
+	private SoundEvent sound(Voice.Noise noise) {
+		return ElfSounds.of(Voice.of(getUUID()), noise);
+	}
+
+	@Override
+	public float getVoicePitch() {
+		return Voice.pitch(getUUID(), isYoung()) + (random.nextFloat() - 0.5F) * 0.06F;
+	}
+
+	@Override
+	public int getAmbientSoundInterval() {
+		return Voice.LEAST_REST;
+	}
+
+	@Override
+	protected @Nullable SoundEvent getAmbientSound() {
+		return isAsleep() || isGathering() ? null : sound(Voice.mood(mood(), RandomGenerator.of("L64X128MixRandom")));
+	}
+
+	/** Softly, and then not again for a long while. Whoever is near keeps quiet for a bit as well. */
+	@Override
+	public void playAmbientSound() {
+		SoundEvent said = getAmbientSound();
+		ambientSoundTime = -random.nextInt(Voice.LEAST_REST, Voice.MOST_REST + 1);
+		if (said != null && !level().isClientSide()) {
+			playSound(said, 0.45F, getVoicePitch());
+			for (Elf other : level().getEntitiesOfClass(Elf.class, getBoundingBox().inflate(Voice.HEARD), one -> one != this && one.ambientSoundTime > -Voice.SILENCE)) {
+				other.ambientSoundTime = -random.nextInt(Voice.SILENCE, 2 * Voice.SILENCE);
+			}
+		}
 	}
 
 	// ---- Staying in the world

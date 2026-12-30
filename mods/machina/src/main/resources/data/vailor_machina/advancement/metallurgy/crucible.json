@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/root",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:crucible"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:crucible"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.crucible.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.crucible.description"
+		}
+	}
+}

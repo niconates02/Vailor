@@ -602,6 +602,32 @@
 			"vailor_wilds:entity/giraffe/death"
 		]
 	},
+	"entity.bison.grunt": {
+		"subtitle": "subtitles.vailor_wilds.entity.bison.grunt",
+		"sounds": [
+			"vailor_wilds:entity/bison/grunt1",
+			"vailor_wilds:entity/bison/grunt2",
+			"vailor_wilds:entity/bison/grunt3"
+		]
+	},
+	"entity.bison.snort": {
+		"subtitle": "subtitles.vailor_wilds.entity.bison.snort",
+		"sounds": [
+			"vailor_wilds:entity/bison/snort"
+		]
+	},
+	"entity.bison.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.bison.hurt",
+		"sounds": [
+			"vailor_wilds:entity/bison/hurt"
+		]
+	},
+	"entity.bison.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.bison.death",
+		"sounds": [
+			"vailor_wilds:entity/bison/death"
+		]
+	},
 	"entity.rhino.grunt": {
 		"subtitle": "subtitles.vailor_wilds.entity.rhino.grunt",
 		"sounds": [

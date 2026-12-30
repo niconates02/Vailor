@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.5,
+	"ingredient": [
+		"vailor_machina:roasted_gold_scree"
+	],
+	"result": {
+		"id": "minecraft:gold_nugget",
+		"count": 12
+	}
+}
