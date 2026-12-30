@@ -47,10 +47,10 @@ def collar():
 
 
 # legs, leg, chest, hips, neck, head, muzzle, ear, tail: the measures in DogModel.java
-SHEEPDOG = dict(legs=7, leg=2, chest=(6, 7, 7), hips=(5, 6, 7), neck=(5, 5, 5), head=(5, 5, 5), muzzle=(3, 2, 3), ear=(2, 3, 1), tail=(3, 3, 9))
-HOUND = dict(legs=9, leg=2, chest=(6, 8, 7), hips=(5, 6, 8), neck=(4, 6, 4), head=(5, 5, 5), muzzle=(3, 3, 5), ear=(1, 7, 3), tail=(1, 1, 10))
-TERRIER = dict(legs=4, leg=2, chest=(5, 5, 5), hips=(5, 5, 5), neck=(3, 3, 3), head=(4, 4, 4), muzzle=(3, 3, 3), ear=(2, 2, 1), tail=(1, 1, 4))
-MOUNTAIN_DOG = dict(legs=8, leg=3, chest=(9, 9, 8), hips=(8, 8, 9), neck=(7, 5, 6), head=(7, 6, 6), muzzle=(4, 3, 4), ear=(1, 4, 3), tail=(4, 4, 10))
+SHEEPDOG = dict(legs=7, leg=2, chest=(8, 7, 6), hips=(6, 6, 8), neck=(5, 3, 4), head=(6, 6, 4), muzzle=(3, 3, 3), ear=(2, 2, 1), tail=(2, 2, 8))
+HOUND = dict(legs=9, leg=2, chest=(7, 7, 6), hips=(6, 6, 9), neck=(4, 4, 4), head=(6, 6, 4), muzzle=(3, 3, 4), ear=(1, 5, 3), tail=(2, 2, 8))
+TERRIER = dict(legs=4, leg=2, chest=(7, 6, 5), hips=(6, 5, 5), neck=(4, 3, 3), head=(6, 5, 4), muzzle=(3, 2, 3), ear=(2, 2, 1), tail=(2, 2, 4))
+MOUNTAIN_DOG = dict(legs=8, leg=3, chest=(10, 9, 8), hips=(8, 8, 9), neck=(6, 4, 5), head=(8, 7, 5), muzzle=(4, 3, 4), ear=(1, 4, 3), tail=(3, 3, 9))
 NOSE, EYE = (26, 22, 24), (32, 22, 18)
 
 
@@ -108,8 +108,6 @@ def dog(name, build, seed, back, side, belly, bib, face, muzzle, ear, leg, sock,
             return cheek or muzzle
         if f in SIDES:
             near = ahead(f, x, fw)
-            if near == 0 and y == (2 if fh > 4 else 1):
-                return eye if fw > 4 else face
             if cheek and y >= fh - 2 and near < 3:
                 return cheek
         return face
@@ -129,13 +127,8 @@ def dog(name, build, seed, back, side, belly, bib, face, muzzle, ear, leg, sock,
             return (206, 158, 146) if y == fh - 1 and x == fw // 2 else ear
         return mix(ear, NOSE, 0.12 * (y % 2))
 
-    def limb(start, whole):
-        def paint(f, x, y, fw, fh):
-            if f == "down":
-                return (62, 50, 48)
-            at = (start + (0 if f == "up" else y)) / whole
-            return sock if at > sock_from else mix(leg, sock, 0.15 * (y % 2))
-        return paint
+    def limb(f, x, y, fw, fh):
+        return sock if f == "down" or f != "up" and (y + 0.5) / fh > sock_from else leg
 
     def brush(f, x, y, fw, fh):
         along = ahead(f, x, fw) / fw if f in SIDES else 1 - y / fh if f in ("up", "down") else 1 if f == "back" else 0
@@ -152,7 +145,6 @@ def dog(name, build, seed, back, side, belly, bib, face, muzzle, ear, leg, sock,
 
     box = lambda u, v, size, paint: s.box(u, v, *size, tufted(paint) if paint in (nape, brush) or v == 0 and u < 70 else paint)
     legs, thick = build["legs"], build["leg"]
-    thigh = round(legs * 0.55)
     box(0, 0, build["chest"], trunk(True))
     box(36, 0, build["hips"], trunk(False))
     box(70, 0, build["neck"], nape)
@@ -161,10 +153,7 @@ def dog(name, build, seed, back, side, belly, bib, face, muzzle, ear, leg, sock,
     box(48, 18, build["ear"], flap)
     box(100, 0, build["tail"], brush)
     box(100, 18, (2, 1, 2), lambda *a: (222, 112, 120))
-    box(58, 18, (thick, legs, thick), limb(0, legs))
-    box(72, 18, (thick, thigh, thick + 1), limb(0, legs))
-    box(88, 18, (thick, legs - thigh + 1, thick), limb(thigh, legs))
-    box(58, 32, (thick, 1, 1), lambda f, x, y, w, h: mix(sock, NOSE, 0.3 if x % 2 else 0))
+    box(58, 18, (thick, legs, thick), limb)
     leather, strap = (132, 88, 50), (84, 54, 32)
 
     def bag(f, x, y, fw, fh):

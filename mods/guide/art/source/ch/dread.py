@@ -19,6 +19,9 @@ A hide on a branch.
 Wax on a wall.
 Scratches beside a door.
 Guarded land? Look outside.""")
+page("wights", "Forest at night", """Something may follow you from tree to tree. Look at it, and it is gone.
+Do not go to an animal you only hear, or to a friend who does not answer.
+If it hunts you, run to *light* or out of the forest.""")
 page("home", "A safe house", """Light in every room.
 A shut door. If somebody knocks at night, do not open.
 A line of [hearth salt](dread/salt) without a gap.

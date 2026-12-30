@@ -18,10 +18,10 @@ public final class PetCollars {
 		Collars.fit("roadrunner", "body/neck", -1, -1.6F, -1, 2, 1, 2);
 		Collars.fit("capybara", "body/head", -3, -5, -0.9F, 6, 7, 1);
 		Collars.fit("bear", "body/head", -3.5F, -3, 1.2F, 7, 7, 1);
-		Collars.fit("sheepdog", "body/neck", -2.5F, -2.6F, -2.5F, 5, 1, 5);
-		Collars.fit("hound", "body/neck", -2, -3.2F, -2, 4, 1, 4);
-		Collars.fit("terrier", "body/neck", -1.5F, -1.6F, -1.5F, 3, 1, 3);
-		Collars.fit("mountain_dog", "body/neck", -3.5F, -2.4F, -3, 7, 1, 6);
+		Collars.fit("sheepdog", "body", -4, 0, -13, 8, 7, 1);
+		Collars.fit("hound", "body", -3.5F, 0, -14, 7, 7, 1);
+		Collars.fit("terrier", "body", -3.5F, 0, -9, 7, 6, 1);
+		Collars.fit("mountain_dog", "body", -5, 0, -16, 10, 9, 1);
 		Collars.fit("ferret", "whole/chest", -2, -2, -5.4F, 4, 4, 1);
 		Collars.fit("red_panda", "body", -3, -5, -8.6F, 6, 6, 1);
 		Collars.fit("fennec", "body", -2, -2, -3.6F, 4, 4, 1);

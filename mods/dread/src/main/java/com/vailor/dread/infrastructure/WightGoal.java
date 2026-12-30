@@ -287,6 +287,10 @@ final class WightGoal extends Goal {
 			mob.cutOff(mob.onGround() && (way == null || !ends(way, quarry)));
 			mob.getNavigation().moveTo(way, 1);
 		}
+		if (mob.getNavigation().isDone() && mob.closerThan(quarry, WHERE_WAYS_END) && mob.getSensing().hasLineOfSight(quarry)
+				&& !Trees.isIndoors(mob.level(), quarry.blockPosition())) {
+			mob.getMoveControl().setWantedPosition(quarry.getX(), quarry.getY(), quarry.getZ(), 1);
+		}
 	}
 
 	private static boolean ends(Path way, ServerPlayer quarry) {

@@ -392,6 +392,21 @@ public final class LatchwightGameTest {
 		finish(helper, player);
 	}
 
+	/** One saved before there was a look has one all the same, and the same after every loading. */
+	@GameTest(structure = STREET, environment = NIGHT, padding = APART, skyAccess = true)
+	public void keepsItsLook(GameTestHelper helper) {
+		Latchwight before = helper.spawn(DreadContent.LATCHWIGHT, DOWN_THE_STREET);
+		CompoundTag tag = saved(helper, before);
+		Latchwight after = DreadContent.LATCHWIGHT.create(helper.getLevel(), EntitySpawnReason.LOAD);
+		after.load(input(helper, tag));
+		helper.assertValueEqual(after.look(), before.look(), "look");
+		tag.remove("look");
+		Latchwight old = DreadContent.LATCHWIGHT.create(helper.getLevel(), EntitySpawnReason.LOAD);
+		old.load(input(helper, tag));
+		helper.assertValueEqual(old.look(), before.getUUID().hashCode(), "look of an old one");
+		helper.succeed();
+	}
+
 	@GameTest(structure = STREET, environment = NIGHT, padding = APART, skyAccess = true)
 	public void spawnEggPlacesALatchwight(GameTestHelper helper) {
 		house(helper);

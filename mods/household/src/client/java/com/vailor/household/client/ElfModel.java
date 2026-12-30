@@ -111,6 +111,11 @@ class ElfModel extends EntityModel<ElfRenderState> {
 		float swing = Mth.cos(state.walkAnimationPos * STEP) * pace;
 		rightLeg.xRot = swing;
 		leftLeg.xRot = -swing;
+		if (state.shackles) {
+			// Feet apart, or there would be no room for the chain between them.
+			rightLeg.zRot = 0.17F;
+			leftLeg.zRot = -0.17F;
+		}
 
 		// It stoops, the more so the sadder it is.
 		float stoop = 0.4F - 0.18F * gladness;

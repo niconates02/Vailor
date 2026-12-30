@@ -3,6 +3,7 @@
 	{"id": "fear"},
 	{"id": "calm"},
 	{"id": "signs"},
+	{"id": "wights"},
 	{"id": "home"},
 	{"id": "chime", "recipe": "vailor_dread:bone_chime"},
 	{"id": "salt", "recipe": "vailor_dread:hearth_salt"},

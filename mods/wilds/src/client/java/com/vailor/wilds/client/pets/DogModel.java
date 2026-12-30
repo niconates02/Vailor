@@ -13,7 +13,8 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 /**
- * One skeleton for all dogs, on which each breed is built to its own measure. They sit, lie, sniff, dig,
+ * One skeleton for all dogs, on which each breed is built to its own measure, in the proportions of the game's own wolf:
+ * a broad chest before narrower hips, the head low before it, and four plain legs. They sit, lie, sniff, dig,
  * point and creep in the same way, reckoned from the length of their legs and back.
  */
 public class DogModel extends PetModel {
@@ -34,14 +35,14 @@ public class DogModel extends PetModel {
 		}
 	}
 
-	private static final Build SHEEPDOG = new Build(7, 2, new Box(6, 7, 7), new Box(5, 6, 7), new Box(5, 5, 5), 0.6F,
-			new Box(5, 5, 5), new Box(3, 2, 3), new Box(2, 3, 1), false, new Box(3, 3, 9), -0.75F);
-	private static final Build HOUND = new Build(9, 2, new Box(6, 8, 7), new Box(5, 6, 8), new Box(4, 6, 4), 0.55F,
-			new Box(5, 5, 5), new Box(3, 3, 5), new Box(1, 7, 3), true, new Box(1, 1, 10), 0.9F);
-	private static final Build TERRIER = new Build(4, 2, new Box(5, 5, 5), new Box(5, 5, 5), new Box(3, 3, 3), 0.5F,
-			new Box(4, 4, 4), new Box(3, 3, 3), new Box(2, 2, 1), false, new Box(1, 1, 4), 1.35F);
-	private static final Build MOUNTAIN_DOG = new Build(8, 3, new Box(9, 9, 8), new Box(8, 8, 9), new Box(7, 5, 6), 0.7F,
-			new Box(7, 6, 6), new Box(4, 3, 4), new Box(1, 4, 3), true, new Box(4, 4, 10), -0.35F);
+	private static final Build SHEEPDOG = new Build(7, 2, new Box(8, 7, 6), new Box(6, 6, 8), new Box(5, 3, 4), 0.6F,
+			new Box(6, 6, 4), new Box(3, 3, 3), new Box(2, 2, 1), false, new Box(2, 2, 8), -0.75F);
+	private static final Build HOUND = new Build(9, 2, new Box(7, 7, 6), new Box(6, 6, 9), new Box(4, 4, 4), 0.55F,
+			new Box(6, 6, 4), new Box(3, 3, 4), new Box(1, 5, 3), true, new Box(2, 2, 8), 0.7F);
+	private static final Build TERRIER = new Build(4, 2, new Box(7, 6, 5), new Box(6, 5, 5), new Box(4, 3, 3), 0.5F,
+			new Box(6, 5, 4), new Box(3, 2, 3), new Box(2, 2, 1), false, new Box(2, 2, 4), 1.1F);
+	private static final Build MOUNTAIN_DOG = new Build(8, 3, new Box(10, 9, 8), new Box(8, 8, 9), new Box(6, 4, 5), 0.7F,
+			new Box(8, 7, 5), new Box(4, 3, 4), new Box(1, 4, 3), true, new Box(3, 3, 9), -0.5F);
 
 	private final ModelPart body;
 	private final ModelPart neck;
@@ -99,10 +100,10 @@ public class DogModel extends PetModel {
 		float top = 24 - b.legs + 1 - b.chest.h;
 		float rear = b.length() / 2;
 		PartDefinition body = root.addOrReplaceChild("body", box(0, 0, -b.chest.w / 2, 0, -b.length(), b.chest)
-				.texOffs(36, 0).addBox(-b.hips.w / 2, 0.2F, -b.hips.d - 0.1F, b.hips.w, b.hips.h, b.hips.d), PartPose.offset(0, top, rear));
+				.texOffs(36, 0).addBox(-b.hips.w / 2, b.chest.h - b.hips.h - 0.1F, -b.hips.d - 0.1F, b.hips.w, b.hips.h, b.hips.d), PartPose.offset(0, top, rear));
 
 		PartDefinition neck = body.addOrReplaceChild("neck", box(70, 0, -b.neck.w / 2, 1 - b.neck.h, -b.neck.d / 2, b.neck),
-				PartPose.offsetAndRotation(0, b.neck.d / 2, 1 - b.length(), b.lean, 0, 0));
+				PartPose.offsetAndRotation(0, b.neck.d / 2 + 1.5F, 1 - b.length(), b.lean, 0, 0));
 		PartDefinition head = neck.addOrReplaceChild("head", box(0, 18, -b.head.w / 2, -b.head.h + 1.5F, -b.head.d + 1.5F, b.head)
 				.texOffs(28, 18).addBox(-b.muzzle.w / 2, 1.5F - b.muzzle.h, 1.5F - b.head.d - b.muzzle.d, b.muzzle.w, b.muzzle.h, b.muzzle.d),
 				PartPose.offsetAndRotation(0, 0.5F - b.neck.h, 0, -b.lean, 0, 0));
@@ -110,15 +111,15 @@ public class DogModel extends PetModel {
 				PartPose.offsetAndRotation(0, 1.2F, 2 - b.head.d - b.muzzle.d, 0.5F, 0, 0));
 		for (int side = -1; side <= 1; side += 2) {
 			PartPose at = b.drops
-					? PartPose.offsetAndRotation(side * (b.head.w / 2 + 0.1F), 2 - b.head.h, 0.5F, 0, 0, -side * 0.12F)
-					: PartPose.offsetAndRotation(side * (b.head.w / 2 - 0.8F), 2 - b.head.h, 0.3F, 0, 0, side * 0.15F);
+					? PartPose.offsetAndRotation(side * (b.head.w / 2 + 0.1F), 2 - b.head.h, 1.5F - b.head.d / 2, 0, 0, -side * 0.12F)
+					: PartPose.offset(side * (b.head.w / 2 - b.ear.w / 2), 1.5F - b.head.h, 1.5F - b.head.d / 2);
 			CubeListBuilder ear = CubeListBuilder.create().texOffs(48, 18).mirror(side < 0);
 			head.addOrReplaceChild(side > 0 ? "left_ear" : "right_ear", b.drops
 					? ear.addBox(side > 0 ? 0 : -b.ear.w, 0, -b.ear.d / 2, b.ear.w, b.ear.h, b.ear.d)
 					: ear.addBox(-b.ear.w / 2, -b.ear.h, -0.5F, b.ear.w, b.ear.h, b.ear.d), at);
 		}
 		body.addOrReplaceChild("tail", box(100, 0, -b.tail.w / 2, -b.tail.h / 2, -0.5F, b.tail),
-				PartPose.offsetAndRotation(0, Math.max(1, b.tail.h / 2), -0.3F, b.carry, 0, 0));
+				PartPose.offsetAndRotation(0, b.chest.h - b.hips.h + 1.2F, -0.5F, b.carry, 0, 0));
 		PartDefinition pack = body.addOrReplaceChild("pack", CubeListBuilder.create()
 				.texOffs(24, 34).addBox(-b.chest.w / 2 - 0.5F, -0.6F, 1 - b.length(), b.chest.w + 1, 1, 5), PartPose.ZERO);
 		for (int side = -1; side <= 1; side += 2) {
@@ -126,20 +127,13 @@ public class DogModel extends PetModel {
 					.addBox(side > 0 ? 0 : -3, 0, 0, 3, 6, 7), PartPose.offset(side * b.chest.w / 2, 0.2F, -b.length()));
 		}
 
-		float out = b.hips.w / 2 - b.leg / 2;
+		// Half a pixel inside the hips, or the two sides would flicker.
+		float out = b.hips.w / 2 - b.leg / 2 - 0.5F;
 		for (int side = -1; side <= 1; side += 2) {
 			String name = side > 0 ? "left_" : "right_";
-			Box front = new Box(b.leg, b.legs, b.leg);
-			root.addOrReplaceChild(name + "front_leg", box(58, 18, -b.leg / 2, 0, -b.leg / 2, front).mirror(side < 0)
-					.texOffs(58, 32).addBox(-b.leg / 2, b.legs - 1, -b.leg / 2 - 1, b.leg, 1, 1),
-					PartPose.offset(side * (out + 0.3F), 24 - b.legs, rear - b.length() + b.leg / 2 + 0.6F));
-			float thigh = Math.round(b.legs * 0.55F);
-			root.addOrReplaceChild(name + "hind_leg", box(72, 18, -b.leg / 2, -1, -b.leg / 2 - 0.5F, new Box(b.leg, thigh, b.leg + 1))
-					.mirror(side < 0)
-					.texOffs(88, 18).addBox(-b.leg / 2, thigh - 1, 0.1F - b.leg / 2 + 0.6F, b.leg, b.legs - thigh + 1, b.leg - 0.5F + 0.5F)
-					.texOffs(58, 32).addBox(-b.leg / 2, b.legs - 1, -b.leg / 2 - 0.4F, b.leg, 1, 1),
-					// Just outside the hips, or the two sides would flicker.
-					PartPose.offset(side * (out + 0.15F), 24 - b.legs, rear - b.leg / 2 - 0.75F));
+			CubeListBuilder leg = CubeListBuilder.create().texOffs(58, 18).mirror(side < 0).addBox(-b.leg / 2, 0, -b.leg / 2, b.leg, b.legs, b.leg);
+			root.addOrReplaceChild(name + "front_leg", leg, PartPose.offset(side * out, 24 - b.legs, rear - b.length() + b.leg / 2 + 1));
+			root.addOrReplaceChild(name + "hind_leg", leg, PartPose.offset(side * out, 24 - b.legs, rear - b.leg / 2 - 1));
 		}
 		return LayerDefinition.create(mesh, 128, 128);
 	}

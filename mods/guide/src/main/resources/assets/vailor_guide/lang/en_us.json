@@ -13,6 +13,8 @@
 	"guide.vailor_guide.dread.calm.text": "*Light* is best. In the dark, fear hardly fades.\n*Get away* from whatever scares you.\n*Sit by a* [steadfast candle](dread/candle).\n@vailor_harvest *Eat comforting food.* See [Food that calms](harvest/calm_food).",
 	"guide.vailor_guide.dread.signs": "Signs",
 	"guide.vailor_guide.dread.signs.text": "Look around in the morning. These marks never lie:\nRound holes, two and two.\nPale footprints.\nA wet trail away from water.\nA hide on a branch.\nWax on a wall.\nScratches beside a door.\nGuarded land? Look outside.",
+	"guide.vailor_guide.dread.wights": "Forest at night",
+	"guide.vailor_guide.dread.wights.text": "Something may follow you from tree to tree. Look at it, and it is gone.\nDo not go to an animal you only hear, or to a friend who does not answer.\nIf it hunts you, run to *light* or out of the forest.",
 	"guide.vailor_guide.dread.home": "A safe house",
 	"guide.vailor_guide.dread.home.text": "Light in every room.\nA shut door. If somebody knocks at night, do not open.\nA line of [hearth salt](dread/salt) without a gap.\nA [bone chime](dread/chime) under the roof.\n@vailor_machina Stop your [machines](machina/noise) before dark.",
 	"guide.vailor_guide.dread.chime": "Bone chime",

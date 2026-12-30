@@ -29,7 +29,7 @@ public final class Wights {
 	 * Whether players meet them. While this is false none comes by itself, and neither their eggs nor what they leave behind are in the
 	 * creative tabs. Nothing else needs to change.
 	 */
-	public static final boolean RELEASED = false;
+	public static final boolean RELEASED = true;
 
 	private static final double SPACING = 96;
 	private static final int TRIES = 8;

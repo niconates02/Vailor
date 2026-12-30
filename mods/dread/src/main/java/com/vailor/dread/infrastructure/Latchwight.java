@@ -22,13 +22,16 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntitySelector;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -37,6 +40,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
 import net.minecraft.world.level.pathfinder.Path;
@@ -70,6 +74,7 @@ public final class Latchwight extends Monster implements DreadSource, Haunts.Hau
 
 	private static final EntityDataAccessor<Integer> DATA_STAGE = SynchedEntityData.defineId(Latchwight.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> DATA_UPRIGHT = SynchedEntityData.defineId(Latchwight.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Integer> DATA_LOOK = SynchedEntityData.defineId(Latchwight.class, EntityDataSerializers.INT);
 
 	private static final String STAGE_KEY = "visit_stage";
 	private static final String TIME_KEY = "visit_time";
@@ -77,6 +82,7 @@ public final class Latchwight extends Monster implements DreadSource, Haunts.Hau
 	private static final String BLOWS_KEY = "visit_blows";
 	private static final String DOOR_KEY = "visit_door";
 	private static final String PREY_KEY = "visit_prey";
+	private static final String LOOK_KEY = "look";
 
 	private final DynamicGameEventListener<DoorWatch> doorWatch = new DynamicGameEventListener<>(new DoorWatch(this));
 	private Visit visit = new Visit(VisitProfile.LATCHWIGHT);
@@ -90,6 +96,8 @@ public final class Latchwight extends Monster implements DreadSource, Haunts.Hau
 	private @Nullable Vec3 place;
 	private @Nullable Path way;
 	private int looks;
+	/** Whether it has a look that must not change any more. */
+	private boolean dressed;
 
 	private final Eased bend = new Eased(0.12F);
 	private final Eased agape = new Eased(0.08F);
@@ -97,6 +105,19 @@ public final class Latchwight extends Monster implements DreadSource, Haunts.Hau
 	public Latchwight(EntityType<? extends Latchwight> type, Level level) {
 		super(type, level);
 		xpReward = 12;
+		if (!level.isClientSide()) {
+			entityData.set(DATA_LOOK, getUUID().hashCode());
+		}
+	}
+
+	/** Gives it a look of its own, unless it has one, and never that of the wight before it. */
+	@Override
+	public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData group) {
+		if (!dressed) {
+			dressed = true;
+			entityData.set(DATA_LOOK, Wights.nextLook(level.getLevel()));
+		}
+		return super.finalizeSpawn(level, difficulty, reason, group);
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -373,7 +394,12 @@ public final class Latchwight extends Monster implements DreadSource, Haunts.Hau
 		return tickCount == 0 ? wantedBend() : bend.at(partialTick);
 	}
 
-	/** How far the panel it has for a face stands open. */
+	/** Any number. The client makes cloth, colours and hair of it. */
+	public int look() {
+		return entityData.get(DATA_LOOK);
+	}
+
+	/** How far its jaw has dropped. */
 	public float agape(float partialTick) {
 		return tickCount == 0 ? wantedGape() : agape.at(partialTick);
 	}
@@ -411,6 +437,7 @@ public final class Latchwight extends Monster implements DreadSource, Haunts.Hau
 		super.defineSynchedData(data);
 		data.define(DATA_STAGE, 0);
 		data.define(DATA_UPRIGHT, false);
+		data.define(DATA_LOOK, 0);
 	}
 
 	@Override
@@ -489,6 +516,7 @@ public final class Latchwight extends Monster implements DreadSource, Haunts.Hau
 		output.putInt(BLOWS_KEY, visit.blows());
 		output.storeNullable(DOOR_KEY, BlockPos.CODEC, doorPos);
 		output.storeNullable(PREY_KEY, UUIDUtil.CODEC, prey);
+		output.putInt(LOOK_KEY, look());
 	}
 
 	@Override
@@ -502,5 +530,8 @@ public final class Latchwight extends Monster implements DreadSource, Haunts.Hau
 		prey = input.read(PREY_KEY, UUIDUtil.CODEC).orElse(null);
 		place = visit.stage() == VisitStage.WAITING ? position() : null;
 		entityData.set(DATA_STAGE, visit.stage().ordinal());
+		// Those from before there was a look have one all the same, always the same.
+		dressed = input.getInt(LOOK_KEY).isPresent();
+		entityData.set(DATA_LOOK, input.getIntOr(LOOK_KEY, getUUID().hashCode()));
 	}
 }

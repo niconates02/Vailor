@@ -69,6 +69,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -851,11 +852,18 @@ public abstract class WildAnimal extends TamableAnimal implements Saddleable {
 		move(MoverType.SELF, getDeltaMovement());
 		setDeltaMovement(getDeltaMovement().scale(0.9));
 		Vec3 drift = getDeltaMovement();
+		// A big one floats lower than a small one, and must begin farther below the edge.
+		double reach = isBoundUpwards() ? 1 : 0.6;
 		if (locomotion() == Locomotion.AMPHIBIOUS && horizontalCollision
-				&& isFree(drift.x, drift.y + 0.6 - getY() + oldY, drift.z)) {
+				&& isFree(drift.x, drift.y + reach - getY() + oldY, drift.z)) {
 			// Climbs the bank.
 			setDeltaMovement(drift.x, 0.3, drift.z);
 		}
+	}
+
+	private boolean isBoundUpwards() {
+		Path path = getNavigation().getPath();
+		return path != null && !path.isDone() && path.getNextNodePos().getY() > getY();
 	}
 
 	@Override

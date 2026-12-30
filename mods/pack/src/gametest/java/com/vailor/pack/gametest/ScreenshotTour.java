@@ -96,6 +96,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("snuffwick", ScreenshotTour::snuffwick);
 			scenes.put("jungleLooks", ScreenshotTour::jungleLooks);
 			scenes.put("latchwight", ScreenshotTour::latchwight);
+			scenes.put("wights", ScreenshotTour::wights);
 			scenes.put("dreadGoods", ScreenshotTour::dreadGoods);
 			scenes.put("hiddenHungers", ScreenshotTour::hiddenHungers);
 			scenes.put("wildsLooks", ScreenshotTour::wildsLooks);
@@ -103,6 +104,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("encoreFixes", ScreenshotTour::encoreFixes);
 			scenes.put("forestLooks", ScreenshotTour::forestLooks);
 			scenes.put("bigBeasts", ScreenshotTour::bigBeasts);
+			scenes.put("dogs", ScreenshotTour::dogs);
 			scenes.put("houseElves", ScreenshotTour::houseElves);
 			scenes.put("wildfire", ScreenshotTour::wildfire);
 			scenes.put("pets", ScreenshotTour::pets);
@@ -473,6 +475,37 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.shoot("dread_lens_2", 30);
 		tour.context.getInput().releaseKey(options -> options.keyUse);
 		tour.run("kill @e[type=vailor_dread:tarrier]", "gamemode creative @a", "clear @a", "effect clear @a", "time set 6000");
+	}
+
+	private static void wights(Tour tour) {
+		Path file = Path.of("../../../../dread/art/photo-commands-wights.txt");
+		tour.run("clear @a");
+		String[][] scenes = {{"wights_tall_1", "# -- Twelve tall ones"}, {"wights_tall_2", "# -- The other six"}, {"wights_crawling", "# -- Crawling ones"},
+				{"wights_squatting", "# -- Squatting ones"}, {"latchwights", "# -- Latchwights with"}, {"wights_hunting", "# -- The four side by side"},
+				{"wights_night", "# -- The same four"}, {"latchwight_let_in", "# -- Latchwight let in"}};
+		for (String[] scene : scenes) {
+			tour.runAsPlayer(section(file, scene[1]));
+			tour.shoot(scene[0], 40);
+		}
+		// Alive, in a wood at night: whatever it does, it does by itself.
+		tour.run("gamerule spawn_mobs false", "time set 18000", "tp @a 1300.5 -60 1300.5 0 0", "fillbiome 1270 -64 1270 1330 -40 1345 minecraft:dark_forest");
+		tour.context.waitTicks(20);
+		for (int i = 0; i < 40; i++) {
+			int x = 1276 + (i % 8) * 7 + (i * 5) % 3;
+			int z = 1286 + (i / 8) * 9 + (i * 7) % 4;
+			if (Math.abs(x - 1300) + Math.abs(z - 1300) > 5) {
+				tour.run("fill %d -60 %d %d -52 %d minecraft:oak_log".formatted(x, z, x, z), "fill %d -53 %d %d -51 %d minecraft:oak_leaves keep".formatted(x - 3, z - 3, x + 3, z + 3));
+			}
+		}
+		tour.run("effect give @a minecraft:night_vision infinite 0 true", "effect give @a minecraft:resistance infinite 4 true", "gamemode survival @a",
+				"summon vailor_dread:tall_wight 1300.5 -60 1325.5 {look:3}");
+		for (int i = 1; i <= 8; i++) {
+			tour.context.waitTicks(40);
+			tour.run("execute as @a at @s facing entity @e[type=vailor_dread:tall_wight,limit=1,sort=nearest] eyes run tp @s ~ ~ ~ ~ ~");
+			tour.shoot("wight_stalks_" + i, 3);
+			tour.run("execute as @a at @s run tp @s ~ ~ ~ ~120 0");
+		}
+		tour.run("kill @e[type=vailor_dread:tall_wight]", "gamemode creative @a", "effect clear @a", "gamerule spawn_mobs true", "time set 6000");
 	}
 
 	private static void latchwight(Tour tour) {
@@ -971,6 +1004,36 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			tour.run(person.formatted(x, row == 0 ? 4.8 : 6));
 			tour.shoot("big_" + (row + 1), 40);
 		}
+	}
+
+	/** The four dogs beside the game's own wolf: standing, from the side, sitting, and in all their coats. */
+	private static void dogs(Tour tour) {
+		String dog = "summon %s %s -60 %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f],Owner:[I;0,0,0,1]%s}";
+		String[] kinds = {"minecraft:wolf", "vailor_wilds:sheepdog", "vailor_wilds:hound", "vailor_wilds:terrier", "vailor_wilds:mountain_dog"};
+		tour.run("time set 2000", "weather clear", "clear @a");
+		String[] names = {"dogs_front", "dogs_side", "dogs_sitting"};
+		for (int shot = 0; shot < names.length; shot++) {
+			int x = 6100 + shot * 80;
+			tour.stand(x, 0, 0, 0, 16);
+			for (int i = 0; i < kinds.length; i++) {
+				tour.run(dog.formatted(kinds[i], x + (i - 2) * 1.5, shot == 1 ? "4" : "3.6", shot == 1 ? 90 : 180 + (i - 2) * 12, shot == 2 ? ",Sitting:1b" : ""));
+			}
+			boolean sits = shot == 2;
+			// Taming puts the collar on.
+			tour.world.getServer().runOnServer(server -> {
+				var player = server.getPlayerList().getPlayers().getFirst();
+				for (WildAnimal pet : server.overworld().getEntitiesOfClass(WildAnimal.class, new AABB(x - 8, -64, 0, x + 8, -50, 16))) {
+					pet.tame(player);
+					pet.setInSittingPose(sits);
+				}
+			});
+			tour.shoot(names[shot], 40);
+		}
+		tour.stand(6400, 1, 0, 0, 22);
+		for (int i = 0; i < 12; i++) {
+			tour.run(dog.formatted(kinds[1 + i / 3], 6400 + (i % 6 - 2.5) * 1.3, i < 6 ? "5.2" : "3.2", 205, ",Variant:" + i % 3));
+		}
+		tour.shoot("dogs_coats", 40);
 	}
 
 	private static void forestLooks(Tour tour) {
