@@ -9,6 +9,7 @@ import com.vailor.guide.domain.Chapter;
 import com.vailor.guide.domain.Plan;
 import com.vailor.guide.infrastructure.Library;
 import com.vailor.guide.infrastructure.OpenBook;
+import com.vailor.guide.infrastructure.ShownCreature;
 import com.vailor.guide.infrastructure.ShownRecipe;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,14 +40,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
-import org.jspecify.annotations.Nullable;
 
 /** The open book: two pages where there is room for them, one where there is not. The game goes on behind it. */
 final class GuideScreen extends Screen {
@@ -55,7 +54,8 @@ final class GuideScreen extends Screen {
 	private static final int PAGE_WIDTH = 148;
 	private static final int PAGE_HEIGHT = 196;
 	private static final int TAB = 25;
-	private static final int TAB_STEP = 21;
+	/** Ten chapters have room beside a page. */
+	private static final int TAB_STEP = 18;
 	private static final int WIDE_FROM = 2 * PAGE_WIDTH + 2 * TAB - 2;
 	private static final int DONE_WIDTH = 100;
 	private static final int DONE_HEIGHT = 20;
@@ -447,7 +447,7 @@ final class GuideScreen extends Screen {
 	}
 
 	private void creature(GuiGraphicsExtractor graphics, Layout.Creature box, int x, int y) {
-		Entity creature = creatures.computeIfAbsent(box.id(), id -> Optional.ofNullable(born(id))).orElse(null);
+		Entity creature = creatures.computeIfAbsent(box.id(), this::born).orElse(null);
 		if (creature == null) {
 			return;
 		}
@@ -481,13 +481,11 @@ final class GuideScreen extends Screen {
 		return Girth.of(tape.points().isEmpty() ? List.of(new Vector3f(-wide, 0, -wide), new Vector3f(wide, creature.getBbHeight(), wide)) : tape.points());
 	}
 
-	private @Nullable Entity born(String id) {
-		Entity creature = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(id)).create(minecraft.level, EntitySpawnReason.LOAD);
-		if (creature != null) {
-			// It is in no world. Without a number some renderers cannot tell it from others.
-			creature.setId(-1 - creatures.size());
-		}
-		return creature;
+	private Optional<Entity> born(String written) {
+		Optional<Entity> one = ShownCreature.read(written).born(minecraft.level);
+		// It is in no world. Without a number some renderers cannot tell it from others.
+		one.ifPresent(creature -> creature.setId(-1 - creatures.size()));
+		return one;
 	}
 
 	private void words(ActiveTextCollector collector) {

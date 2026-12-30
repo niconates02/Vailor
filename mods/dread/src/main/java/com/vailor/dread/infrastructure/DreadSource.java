@@ -9,4 +9,9 @@ public interface DreadSource {
 	double MAX_REACH = 40;
 
 	Presence presenceTo(ServerPlayer player);
+
+	/** Whether it passes for something harmless at this moment. */
+	default boolean isInDisguise() {
+		return false;
+	}
 }

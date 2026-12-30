@@ -42,7 +42,8 @@ public final class PlansGameTest {
 		List<Building> plans = new ArrayList<>();
 		for (Chapter chapter : Library.written()) {
 			for (Page page : chapter.pages()) {
-				if (page.kind() == Page.Kind.PLAN) {
+				// A golem is a plan too, and gone from the ground the moment its head is on.
+				if (page.kind() == Page.Kind.PLAN && page.plan().after(page.plan().steps().size() - 1).stream().anyMatch(block -> block.state().startsWith("vailor_machina:"))) {
 					plans.add(new Building(chapter.id() + "/" + page.id(), page.plan()));
 				}
 			}

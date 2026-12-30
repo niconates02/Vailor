@@ -1,0 +1,196 @@
+# Commands that set up the golems for photographs, in the form ScreenshotTour runs them.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player, by day, with no other mobs about.
+# All but the obsidian and the swamp golem are about a block tall: hence the near cameras, and the high ones over ripe wheat.
+# Golems with NoAI hold their pose. Scenes marked LIVE need their behaviour on the server and some time.
+
+gamemode creative @s
+time set 2000
+weather clear
+
+# -- 1. The five beside each other, from the front. Compare with art/golems_preview.png. (camera: tp @s 9600.5 -60 9603.5 0 6)
+tp @s 9600.5 -60 9603.5 0 6
+summon vailor_stonewake:hay_golem 9595.5 -60 9609.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_stonewake:clay_golem 9597.8 -60 9609.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_stonewake:mossy_golem 9600.3 -60 9609.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_stonewake:amethyst_golem 9602.6 -60 9609.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_stonewake:swamp_golem 9605.5 -60 9609.5 {NoAI:1b,lurking:0b,Rotation:[180f,0f]}
+
+# -- 2. The same from behind: crystals, moss, roots, vines. (camera: tp @s 9600.5 -60 9615.5 180 6)
+tp @s 9600.5 -60 9615.5 180 6
+
+# -- 3. At rest: all heads down. (camera: tp @s 9630.5 -60 9605.5 0 13)
+tp @s 9630.5 -60 9605.5 0 13
+summon vailor_stonewake:hay_golem 9628 -60 9609.5 {NoAI:1b,order:"REST",Rotation:[180f,0f]}
+summon vailor_stonewake:clay_golem 9629.8 -60 9609.5 {NoAI:1b,order:"REST",Rotation:[180f,0f]}
+summon vailor_stonewake:mossy_golem 9631.6 -60 9609.5 {NoAI:1b,order:"REST",Rotation:[180f,0f]}
+summon vailor_stonewake:amethyst_golem 9633.2 -60 9609.5 {NoAI:1b,order:"REST",Rotation:[180f,0f]}
+
+# -- 4. Bundles on the back in three sizes, seen from behind. (camera: tp @s 9660.5 -60 9606.3 0 17)
+tp @s 9660.5 -60 9606.3 0 17
+summon vailor_stonewake:hay_golem 9659 -60 9609.5 {NoAI:1b,Rotation:[25f,0f],bundle:[{id:"minecraft:wheat",count:8}]}
+summon vailor_stonewake:hay_golem 9660.5 -60 9609.5 {NoAI:1b,Rotation:[25f,0f],bundle:[{id:"minecraft:wheat",count:64},{id:"minecraft:carrot",count:64},{id:"minecraft:potato",count:64},{id:"minecraft:beetroot",count:64},{id:"minecraft:wheat_seeds",count:64}]}
+summon vailor_stonewake:hay_golem 9662 -60 9609.5 {NoAI:1b,Rotation:[25f,0f],bundle:[{id:"minecraft:wheat",count:64},{id:"minecraft:wheat",count:64},{id:"minecraft:carrot",count:64},{id:"minecraft:carrot",count:64},{id:"minecraft:potato",count:64},{id:"minecraft:potato",count:64},{id:"minecraft:beetroot",count:64},{id:"minecraft:beetroot",count:64},{id:"minecraft:wheat_seeds",count:64}]}
+
+# -- 5. Names and leads. The leads go to a fence. (camera: tp @s 9690.5 -60 9605.5 0 8)
+tp @s 9690.5 -60 9605.5 0 8
+setblock 9690 -60 9612 minecraft:oak_fence
+summon vailor_stonewake:hay_golem 9688.5 -60 9609.5 {NoAI:1b,Rotation:[180f,0f],CustomName:"Wisp",CustomNameVisible:1b,leash:[I;9690,-60,9612]}
+summon vailor_stonewake:clay_golem 9690.5 -60 9609.5 {NoAI:1b,Rotation:[180f,0f],CustomName:"Loam",CustomNameVisible:1b,leash:[I;9690,-60,9612]}
+summon vailor_stonewake:mossy_golem 9692.5 -60 9609.5 {NoAI:1b,Rotation:[180f,0f],CustomName:"Moss",CustomNameVisible:1b,leash:[I;9690,-60,9612]}
+
+# -- 6. What shines: crystals and the eyes of the swamp golem, at midnight. (camera: tp @s 9720.5 -60 9604.5 0 6)
+tp @s 9720.5 -60 9604.5 0 6
+time set 18000
+summon vailor_stonewake:amethyst_golem 9718.5 -60 9608.5 {NoAI:1b,Rotation:[160f,0f]}
+summon vailor_stonewake:amethyst_golem 9720.5 -60 9608.5 {NoAI:1b,Rotation:[20f,0f]}
+summon vailor_stonewake:swamp_golem 9723.5 -60 9609.5 {NoAI:1b,lurking:0b,Rotation:[180f,0f]}
+
+# -- 7. LIVE. A hay golem at a ripe field with its chest. Photograph after 100 to 400 ticks; it bends for about a second
+#       over each plant. (camera: tp @s 9750.5 -56 9602.5 0 38)
+time set 2000
+tp @s 9750.5 -56 9602.5 0 38
+fill 9747 -61 9606 9754 -61 9611 minecraft:farmland[moisture=7]
+setblock 9750 -61 9608 minecraft:water
+fill 9747 -60 9606 9754 -60 9611 minecraft:wheat[age=7] replace minecraft:air
+setblock 9750 -60 9608 minecraft:air
+setblock 9745 -60 9608 minecraft:chest[facing=east]
+summon vailor_stonewake:hay_golem 9746.5 -60 9609.5
+
+# -- 8. LIVE. Walking, each with its own gait, seen from the side. They walk about their home. After 60 to 300 ticks.
+#       (camera: tp @s 9780.5 -59 9603.5 0 18)
+tp @s 9780.5 -59 9603.5 0 18
+summon vailor_stonewake:hay_golem 9776.5 -60 9609.5
+summon vailor_stonewake:clay_golem 9779.5 -60 9609.5
+summon vailor_stonewake:mossy_golem 9782.5 -60 9609.5
+summon vailor_stonewake:amethyst_golem 9785.5 -60 9609.5
+
+# -- 9. The eggs in the hand and as items on the ground. (camera: tp @s 9810.5 -60 9606.5 0 35)
+tp @s 9810.5 -60 9606.5 0 35
+item replace entity @s hotbar.0 with vailor_stonewake:hay_golem_spawn_egg
+item replace entity @s hotbar.1 with vailor_stonewake:clay_golem_spawn_egg
+item replace entity @s hotbar.2 with vailor_stonewake:mossy_golem_spawn_egg
+item replace entity @s hotbar.3 with vailor_stonewake:amethyst_golem_spawn_egg
+item replace entity @s hotbar.4 with vailor_stonewake:swamp_golem_spawn_egg
+
+# -- 10. The healer at work, held still by healing:1b, and the hum, held by humming:1b. (camera: tp @s 9840.5 -60 9605.5 0 9)
+time set 2000
+tp @s 9840.5 -60 9605.5 0 9
+summon vailor_stonewake:mossy_golem 9838 -60 9609.5 {NoAI:1b,healing:1b,Rotation:[-90f,0f]}
+summon minecraft:villager 9839.6 -60 9609.5 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_stonewake:amethyst_golem 9843.5 -60 9609.5 {NoAI:1b,humming:1b,Rotation:[180f,0f]}
+
+# -- 11. The swamp golem: a mound with eyes, halfway up, standing. The one in the middle goes from mound to upright in 40 ticks
+#        after it appears, so photograph at once and again later. (camera: tp @s 9870.5 -60 9603.5 0 8)
+tp @s 9870.5 -60 9603.5 0 8
+fill 9864 -61 9606 9877 -61 9613 minecraft:mud
+summon vailor_stonewake:swamp_golem 9866.5 -60 9609.5 {NoAI:1b,lurking:1b,Rotation:[180f,0f]}
+summon vailor_stonewake:swamp_golem 9870.5 -60 9609.5 {NoAI:1b,rising:1b,Rotation:[180f,0f]}
+summon vailor_stonewake:swamp_golem 9874.5 -60 9609.5 {NoAI:1b,lurking:0b,Rotation:[180f,0f]}
+
+# -- 12. LIVE. The same at dusk, between lanterns, with its mind awake (before 13200 it is too light for it): it rises for a villager and strikes. After 20, 60 and 120 ticks.
+#        (camera: tp @s 9900.5 -60 9602.5 0 5)
+time set 13200
+tp @s 9900.5 -60 9602.5 0 5
+setblock 9896 -60 9612 minecraft:lantern
+setblock 9900 -60 9613 minecraft:lantern
+setblock 9905 -60 9612 minecraft:lantern
+setblock 9896 -60 9606 minecraft:lantern
+setblock 9905 -60 9606 minecraft:lantern
+summon minecraft:villager 9903 -60 9609.5 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_stonewake:swamp_golem 9898.5 -60 9609.5 {Rotation:[-90f,0f]}
+
+# -- 13. LIVE. Allays in the train of an amethyst golem. They dance while it hums, for 45 ticks about every half minute.
+#        (camera: tp @s 9930.5 -59 9604.5 0 12)
+time set 2000
+tp @s 9930.5 -59 9604.5 0 12
+summon vailor_stonewake:amethyst_golem 9930.5 -60 9609.5
+summon minecraft:allay 9928.5 -58 9609.5
+summon minecraft:allay 9929.5 -58 9611.5
+summon minecraft:allay 9932.5 -58 9610.5
+
+# -- 14. A hay golem bent over its ripe field, with its bundle, a chest and a barrel. (camera: tp @s 9968.6 -59 9603.6 -33 27)
+time set 2000
+tp @s 9968.6 -59 9603.6 -33 27
+fill 9966 -61 9607 9975 -61 9612 minecraft:farmland[moisture=7]
+fill 9966 -60 9607 9975 -60 9612 minecraft:wheat[age=7]
+fill 9966 -60 9607 9969 -60 9608 minecraft:wheat[age=0]
+setblock 9964 -60 9609 minecraft:chest[facing=east]
+setblock 9964 -60 9611 minecraft:barrel
+summon vailor_stonewake:hay_golem 9970.5 -60 9606.4 {NoAI:1b,harvesting:1b,Rotation:[0f,0f],bundle:[{id:"minecraft:wheat",count:64},{id:"minecraft:carrot",count:20},{id:"minecraft:potato",count:12},{id:"minecraft:wheat_seeds",count:30}]}
+
+# -- 15. LIVE. The same work done by itself: harvest, new seed, the way to the chest. After 100 to 600 ticks.
+#        (camera: tp @s 10000.5 -56 9602.5 0 38)
+tp @s 10000.5 -56 9602.5 0 38
+fill 9996 -61 9606 10005 -61 9612 minecraft:farmland[moisture=7]
+fill 9996 -60 9606 10005 -60 9612 minecraft:wheat[age=7]
+fill 9996 -60 9609 10005 -60 9610 minecraft:carrots[age=7]
+setblock 9998 -60 9609 minecraft:air
+setblock 9998 -61 9609 minecraft:water
+setblock 10003 -60 9609 minecraft:air
+setblock 10003 -61 9609 minecraft:water
+setblock 9994 -60 9609 minecraft:chest[facing=east]
+summon vailor_stonewake:hay_golem 9995.5 -60 9607.5
+
+# -- 16. A clay golem with two leads wound around its arm and two in its hand. (camera: tp @s 10040.5 -60 9605 0 10)
+tp @s 10040.5 -60 9605 0 10
+summon vailor_stonewake:clay_golem 10039.5 -60 9608.5 {NoAI:1b,leads:2,Rotation:[200f,0f],UUID:[I;1398034,7,-2147483647,1]}
+summon minecraft:cow 10042.5 -60 9610.5 {NoAI:1b,Rotation:[150f,0f],leash:{UUID:[I;1398034,7,-2147483647,1]}}
+summon minecraft:sheep 10041.5 -60 9612.5 {NoAI:1b,Rotation:[160f,0f],leash:{UUID:[I;1398034,7,-2147483647,1]}}
+
+# -- 17. LIVE. A clay golem fetches three strays and leads them home through its gate. After 200 to 900 ticks.
+#        (camera: tp @s 10091.5 -56 9594.5 0 18)
+tp @s 10091.5 -56 9594.5 0 18
+fill 10080 -60 9604 10088 -60 9612 minecraft:oak_fence outline
+fill 10081 -60 9605 10087 -60 9611 minecraft:air
+setblock 10088 -60 9608 minecraft:oak_fence_gate[facing=east]
+summon vailor_stonewake:clay_golem 10084.5 -60 9608.5 {leads:4}
+summon minecraft:cow 10100.5 -60 9607.5
+summon minecraft:sheep 10101.5 -60 9609.5
+summon minecraft:goat 10100.5 -60 9611.5
+
+# -- 18. The obsidian golem from the front, the side and behind; an armor stand as tall as a player, a copper and an iron golem.
+#        Compare with art/obsidian_choices.png, number 4. (camera: tp @s 10122 -60 9602.5 0 4)
+time set 2000
+tp @s 10122 -60 9602.5 0 4
+summon vailor_stonewake:obsidian_golem 10116 -60 9609.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_stonewake:obsidian_golem 10118.4 -60 9609.5 {NoAI:1b,Rotation:[90f,0f]}
+summon vailor_stonewake:obsidian_golem 10120.8 -60 9609.5 {NoAI:1b,Rotation:[0f,0f]}
+summon minecraft:armor_stand 10122.8 -60 9609.5 {ShowArms:1b,Rotation:[180f,0f]}
+summon minecraft:copper_golem 10124.6 -60 9609.5 {NoAI:1b,Rotation:[180f,0f]}
+summon minecraft:iron_golem 10127.2 -60 9609.5 {NoAI:1b,Rotation:[180f,0f]}
+
+# -- 18b. At rest, sitting. (camera: tp @s 10122 -60 9634.5 0 10)
+tp @s 10122 -60 9634.5 0 10
+summon vailor_stonewake:obsidian_golem 10120.5 -60 9638.5 {NoAI:1b,order:"REST",Rotation:[180f,0f]}
+summon vailor_stonewake:obsidian_golem 10123.5 -60 9638.5 {NoAI:1b,order:"REST",Rotation:[230f,0f]}
+
+# -- 19. LIVE. It comes to its owner, first at a run. Then a zombie goes for the owner, and it strikes. The owner has to be in survival,
+#        or no zombie cares. After 10, 20 and 30 ticks for the run, every 5 ticks from 40 to 160 for the blow: its arm is up only
+#        for about 5 ticks. (camera: tp @s 10150.5 -60 9602.5 0 5)
+tp @s 10150.5 -60 9602.5 0 5
+effect give @s minecraft:resistance 60 4 true
+gamemode survival @s
+summon vailor_stonewake:obsidian_golem 10148.5 -60 9614.5 {order:"FOLLOW",Rotation:[180f,0f]}
+data modify entity @e[type=vailor_stonewake:obsidian_golem,limit=1,sort=nearest] Owner set from entity @s UUID
+summon minecraft:zombie 10154.5 -60 9616.5 {PersistenceRequired:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1}},Rotation:[180f,0f]}
+
+# -- 20. At midnight: eyes, tear and crack glow, dimmer than the torch. (camera: tp @s 10180.5 -60 9604.5 0 4)
+gamemode creative @s
+time set 18000
+tp @s 10180.5 -60 9604.5 0 4
+summon vailor_stonewake:obsidian_golem 10179 -60 9608.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_stonewake:obsidian_golem 10181.5 -60 9608.5 {NoAI:1b,Rotation:[215f,0f]}
+setblock 10188 -60 9611 minecraft:torch
+
+# -- 21. LIVE. Two open doors in a wall. In the right one, seen from here, a golem stands still in the frame; through the left one another
+#        comes to its owner. Every 5 ticks from 5 to 60. (camera: tp @s 10211.5 -60 9603.5 0 5)
+time set 2000
+tp @s 10211.5 -60 9603.5 0 5
+fill 10205 -60 9609 10218 -58 9609 minecraft:oak_planks
+setblock 10212 -60 9609 minecraft:oak_door[facing=south,half=lower,open=true]
+setblock 10212 -59 9609 minecraft:oak_door[facing=south,half=upper,open=true]
+setblock 10209 -60 9609 minecraft:oak_door[facing=south,half=lower,open=true]
+setblock 10209 -59 9609 minecraft:oak_door[facing=south,half=upper,open=true]
+summon vailor_stonewake:obsidian_golem 10209.5 -60 9609.5 {NoAI:1b,Rotation:[180f,0f]}
+summon vailor_stonewake:obsidian_golem 10212.5 -60 9613.5 {order:"FOLLOW",Rotation:[180f,0f],Tags:["comes"]}
+data modify entity @e[type=vailor_stonewake:obsidian_golem,tag=comes,limit=1] Owner set from entity @s UUID

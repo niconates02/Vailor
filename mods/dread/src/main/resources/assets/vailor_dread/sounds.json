@@ -299,5 +299,47 @@
 			{ "name": "minecraft:block.candle.extinguish", "type": "event", "volume": 0.8, "pitch": 0.5 },
 			{ "name": "minecraft:entity.breeze.idle_ground", "type": "event", "volume": 0.2, "pitch": 0.5 }
 		]
+	},
+	"entity.wight.turn": {
+		"subtitle": "subtitles.vailor_dread.entity.wight.turn",
+		"sounds": [
+			{ "name": "minecraft:block.azalea_leaves.break", "type": "event", "volume": 0.9, "pitch": 0.6 },
+			{ "name": "minecraft:entity.player.breath", "type": "event", "volume": 0.8, "pitch": 0.5 }
+		]
+	},
+	"entity.wight.step": {
+		"subtitle": "subtitles.vailor_dread.entity.wight.step",
+		"sounds": [
+			{ "name": "minecraft:block.azalea_leaves.step", "type": "event", "volume": 0.8, "pitch": 0.7 },
+			{ "name": "minecraft:block.rooted_dirt.step", "type": "event", "volume": 0.6, "pitch": 0.7 }
+		]
+	},
+	"entity.wight.strike": {
+		"subtitle": "subtitles.vailor_dread.entity.wight.strike",
+		"sounds": [
+			{ "name": "minecraft:entity.player.attack.weak", "type": "event", "volume": 1, "pitch": 0.6 },
+			{ "name": "minecraft:block.wood.hit", "type": "event", "volume": 0.6, "pitch": 0.6 }
+		]
+	},
+	"entity.wight.hurt": {
+		"subtitle": "subtitles.vailor_dread.entity.wight.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.player.breath", "type": "event", "volume": 1, "pitch": 0.6 },
+			{ "name": "minecraft:block.wood.hit", "type": "event", "volume": 0.5, "pitch": 0.7 }
+		]
+	},
+	"entity.wight.death": {
+		"subtitle": "subtitles.vailor_dread.entity.wight.death",
+		"sounds": [
+			{ "name": "minecraft:entity.player.breath", "type": "event", "volume": 1, "pitch": 0.5 },
+			{ "name": "minecraft:block.azalea_leaves.fall", "type": "event", "volume": 1, "pitch": 0.5 }
+		]
+	},
+	"item.hollow_voice.call": {
+		"subtitle": "subtitles.vailor_dread.item.hollow_voice.call",
+		"sounds": [
+			{ "name": "minecraft:entity.fox.screech", "type": "event", "volume": 0.6, "pitch": 0.7 },
+			{ "name": "minecraft:entity.parrot.ambient", "type": "event", "volume": 0.6, "pitch": 0.6 }
+		]
 	}
 }

@@ -77,10 +77,16 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("guide", ScreenshotTour::guide);
 			scenes.put("guidePlans", ScreenshotTour::guidePlans);
 			scenes.put("guideElves", ScreenshotTour::guideElves);
+			scenes.put("guideNew", ScreenshotTour::guideNew);
+			scenes.put("obsidian", ScreenshotTour::obsidian);
+			scenes.put("penned", ScreenshotTour::penned);
+			scenes.put("mound", ScreenshotTour::mound);
 			scenes.put("goldenCheese", ScreenshotTour::goldenCheese);
 			scenes.put("guideHands", ScreenshotTour::guideHands);
 			scenes.put("petBeds", ScreenshotTour::petBeds);
 			scenes.put("petJourneys", ScreenshotTour::petJourneys);
+			scenes.put("golems", ScreenshotTour::golems);
+			scenes.put("allays", ScreenshotTour::allays);
 			scenes.put("elfJourneys", ScreenshotTour::elfJourneys);
 			scenes.put("elfEnd", ScreenshotTour::elfEnd);
 			scenes.put("lateLooks", ScreenshotTour::lateLooks);
@@ -96,6 +102,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("moved", ScreenshotTour::moved);
 			scenes.put("encoreFixes", ScreenshotTour::encoreFixes);
 			scenes.put("forestLooks", ScreenshotTour::forestLooks);
+			scenes.put("bigBeasts", ScreenshotTour::bigBeasts);
 			scenes.put("houseElves", ScreenshotTour::houseElves);
 			scenes.put("wildfire", ScreenshotTour::wildfire);
 			scenes.put("pets", ScreenshotTour::pets);
@@ -690,6 +697,96 @@ public final class ScreenshotTour implements FabricClientGameTest {
 	}
 
 	/** Pages of the book that changed after the great photo run: all about elves, and the gears. */
+	/** The swamp golem as a mound: on its page, and in the world from the moment it appears. */
+	private static void mound(Tour tour) {
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.runAsPlayer(section(Path.of("../../../../stonewake/art/photo-commands.txt"), "# -- 11."));
+		for (int i = 1; i <= 5; i++) {
+			tour.shoot("mound_" + i, i == 1 ? 1 : 10);
+		}
+		tour.context.getInput().resizeWindow(1720, 1130);
+		page(tour, "mound_page", "stonewake", 9, 0);
+		tour.context.setScreen(() -> null);
+		tour.context.getInput().resizeWindow(1280, 720);
+	}
+
+	/** The obsidian golem: beside others, at rest, following and striking, at night, in a door. */
+	private static void obsidian(Tour tour) {
+		Path file = Path.of("../../../../stonewake/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.runAsPlayer(section(file, "# -- 18."));
+		tour.shoot("obsidian_row", 40);
+		tour.runAsPlayer("tp @s 10116 -60 9606.3 0 8");
+		tour.shoot("obsidian_close", 20);
+		tour.runAsPlayer(section(file, "# -- 18b."));
+		tour.shoot("obsidian_rest", 40);
+		tour.runAsPlayer(section(file, "# -- 19."));
+		tour.run("kill @e[type=vailor_stonewake:obsidian_golem]", "kill @e[type=zombie]");
+		tour.runAsPlayer("""
+				tp @s 10150.5 -60 9602.5 0 8
+				summon vailor_stonewake:obsidian_golem 10148.6 -60 9605.5 {order:"FOLLOW",Rotation:[270f,0f]}
+				data modify entity @e[type=vailor_stonewake:obsidian_golem,limit=1,sort=nearest] Owner set from entity @s UUID
+				summon minecraft:zombie 10152.6 -60 9607.5 {PersistenceRequired:1b,equipment:{head:{id:"minecraft:leather_helmet",count:1}},Rotation:[180f,0f]}""");
+		for (int i = 1; i <= 36; i++) {
+			tour.shoot("obsidian_fight_" + i, 3);
+		}
+		tour.run("kill @e[type=vailor_stonewake:obsidian_golem]", "kill @e[type=item]");
+		tour.runAsPlayer(section(file, "# -- 20."));
+		tour.shoot("obsidian_night", 40);
+		tour.runAsPlayer(section(file, "# -- 21."));
+		for (int i = 1; i <= 12; i++) {
+			tour.shoot("obsidian_door_" + i, 5);
+		}
+		tour.run("kill @e[type=vailor_stonewake:obsidian_golem]", "kill @e[type=item]");
+		tour.runAsPlayer(section(file, "# -- 17."));
+		for (int i = 1; i <= 4; i++) {
+			tour.shoot("obsidian_herd_" + i, 200);
+		}
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	/** A clay golem brings three strays home, and a guard finds its place beside its owner. */
+	private static void penned(Tour tour) {
+		Path file = Path.of("../../../../stonewake/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.runAsPlayer(section(file, "# -- 17."));
+		tour.runAsPlayer("tp @s 10093.5 -55.5 9598.5 25 22");
+		for (int i = 1; i <= 15; i++) {
+			tour.shoot("penned_" + i, 60);
+		}
+		for (String kind : new String[] {"obsidian", "clay"}) {
+			tour.run("kill @e[type=vailor_stonewake:clay_golem]");
+			tour.runAsPlayer("""
+					tp @s 10150.5 -60 9702.5 0 8
+					summon vailor_stonewake:%s_golem 10150.5 -60 9714.5 {order:"FOLLOW",Rotation:[180f,0f]}
+					data modify entity @e[type=vailor_stonewake:%s_golem,limit=1,sort=nearest] Owner set from entity @s UUID""".formatted(kind, kind));
+			for (int i = 1; i <= 8; i++) {
+				tour.shoot("penned_" + kind + "_" + i, 20);
+			}
+			// From above and behind, to see where it has gone.
+			tour.runAsPlayer("tp @s ~ ~ ~ 180 8");
+			tour.shoot("penned_" + kind + "_behind", 10);
+			tour.run("kill @e[type=vailor_stonewake:obsidian_golem]");
+		}
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	private static void guideNew(Tour tour) {
+		tour.run("gamemode creative @a", "time set 6000", "weather clear", "tp @a 1700.5 -60 1702.5 0 10");
+		tour.context.waitTicks(40);
+		tour.context.getInput().resizeWindow(1720, 1130);
+		for (int turns = 0; turns < 11; turns++) {
+			page(tour, "stonewake_" + turns, "stonewake", turns, 0);
+		}
+		for (int turns = 0; turns < 6; turns++) {
+			page(tour, "refrain_" + turns, "refrain", turns, 0);
+		}
+		tour.context.setScreen(() -> null);
+		tour.context.getInput().resizeWindow(1280, 720);
+	}
+
 	private static void guideElves(Tour tour) {
 		tour.run("gamemode creative @a", "time set 6000", "weather clear", "tp @a 1700.5 -60 1702.5 0 10");
 		tour.context.waitTicks(40);
@@ -842,6 +939,40 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.shoot("hidden_hungers", 40);
 	}
 
+	/** The bears of every wood, their armour, alligators lying in wait, and the largest animals beside a person. */
+	private static void bigBeasts(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String armoured = ",Owner:[I;0,0,0,1],equipment:{body:{id:\"vailor_wilds:bear_armor\",count:1}}";
+		String person = "summon minecraft:mannequin %s -60 %s {Rotation:[180f,0f],immovable:1b}";
+		tour.run("time set 2000", "weather clear", "clear @a");
+		tour.stand(5600, 1, -1, 0, 10);
+		for (int i = 0; i < 6; i++) {
+			tour.run(animal.formatted("bear", 5594.6 + i * 2.2, "-60", "6", i < 3 ? 205 : 155, ",Variant:" + i));
+		}
+		tour.shoot("bears", 40);
+		tour.stand(5700, 1, 0, 0, 12);
+		tour.run(animal.formatted("bear", 5698, "-60", "6", 215, armoured), animal.formatted("bear", 5702.5, "-60", "7", 120, ",Variant:3" + armoured),
+				person.formatted(5700.2, 7));
+		tour.shoot("bear_armor", 40);
+		tour.run("fillbiome 5784 -64 -4 5816 -50 26 minecraft:swamp", "fill 5788 -63 3 5812 -61 22 minecraft:water", "fill 5788 -64 3 5812 -64 22 minecraft:mud",
+				"fill 5787 -61 0 5813 -61 2 minecraft:mud",
+				"fill 5789 -60 14 5795 -60 18 minecraft:lily_pad", "setblock 5800 -60 9 minecraft:lily_pad", "setblock 5794 -60 6 minecraft:lily_pad");
+		tour.stand(5800, 1.5, -2, 0, 18);
+		tour.run(animal.formatted("alligator", 5797, "-60.93", "8", 215, ""), animal.formatted("alligator", 5803, "-60.93", "11", 150, ",Variant:2"),
+				animal.formatted("alligator", 5804.5, "-60", "2.2", 110, ",Variant:3"), person.formatted(5806.5, 1.5));
+		tour.shoot("alligators_hidden", 40);
+		String[][] rows = {{"lion", "tiger", "gorilla", "bear"}, {"rhino", "hippo", "elephant", "giraffe"}};
+		for (int row = 0; row < rows.length; row++) {
+			int x = 5900 + row * 100;
+			tour.stand(x, row == 0 ? 1 : 2, row == 0 ? 0 : -3, 0, row == 0 ? 10 : 5);
+			for (int i = 0; i < 4; i++) {
+				tour.run(animal.formatted(rows[row][i], x + (i - 1.5) * (row == 0 ? 2.7 : 4.2), "-60", row == 0 ? "6" : "8", 215, ""));
+			}
+			tour.run(person.formatted(x, row == 0 ? 4.8 : 6));
+			tour.shoot("big_" + (row + 1), 40);
+		}
+	}
+
 	private static void forestLooks(Tour tour) {
 		String animal = "summon vailor_wilds:%s %s -60 %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]}";
 		tour.run("time set 2000", "weather clear");
@@ -966,6 +1097,79 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.run("gamemode creative @a", "time set 2000");
 		tour.runAsPlayer(section(Path.of("../../../../wilds/art/photo-commands-looks.txt"), "# -- Capybaras, otter"));
 		tour.shoot("capybara", 40);
+	}
+
+	private static void golems(Tour tour) {
+		Path file = Path.of("../../../../stonewake/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		// The number in the list, the name of the pictures, and the ticks before each of them.
+		Object[][] scenes = {{1, "front", 40}, {2, "back", 20}, {3, "rest", 60}, {4, "bundles", 40}, {5, "names", 40}, {6, "night", 40},
+				{8, "walk", 60, 70, 70}, {10, "healing", 40}, {11, "swamp", 5, 15, 40}, {12, "swamp_hunt", 20, 40, 60}, {13, "allays", 200, 200, 200},
+				{14, "hay_close", 40}, {15, "field", 100, 150, 150, 200}, {16, "clay_leads", 40}, {17, "clay_herd", 200, 150, 150, 200, 200}};
+		for (Object[] scene : scenes) {
+			if (!scene[1].equals("night") && !scene[1].equals("swamp_hunt")) {
+				tour.run("time set 2000");
+			}
+			tour.runAsPlayer(section(file, "# -- " + scene[0] + "."));
+			for (int i = 2; i < scene.length; i++) {
+				tour.shoot("golems_" + scene[1] + (scene.length > 3 ? "_" + (i - 1) : ""), (int) scene[i]);
+			}
+		}
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.runAsPlayer(section(file, "# -- 9."));
+		tour.shoot("golems_eggs", 20);
+		tour.run("clear @a");
+	}
+
+	private static void allays(Tour tour) {
+		Path file = Path.of("../../../../refrain/art/photo-commands.txt");
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.runAsPlayer(section(file, "# -- All five"));
+		tour.shoot("allays_front", 40);
+		tour.run("time set 13000");
+		tour.shoot("allays_dusk", 20);
+		tour.run("time set 2000");
+		tour.runAsPlayer(section(file, "# -- The same from behind"));
+		tour.shoot("allays_back", 40);
+		tour.runAsPlayer("tp @s 1880.5 -60 1800.5 0 15\n" + section(file, "# -- Each alone"));
+		String[] colors = {"green", "red", "orange", "pink", "yellow"};
+		for (int i = 0; i < colors.length; i++) {
+			tour.runAsPlayer("tp @s " + (1860 + i * 10) + ".5 -60 1800.5 0 15");
+			tour.shoot("allays_close_" + colors[i], 20);
+		}
+		// At home: the elves' dappled forest without the elves, then a corner of a lush cave.
+		tour.runAsPlayer("tp @s 850.5 -59 791.5 180 2");
+		tour.runAsPlayer(section(Path.of("../../../../household/art/photo-commands.txt"), "# -- A band in a Dappled Forest").lines()
+				.filter(line -> !line.startsWith("summon") && !line.startsWith("tp") && !line.startsWith("time")).collect(Collectors.joining("\n")));
+		tour.runAsPlayer("time set 5000\ntp @s 850.5 -59.6 790.5 180 0\n" + allay("red", 848.6, -58.9, 787.2) + allay("orange", 850.4, -58.4, 786.6) + allay("pink", 852.3, -58.9, 787.3));
+		tour.shoot("allays_forest", 60);
+		tour.runAsPlayer("""
+				tp @s 1950.5 -60 1800.5 0 0
+				fill 1943 -61 1797 1958 -52 1812 minecraft:stone
+				fill 1944 -60 1798 1957 -55 1811 minecraft:air
+				fill 1944 -61 1798 1957 -61 1811 minecraft:moss_block
+				fill 1944 -60 1809 1957 -55 1811 minecraft:moss_block
+				fill 1944 -54 1798 1957 -54 1811 minecraft:moss_block
+				fill 1946 -55 1806 1946 -56 1806 minecraft:cave_vines_plant[berries=true]
+				fill 1949 -55 1808 1949 -57 1808 minecraft:cave_vines_plant[berries=true]
+				fill 1953 -55 1807 1953 -56 1807 minecraft:cave_vines_plant[berries=true]
+				fill 1955 -55 1805 1955 -57 1805 minecraft:cave_vines_plant[berries=true]
+				setblock 1950 -55 1803 minecraft:cave_vines_plant[berries=true]
+				setblock 1947 -60 1807 minecraft:flowering_azalea
+				setblock 1954 -60 1808 minecraft:azalea
+				setblock 1951 -60 1807 minecraft:moss_carpet
+				setblock 1952 -54 1800 minecraft:shroomlight
+				setblock 1947 -54 1801 minecraft:shroomlight
+				""" + allay("green", 1950.4, -58.9, 1804.2));
+		tour.shoot("allays_lush", 60);
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	private static String allay(String color, double x, double y, double z) {
+		return "summon minecraft:allay %s %s %s {NoAI:1b,Rotation:[%df,0f],\"fabric:attachments\":{\"vailor_refrain:color\":\"%s\"}}%n"
+				.formatted(x, y, z, z > 1000 ? 165 : 10, color);
 	}
 
 	private static void petJourneys(Tour tour) {
@@ -1322,7 +1526,8 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		String animal = "summon vailor_wilds:%s %s %d %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
 		String saddled = ",Owner:[I;0,0,0,1],equipment:{saddle:{id:\"minecraft:saddle\",count:1}}";
 		tour.stand(3000, 1.8, -3, 0, 10);
-		tour.run(animal.formatted("bear", "3005", GROUND, "4", 145, saddled),
+		tour.run(animal.formatted("bear", "3005", GROUND, "4", 145,
+						",Owner:[I;0,0,0,1],equipment:{body:{id:\"vailor_wilds:bear_armor\",count:1}}"),
 				animal.formatted("bear", "3002.7", GROUND, "3", 160, ",Variant:1,Age:-24000"),
 				animal.formatted("moose", "3002.5", GROUND, "8", 160, ",Variant:0"),
 				animal.formatted("moose", "2999", GROUND, "9", 200, ",Variant:1" + saddled),

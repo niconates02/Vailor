@@ -30,7 +30,7 @@ import net.minecraft.world.level.material.PushReaction;
 /** Animals of rivers, swamps and their banks. */
 public final class RiverAnimals {
 	public static final EntityType<Alligator> ALLIGATOR = AnimalType.of("alligator", Alligator::new, MobCategory.CREATURE)
-			.sized(1.3F, 0.65F, 0.5F)
+			.sized(1.22F, 0.6F, 0.55F).grown(1.6F)
 			.attributes(Alligator.createAttributes())
 			.placed(Spawning.ON_LAND_OR_IN_WATER, RiverSpawning.onTheBanksOf("alligator", 4))
 			.spawning(4, 1, 2)
@@ -39,7 +39,7 @@ public final class RiverAnimals {
 	public static final AnimalEggBlock ALLIGATOR_NEST = nest("alligator_nest", () -> ALLIGATOR, "alligator_nests_on", 7);
 
 	public static final EntityType<Hippo> HIPPO = AnimalType.of("hippo", Hippo::new, MobCategory.CREATURE)
-			.sized(1.7F, 1.45F, 1.1F)
+			.sized(1.56F, 1.45F, 1.1F).grown(1.25F)
 			.attributes(Hippo.createAttributes())
 			.placed(Spawning.ON_LAND_OR_IN_WATER, RiverSpawning.onTheBanksOf("hippo", 4))
 			.spawning(2, 2, 3)
@@ -51,7 +51,7 @@ public final class RiverAnimals {
 			.spawning(3, 2, 3)
 			.register();
 	public static final EntityType<Capybara> CAPYBARA = AnimalType.of("capybara", Capybara::new, MobCategory.CREATURE)
-			.sized(0.9F, 0.9F, 0.75F).with(type -> type.passengerAttachments(0.88F))
+			.sized(0.9F, 0.9F, 0.75F).seat(0.88F)
 			.attributes(Capybara.createAttributes())
 			.placed(Spawning.ON_LAND_OR_IN_WATER, RiverSpawning.onTheBanksOf("capybara", 5))
 			.spawning(3, 2, 4)

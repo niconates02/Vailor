@@ -95,12 +95,12 @@ public final class PetKeepingTest {
 	public void mountsAreNotPets(GameTestHelper helper) {
 		lawn(helper);
 		TestPlayer player = TestPlayer.join(helper, 10.5, 1, 11.5);
-		WildAnimal bear = pet(helper, ForestAnimals.BEAR, player, 12.5, 11.5);
-		check(helper, !bear.isPet() && bear.collar() == null, "a bear is no lap dog");
-		use(player, bear, Items.AIR);
-		check(helper, bear.isOrderedToSit(), "did not sit");
-		use(player, bear, Items.AIR);
-		check(helper, !bear.isOrderedToSit() && bear.keeping().order() == Order.FOLLOW, "did not get up");
+		WildAnimal moose = pet(helper, ForestAnimals.MOOSE, player, 12.5, 11.5);
+		check(helper, !moose.isPet() && moose.collar() == null, "a moose is no lap dog");
+		use(player, moose, Items.AIR);
+		check(helper, moose.isOrderedToSit(), "did not sit");
+		use(player, moose, Items.AIR);
+		check(helper, !moose.isOrderedToSit() && moose.keeping().order() == Order.FOLLOW, "did not get up");
 		player.leave();
 		helper.succeed();
 	}

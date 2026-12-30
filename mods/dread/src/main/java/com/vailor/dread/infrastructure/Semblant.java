@@ -290,6 +290,11 @@ public final class Semblant extends Monster implements DreadSource, Haunts.Haunt
 		return entityData.get(DATA_SHED) == 0;
 	}
 
+	@Override
+	public boolean isInDisguise() {
+		return isWorn();
+	}
+
 	private boolean isTrueForm() {
 		return entityData.get(DATA_SHED) == 1;
 	}

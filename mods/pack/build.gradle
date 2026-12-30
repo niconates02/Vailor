@@ -1,5 +1,5 @@
 // Dev-only: `gradlew :pack:runClient` starts the game with every mod loaded.
-def ALL = ['core', 'dread', 'machina', 'wilds', 'arcana', 'harvest', 'kingdom', 'encore', 'household', 'guide']
+def ALL = ['core', 'dread', 'machina', 'wilds', 'arcana', 'harvest', 'kingdom', 'encore', 'household', 'stonewake', 'refrain', 'guide']
 ALL.each { evaluationDependsOn(":$it") }
 
 // Leaves mods out of the running game, though the tests still compile against them:

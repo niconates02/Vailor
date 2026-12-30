@@ -1,0 +1,43 @@
+# Commands that set up the allays for photographs, in the form ScreenshotTour runs them.
+# Flat world, ground level y=-60 (feet at -60, grass at -61). Run as a player, by day, with no other mobs about.
+# An allay is 0.6 blocks tall: stand close.
+
+gamemode creative @s
+time set 2000
+weather clear
+
+# -- All five and a blue one between them, from the front (camera: tp @s 1800.5 -60 1800.5 0 5, facing south)
+tp @s 1800.5 -60 1800.5 0 5
+summon minecraft:allay 1798.0 -59 1803.0 {NoAI:1b,Rotation:[180f,0f],"fabric:attachments":{"vailor_refrain:color":"green"}}
+summon minecraft:allay 1799.0 -59 1803.0 {NoAI:1b,Rotation:[180f,0f],"fabric:attachments":{"vailor_refrain:color":"red"}}
+summon minecraft:allay 1800.0 -59 1803.0 {NoAI:1b,Rotation:[180f,0f],"fabric:attachments":{"vailor_refrain:color":"orange"}}
+summon minecraft:allay 1801.0 -59 1803.0 {NoAI:1b,Rotation:[180f,0f]}
+summon minecraft:allay 1802.0 -59 1803.0 {NoAI:1b,Rotation:[180f,0f],"fabric:attachments":{"vailor_refrain:color":"pink"}}
+summon minecraft:allay 1803.0 -59 1803.0 {NoAI:1b,Rotation:[180f,0f],"fabric:attachments":{"vailor_refrain:color":"yellow"}}
+
+# -- The same from behind, wings and all (camera: tp @s 1830.5 -60 1800.5 0 5)
+tp @s 1830.5 -60 1800.5 0 5
+summon minecraft:allay 1828.5 -59 1803.0 {NoAI:1b,Rotation:[20f,0f],"fabric:attachments":{"vailor_refrain:color":"green"}}
+summon minecraft:allay 1829.5 -59 1803.0 {NoAI:1b,Rotation:[20f,0f],"fabric:attachments":{"vailor_refrain:color":"red"}}
+summon minecraft:allay 1830.5 -59 1803.0 {NoAI:1b,Rotation:[20f,0f],"fabric:attachments":{"vailor_refrain:color":"orange"}}
+summon minecraft:allay 1831.5 -59 1803.0 {NoAI:1b,Rotation:[20f,0f],"fabric:attachments":{"vailor_refrain:color":"pink"}}
+summon minecraft:allay 1832.5 -59 1803.0 {NoAI:1b,Rotation:[20f,0f],"fabric:attachments":{"vailor_refrain:color":"yellow"}}
+
+# -- Each alone and close, holding something (cameras: tp @s <x> -60 1800.5 0 15, with x = 1860.5, 1870.5, 1880.5, 1890.5, 1900.5)
+summon minecraft:allay 1860.5 -59 1802.2 {NoAI:1b,Rotation:[150f,0f],equipment:{mainhand:{id:"minecraft:glow_berries",count:1}},"fabric:attachments":{"vailor_refrain:color":"green"}}
+summon minecraft:allay 1870.5 -59 1802.2 {NoAI:1b,Rotation:[150f,0f],equipment:{mainhand:{id:"minecraft:apple",count:1}},"fabric:attachments":{"vailor_refrain:color":"red"}}
+summon minecraft:allay 1880.5 -59 1802.2 {NoAI:1b,Rotation:[150f,0f],equipment:{mainhand:{id:"minecraft:pumpkin_pie",count:1}},"fabric:attachments":{"vailor_refrain:color":"orange"}}
+summon minecraft:allay 1890.5 -59 1802.2 {NoAI:1b,Rotation:[150f,0f],equipment:{mainhand:{id:"minecraft:pink_petals",count:1}},"fabric:attachments":{"vailor_refrain:color":"pink"}}
+summon minecraft:allay 1900.5 -59 1802.2 {NoAI:1b,Rotation:[150f,0f],equipment:{mainhand:{id:"minecraft:honeycomb",count:1}},"fabric:attachments":{"vailor_refrain:color":"yellow"}}
+
+# -- At dusk: can they still be told apart? (camera: tp @s 1800.5 -60 1800.5 0 5, after the first picture)
+time set 13000
+
+# -- One in its place, only in generated land: near the nearest dappled forest, then beside the player.
+#    locate biome minecraft:dappled_forest   (then tp there)
+#    summon minecraft:allay ^ ^1 ^3 {"fabric:attachments":{"vailor_refrain:color":"orange"}}
+#    locate biome minecraft:lush_caves       (then tp there)
+#    summon minecraft:allay ^ ^1 ^3 {"fabric:attachments":{"vailor_refrain:color":"green"}}
+
+# -- The eggs in the hand and in the creative tab "Vailor: Adding Allays". Hovering shows "Pink Allay Spawn Egg".
+give @s minecraft:allay_spawn_egg[item_name={translate:"item.vailor_refrain.pink_allay_spawn_egg"},item_model="vailor_refrain:pink_allay_spawn_egg",entity_data={id:"minecraft:allay","fabric:attachments":{"vailor_refrain:color":"pink"}}]

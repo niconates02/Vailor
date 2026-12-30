@@ -1,4 +1,6 @@
 """Textures of the river animals. Run from mods/wilds: python art/river.py"""
+from random import Random
+
 from PIL import Image
 from animal_canvas import PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
 
@@ -7,21 +9,27 @@ OTTER_EYE = (148, 104, 72)
 CAPYBARA_EYE = (120, 82, 54)
 
 
-def alligator(name, back, side, belly, mark, eye, seed):
-    tooth, gum = (232, 226, 204), (150, 84, 84)
+def alligator(name, back, side, belly, mark, eye, seed, weed=None):
+    """Broken up in blotches, with a dull belly, stained teeth and, in still water, duckweed on its back."""
+    tooth, gum = mix((214, 204, 170), side, 0.4), (128, 78, 74)
+    flecks = Random(seed * 7)
+    blotch = [[flecks.random() for _ in range(12)] for _ in range(12)]
+    leaves = {(flecks.randrange(20), flecks.randrange(24)) for _ in range(34)} if weed else set()
     claw = mix(mark, (200, 190, 160), 0.45)
 
     def scales(x, y, colour):
         """Rows of plates: every other pixel sits lower and darker."""
-        return mix(colour, mark, 0.38 if (x + (y // 2) * 2) % 4 == 0 else 0.12 if y % 2 else 0)
+        patch = blotch[y // 3 % 12][x // 3 % 12]
+        colour = mix(colour, mark, 0.45) if patch < 0.3 else mix(colour, belly, 0.22) if patch > 0.8 else colour
+        return mix(colour, mark, 0.3 if (x + (y // 2) * 2) % 4 == 0 else 0.1 if y % 2 else 0)
 
     def hide(face, x, y, fw, fh):
         if face == "down":
             return mix(belly, side, 0.2 if y % 3 == 0 else 0)
         if face == "up":
-            return scales(x, y, mix(back, mark, 0.45 if y % 6 < 2 else 0))
+            return weed if (x, y) in leaves else scales(x, y, back)
         low = (y + 1) / fh
-        if low > 0.8:
+        if low > 0.9:
             return belly
         band = 0.35 if ahead(face, x, fw) % 6 < 2 and face in ("left", "right") else 0
         return scales(x, y, mix(mix(back, side, low * 1.2), mark, band))
@@ -37,15 +45,15 @@ def alligator(name, back, side, belly, mark, eye, seed):
         if face == "down":
             return belly
         if face in ("left", "right") and y >= fh - 2:
-            return mix(belly, side, 0.3)
+            return mix(belly, side, 0.65)
         return scales(x, y, mix(back, side, y / fh if face != "up" else 0))
 
     def snout(face, x, y, fw, fh):
         if face == "down":
             return gum
         if face != "up" and y == fh - 1:
-            return mix(belly, side, 0.45)
-        return scales(x, y, back)
+            return mix(belly, side, 0.7)
+        return weed if face == "up" and (x + 9, y) in leaves else scales(x, y, back)
 
     def nostrils(face, x, y, fw, fh):
         return mark if face == "up" and x in (0, fw - 1) and y == fh - 1 else mix(back, mark, 0.2)
@@ -63,7 +71,7 @@ def alligator(name, back, side, belly, mark, eye, seed):
     def jaw(face, x, y, fw, fh):
         if face == "up":
             return mix(gum, (190, 120, 110), 0.5 if 1 < x < fw - 2 else 0)
-        return belly if face == "down" or y else mix(belly, side, 0.4)
+        return belly if face == "down" else mix(belly, side, 0.75 if y else 0.85)
 
     def leg(face, x, y, fw, fh):
         return belly if face == "down" else scales(x, y, mix(back, side, 0.5))
@@ -89,7 +97,7 @@ def alligator(name, back, side, belly, mark, eye, seed):
     s.box(98, 50, 2, 4, 13, hide)
     s.box(98, 67, 0, 3, 13, crest)
     s.box(0, 82, 5, 3, 4, leg)
-    s.box(38, 82, 3, 4, 4, leg)
+    s.box(38, 82, 3, 3, 4, leg)
     s.box(18, 82, 4, 1, 6, foot)
     s.save(name)
 
@@ -619,7 +627,9 @@ def nest():
 
 
 if __name__ == "__main__":
-    alligator("alligator", (66, 76, 48), (88, 94, 58), (186, 178, 132), (36, 42, 30), (206, 168, 52), 3)
+    alligator("alligator", (62, 70, 42), (76, 80, 50), (122, 116, 80), (34, 40, 26), (150, 128, 52), 3, (92, 122, 48))
+    alligator("alligator_mud", (74, 60, 46), (88, 72, 54), (126, 108, 82), (42, 34, 28), (146, 116, 58), 5)
+    alligator("alligator_river", (78, 76, 60), (96, 92, 72), (138, 130, 102), (46, 46, 38), (150, 132, 70), 6)
     alligator("alligator_pale", (214, 208, 186), (226, 220, 200), (240, 236, 222), (172, 160, 140), (196, 92, 92), 4)
 
     def snout(img):

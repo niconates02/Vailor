@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "com.vailor.stonewake.infrastructure.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": ["AbstractCubeMobMixin", "BlockItemMixin", "CarvedPumpkinBlockMixin", "EntityMixin", "MobMixin", "NearestAttackableTargetGoalMixin", "ServerExplosionMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

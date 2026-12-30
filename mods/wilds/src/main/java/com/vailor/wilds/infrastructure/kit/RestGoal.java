@@ -37,7 +37,8 @@ public final class RestGoal extends FindPlaceGoal {
 
 	@Override
 	public double acceptedDistance() {
-		return 1.2 + mob.getBbWidth() / 2;
+		// A big one could be near enough and still have its tail end in the water.
+		return mob.isInWater() ? 1 : 1.2 + mob.getBbWidth() * (mob.getBbWidth() > 2 ? 0.75 : 0.5);
 	}
 
 	@Override

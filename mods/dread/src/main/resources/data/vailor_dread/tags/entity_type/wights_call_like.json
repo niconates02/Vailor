@@ -1,0 +1,25 @@
+{
+	"values": [
+		"minecraft:wolf",
+		"minecraft:fox",
+		"minecraft:cow",
+		"minecraft:sheep",
+		"minecraft:pig",
+		"minecraft:chicken",
+		"minecraft:rabbit",
+		"minecraft:cat",
+		"minecraft:goat",
+		"minecraft:donkey",
+		"minecraft:horse",
+		{ "id": "vailor_wilds:bear", "required": false },
+		{ "id": "vailor_wilds:deer", "required": false },
+		{ "id": "vailor_wilds:boar", "required": false },
+		{ "id": "vailor_wilds:raccoon", "required": false },
+		{ "id": "vailor_wilds:owl", "required": false },
+		{ "id": "vailor_wilds:moose", "required": false },
+		{ "id": "vailor_wilds:eagle", "required": false },
+		{ "id": "vailor_wilds:skunk", "required": false },
+		{ "id": "vailor_wilds:snake", "required": false },
+		{ "id": "vailor_wilds:duck", "required": false }
+	]
+}

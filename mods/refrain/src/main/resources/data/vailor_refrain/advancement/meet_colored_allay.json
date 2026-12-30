@@ -1,0 +1,43 @@
+{
+	"parent": "minecraft:husbandry/root",
+	"display": {
+		"icon": {
+			"id": "minecraft:allay_spawn_egg",
+			"components": {
+				"minecraft:item_model": "vailor_refrain:green_allay_spawn_egg"
+			}
+		},
+		"title": {
+			"translate": "advancements.vailor_refrain.meet_colored_allay.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_refrain.meet_colored_allay.description"
+		}
+	},
+	"criteria": {
+		"green": {
+			"trigger": "minecraft:impossible"
+		},
+		"red": {
+			"trigger": "minecraft:impossible"
+		},
+		"orange": {
+			"trigger": "minecraft:impossible"
+		},
+		"pink": {
+			"trigger": "minecraft:impossible"
+		},
+		"yellow": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"green",
+			"red",
+			"orange",
+			"pink",
+			"yellow"
+		]
+	]
+}

@@ -76,7 +76,8 @@ public final class AnyPackGameTest {
 	private static final List<String> HUNTERS = List.of("vailor_wilds:bear", "vailor_wilds:lion", "vailor_wilds:tiger", "vailor_wilds:hyena",
 			"vailor_wilds:alligator", "vailor_wilds:anaconda", "vailor_wilds:eagle", "vailor_wilds:rattlesnake", "minecraft:wolf",
 			"minecraft:fox", "minecraft:polar_bear");
-	private static final List<String> SPARED = List.of("vailor_household:elf", "vailor_encore:glare", "vailor_encore:moobloom", "vailor_encore:meerkat");
+	private static final List<String> SPARED = List.of("vailor_household:elf", "vailor_encore:glare", "vailor_encore:moobloom", "vailor_encore:meerkat",
+			"minecraft:allay", "vailor_stonewake:hay_golem", "vailor_stonewake:mossy_golem", "vailor_stonewake:amethyst_golem");
 
 	private static boolean isIn(String id) {
 		return FabricLoader.getInstance().isModLoaded(Identifier.parse(id).getNamespace());
@@ -172,6 +173,28 @@ public final class AnyPackGameTest {
 		helper.succeed();
 	}
 
+	/** The swamp golem has dice of its own. On the list that all monsters share it would come instead of one of the others. */
+	@GameTest
+	public void theSwampGolemTakesNobodysPlace(GameTestHelper helper) {
+		for (var land : List.of(Biomes.SWAMP, Biomes.MANGROVE_SWAMP)) {
+			List<String> monsters = whoLivesIn(helper, land, MobCategory.MONSTER), animals = whoLivesIn(helper, land, MobCategory.CREATURE);
+			helper.assertFalse(monsters.contains("vailor_stonewake:swamp_golem"), "a swamp golem takes another monster's place in " + land.identifier());
+			for (String wanted : List.of("minecraft:slime", "minecraft:zombie", "vailor_dread:undermire")) {
+				helper.assertTrue(!isIn(wanted) || monsters.contains(wanted), "no " + wanted + " in " + land.identifier());
+			}
+			for (String wanted : land == Biomes.SWAMP ? List.of("minecraft:frog") : List.of("minecraft:frog", "vailor_encore:crab")) {
+				helper.assertTrue(!isIn(wanted) || animals.contains(wanted), "no " + wanted + " in " + land.identifier());
+			}
+		}
+		helper.succeed();
+	}
+
+	private static List<String> whoLivesIn(GameTestHelper helper, ResourceKey<Biome> key, MobCategory category) {
+		Biome biome = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(key).value();
+		return biome.getAttributes().applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY).getMobsToSpawn(category).unwrap().stream()
+				.map(entry -> EntityType.getKey(entry.value().type()).toString()).toList();
+	}
+
 	private static double share(GameTestHelper helper, ResourceKey<Biome> key) {
 		Biome biome = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(key).value();
 		var creatures = biome.getAttributes().applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY)
@@ -192,7 +215,7 @@ public final class AnyPackGameTest {
 		List<Mob> spared = new ArrayList<>();
 		for (String id : SPARED) {
 			if (here.contains(id)) {
-				spared.add(add(helper, id, new Vec3(6 + 4 * spared.size(), 1, 8)));
+				spared.add(add(helper, id, new Vec3(6 + 4 * (spared.size() % 4), 1, 8 - 3 * (spared.size() / 4))));
 			}
 		}
 		if (spared.isEmpty()) {

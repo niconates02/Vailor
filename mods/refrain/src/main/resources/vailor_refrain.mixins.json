@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "com.vailor.refrain.infrastructure.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": ["AllayMixin", "EntityMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

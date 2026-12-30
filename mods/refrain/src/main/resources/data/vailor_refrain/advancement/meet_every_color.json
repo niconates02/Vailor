@@ -1,0 +1,52 @@
+{
+	"parent": "vailor_refrain:meet_colored_allay",
+	"display": {
+		"icon": {
+			"id": "minecraft:allay_spawn_egg",
+			"components": {
+				"minecraft:item_model": "vailor_refrain:pink_allay_spawn_egg"
+			}
+		},
+		"title": {
+			"translate": "advancements.vailor_refrain.meet_every_color.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_refrain.meet_every_color.description"
+		},
+		"frame": "challenge"
+	},
+	"criteria": {
+		"green": {
+			"trigger": "minecraft:impossible"
+		},
+		"red": {
+			"trigger": "minecraft:impossible"
+		},
+		"orange": {
+			"trigger": "minecraft:impossible"
+		},
+		"pink": {
+			"trigger": "minecraft:impossible"
+		},
+		"yellow": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"green"
+		],
+		[
+			"red"
+		],
+		[
+			"orange"
+		],
+		[
+			"pink"
+		],
+		[
+			"yellow"
+		]
+	]
+}

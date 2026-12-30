@@ -12,7 +12,7 @@ import net.minecraft.world.level.biome.Biomes;
 public final class OceanAnimals {
 	public static final EntityType<GreatWhiteShark> GREAT_WHITE_SHARK =
 			AnimalType.of("great_white_shark", GreatWhiteShark::new, MobCategory.WATER_CREATURE)
-					.sized(1.5F, 1.2F, 0.7F)
+					.sized(1.32F, 1.2F, 0.7F).grown(1.5F)
 					.attributes(GreatWhiteShark.createAttributes())
 					.placed(Spawning.IN_WATER, Spawning::inOpenSea)
 					.spawning(1, 1, 1)
@@ -20,7 +20,7 @@ public final class OceanAnimals {
 
 	public static final EntityType<HammerheadShark> HAMMERHEAD_SHARK =
 			AnimalType.of("hammerhead_shark", HammerheadShark::new, MobCategory.WATER_CREATURE)
-					.sized(1.2F, 0.9F, 0.5F)
+					.sized(1.2F, 0.9F, 0.5F).grown(1.3F)
 					.attributes(HammerheadShark.createAttributes())
 					.placed(Spawning.IN_WATER, Spawning::inOpenSea)
 					.spawning(1, 2, 3)
@@ -28,7 +28,7 @@ public final class OceanAnimals {
 
 	public static final EntityType<Orca> ORCA =
 			AnimalType.of("orca", Orca::new, MobCategory.WATER_CREATURE)
-					.sized(1.9F, 1.6F, 0.9F)
+					.sized(1.9F, 1.6F, 0.9F).grown(1.5F)
 					.attributes(Orca.createAttributes())
 					.placed(Spawning.IN_WATER, OceanSpawning::nowAndThen)
 					.spawning(1, 2, 3)
@@ -58,7 +58,7 @@ public final class OceanAnimals {
 			.register();
 
 	public static final EntityType<Walrus> WALRUS = AnimalType.of("walrus", Walrus::new, MobCategory.CREATURE)
-			.sized(1.6F, 1.4F, 1.1F)
+			.sized(1.6F, 1.4F, 1.1F).grown(1.15F)
 			.attributes(Walrus.createAttributes())
 			.placed(OceanSpawning.ON_SHORE, OceanSpawning::onTheShore)
 			.spawning(2, 2, 4)

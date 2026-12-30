@@ -39,14 +39,14 @@ public final class JungleAnimals {
 			.register();
 
 	public static final EntityType<Tiger> TIGER = AnimalType.of("tiger", Tiger::new, MobCategory.CREATURE)
-			.sized(1.2F, 1.25F, 1.05F)
+			.sized(1.2F, 1.25F, 1.05F).grown(1.3F)
 			.attributes(Tiger.createAttributes())
 			.placed(Spawning.ON_LAND, JungleAnimals::onForestFloor)
 			.spawning(1, 1, 1)
 			.register();
 
 	public static final EntityType<Gorilla> GORILLA = AnimalType.of("gorilla", Gorilla::new, MobCategory.CREATURE)
-			.sized(1.25F, 1.5F, 1.3F)
+			.sized(1.25F, 1.5F, 1.3F).grown(1.2F)
 			.attributes(Gorilla.createAttributes())
 			.placed(Spawning.ON_LAND, JungleAnimals::onForestFloor)
 			.spawning(2, 3, 5)

@@ -71,7 +71,7 @@ final class SemblantRenderer extends MobRenderer<Semblant, SemblantRenderState, 
 	}
 
 	/** The costume supplies the looks. Everything about where it is and what it is doing comes from the wearer. */
-	private static void moveLike(LivingEntityRenderState wearer, LivingEntityRenderState worn) {
+	static void moveLike(LivingEntityRenderState wearer, LivingEntityRenderState worn) {
 		worn.x = wearer.x;
 		worn.y = wearer.y;
 		worn.z = wearer.z;

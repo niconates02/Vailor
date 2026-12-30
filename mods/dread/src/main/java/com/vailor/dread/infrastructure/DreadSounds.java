@@ -67,6 +67,13 @@ public final class DreadSounds {
 	public static final SoundEvent CORTEGE_HURT = register("entity.cortege.hurt");
 	public static final SoundEvent CORTEGE_FADE = register("entity.cortege.fade");
 
+	public static final SoundEvent WIGHT_TURN = register("entity.wight.turn");
+	public static final SoundEvent WIGHT_STEP = register("entity.wight.step");
+	public static final SoundEvent WIGHT_STRIKE = register("entity.wight.strike");
+	public static final SoundEvent WIGHT_HURT = register("entity.wight.hurt");
+	public static final SoundEvent WIGHT_DEATH = register("entity.wight.death");
+	public static final SoundEvent HOLLOW_VOICE_CALL = register("item.hollow_voice.call");
+
 	private DreadSounds() {
 	}
 

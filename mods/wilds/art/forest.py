@@ -12,59 +12,129 @@ def plain(colour):
     return lambda *a: colour
 
 
-def bear(name, shades, muzzle, seed):
+def bear(name, shades, muzzle, seed, ears=None, claws=(26, 23, 24), crest=None, legs=None, brow=None):
+    """Soft and plain, as the game paints its own bear: light in the middle of each side, darker in wide steps to the edges.
+    crest is (rows, colour) of a mark on the chest, legs a darker coat below."""
     dark, base, light = shades
     steps = tones(*shades)
-    hide = coat(steps, seed, 0.6, -1.4, belly=dark)
-    fur = coat(steps, seed, 1.6, -1.4, belly=dark)
-    face_fur = coat(steps, seed + 1, 1, -0.5, belly=base)
+
+    def fur(start, span, below=steps):
+        def paint(face, x, y, fw, fh):
+            if face == "down":
+                return steps[1]
+            if face == "up":
+                edge = min(x, fw - 1 - x)
+                return steps[3] if edge > 2 + chance(y // 2, seed, x > fw // 2) * 2 else steps[2]
+            # How far down the whole animal, in steps that wander a little every few pixels.
+            down = (start + y + chance(x // 2, seed, len(face)) * 1.8) / span
+            edge = min(x, fw - 1 - x) < 1 + int(chance(y // 2, seed, 5) * 2)
+            tone = 4 if down < 0.22 else 3 if down < 0.45 else 2 if down < 0.7 else 1
+            return (below if down > 0.6 else steps)[max(0, tone - edge)]
+        return paint
+
+    low = tones(*legs) if legs else steps
 
     def head(face, x, y, fw, fh):
+        side = min(x, fw - 1 - x)
         if face == "front":
-            if y == 4 and x in (1, fw - 2):
-                return mix(muzzle, WHITE, 0.45)
-            if y == 4 and x in (2, fw - 3):
+            if y == 3 and side == 1:
                 return PUPIL
-            if y == 3 and x in (1, 2, fw - 2, fw - 3):
-                return steps[1]
-            if y > 4 and 1 < x < fw - 2 or y in (2, 3, 4) and x == fw // 2:
-                return mix(base, muzzle, 0.45)
-        return face_fur(face, x, y, fw, fh)
+            if y == 3 and side == 0:
+                return mix(muzzle, WHITE, 0.35)
+            if y == 2 and side in (0, 1):
+                return brow or steps[1]
+            if y > 2 and side > 1 or y > 4 and side > 0:
+                return mix(base, muzzle, 0.6)
+            return steps[3]
+        if face in SIDES and y > 4:
+            return steps[1] if ahead(face, x, fw) > 3 else steps[2]
+        return steps[1] if face == "down" else steps[3] if face == "up" or ahead(face, x, fw) < 5 else steps[2]
 
     def snout(face, x, y, fw, fh):
-        if (face == "front" and (y == 0 and 0 < x < fw - 1 or y == 1 and x == fw // 2)
-                or face == "up" and y == fh - 1 and 0 < x < fw - 1):
-            return (38, 32, 33)
-        if face in SIDES and y == fh - 1 or face == "front" and y == fh - 1:
-            return mix(muzzle, dark, 0.45)
-        return mix(muzzle, base, 0.45 if face == "up" else 0.25 if y == 0 else 0)
+        if face == "front" and 0 < x < fw - 1 and y == 0 or face == "up" and y == fh - 1 and 0 < x < fw - 1 or face == "front" and x == fw // 2:
+            return (34, 29, 31)
+        return mix(muzzle, base, 0.35) if face == "up" else muzzle
 
     def ear(face, x, y, fw, fh):
         if face in ("front", "back") and y == 0 and x in (0, fw - 1):
             return None
-        return mix(dark, muzzle, 0.4) if face == "front" and x == 1 and y else steps[2] if face == "front" else steps[1]
+        return (ears or steps[1]) if face == "front" and x == 1 and y else steps[2]
 
-    def paw(face, x, y, fw, fh):
-        if face == "front" and y == 1 and x in (0, 2, 3, 5):
-            return (196, 184, 158)
-        return steps[0]
+    def chest(face, x, y, fw, fh):
+        if crest and face == "front":
+            rows, colour = crest
+            if y < len(rows) and rows[y][x] != ".":
+                return colour
+        return fur(0, 20)(face, x, y, fw, fh)
+
+    def leg(face, x, y, fw, fh):
+        if face == "front" and y == fh - 1 and x in (1, 3):
+            return claws
+        if face == "down":
+            return low[0]
+        return fur(11, 20, low)(face, x, y, fw, fh)
 
     s = Sheet(seed, even=True)
-    s.box(0, 0, 13, 12, 14, hide)
-    s.box(0, 26, 14, 14, 13, fur)
-    s.box(54, 0, 10, 10, 7, fur)
-    s.box(88, 0, 9, 9, 7, head)
-    s.box(54, 17, 5, 4, 5, snout)
-    s.box(74, 17, 4, 1, 5, lambda face, *a: (150, 74, 68) if face == "up" else mix(muzzle, dark, 0.35))
-    s.box(92, 17, 3, 3, 2, ear)
-    s.box(102, 17, 3, 3, 2, hide)
-    s.box(54, 27, 5, 11, 5, coat(steps, seed + 2, -0.2, -2))
-    s.box(98, 27, 6, 9, 7, coat(steps, seed + 3, 0.2, -1.4))
-    s.box(74, 36, 5, 5, 5, coat(steps, seed + 4, -1.2, -2))
-    s.box(74, 27, 6, 2, 6, paw)
-    s.box(0, 54, 13, 8, 10, cloth((58, 92, 66), (226, 196, 120)))
-    s.box(46, 54, 9, 3, 8, leather)
-    save(s, name, 72)
+    s.box(0, 0, 14, 11, 14, fur(0, 20))
+    s.box(56, 0, 13, 11, 12, chest)
+    s.box(0, 25, 7, 7, 7, head)
+    s.box(28, 25, 5, 2, 4, snout)
+    s.box(28, 31, 5, 1, 4, lambda face, *a: (150, 74, 68) if face == "up" else mix(muzzle, dark, 0.25))
+    s.box(106, 0, 3, 3, 1, ear)
+    s.box(106, 4, 3, 3, 1, lambda *a: steps[2])
+    s.box(56, 25, 5, 10, 6, leg)
+    s.box(78, 25, 5, 10, 8, leg)
+    save(s, name, 64)
+
+
+def bear_armor():
+    """Dark plates over red-brown leather, each with a bright upper edge and rivets, and pale spikes."""
+    dark, plate, edge, bright = (46, 47, 54), (76, 78, 87), (112, 115, 125), (158, 162, 172)
+    strap, stitch = (92, 50, 34), (134, 82, 52)
+
+    def plates(wide):
+        def paint(face, x, y, fw, fh):
+            if face == "down":
+                return dark
+            if face == "up":
+                return edge if y % wide == 0 else dark if y % wide == wide - 1 else plate
+            if y >= fh - 1:
+                return stitch if x % 2 else strap
+            if y == fh - 2:
+                return strap
+            along = x % wide if face in SIDES else 1
+            if y == 0:
+                return edge
+            return bright if y == 2 and along == wide // 2 else dark if along == wide - 1 else plate
+        return paint
+
+    def spike(face, x, y, fw, fh):
+        return bright if face in ("up", "front") or x == 0 else edge
+
+    s = Sheet(47, even=True)
+    s.box(0, 0, 14, 6, 14, plates(5))
+    s.box(56, 0, 13, 8, 12, plates(4))
+    s.box(0, 20, 7, 2, 7, lambda face, x, y, fw, fh: strap if y == fh - 1 and face != "up" else edge if x == fw // 2 else plate)
+    s.box(28, 20, 5, 4, 6, lambda face, x, y, fw, fh: edge if y == 0 else strap if y == fh - 1 else plate)
+    s.box(50, 20, 2, 2, 2, spike)
+    s.box(58, 20, 1, 2, 1, lambda face, x, y, fw, fh: (214, 217, 222) if y == 0 else bright)
+    save(s, "bear_armor", 64)
+
+    rows = ("................", "...w...w...w....", "...l...l...l....", "..wl..wl..wl....", "..ll..ll..ll..w.", ".eeeeeeeeeeeell.",
+            ".epppdpppdppdee.", ".epbpdpbpdpbdpe.", ".epppdpppdppdpp.", ".epppdpppdppdpp.", ".sssssssssssdpp.", ".tstststststsss.",
+            ".ss......ss.....", ".dd......dd.....", "................", "................")
+    look = dict(w=(214, 217, 222), l=bright, e=edge, p=plate, d=dark, b=bright, s=strap, t=stitch)
+    img = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != ".":
+                img.putpixel((x, y), look[c] + (255,))
+    img.save(TEXTURES / "item/bear_armor.png")
+
+
+# On the chest, below the head: the crescent of the moon bear and the rising sun of the sun bear.
+MOON = (".............",) * 3 + ("#...........#", "##.........##", "##.........##", ".##.......##.", ".###.....###.", "..#########..", "...#######...", ".....###.....")
+SUN = (".............",) * 4 + ("##.........##", "###.......###", "###.......###", "####.....####", ".###########.", "..#########..", "....#####....")
 
 
 def deer(name, shades, belly, seed, spotted=False):
@@ -640,8 +710,13 @@ def stink_icon():
 
 
 if __name__ == "__main__":
-    bear("bear", ((70, 45, 32), (116, 78, 50), (164, 120, 78)), (190, 154, 110), 41)
-    bear("bear_black", ((30, 27, 30), (52, 47, 50), (78, 71, 72)), (158, 120, 82), 42)
+    bear("bear", ((74, 48, 33), (118, 79, 50), (160, 115, 73)), (192, 156, 112), 41, legs=((56, 37, 28), (86, 57, 39), (118, 79, 50)))
+    bear("bear_black", ((28, 26, 31), (45, 42, 48), (66, 62, 68)), (164, 124, 84), 42)
+    bear("bear_cinnamon", ((108, 58, 32), (158, 90, 48), (194, 124, 70)), (214, 172, 122), 43)
+    bear("bear_spirit", ((176, 158, 132), (222, 208, 182), (244, 236, 216)), (232, 206, 172), 44, ears=(196, 158, 132), brow=(198, 180, 152))
+    bear("bear_sun", ((26, 23, 24), (42, 37, 36), (60, 53, 50)), (206, 162, 104), 45, crest=(SUN, (232, 170, 74)), brow=(120, 88, 58))
+    bear("bear_moon", ((24, 26, 34), (39, 42, 52), (58, 62, 74)), (150, 132, 116), 46, crest=(MOON, (240, 234, 218)))
+    bear_armor()
     deer("deer", ((98, 64, 42), (152, 102, 64), (180, 130, 86)), (226, 208, 176), 43)
     deer("deer_doe", ((122, 84, 56), (174, 124, 82), (200, 152, 106)), (232, 216, 186), 44)
     deer("deer_fawn", ((128, 80, 50), (176, 116, 70), (202, 144, 94)), (236, 222, 194), 45, True)

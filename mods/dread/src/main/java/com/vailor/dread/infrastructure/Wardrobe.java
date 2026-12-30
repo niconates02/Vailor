@@ -22,11 +22,16 @@ final class Wardrobe {
 
 	/** The animals that live in this biome and may be worn. */
 	static List<EntityType<?>> localTo(ServerLevel level, BlockPos pos) {
+		return localTo(level, pos, WornShape::canWear);
+	}
+
+	/** The animals of some sort that live in this biome. */
+	static List<EntityType<?>> localTo(ServerLevel level, BlockPos pos, Predicate<EntityType<?>> sort) {
 		List<EntityType<?>> found = new ArrayList<>();
 		level.getChunkSource().getGenerator().getMobsAt(level, level.structureManager(), MobCategory.CREATURE, pos).unwrap()
 				.forEach(entry -> {
 					EntityType<?> type = entry.value().type();
-					if (WornShape.canWear(type) && !found.contains(type)) {
+					if (sort.test(type) && !found.contains(type)) {
 						found.add(type);
 					}
 				});

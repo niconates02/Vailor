@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_refrain",
+	"version": "${version}",
+	"name": "Vailor: Adding Allays",
+	"description": "Allays of other colors, for those who find them.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.refrain.RefrainMod"], "client": ["com.vailor.refrain.client.RefrainClient"] },
+	"mixins": ["vailor_refrain.mixins.json", { "config": "vailor_refrain.client.mixins.json", "environment": "client" }],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*", "vailor_core": "*"
+	}
+}

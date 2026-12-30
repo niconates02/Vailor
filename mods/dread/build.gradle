@@ -1,5 +1,19 @@
 // Common setup lives in the root build.gradle. Add only what this context alone needs.
 
+// The models are measured without a window.
+dependencies {
+	testImplementation sourceSets.client.output
+}
+
+configurations {
+	testImplementation.extendsFrom clientImplementation
+}
+
+sourceSets.test {
+	compileClasspath += sourceSets.client.compileClasspath
+	runtimeClasspath += sourceSets.client.runtimeClasspath
+}
+
 // Runs only some in-game tests: `./gradlew :dread:runGameTest --rerun -Ptests='trophy_game_test_*'`.
 tasks.matching { it.name == 'runGameTest' }.configureEach {
 	if (project.hasProperty('tests')) {

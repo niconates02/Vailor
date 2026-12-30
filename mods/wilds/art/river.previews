@@ -10,3 +10,5 @@ catfish river.CatfishModel createLayer catfish
 catfish_old river.CatfishModel createLayer catfish_old
 piranha river.PiranhaModel createLayer piranha
 alligator_pale river.AlligatorModel createLayer alligator_pale
+alligator_mud river.AlligatorModel createLayer alligator_mud
+alligator_river river.AlligatorModel createLayer alligator_river

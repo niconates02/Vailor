@@ -11,6 +11,7 @@ import com.vailor.dread.infrastructure.guard.HearthSaltBlock;
 import com.vailor.dread.infrastructure.guard.SteadfastCandleBlock;
 import com.vailor.dread.infrastructure.sign.Signs;
 import com.vailor.dread.infrastructure.trophy.BorrowedCloak;
+import com.vailor.dread.infrastructure.trophy.HollowVoice;
 import com.vailor.dread.infrastructure.trophy.WatchingLens;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,6 +61,9 @@ public final class DreadItems {
 	public static final Item WORN_LATCH = item("worn_latch", Item::new, new Item.Properties());
 	public static final Item COLD_WICK = item("cold_wick", Item::new, new Item.Properties());
 
+	/** What all three kinds of wight leave behind. */
+	public static final Item HOLLOW_VOICE = item("hollow_voice", HollowVoice::new, described("hollow_voice").stacksTo(1));
+
 	public static final Block CORTEGE_LANTERN = block("cortege_lantern", LanternBlock::new, BlockBehaviour.Properties.of()
 			.mapColor(MapColor.METAL).forceSolidOn().strength(3.5F).sound(BlockSoundSets.LANTERN).lightLevel(state -> 12)
 			.noOcclusion().pushReaction(PushReaction.POPPED), new Item.Properties());
@@ -95,7 +99,7 @@ public final class DreadItems {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, DreadMod.id("dread"), FabricCreativeModeTab.builder()
 				.title(Component.translatable("itemGroup.vailor_dread"))
 				.icon(() -> new ItemStack(AMBER_EYE))
-				.displayItems((parameters, output) -> ITEMS.forEach(output::accept))
+				.displayItems((parameters, output) -> ITEMS.stream().filter(item -> Wights.RELEASED || item != HOLLOW_VOICE).forEach(output::accept))
 				.build());
 	}
 

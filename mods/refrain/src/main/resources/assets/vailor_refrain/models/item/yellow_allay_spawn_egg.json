@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "vailor_refrain:item/yellow_allay_spawn_egg"
+	}
+}

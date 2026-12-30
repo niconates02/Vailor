@@ -1,5 +1,5 @@
 D = "vailor_dread:"
-CHAPTER = {"name": "Dread", "about": "Fear and the night", "order": 7, "needs": ["vailor_dread"], "icon": D+"steadfast_candle"}
+CHAPTER = {"name": "Dread", "about": "Fear and the night", "order": 9, "needs": ["vailor_dread"], "icon": D+"steadfast_candle"}
 page("start", "The night", """Something is out there. This book does not know what. It only knows how others came home.
 *1.* Before dark, go inside and light every room.
 *2.* Hang a [bone chime](dread/chime) at your house.

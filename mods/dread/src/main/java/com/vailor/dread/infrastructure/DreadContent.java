@@ -2,6 +2,7 @@ package com.vailor.dread.infrastructure;
 
 import com.vailor.dread.DreadMod;
 import com.vailor.dread.domain.HowOften;
+import java.util.List;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -132,17 +133,45 @@ public final class DreadContent {
 	public static final Item CORTEGE_SPAWN_EGG = Registry.register(BuiltInRegistries.ITEM, CORTEGE_EGG_KEY,
 			new SpawnEggItem(new Item.Properties().spawns(CORTEGE).dispensed(DispenseBehaviorIds.SPAWN_EGG).setId(CORTEGE_EGG_KEY)));
 
+	/** The forest's wights. They never appear by themselves: {@link Wights} sends them. */
+	public static final EntityType<Wight> TALL_WIGHT = wight(WightKind.TALL);
+	public static final EntityType<Wight> CRAWLING_WIGHT = wight(WightKind.CRAWLING);
+	public static final EntityType<Wight> SQUATTING_WIGHT = wight(WightKind.SQUATTING);
+	public static final List<EntityType<Wight>> WIGHTS = List.of(TALL_WIGHT, CRAWLING_WIGHT, SQUATTING_WIGHT);
+
+	/** In the order of {@link #WIGHTS}. */
+	public static final List<Item> WIGHT_SPAWN_EGGS = WIGHTS.stream().map(DreadContent::wightEgg).toList();
+
 	private DreadContent() {
+	}
+
+	private static EntityType<Wight> wight(WightKind kind) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, DreadMod.id(kind.id()));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, FabricEntityType.Builder.<Wight>createMob((type, level) -> new Wight(kind, type, level),
+						MobCategory.MONSTER, mob -> mob.defaultAttributes(() -> Wight.createAttributes(kind)))
+				.sized(kind.width(), kind.height())
+				.eyeHeight(kind.eyeHeight())
+				.clientTrackingRange(8)
+				.notInPeaceful()
+				.build(key));
+	}
+
+	private static Item wightEgg(EntityType<Wight> wight) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, BuiltInRegistries.ENTITY_TYPE.getKey(wight).withSuffix("_spawn_egg"));
+		return Registry.register(BuiltInRegistries.ITEM, key,
+				new SpawnEggItem(new Item.Properties().spawns(wight).dispensed(DispenseBehaviorIds.SPAWN_EGG).setId(key)));
 	}
 
 	public static void register() {
 		DreadSounds.register();
 		WornShape.register();
+		Guise.register();
 		Hearing.register();
 		Haunts.register();
 		HouseCalls.register();
 		Processions.register();
 		CaveCalls.register();
+		Wights.register();
 		UnlitLights.register();
 		DreadItems.register();
 		var spawnEggs = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("spawn_eggs"));
@@ -153,6 +182,9 @@ public final class DreadContent {
 			output.accept(LATCHWIGHT_SPAWN_EGG);
 			output.accept(SNUFFWICK_SPAWN_EGG);
 			output.accept(CORTEGE_SPAWN_EGG);
+			if (Wights.RELEASED) {
+				WIGHT_SPAWN_EGGS.forEach(output::accept);
+			}
 		});
 
 		// Following zombies leaves out the biomes that are meant to be free of monsters.

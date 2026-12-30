@@ -21,6 +21,8 @@ The server and all players need the same version. The server has to be Fabric; P
 | Household | House elves that work at your base and travel with you |
 | Encore | Creatures from Minecraft's votes and announcements |
 | Dread | Things that come at night |
+| Golems Galore | Hay, clay, mossy, amethyst, obsidian and swamp golems |
+| Adding Allays | Allays in new colors |
 | Guide | The tutorial book |
 
 Kingdom and Arcana are in the source but not in the downloads yet. Build it with `./gradlew build` (Java 25).

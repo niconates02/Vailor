@@ -9,7 +9,7 @@ import java.util.List;
  * @param items    shown in a row under the title; a click on one of them anywhere in the book leads here
  * @param recipe   id of a recipe to draw, or empty
  * @param station  id of the block the recipe is made at, when the recipe does not say so itself, or empty
- * @param creature id of the creature to show, or empty
+ * @param creature id of the creature to show, with its data behind it if it needs any, or empty
  * @param plan     how to build something, layer by layer, or null
  */
 public record Page(String id, List<String> needs, List<String> items, String recipe, String station, String creature, Plan plan) {

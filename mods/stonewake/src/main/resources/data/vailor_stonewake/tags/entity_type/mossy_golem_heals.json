@@ -1,0 +1,29 @@
+{
+	"values": [
+		"minecraft:cow",
+		"minecraft:mooshroom",
+		"minecraft:sheep",
+		"minecraft:pig",
+		"minecraft:goat",
+		"minecraft:chicken",
+		"minecraft:rabbit",
+		"minecraft:horse",
+		"minecraft:donkey",
+		"minecraft:mule",
+		"minecraft:llama",
+		"minecraft:trader_llama",
+		"minecraft:camel",
+		{
+			"id": "#vailor_stonewake:clay_golem_leads",
+			"required": false
+		},
+		{
+			"id": "vailor_encore:moobloom",
+			"required": false
+		},
+		{
+			"id": "vailor_household:elf",
+			"required": false
+		}
+	]
+}

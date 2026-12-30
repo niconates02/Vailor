@@ -1,0 +1,17 @@
+{
+	"itemGroup.vailor_refrain": "Vailor: Adding Allays",
+	"entity.vailor_refrain.green_allay": "Green Allay",
+	"entity.vailor_refrain.red_allay": "Red Allay",
+	"entity.vailor_refrain.orange_allay": "Orange Allay",
+	"entity.vailor_refrain.pink_allay": "Pink Allay",
+	"entity.vailor_refrain.yellow_allay": "Yellow Allay",
+	"item.vailor_refrain.green_allay_spawn_egg": "Green Allay Spawn Egg",
+	"item.vailor_refrain.red_allay_spawn_egg": "Red Allay Spawn Egg",
+	"item.vailor_refrain.orange_allay_spawn_egg": "Orange Allay Spawn Egg",
+	"item.vailor_refrain.pink_allay_spawn_egg": "Pink Allay Spawn Egg",
+	"item.vailor_refrain.yellow_allay_spawn_egg": "Yellow Allay Spawn Egg",
+	"advancements.vailor_refrain.meet_colored_allay.title": "A Different Tune",
+	"advancements.vailor_refrain.meet_colored_allay.description": "Meet an Allay that is not blue",
+	"advancements.vailor_refrain.meet_every_color.title": "In Full Color",
+	"advancements.vailor_refrain.meet_every_color.description": "Meet a green, a red, an orange, a pink and a yellow Allay"
+}

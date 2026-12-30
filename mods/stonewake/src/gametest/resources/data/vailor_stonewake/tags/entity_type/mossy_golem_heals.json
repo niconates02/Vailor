@@ -1,0 +1,12 @@
+{
+	"values": [
+		{
+			"id": "minecraft:cat",
+			"required": false
+		},
+		{
+			"id": "vailor_household:nobody_of_this_name",
+			"required": false
+		}
+	]
+}

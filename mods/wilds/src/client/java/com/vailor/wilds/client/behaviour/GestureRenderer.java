@@ -14,8 +14,8 @@ import net.minecraft.world.entity.EntityType;
 import org.jspecify.annotations.Nullable;
 
 /** The kit's renderer for land animals, plus {@link Gestures} and chests. */
-public final class GestureRenderer<T extends WildAnimal> extends AnimalRenderer<T> {
-	private GestureRenderer(Parts parts) {
+public class GestureRenderer<T extends WildAnimal> extends AnimalRenderer<T> {
+	protected GestureRenderer(Parts parts) {
 		super(parts);
 	}
 
@@ -43,6 +43,7 @@ public final class GestureRenderer<T extends WildAnimal> extends AnimalRenderer<
 		state.swimming = false;
 		GestureRenderState gestures = (GestureRenderState) state;
 		gestures.shown = animal instanceof Gestures.Owner owner ? owner.gestures().shown(partialTicks) : Gestures.Shown.NONE;
+		gestures.armoured = animal.isWearingBodyArmor();
 		gestures.chest = animal instanceof PackAnimal pack && pack.hasChest();
 	}
 }

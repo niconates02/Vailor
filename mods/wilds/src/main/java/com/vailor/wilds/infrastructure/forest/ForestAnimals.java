@@ -18,7 +18,7 @@ import net.minecraft.world.level.biome.Biomes;
 /** Animals of woods and mountains. */
 public final class ForestAnimals {
 	public static final EntityType<Bear> BEAR = AnimalType.of("bear", Bear::new, MobCategory.CREATURE)
-			.sized(1.5F, 1.6F, 1.35F).with(type -> type.passengerAttachments(1.5F))
+			.sized(1.2F, 1.2F, 0.85F).grown(1.45F)
 			.attributes(Bear.createAttributes()).placed(Spawning.ON_LAND, ForestAnimals::onForestFloor).spawning(1, 1, 2).register();
 	public static final EntityType<Deer> DEER = AnimalType.of("deer", Deer::new, MobCategory.CREATURE)
 			.sized(0.9F, 1.6F, 1.5F)
@@ -33,7 +33,7 @@ public final class ForestAnimals {
 			.sized(0.5F, 0.8F, 0.65F)
 			.attributes(Owl.createAttributes()).placed(Spawning.ON_LAND, ForestAnimals::onForestFloor).spawning(2, 1, 2).register();
 	public static final EntityType<Moose> MOOSE = AnimalType.of("moose", Moose::new, MobCategory.CREATURE)
-			.sized(1.5F, 2.1F, 1.95F).with(type -> type.passengerAttachments(1.75F))
+			.sized(1.5F, 2.1F, 1.95F).seat(1.75F)
 			.attributes(Moose.createAttributes()).placed(Spawning.ON_LAND, ForestAnimals::onForestFloor).spawning(1, 1, 2).register();
 	public static final EntityType<Eagle> EAGLE = AnimalType.of("eagle", Eagle::new, MobCategory.CREATURE)
 			.sized(0.8F, 0.95F, 0.8F)
@@ -62,6 +62,7 @@ public final class ForestAnimals {
 	/** Loads this class, which registers its animals. */
 	public static void register() {
 		MixedHerds.register();
+		BearArmor.register();
 		Stink.register();
 		// The far north has few kinds, and farm animals crowd them out.
 		ExtraSpawns.add(DEER, 2, 3, 5, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);

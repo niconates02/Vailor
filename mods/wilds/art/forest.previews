@@ -1,6 +1,11 @@
 # name  model  layer method  texture
-bear forest.BearModel createLayer bear saddled young=0.5
+bear forest.BearModel createLayer bear young=0.5
 bear_black forest.BearModel createLayer bear_black young=0.5
+bear_cinnamon forest.BearModel createLayer bear_cinnamon young=0.5
+bear_spirit forest.BearModel createLayer bear_spirit young=0.5
+bear_sun forest.BearModel createLayer bear_sun young=0.5
+bear_moon forest.BearModel createLayer bear_moon young=0.5
+bear_armor forest.BearModel createArmour bear_armor
 deer forest.DeerModel createLayer deer young=0.5:deer_fawn
 deer_doe forest.DeerModel createLayer deer_doe variant=1 young=0.5:deer_fawn
 boar forest.BoarModel createLayer boar young=0.45:boar_piglet

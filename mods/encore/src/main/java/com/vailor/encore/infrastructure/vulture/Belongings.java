@@ -35,7 +35,9 @@ final class Belongings {
 				entry.setValue(piece.position());
 				return piece.getAge() >= LONGEST;
 			}
-			return level.areEntitiesLoaded(ChunkPos.pack(BlockPos.containing(entry.getValue())));
+			// In the tick in which the land is unloaded its things are out of sight already, but still count as loaded.
+			ChunkPos there = ChunkPos.containing(BlockPos.containing(entry.getValue()));
+			return level.hasChunk(there.x(), there.z()) && level.areEntitiesLoaded(there.pack());
 		});
 		return pieces.isEmpty() ? null : pieces.values().iterator().next();
 	}

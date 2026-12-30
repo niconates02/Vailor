@@ -199,12 +199,12 @@ public final class GrabTest {
 				.thenSucceed();
 	}
 
-	/** Dragged through a passage three blocks wide and two high, all stone around it, into roofed water. */
+	/** Dragged through a passage five blocks wide and two high, all stone around it, into roofed water. */
 	@GameTest(structure = FIELD, padding = APART, maxTicks = 300)
 	public void neverSuffocatesInsideBlocks(GameTestHelper helper) {
 		fill(helper, 0, 0, 0, 31, 7, 23, Blocks.STONE);
-		fill(helper, 10, 4, 11, 16, 5, 13, Blocks.AIR);
-		fill(helper, 14, 1, 11, 20, 3, 13, Blocks.WATER);
+		fill(helper, 10, 4, 10, 16, 5, 14, Blocks.AIR);
+		fill(helper, 14, 1, 10, 20, 3, 14, Blocks.WATER);
 		Alligator alligator = fed(spawn(helper, RiverAnimals.ALLIGATOR, 11.2, 4, 12.5));
 		// Snout against the end wall, so the victim's usual place is inside the stone.
 		alligator.snapTo(alligator.position(), 90, 0);

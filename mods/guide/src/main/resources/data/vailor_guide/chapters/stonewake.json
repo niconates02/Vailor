@@ -1,0 +1,23 @@
+{"order": 7, "needs": ["vailor_stonewake"], "icon": "minecraft:carved_pumpkin", "pages": [
+	{"id": "start"},
+	{"id": "build", "plan": {"key": {"h": "minecraft:hay_block", "p": "minecraft:carved_pumpkin[facing=south]", "g": "minecraft:grass_block"}, "steps": [[["", "", "", "ggg"], ["", " h", " h", "ggg"], ["", "", "", "ggg"]], [["", "", "", ""], [" p", "", "", ""]]]}},
+	{"id": "blocks", "items": ["minecraft:hay_block", "minecraft:clay", "minecraft:mossy_cobblestone", "minecraft:amethyst_block", "minecraft:obsidian", "minecraft:carved_pumpkin"]},
+	{"id": "orders"},
+	{"id": "mending", "items": ["minecraft:wheat", "minecraft:clay_ball", "minecraft:moss_block", "minecraft:vine", "minecraft:amethyst_shard", "minecraft:obsidian"]},
+	{"id": "never"},
+	{"id": "hay_golem", "creature": "vailor_stonewake:hay_golem"},
+	{"id": "hay_field", "items": ["minecraft:chest", "minecraft:bone_meal", "minecraft:wheat_seeds"]},
+	{"id": "hay_danger"},
+	{"id": "clay_golem", "creature": "vailor_stonewake:clay_golem"},
+	{"id": "leads", "items": ["minecraft:lead", "minecraft:chest"]},
+	{"id": "clay_guard"},
+	{"id": "mossy_golem", "creature": "vailor_stonewake:mossy_golem"},
+	{"id": "healing"},
+	{"id": "obsidian_golem", "creature": "vailor_stonewake:obsidian_golem"},
+	{"id": "bodyguard", "items": ["minecraft:obsidian"]},
+	{"id": "amethyst_golem", "creature": "vailor_stonewake:amethyst_golem"},
+	{"id": "elf_finder", "needs": ["vailor_household"]},
+	{"id": "swamp_golem", "creature": "vailor_stonewake:swamp_golem{lurking:0b}"},
+	{"id": "mound", "creature": "vailor_stonewake:swamp_golem"},
+	{"id": "swamp_fight", "items": ["minecraft:iron_axe", "minecraft:flint_and_steel", "minecraft:torch"]}
+]}

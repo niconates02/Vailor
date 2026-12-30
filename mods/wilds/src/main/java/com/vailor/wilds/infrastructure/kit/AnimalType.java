@@ -1,6 +1,8 @@
 package com.vailor.wilds.infrastructure.kit;
 
 import com.vailor.wilds.WildsMod;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.UnaryOperator;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -35,6 +37,8 @@ public final class AnimalType<T extends WildAnimal> {
 	private static final ResourceKey<CreativeModeTab> SPAWN_EGGS =
 			ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("spawn_eggs"));
 
+	private static final Map<EntityType<?>, Float> GROWN = new HashMap<>();
+
 	private final String name;
 	private final MobCategory category;
 	private final EntityType.Builder<T> builder;
@@ -42,6 +46,11 @@ public final class AnimalType<T extends WildAnimal> {
 	private SpawnPlacementType placement = Spawning.ON_LAND;
 	private SpawnPlacements.SpawnPredicate<T> rule = Spawning::onGrass;
 	private Heightmap.Types surface = Heightmap.Types.MOTION_BLOCKING_NO_LEAVES;
+	private float width;
+	private float height;
+	private float eyeHeight;
+	private float seat;
+	private float grown = 1;
 	private int weight;
 	private int fewest;
 	private int most;
@@ -58,11 +67,33 @@ public final class AnimalType<T extends WildAnimal> {
 	}
 
 	public AnimalType<T> sized(float width, float height, float eyeHeight) {
-		builder.sized(width, height).eyeHeight(eyeHeight);
+		this.width = width;
+		this.height = height;
+		this.eyeHeight = eyeHeight;
 		return this;
 	}
 
-	/** Anything else the vanilla builder can do, such as where a rider sits. */
+	/** How high its rider sits. */
+	public AnimalType<T> seat(float seat) {
+		this.seat = seat;
+		return this;
+	}
+
+	/**
+	 * How many times bigger it is than its model was drawn. The other numbers here belong to the model as drawn:
+	 * box, eyes, seat, shadow and the model itself all grow together.
+	 */
+	public AnimalType<T> grown(float times) {
+		this.grown = times;
+		return this;
+	}
+
+	/** See {@link #grown(float)}; 1 for most. */
+	public static float grown(EntityType<?> type) {
+		return GROWN.getOrDefault(type, 1F);
+	}
+
+	/** Anything else the vanilla builder can do. */
 	public AnimalType<T> with(UnaryOperator<EntityType.Builder<T>> change) {
 		change.apply(builder);
 		return this;
@@ -102,8 +133,13 @@ public final class AnimalType<T extends WildAnimal> {
 	}
 
 	public EntityType<T> register() {
+		builder.sized(width * grown, height * grown).eyeHeight(eyeHeight * grown);
+		if (seat > 0) {
+			builder.passengerAttachments(seat * grown);
+		}
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(name));
 		EntityType<T> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+		GROWN.put(type, grown);
 		FabricDefaultAttributeRegistry.register(type, attributes);
 		SpawnPlacements.register(type, placement, surface, rule);
 

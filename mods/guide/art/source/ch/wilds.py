@@ -41,12 +41,11 @@ page("mountain_dog", "Mountain dog", """Lives near cold villages. Beside it nobo
 page("riding", "Animals to ride", """Win it, then right-click with a saddle. Right-click again to get on.""" + """
 [Zebra](wilds/zebra): the fastest.
 [Moose](wilds/moose): swims rivers.
-[Bear](wilds/bear): fights beside you.
 [Elephant](wilds/elephant): carries a chest.
 They need 7 to 10 meals. Count on four days.""", items=["minecraft:saddle"])
 page("zebra", "Zebra", """Savanna. Likes wheat, carrots and apples. Eight meals, two a day. Faster than nearly any horse. Hold the jump key for a long leap.""", creature=W+"zebra")
 page("moose", "Moose", """Taiga, swamps and snowy woods. Likes sweet berries and apples. Too near, and it charges. Ridden, it steps over walls and swims with you.""", creature=W+"moose")
-page("bear", "Bear", """Woods and taiga. Likes salmon, berries and honeycomb. If it rears up and roars, back away. Never go near a cub. Ridden, it hits monsters for you.""", creature=W+"bear")
+page("bear", "Bear", """Every wood has its own bear. Likes salmon, berries and honeycomb. If it roars, back away. Never go near a cub. Tame, it fights for you. Old chests rarely hold *spiked armor* for it.""", creature=W+"bear")
 page("elephant", "Elephant", """Savanna. Likes melon, apples and sugar cane. Keep off its young. It remembers who hurt its family. Right-click with a chest to load it.""", creature=W+"elephant")
 page("otter", "Otter", """Rivers. Likes fish. Brings you things that lie about, and every few minutes dives up a find: clay, fish, gold bits, rarely an emerald.""", creature=W+"otter")
 page("owl", "Owl", """Woods, by night. Likes raw rabbit, chicken and mutton. No phantom attacks you while your owl is near. It also hunts silverfish.""", creature=W+"owl")

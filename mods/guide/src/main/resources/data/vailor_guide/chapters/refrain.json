@@ -1,0 +1,12 @@
+{"order": 8, "needs": ["vailor_refrain"], "icon": "minecraft:note_block", "pages": [
+	{"id": "start"},
+	{"id": "where"},
+	{"id": "yours"},
+	{"id": "note", "items": ["minecraft:note_block"]},
+	{"id": "two", "items": ["minecraft:jukebox", "minecraft:amethyst_shard"]},
+	{"id": "green", "creature": "minecraft:allay{\"fabric:attachments\":{\"vailor_refrain:color\":\"green\"}}"},
+	{"id": "red", "creature": "minecraft:allay{\"fabric:attachments\":{\"vailor_refrain:color\":\"red\"}}"},
+	{"id": "orange", "creature": "minecraft:allay{\"fabric:attachments\":{\"vailor_refrain:color\":\"orange\"}}"},
+	{"id": "pink", "creature": "minecraft:allay{\"fabric:attachments\":{\"vailor_refrain:color\":\"pink\"}}"},
+	{"id": "yellow", "creature": "minecraft:allay{\"fabric:attachments\":{\"vailor_refrain:color\":\"yellow\"}}"}
+]}

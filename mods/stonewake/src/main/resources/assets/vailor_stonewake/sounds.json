@@ -1,0 +1,228 @@
+{
+	"entity.hay_golem.ambient": {
+		"subtitle": "subtitles.vailor_stonewake.entity.hay_golem.ambient",
+		"sounds": [
+			"vailor_stonewake:entity/hay_golem/ambient1",
+			"vailor_stonewake:entity/hay_golem/ambient2",
+			"vailor_stonewake:entity/hay_golem/ambient3"
+		]
+	},
+	"entity.hay_golem.step": {
+		"subtitle": "subtitles.vailor_stonewake.entity.hay_golem.step",
+		"sounds": [
+			"vailor_stonewake:entity/hay_golem/step1",
+			"vailor_stonewake:entity/hay_golem/step2",
+			"vailor_stonewake:entity/hay_golem/step3"
+		]
+	},
+	"entity.hay_golem.hurt": {
+		"subtitle": "subtitles.vailor_stonewake.entity.hay_golem.hurt",
+		"sounds": [
+			"vailor_stonewake:entity/hay_golem/hurt1",
+			"vailor_stonewake:entity/hay_golem/hurt2"
+		]
+	},
+	"entity.hay_golem.death": {
+		"subtitle": "subtitles.vailor_stonewake.entity.hay_golem.death",
+		"sounds": [
+			"vailor_stonewake:entity/hay_golem/death"
+		]
+	},
+	"entity.hay_golem.harvest": {
+		"subtitle": "subtitles.vailor_stonewake.entity.hay_golem.harvest",
+		"sounds": [
+			"vailor_stonewake:entity/hay_golem/harvest1",
+			"vailor_stonewake:entity/hay_golem/harvest2"
+		]
+	},
+	"entity.clay_golem.ambient": {
+		"subtitle": "subtitles.vailor_stonewake.entity.clay_golem.ambient",
+		"sounds": [
+			"vailor_stonewake:entity/clay_golem/ambient1",
+			"vailor_stonewake:entity/clay_golem/ambient2",
+			"vailor_stonewake:entity/clay_golem/ambient3"
+		]
+	},
+	"entity.clay_golem.step": {
+		"subtitle": "subtitles.vailor_stonewake.entity.clay_golem.step",
+		"sounds": [
+			"vailor_stonewake:entity/clay_golem/step1",
+			"vailor_stonewake:entity/clay_golem/step2",
+			"vailor_stonewake:entity/clay_golem/step3"
+		]
+	},
+	"entity.clay_golem.hurt": {
+		"subtitle": "subtitles.vailor_stonewake.entity.clay_golem.hurt",
+		"sounds": [
+			"vailor_stonewake:entity/clay_golem/hurt1",
+			"vailor_stonewake:entity/clay_golem/hurt2"
+		]
+	},
+	"entity.clay_golem.death": {
+		"subtitle": "subtitles.vailor_stonewake.entity.clay_golem.death",
+		"sounds": [
+			"vailor_stonewake:entity/clay_golem/death"
+		]
+	},
+	"entity.clay_golem.swing": {
+		"subtitle": "subtitles.vailor_stonewake.entity.clay_golem.swing",
+		"sounds": [
+			"vailor_stonewake:entity/clay_golem/swing"
+		]
+	},
+	"entity.mossy_golem.ambient": {
+		"subtitle": "subtitles.vailor_stonewake.entity.mossy_golem.ambient",
+		"sounds": [
+			"vailor_stonewake:entity/mossy_golem/ambient1",
+			"vailor_stonewake:entity/mossy_golem/ambient2",
+			"vailor_stonewake:entity/mossy_golem/ambient3"
+		]
+	},
+	"entity.mossy_golem.step": {
+		"subtitle": "subtitles.vailor_stonewake.entity.mossy_golem.step",
+		"sounds": [
+			"vailor_stonewake:entity/mossy_golem/step1",
+			"vailor_stonewake:entity/mossy_golem/step2",
+			"vailor_stonewake:entity/mossy_golem/step3"
+		]
+	},
+	"entity.mossy_golem.hurt": {
+		"subtitle": "subtitles.vailor_stonewake.entity.mossy_golem.hurt",
+		"sounds": [
+			"vailor_stonewake:entity/mossy_golem/hurt1",
+			"vailor_stonewake:entity/mossy_golem/hurt2"
+		]
+	},
+	"entity.mossy_golem.death": {
+		"subtitle": "subtitles.vailor_stonewake.entity.mossy_golem.death",
+		"sounds": [
+			"vailor_stonewake:entity/mossy_golem/death"
+		]
+	},
+	"entity.mossy_golem.heal": {
+		"subtitle": "subtitles.vailor_stonewake.entity.mossy_golem.heal",
+		"sounds": [
+			"vailor_stonewake:entity/mossy_golem/heal1",
+			"vailor_stonewake:entity/mossy_golem/heal2"
+		]
+	},
+	"entity.amethyst_golem.ambient": {
+		"subtitle": "subtitles.vailor_stonewake.entity.amethyst_golem.ambient",
+		"sounds": [
+			"vailor_stonewake:entity/amethyst_golem/ambient1",
+			"vailor_stonewake:entity/amethyst_golem/ambient2",
+			"vailor_stonewake:entity/amethyst_golem/ambient3"
+		]
+	},
+	"entity.amethyst_golem.step": {
+		"subtitle": "subtitles.vailor_stonewake.entity.amethyst_golem.step",
+		"sounds": [
+			"vailor_stonewake:entity/amethyst_golem/step1",
+			"vailor_stonewake:entity/amethyst_golem/step2",
+			"vailor_stonewake:entity/amethyst_golem/step3"
+		]
+	},
+	"entity.amethyst_golem.hurt": {
+		"subtitle": "subtitles.vailor_stonewake.entity.amethyst_golem.hurt",
+		"sounds": [
+			"vailor_stonewake:entity/amethyst_golem/hurt1",
+			"vailor_stonewake:entity/amethyst_golem/hurt2"
+		]
+	},
+	"entity.amethyst_golem.death": {
+		"subtitle": "subtitles.vailor_stonewake.entity.amethyst_golem.death",
+		"sounds": [
+			"vailor_stonewake:entity/amethyst_golem/death"
+		]
+	},
+	"entity.amethyst_golem.hum": {
+		"subtitle": "subtitles.vailor_stonewake.entity.amethyst_golem.hum",
+		"sounds": [
+			"vailor_stonewake:entity/amethyst_golem/hum1",
+			"vailor_stonewake:entity/amethyst_golem/hum2",
+			"vailor_stonewake:entity/amethyst_golem/hum3"
+		]
+	},
+	"entity.amethyst_golem.chime": {
+		"subtitle": "subtitles.vailor_stonewake.entity.amethyst_golem.chime",
+		"sounds": [
+			"vailor_stonewake:entity/amethyst_golem/chime"
+		]
+	},
+	"entity.swamp_golem.ambient": {
+		"subtitle": "subtitles.vailor_stonewake.entity.swamp_golem.ambient",
+		"sounds": [
+			"vailor_stonewake:entity/swamp_golem/ambient1",
+			"vailor_stonewake:entity/swamp_golem/ambient2",
+			"vailor_stonewake:entity/swamp_golem/ambient3"
+		]
+	},
+	"entity.swamp_golem.step": {
+		"subtitle": "subtitles.vailor_stonewake.entity.swamp_golem.step",
+		"sounds": [
+			"vailor_stonewake:entity/swamp_golem/step1",
+			"vailor_stonewake:entity/swamp_golem/step2",
+			"vailor_stonewake:entity/swamp_golem/step3"
+		]
+	},
+	"entity.swamp_golem.hurt": {
+		"subtitle": "subtitles.vailor_stonewake.entity.swamp_golem.hurt",
+		"sounds": [
+			"vailor_stonewake:entity/swamp_golem/hurt1",
+			"vailor_stonewake:entity/swamp_golem/hurt2"
+		]
+	},
+	"entity.swamp_golem.death": {
+		"subtitle": "subtitles.vailor_stonewake.entity.swamp_golem.death",
+		"sounds": [
+			"vailor_stonewake:entity/swamp_golem/death"
+		]
+	},
+	"entity.swamp_golem.rise": {
+		"subtitle": "subtitles.vailor_stonewake.entity.swamp_golem.rise",
+		"sounds": [
+			"vailor_stonewake:entity/swamp_golem/rise"
+		]
+	},
+	"entity.swamp_golem.attack": {
+		"subtitle": "subtitles.vailor_stonewake.entity.swamp_golem.attack",
+		"sounds": [
+			"vailor_stonewake:entity/swamp_golem/attack"
+		]
+	},
+	"entity.obsidian_golem.ambient": {
+		"subtitle": "subtitles.vailor_stonewake.entity.obsidian_golem.ambient",
+		"sounds": [
+			"vailor_stonewake:entity/obsidian_golem/ambient1",
+			"vailor_stonewake:entity/obsidian_golem/ambient2",
+			"vailor_stonewake:entity/obsidian_golem/ambient3"
+		]
+	},
+	"entity.obsidian_golem.step": {
+		"subtitle": "subtitles.vailor_stonewake.entity.obsidian_golem.step",
+		"sounds": [
+			"vailor_stonewake:entity/obsidian_golem/step1",
+			"vailor_stonewake:entity/obsidian_golem/step2",
+			"vailor_stonewake:entity/obsidian_golem/step3"
+		]
+	},
+	"entity.obsidian_golem.hurt": {
+		"subtitle": "subtitles.vailor_stonewake.entity.obsidian_golem.hurt",
+		"sounds": [
+			"vailor_stonewake:entity/obsidian_golem/hurt1",
+			"vailor_stonewake:entity/obsidian_golem/hurt2"
+		]
+	},
+	"entity.obsidian_golem.death": {
+		"subtitle": "subtitles.vailor_stonewake.entity.obsidian_golem.death",
+		"sounds": [
+			"vailor_stonewake:entity/obsidian_golem/death"
+		]
+	},
+	"entity.obsidian_golem.swing": {
+		"subtitle": "subtitles.vailor_stonewake.entity.obsidian_golem.swing",
+		"sounds": [
+			"vailor_stonewake:entity/obsidian_golem/swing"
+		]
+	}
+}

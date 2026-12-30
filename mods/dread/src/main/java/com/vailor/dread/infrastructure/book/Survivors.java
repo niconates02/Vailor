@@ -56,7 +56,7 @@ public final class Survivors {
 		Map<Horror, Double> after = new EnumMap<>(Horror.class);
 		for (Entity entity : player.level().getEntities((Entity) player, player.getBoundingBox().inflate(REACH),
 				e -> e.isAlive() && e instanceof Haunts.Haunter haunter && haunter.haunts(player))) {
-			Horror.byId(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath())
+			Horror.ofCreature(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath())
 					.ifPresent(horror -> after.merge(horror, (double) entity.distanceTo(player), Math::min));
 		}
 		Set<Horror> outlived = ORDEALS.computeIfAbsent(player, p -> new Ordeal()).pass(after, TICKS_BETWEEN_LOOKS / 20.0);

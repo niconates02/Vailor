@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_stonewake",
+	"version": "${version}",
+	"name": "Vailor: Golems Galore",
+	"description": "Golems you build from blocks, and one that nobody built.",
+	"authors": ["niconates02"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": { "main": ["com.vailor.stonewake.StonewakeMod"], "client": ["com.vailor.stonewake.client.StonewakeClient"] },
+	"mixins": ["vailor_stonewake.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*", "vailor_core": "*"
+	}
+}

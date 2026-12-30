@@ -209,6 +209,8 @@ public final class GuardedGroundTest {
 		Claim[] west = new Claim[1];
 		Ostrich hen = spawn(helper, AnimalContent.OSTRICH, 8.5, 1, 11.5);
 		hen.brood().carry(true);
+		// With no player near, animals stop roaming after five seconds, and from where she stood then she might not see the free part.
+		helper.onEachTick(() -> hen.setNoActionTime(0));
 		helper.startSequence()
 				.thenExecuteFor(1500, () -> check(helper, count(helper, AnimalContent.OSTRICH_EGG) == 0 && hen.brood().isCarried(), "laid on guarded ground"))
 				.thenExecute(() -> {

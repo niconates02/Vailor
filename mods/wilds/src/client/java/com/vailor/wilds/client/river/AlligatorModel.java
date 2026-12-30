@@ -46,7 +46,7 @@ public class AlligatorModel extends AnimalModel {
 		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-6, -3, -10, 12, 7, 20)
 				.texOffs(0, 27).addBox(-4, -4, -9, 2, 1, 18)
-				.texOffs(0, 27).addBox(2, -4, -9, 2, 1, 18), PartPose.offset(0, 18, 0));
+				.texOffs(0, 27).addBox(2, -4, -9, 2, 1, 18), PartPose.offset(0, 19, 0));
 
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(64, 0).addBox(-4, -3, -7, 8, 5, 7)
@@ -81,15 +81,15 @@ public class AlligatorModel extends AnimalModel {
 	private static void leg(PartDefinition root, String name, float x, float z, boolean right) {
 		CubeListBuilder cubes = CubeListBuilder.create().mirror(right)
 				.texOffs(0, 82).addBox(right ? -5 : 0, -1, -2, 5, 3, 4)
-				.texOffs(38, 82).addBox(right ? -5 : 2, 1, -2, 3, 4, 4)
-				.texOffs(18, 82).addBox(right ? -6 : 2, 5, -4, 4, 1, 6);
-		root.addOrReplaceChild(name, cubes, PartPose.offset(x, 18, z));
+				.texOffs(38, 82).addBox(right ? -5 : 2, 1, -2, 3, 3, 4)
+				.texOffs(18, 82).addBox(right ? -6 : 2, 4, -4, 4, 1, 6);
+		root.addOrReplaceChild(name, cubes, PartPose.offset(x, 19, z));
 	}
 
 	@Override
 	public void setupAnim(AnimalRenderState state) {
 		super.setupAnim(state);
-		body.y += 1.8F * state.rest;
+		body.y += 0.9F * state.rest;
 		head.yRot += state.yRot * Mth.DEG_TO_RAD * 0.6F;
 		// Basks with its mouth open. The lower jaw stays level, so the skull does most of the opening.
 		float gape = (0.42F + 0.03F * Mth.sin(state.ageInTicks * 0.05F)) * state.rest
@@ -98,6 +98,8 @@ public class AlligatorModel extends AnimalModel {
 		jaw.xRot += gape;
 
 		if (state.isInWater && state.rest == 0) {
+			// The nostrils stay out, just.
+			head.xRot -= 0.1F;
 			// Legs trail; the tail does the work.
 			for (ModelPart leg : new ModelPart[] {leftFront, leftHind}) {
 				leg.yRot -= 1.1F;

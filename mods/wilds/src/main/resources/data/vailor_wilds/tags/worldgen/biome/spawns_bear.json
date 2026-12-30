@@ -1,9 +1,10 @@
 {
 	"values": [
-		"minecraft:taiga",
-		"minecraft:old_growth_pine_taiga",
-		"minecraft:old_growth_spruce_taiga",
-		"minecraft:forest",
-		"minecraft:windswept_forest"
+		"#vailor_wilds:bears/brown",
+		"#vailor_wilds:bears/black",
+		"#vailor_wilds:bears/cinnamon",
+		"#vailor_wilds:bears/spirit",
+		"#vailor_wilds:bears/sun",
+		"#vailor_wilds:bears/moon"
 	]
 }

@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.BlockPos;
@@ -275,13 +276,14 @@ public final class ForestSmallTest {
 				.thenSucceed();
 	}
 
+	/** Four of them, for each sets out only now and then, and may stop to graze on the way. */
 	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 5000)
 	public void aMooseWadesInToFeed(GameTestHelper helper) {
 		fill(helper, 0, 0, 0, 31, 3, 23, Blocks.GRASS_BLOCK);
 		fill(helper, 14, 3, 3, 29, 3, 20, Blocks.WATER);
-		Moose moose = spawn(helper, ForestAnimals.MOOSE, 8.5, 4, 11.5);
-		helper.succeedWhen(() -> check(helper, moose.isInWater()
-				&& moose.hasPose(Gestures.LOW), "not feeding in the pond"));
+		List<Moose> herd = Stream.of(3.5, 8.5, 13.5, 18.5).map(z -> spawn(helper, ForestAnimals.MOOSE, 8.5, 4, z)).toList();
+		helper.succeedWhen(() -> check(helper, herd.stream().anyMatch(moose -> moose.isInWater()
+				&& moose.hasPose(Gestures.LOW)), "not feeding in the pond"));
 	}
 
 	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 400)

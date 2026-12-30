@@ -34,6 +34,7 @@ public class AnimalRenderer<T extends WildAnimal> extends AgeableMobRenderer<T, 
 	private static final float HOPS_EVERY = 90;
 	private static final float HOPS_FOR = 14;
 	private final Looks looks;
+	private final float grown;
 	/** Coats that also exist with the eyes shut, as {@code <coat>_asleep.png}. */
 	private final Map<Identifier, Identifier> asleep = new HashMap<>();
 
@@ -49,7 +50,7 @@ public class AnimalRenderer<T extends WildAnimal> extends AgeableMobRenderer<T, 
 	}
 
 	/** What every renderer is made of. Hand it on to the constructor of this class. */
-	public record Parts(EntityRendererProvider.Context context, AnimalModel adult, AnimalModel young, float shadow, Looks looks) {
+	public record Parts(EntityRendererProvider.Context context, AnimalModel adult, AnimalModel young, float shadow, Looks looks, float grown) {
 	}
 
 	/** The constructor of a renderer that extends this one. */
@@ -61,6 +62,7 @@ public class AnimalRenderer<T extends WildAnimal> extends AgeableMobRenderer<T, 
 	protected AnimalRenderer(Parts parts) {
 		super(parts.context(), parts.adult(), parts.young(), parts.shadow());
 		this.looks = parts.looks();
+		this.grown = parts.grown();
 		for (Identifier coat : looks.adults()) {
 			Identifier shut = coat.withPath(path -> path.replace(".png", "_asleep.png"));
 			if (parts.context().getResourceManager().getResource(shut).isPresent()) {
@@ -91,10 +93,11 @@ public class AnimalRenderer<T extends WildAnimal> extends AgeableMobRenderer<T, 
 		Identifier id = EntityType.getKey(type);
 		ModelLayerLocation adult = new ModelLayerLocation(id, "main");
 		ModelLayerLocation young = new ModelLayerLocation(id, "baby");
-		ModelLayerRegistry.registerModelLayer(adult, layer::get);
-		ModelLayerRegistry.registerModelLayer(young, () -> layer.get().apply(MeshTransformer.scaling(babyScale)));
+		float grown = AnimalType.grown(type);
+		ModelLayerRegistry.registerModelLayer(adult, () -> grown == 1 ? layer.get() : layer.get().apply(MeshTransformer.scaling(grown)));
+		ModelLayerRegistry.registerModelLayer(young, () -> layer.get().apply(MeshTransformer.scaling(babyScale * grown)));
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, type, context -> renderer.create(new Parts(context,
-				model.apply(context.bakeLayer(adult)), model.apply(context.bakeLayer(young)), shadow, looks)));
+				model.apply(context.bakeLayer(adult)), model.apply(context.bakeLayer(young)), shadow * grown, looks, grown)));
 	}
 
 	/** @param young null if they look like the adults */
@@ -124,6 +127,8 @@ public class AnimalRenderer<T extends WildAnimal> extends AgeableMobRenderer<T, 
 	@Override
 	public void extractRenderState(T animal, AnimalRenderState state, float partialTicks) {
 		super.extractRenderState(animal, state, partialTicks);
+		// Longer legs take fewer steps.
+		state.walkAnimationPos /= grown;
 		state.variant = animal.variant();
 		state.phase = animal.getId() * 2.4F % Mth.TWO_PI;
 		state.rest = animal.rest(partialTicks);

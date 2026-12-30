@@ -333,17 +333,27 @@ def recipe(canvas, x, y, at):
         letters(canvas, x + 110 - width(str(result["count"])), y + 28, str(result["count"]), (255, 255, 255, 255))
 
 
+# Creatures whose preview holds several, or begins with another picture: what is cut out of which file.
+STONEWAKE, REFRAIN = "stonewake/art/%s_preview.png", "refrain/art/allays_preview.png"
+CELLS = {**{f"vailor_stonewake:{name}": (STONEWAKE % name, (900, 16, 1195, 350)) for name in ("hay_golem", "clay_golem", "mossy_golem", "amethyst_golem", "obsidian_golem")},
+         "vailor_stonewake:swamp_golem": (STONEWAKE % "swamp_golem", (1210, 376, 1500, 715)),
+         "vailor_stonewake:swamp_golem{lurking:0b}": (STONEWAKE % "swamp_golem", (900, 16, 1195, 350)),
+         **{'minecraft:allay{"fabric:attachments":{"vailor_refrain:color":"%s"}}' % color: (REFRAIN, (270, 236 * row + 20, 526, 236 * row + 230))
+            for row, color in enumerate(("green", "red", "orange", "pink", "yellow"), 1)}}
+
+
 def creature(canvas, x, y, at):
-    space, name = at["id"].split(":")
+    space, name = at["id"].partition("{")[0].split(":")
     art = MODS / space.removeprefix("vailor_") / "art"
-    file = next((p for p in (art / f"{name}.preview.png", art / f"{name}_preview.png") if p.exists()), None)
+    known, cut = CELLS.get(at["id"], (None, (0, 16, 340, 335)))
+    file = MODS / known if known else next((p for p in (art / f"{name}.preview.png", art / f"{name}_preview.png") if p.exists()), None)
     if file is None:
         words = "(model turns here)"
         letters(canvas, x + (at["width"] - width(words)) / 2, y + 24, words, rgb(0x85735C))
         return
-    cell = np.array(Image.open(file).convert("RGBA").crop((0, 16, 340, 335)))
+    cell = np.array(Image.open(file).convert("RGBA").crop(cut))
     r, g, b = (cell[..., i].astype(int) for i in range(3))
-    ground = (abs(r - 157) + abs(g - 180) + abs(b - 200) < 12) | (abs(r - 128) + abs(g - 160) + abs(b - 98) < 16) | (abs(r - 118) + abs(g - 150) + abs(b - 90) < 16)
+    ground = (abs(r - 157) + abs(g - 180) + abs(b - 200) < 12) | (abs(r - 150) + abs(g - 170) + abs(b - 190) < 6) | (abs(r - 150) + abs(g - 178) + abs(b - 204) < 6) | (abs(r - 96) + abs(g - 120) + abs(b - 80) < 6) | (abs(r - 128) + abs(g - 160) + abs(b - 98) < 16) | (abs(r - 118) + abs(g - 150) + abs(b - 90) < 16)
     cell[ground] = 0
     shown = Image.fromarray(cell)
     shown = shown.crop(shown.getchannel("A").getbbox())
@@ -397,8 +407,8 @@ def screen(book, addresses, narrow, scenery):
     order = list(dict.fromkeys(n for n in names if n))
     for i, item in enumerate(icons):
         opened = order[i] == chapter
-        gui(canvas, left + pages * PAGE_W - 3, top + 10 + i * 21, 190 if opened else 160, 200, 25 if opened else 22, 20)
-        put(canvas, icon(item, 16 * S), left + pages * PAGE_W + (2 if opened else 0), top + 12 + i * 21)
+        gui(canvas, left + pages * PAGE_W - 3, top + 10 + i * 18, 190 if opened else 160, 200, 25 if opened else 22, 20)
+        put(canvas, icon(item, 16 * S), left + pages * PAGE_W + (2 if opened else 0), top + 12 + i * 18)
     gui(canvas, left, top, 0, 0 if pages == 2 else 200, pages * PAGE_W, PAGE_H)
     for i, n in enumerate(numbers):
         x = left + i * PAGE_W + (13 if i or pages == 1 else 14)

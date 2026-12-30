@@ -55,21 +55,21 @@ import net.minecraft.world.phys.Vec3;
 
 /** What one mod gives, used in the others: a crop, an animal's meat, a machine and a dish, and the rules that hold for all of them. */
 public final class TogetherGameTest {
-	private static final String YARD = "vailor_pack_test:yard";
-	private static final String NIGHT = "vailor_pack_test:night";
-	private static final String DAY = "vailor_pack_test:day";
+	static final String YARD = "vailor_pack_test:yard";
+	static final String NIGHT = "vailor_pack_test:night";
+	static final String DAY = "vailor_pack_test:day";
 	/** So far that no elf's base reaches into another test. */
-	private static final int APART = 80;
+	static final int APART = 80;
 	private static final BlockPos NOOK = new BlockPos(12, 1, 3);
-	private static final BlockPos CHEST = new BlockPos(6, 1, 10);
-	private static final BlockPos STORE = new BlockPos(18, 1, 10);
+	static final BlockPos CHEST = new BlockPos(6, 1, 10);
+	static final BlockPos STORE = new BlockPos(18, 1, 10);
 	private static final BlockPos MACHINE = new BlockPos(12, 1, 14);
 	private static final BlockPos FIELD = new BlockPos(9, 0, 14);
 	private static final BlockPos FIELD_END = new BlockPos(11, 0, 15);
 	private static final int FIELD_SIZE = 6;
 
 	/** Ground that somebody has claimed, as a mod that protects land would have it. */
-	private static final Set<BlockPos> CLAIMED = new HashSet<>();
+	static final Set<BlockPos> CLAIMED = new HashSet<>();
 
 	static {
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, entity) -> !CLAIMED.contains(pos));
@@ -206,7 +206,7 @@ public final class TogetherGameTest {
 		}
 	}
 
-	private static void floor(GameTestHelper helper) {
+	static void floor(GameTestHelper helper) {
 		for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 23, 0, 23)) {
 			helper.setBlock(pos, Blocks.STONE);
 		}
@@ -227,14 +227,14 @@ public final class TogetherGameTest {
 	}
 
 	/** An elf in shackles with its nook, a chest with goods and an empty store. */
-	private static final class Home {
+	static final class Home {
 		private final GameTestHelper helper;
-		private final ServerPlayer owner;
+		final ServerPlayer owner;
 		private final NookBlockEntity nook;
-		private final Container store;
-		private final Worker elf;
+		final Container store;
+		final Worker elf;
 
-		private Home(GameTestHelper helper, ItemStack... goods) {
+		Home(GameTestHelper helper, ItemStack... goods) {
 			this.helper = helper;
 			floor(helper);
 			helper.setBlock(NOOK, HouseholdContent.NOOK.defaultBlockState().setValue(NookBlock.FACING, Direction.SOUTH));
@@ -257,14 +257,14 @@ public final class TogetherGameTest {
 			elf = new Worker(helper, owner, one);
 		}
 
-		private void leave() {
+		void leave() {
 			helper.getLevel().getServer().getPlayerList().remove(owner);
 		}
 	}
 
-	private record Worker(GameTestHelper helper, ServerPlayer owner, Elf elf) {
+	record Worker(GameTestHelper helper, ServerPlayer owner, Elf elf) {
 		/** Writes a slip by clicking these places in turn, and hands it over. */
-		private void told(BlockPos... places) {
+		void told(BlockPos... places) {
 			owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(HouseholdContent.CHORE_SLIP));
 			for (BlockPos place : places) {
 				BlockPos pos = helper.absolutePos(place);
@@ -276,7 +276,7 @@ public final class TogetherGameTest {
 			helper.assertTrue(owner.getMainHandItem().isEmpty(), "the elf did not take the slip");
 		}
 
-		private String about() {
+		String about() {
 			return "the elf is " + elf.doing() + ", " + elf.snag() + ", holds " + elf.bag().loads();
 		}
 	}

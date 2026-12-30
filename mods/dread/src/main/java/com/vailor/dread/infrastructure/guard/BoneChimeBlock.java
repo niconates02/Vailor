@@ -3,7 +3,6 @@ package com.vailor.dread.infrastructure.guard;
 import com.vailor.dread.DreadMod;
 import com.vailor.dread.infrastructure.DreadSounds;
 import com.vailor.dread.infrastructure.DreadSource;
-import com.vailor.dread.infrastructure.Semblant;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -33,7 +32,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Bones on strings under a roof. It rings when a horror is near, a note for each kind, and never says
- * where. For a Semblant that still passes for an animal it only trembles, which has to be seen.
+ * where. For one that passes for something harmless it only trembles, which has to be seen.
  *
  * <p>All of its state is in the block, so it needs no block entity: a scheduled tick listens, and moves it.
  */
@@ -73,7 +72,10 @@ public final class BoneChimeBlock extends Block {
 			DreadMod.id("tarrier"), 0.841F,
 			DreadMod.id("latchwight"), 1.122F,
 			DreadMod.id("semblant"), 1.335F,
-			DreadMod.id("snuffwick"), 1.682F);
+			DreadMod.id("snuffwick"), 1.682F,
+			DreadMod.id("tall_wight"), 2F,
+			DreadMod.id("crawling_wight"), 2F,
+			DreadMod.id("squatting_wight"), 2F);
 
 	private static final VoxelShape SHAPE = Block.column(10, 2, 16);
 
@@ -137,7 +139,7 @@ public final class BoneChimeBlock extends Block {
 		Vec3 here = Vec3.atCenterOf(pos);
 		List<Entity> near = level.getEntities((Entity) null, new AABB(pos).inflate(RANGE),
 				entity -> entity instanceof DreadSource && entity.isAlive() && entity.position().closerThan(here, RANGE));
-		List<Entity> shown = near.stream().filter(horror -> !(horror instanceof Semblant semblant && semblant.isWorn())).toList();
+		List<Entity> shown = near.stream().filter(horror -> !((DreadSource) horror).isInDisguise()).toList();
 		if (shown.isEmpty()) {
 			BlockState calm = state.setValue(WARNED, false);
 			sway(calm, level, pos, near.isEmpty() ? Sway.STILL : Sway.TREMBLING, near.isEmpty() ? TICKS_BETWEEN_LISTENING : TICKS_PER_TREMBLE);

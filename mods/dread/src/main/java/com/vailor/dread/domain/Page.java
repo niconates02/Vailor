@@ -7,15 +7,13 @@ import java.util.stream.IntStream;
 
 /** One torn page: one thing somebody learned about one horror. */
 public record Page(Horror about, int number) implements Comparable<Page> {
-	public static final int PER_HORROR = 3;
-
 	/** Every page there is, in the order of the book. */
 	public static final List<Page> ALL = Arrays.stream(Horror.values())
-			.flatMap(horror -> IntStream.rangeClosed(1, PER_HORROR).mapToObj(number -> new Page(horror, number)))
+			.flatMap(horror -> IntStream.rangeClosed(1, horror.pages()).mapToObj(number -> new Page(horror, number)))
 			.toList();
 
 	public Page {
-		if (number < 1 || number > PER_HORROR) {
+		if (number < 1 || number > about.pages()) {
 			throw new IllegalArgumentException("no such page: " + number);
 		}
 	}

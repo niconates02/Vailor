@@ -1,5 +1,6 @@
 package com.vailor.pack.gametest;
 
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.vailor.household.infrastructure.elf.Elf;
 import com.vailor.pack.gametest.LoadGameTest.Home;
 import com.vailor.pack.gametest.RealWorld.Walker;
@@ -14,19 +15,27 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.stream.Stream;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.TagParser;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntitySpawnRequest;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -48,7 +57,8 @@ public class RestartGameTest {
 	private static final UUID OWNER = UUID.nameUUIDFromBytes("restart".getBytes());
 	/** What has to be the very same afterwards. Where somebody stands and how hungry it is may change. */
 	private static final Set<String> THEIRS = Set.of("CustomName", "PersistenceRequired", "owner", "owner_name", "shackles", "nook", "housed", "slips", "bag", "looks", "wish", "picks_up",
-			"parents", "Owner", "Sitting", "Trust", "Collar", "Variant", "equipment");
+			"parents", "Owner", "Sitting", "Trust", "Collar", "Variant", "equipment",
+			"order", "leads", "golem_home", "bundle", "fabric:attachments");
 	private static List<Entity> everybody = List.of();
 
 	static {
@@ -83,13 +93,46 @@ public class RestartGameTest {
 				one.setCustomName(Component.literal("Nr " + number));
 			}
 		}
+		List<Entity> guests = guests(level, home.store.offset(0, 0, -5));
 		helper.runAfterDelay(1200, () -> {
 			LOG.info("RESTART before: {}", home.fates());
 			helper.assertTrue(home.elves() == 6 && home.pets() == 30, "before the stop: " + home.fates());
-			everybody = List.copyOf(home.movedIn);
+			guests.forEach(one -> helper.assertTrue(one.isAlive(), "lost before the stop: " + one + " " + (one instanceof LivingEntity it ? it.getLastDamageSource() : "")));
+			everybody = Stream.concat(home.movedIn.stream(), guests.stream()).toList();
 			// Nobody leaves: the server stops with a player at home, which is when most are awake.
 			helper.succeed();
 		});
+	}
+
+	/** Golems of the owner and wild allays that were given something, as far as their mods are here. */
+	private static List<Entity> guests(ServerLevel level, BlockPos place) {
+		List<Entity> guests = new ArrayList<>();
+		for (String what : new String[] {"stonewake:hay_golem REST", "stonewake:clay_golem FOLLOW", "stonewake:mossy_golem FOLLOW", "stonewake:amethyst_golem REST", "stonewake:obsidian_golem FOLLOW",
+				"refrain:green", "refrain:red", "refrain:orange", "refrain:pink", "refrain:yellow"}) {
+			String mod = what.substring(0, what.indexOf(':')), name = what.substring(what.indexOf(':') + 1);
+			if (!FabricLoader.getInstance().isModLoaded("vailor_" + mod)) {
+				continue;
+			}
+			CompoundTag tag;
+			try {
+				tag = TagParser.parseCompoundFully(mod.equals("stonewake")
+						? "{id:\"vailor_stonewake:%s\",order:\"%s\"}".formatted((Object[]) name.split(" "))
+						: "{id:\"minecraft:allay\",\"fabric:attachments\":{\"vailor_refrain:color\":\"%s\"},equipment:{mainhand:{id:\"minecraft:cookie\",count:1}},PersistenceRequired:1b}".formatted(name));
+			} catch (CommandSyntaxException e) {
+				throw new IllegalStateException(e);
+			}
+			if (mod.equals("stonewake")) {
+				tag.store("Owner", UUIDUtil.CODEC, OWNER);
+			}
+			int number = guests.size();
+			Entity one = EntityType.loadEntityRecursive(tag, level, new EntitySpawnRequest(EntitySpawnReason.COMMAND, false), it -> {
+				it.snapTo(place.getX() + number % 5 - 1.5, place.getY(), place.getZ() + number / 5 - 0.5, 0, 0);
+				return it;
+			});
+			level.addFreshEntityWithPassengers(one);
+			guests.add(one);
+		}
+		return guests;
 	}
 
 	@GameTest(environment = "vailor_pack_test:living_world", maxTicks = 1200)
@@ -100,7 +143,9 @@ public class RestartGameTest {
 		}
 		ServerLevel level = RealWorld.of(helper);
 		CompoundTag before = read(), people = before.getCompoundOrEmpty("people");
-		helper.assertTrue(people.size() == 36, "written down: " + people.size());
+		// A world of an older version has only the 36 of the home.
+		LOG.info("RESTART written down: {}", people.size());
+		helper.assertTrue(people.size() >= 36, "written down: " + people.size());
 		long loaded = people.keySet().stream().filter(id -> !people.getCompoundOrEmpty(id).getListOrEmpty("bag").isEmpty()).count();
 		helper.assertValueEqual((int) loaded, 6, "elves that carried something at the stop");
 		Walker owner = Walker.join(level, BlockPos.of(before.getLongOr("place", 0)), "settler", OWNER);

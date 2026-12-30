@@ -11,8 +11,7 @@ import com.vailor.wilds.infrastructure.behaviour.Gestures;
 import com.vailor.wilds.infrastructure.kit.AnimalType;
 import com.vailor.wilds.infrastructure.kit.Attacks;
 import com.vailor.wilds.infrastructure.kit.RestGoal;
-import com.vailor.wilds.infrastructure.mounts.Mount;
-import java.util.Comparator;
+import com.vailor.wilds.infrastructure.kit.WildAnimal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -23,12 +22,14 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -38,10 +39,11 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -49,9 +51,10 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Fishes at the water's edge and empties wild bee nests, which it leaves standing. Rears up and roars
- * before it means it. Won over with fish and honey, it carries a rider and cuffs any monster in reach.
+ * before it means it. Won over with fish and honey, it is a pet that
+ * fights beside its owner, and can wear {@link BearArmor}.
  */
-public class Bear extends Mount implements Gestures.Owner {
+public class Bear extends WildAnimal implements Gestures.Owner {
 	private static final Habits HABITS = Habits.active(DailyRhythm.BY_DAY)
 			.eating(Diet.hunter(6000, 600, 0))
 			.livingWithin(40)
@@ -65,8 +68,7 @@ public class Bear extends Mount implements Gestures.Owner {
 	private static final double GUARDS_CUBS_WITHIN = 5;
 	private static final double LETS_GO_BEYOND = 11;
 	private static final float COMES_WITH_CUB = 0.5F;
-	private static final int CUFFS_EVERY = 20;
-	private static final double CUFFS_WITHIN = 1.6;
+	private static final float SPIKES = 3;
 	private static final SoundEvent GROWL = AnimalType.sound("entity.bear.growl");
 	private static final SoundEvent ROAR = AnimalType.sound("entity.bear.roar");
 	private static final SoundEvent HURT = AnimalType.sound("entity.bear.hurt");
@@ -103,10 +105,21 @@ public class Bear extends Mount implements Gestures.Owner {
 		return HABITS.diet().mealLasts();
 	}
 
-	/** Brown or black. */
+	/** The coat of the biome it appears in. */
 	@Override
 	protected int chooseVariant(ServerLevelAccessor level, RandomSource random) {
-		return random.nextInt(3) == 0 ? 1 : 0;
+		return BearCoat.of(level.getBiome(blockPosition())).ordinal();
+	}
+
+	public BearCoat coat() {
+		return BearCoat.values()[Math.clamp(variant(), 0, BearCoat.values().length - 1)];
+	}
+
+	/** Some kinds are smaller. */
+	@Override
+	public void setVariant(int variant) {
+		super.setVariant(variant);
+		getAttribute(Attributes.SCALE).setBaseValue(coat().size());
 	}
 
 	@Override
@@ -117,7 +130,7 @@ public class Bear extends Mount implements Gestures.Owner {
 		goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.3, true) {
 			@Override
 			public boolean canUse() {
-				return isTame() && !isVehicle() && !isOrderedToSit() && super.canUse();
+				return isTame() && !isOrderedToSit() && super.canUse();
 			}
 		});
 		goalSelector.addGoal(5, new RaidNestGoal(this));
@@ -128,6 +141,7 @@ public class Bear extends Mount implements Gestures.Owner {
 		goalSelector.addGoal(10, new RandomLookAroundGoal(this));
 		targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
+		targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
 		targetSelector.addGoal(2, Attacks.players(this, this::isTooClose));
 	}
 
@@ -172,19 +186,42 @@ public class Bear extends Mount implements Gestures.Owner {
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
-		if (tickCount % CUFFS_EVERY == 0 && getControllingPassenger() instanceof Player) {
-			cuff(level);
+		// Bears were once ridden. One from an older world hands its saddle back.
+		if (!getItemBySlot(EquipmentSlot.SADDLE).isEmpty()) {
+			spawnAtLocation(level, getItemBySlot(EquipmentSlot.SADDLE));
+			setItemSlot(EquipmentSlot.SADDLE, ItemStack.EMPTY);
 		}
 	}
 
-	/** From under its rider it strikes the nearest monster it can reach. */
-	private void cuff(ServerLevel level) {
-		level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(CUFFS_WITHIN), e -> e instanceof Enemy && e.isAlive()
-						&& !hasIndirectPassenger(e) && hasLineOfSight(e))
-				.stream().min(Comparator.comparingDouble(this::distanceToSqr)).ifPresent(monster -> {
-					swingForAttack(InteractionHand.MAIN_HAND);
-					doHurtTarget(level, monster);
-				});
+	// ---- Armour ----
+
+	@Override
+	public boolean canUseSlot(EquipmentSlot slot) {
+		return slot == EquipmentSlot.BODY ? isAlive() && !isBaby() && isTame() : super.canUseSlot(slot);
+	}
+
+	@Override
+	public InteractionResult mobInteract(Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (!isOwnedBy(player) || isWearingBodyArmor() || !isEquippableInSlot(stack, EquipmentSlot.BODY)) {
+			return super.mobInteract(player, hand);
+		}
+		if (!level().isClientSide()) {
+			setItemSlotAndDropWhenKilled(EquipmentSlot.BODY, stack.copyWithCount(1));
+			stack.consume(1, player);
+		}
+		return InteractionResult.SUCCESS;
+	}
+
+	/** Whoever hits it with a hand, a tooth or a claw hits the spikes too. Its owner knows where to touch it. */
+	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+		boolean hurt = super.hurtServer(level, source, damage);
+		if (hurt && isWearingBodyArmor() && source.isDirect() && !source.is(DamageTypeTags.AVOIDS_GUARDIAN_THORNS)
+				&& !source.is(DamageTypes.THORNS) && source.getEntity() instanceof LivingEntity attacker && !isOwnedBy(attacker)) {
+			attacker.hurtServer(level, damageSources().thorns(this), SPIKES);
+		}
+		return hurt;
 	}
 
 	@Override

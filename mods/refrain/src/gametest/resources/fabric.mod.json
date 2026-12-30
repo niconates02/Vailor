@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_refrain_test",
+	"version": "1.0.0",
+	"name": "Vailor: Adding Allays tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.vailor.refrain.gametest.RefrainGameTest",
+			"com.vailor.refrain.gametest.ColorTest",
+			"com.vailor.refrain.gametest.WildTest",
+			"com.vailor.refrain.gametest.MeetingTest",
+			"com.vailor.refrain.gametest.CostTest",
+			"com.vailor.refrain.gametest.RatesTest"
+		]
+	},
+	"depends": {
+		"vailor_refrain": "*"
+	}
+}

@@ -21,7 +21,7 @@ public final class HomePets {
 			.sized(0.5F, 0.55F, 0.4F).attributes(Fennec.createAttributes()).placed(Spawning.ON_LAND, HomePets::onOpenGround)
 			.spawning(1, 1, 2).register();
 	public static final EntityType<Tortoise> TORTOISE = AnimalType.of("tortoise", Tortoise::new, MobCategory.CREATURE)
-			.sized(0.95F, 0.7F, 0.4F).with(builder -> builder.passengerAttachments(0.68F)).attributes(Tortoise.createAttributes())
+			.sized(0.95F, 0.7F, 0.4F).seat(0.68F).attributes(Tortoise.createAttributes())
 			.placed(Spawning.ON_LAND, HomePets::onOpenGround).spawning(2, 1, 1).register();
 	public static final EntityType<Chameleon> CHAMELEON = AnimalType.of("chameleon", Chameleon::new, MobCategory.CREATURE)
 			.sized(0.5F, 0.4F, 0.25F).attributes(Chameleon.createAttributes()).placed(Spawning.ON_LAND, HomePets::onOpenGround)

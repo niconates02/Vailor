@@ -39,7 +39,7 @@ public record WornShape(EntityType<?> type, DataComponentPatch look) {
 			EntityType.CODEC.fieldOf("type").forGetter(WornShape::type),
 			DataComponentPatch.CODEC.lenientOptionalFieldOf("look", DataComponentPatch.EMPTY).forGetter(WornShape::look)
 	).apply(shape, WornShape::new));
-	private static final StreamCodec<RegistryFriendlyByteBuf, WornShape> STREAM_CODEC = StreamCodec.composite(
+	static final StreamCodec<RegistryFriendlyByteBuf, WornShape> STREAM_CODEC = StreamCodec.composite(
 			EntityType.STREAM_CODEC, WornShape::type, DataComponentPatch.STREAM_CODEC, WornShape::look, WornShape::new);
 	static final EntityDataSerializer<WornShape> SERIALIZER = EntityDataSerializer.forValueType(STREAM_CODEC);
 

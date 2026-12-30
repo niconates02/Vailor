@@ -212,7 +212,12 @@ public final class PetTravelTest {
 		pest.setNoAi(true);
 		helper.startSequence()
 				.thenExecuteFor(400, () -> check(helper, pest.isAlive() && terrier.getTarget() == null, "leaves its home for it"))
-				.thenExecute(() -> terrier.keeping().order(Order.FOLLOW))
+				.thenExecute(() -> {
+					terrier.keeping().order(Order.FOLLOW);
+					// Left where it stands it may be too far off to see the pest, and too near its owner to come closer.
+					Vec3 nearer = helper.absoluteVec(new Vec3(14.5, 1, 11.5));
+					player.teleportTo(nearer.x, nearer.y, nearer.z);
+				})
 				.thenWaitUntil(() -> check(helper, !pest.isAlive(), "would not have hunted it anyway"))
 				.thenExecute(player::leave)
 				.thenSucceed();

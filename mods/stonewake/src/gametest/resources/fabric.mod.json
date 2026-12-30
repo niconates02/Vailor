@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "vailor_stonewake_test",
+	"version": "1.0.0",
+	"name": "Vailor: Golems Galore tests",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.vailor.stonewake.gametest.TestBlocks"],
+		"fabric-gametest": [
+			"com.vailor.stonewake.gametest.StonewakeGameTest",
+			"com.vailor.stonewake.gametest.BuildingTest",
+			"com.vailor.stonewake.gametest.GolemTest",
+			"com.vailor.stonewake.gametest.MossyTest",
+			"com.vailor.stonewake.gametest.SwampTest",
+			"com.vailor.stonewake.gametest.SwampNightTest",
+			"com.vailor.stonewake.gametest.AmethystTest",
+			"com.vailor.stonewake.gametest.HayGolemTest",
+			"com.vailor.stonewake.gametest.ClayGolemTest",
+			"com.vailor.stonewake.gametest.ObsidianGolemTest"
+		]
+	},
+	"depends": {
+		"vailor_stonewake": "*"
+	}
+}

@@ -19,53 +19,85 @@ item replace entity @s weapon.mainhand with vailor_guide:guide
 #    Use the book in the hand, then the Home key.
 
 # -- Opening page and list of a chapter, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 0 times, narrow 0 times. Page 126.
+#    Then the right arrow key: wide 0 times, narrow 0 times. Page 127.
 guide household
 
 # -- Text with items, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 6 times, narrow 12 times. Page 138.
+#    Then the right arrow key: wide 6 times, narrow 12 times. Page 139.
 guide household
 
 # -- Recipe in a grid, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 4 times, narrow 8 times. Page 134.
+#    Then the right arrow key: wide 4 times, narrow 8 times. Page 135.
 guide household
 
 # -- Recipe in the hearthpot, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 4 times, narrow 8 times. Page 58.
+#    Then the right arrow key: wide 4 times, narrow 8 times. Page 59.
 guide harvest
 
 # -- Creature, slowly turning: photograph twice, two seconds apart, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 12 times, narrow 23 times. Page 33.
+#    Then the right arrow key: wide 11 times, narrow 23 times. Page 34.
 guide wilds
 
 # -- Tall creature, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 10 times, narrow 20 times. Page 30.
+#    Then the right arrow key: wide 10 times, narrow 20 times. Page 31.
 guide wilds
 
 # -- Creature of Encore, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 11 times, narrow 21 times. Page 125.
+#    Then the right arrow key: wide 10 times, narrow 21 times. Page 126.
 guide encore
 
 # -- Building plan, first step, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 3 times, narrow 6 times. Page 79.
+#    Then the right arrow key: wide 3 times, narrow 6 times. Page 80.
 guide machina
 
 # -- Building plan with water, last step, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 8 times, narrow 16 times. Page 89. Last step.
+#    Then the right arrow key: wide 8 times, narrow 16 times. Page 90. Last step.
 guide machina
 
 # -- Windmill from the front, last step, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 10 times, narrow 20 times. Page 93. Last step.
+#    Then the right arrow key: wide 10 times, narrow 20 times. Page 94. Last step.
 guide machina
 
 # -- Gears that mesh, last step, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 4 times, narrow 9 times. Page 82. Last step.
+#    Then the right arrow key: wide 5 times, narrow 9 times. Page 83. Last step.
 guide machina
 
 # -- Hints and no pictures, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 3 times, narrow 5 times. Page 151.
+#    Then the right arrow key: wide 2 times, narrow 5 times. Page 186.
 guide dread
 
 # -- Chain through several mods, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
-#    Then the right arrow key: wide 1 times, narrow 3 times. Page 168.
+#    Then the right arrow key: wide 2 times, narrow 3 times. Page 203.
 guide together
+
+# -- How a golem is built, last step, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 1 times, narrow 3 times. Page 150. Last step.
+guide stonewake
+
+# -- Golem, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 4 times, narrow 8 times. Page 155.
+guide stonewake
+
+# -- Obsidian golem and how it protects you, on one double page, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 8 times, narrow 16 times. Page 163.
+guide stonewake
+
+# -- Swamp golem on its feet, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 10 times, narrow 20 times. Page 167.
+guide stonewake
+
+# -- Swamp golem as a mound: must differ from the page before, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 10 times, narrow 21 times. Page 168.
+guide stonewake
+
+# -- Opening page of the allays: the tenth tab still stands beside the page, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 0 times, narrow 0 times. Page 170.
+guide refrain
+
+# -- Green allay: must not be blue, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 3 times, narrow 6 times. Page 176.
+guide refrain
+
+# -- Pink and yellow allay, wide and narrow (camera: tp @s 1700.5 -60 1702.5 0 10)
+#    Then the right arrow key: wide 5 times, narrow 9 times. Page 179.
+guide refrain

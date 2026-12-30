@@ -10,6 +10,7 @@ import com.vailor.guide.infrastructure.Gift;
 import com.vailor.guide.infrastructure.GuideItem;
 import com.vailor.guide.infrastructure.Library;
 import com.vailor.guide.infrastructure.OpenBook;
+import com.vailor.guide.infrastructure.ShownCreature;
 import com.vailor.guide.infrastructure.ShownRecipe;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;
@@ -27,6 +28,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.PacketFlow;
@@ -47,6 +49,7 @@ import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -169,8 +172,8 @@ public final class GuideGameTest {
 				if (!page.station().isEmpty()) {
 					items(List.of(page.station()), where, wrong);
 				}
-				if (page.kind() == Page.Kind.CREATURE && !BuiltInRegistries.ENTITY_TYPE.containsKey(Identifier.parse(page.creature()))) {
-					wrong.add(where + ": no creature " + page.creature());
+				if (page.kind() == Page.Kind.CREATURE) {
+					creature(helper, page.creature(), where, wrong);
 				}
 				if (page.kind() == Page.Kind.RECIPE && helper.getLevel().getServer().getRecipeManager()
 						.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse(page.recipe()))).isEmpty()) {
@@ -180,6 +183,44 @@ public final class GuideGameTest {
 		}
 		helper.assertTrue(wrong.isEmpty(), String.join("; ", wrong));
 		helper.succeed();
+	}
+
+	/** It is there, and what the page says of its looks makes it another one than it would be without. */
+	private static void creature(GameTestHelper helper, String written, String where, List<String> wrong) {
+		ShownCreature shown = ShownCreature.read(written);
+		if (!shown.isKnown()) {
+			wrong.add(where + ": no creature " + written);
+		} else if (!shown.data().isEmpty()) {
+			ShownCreature plain = new ShownCreature(shown.type(), new CompoundTag());
+			CompoundTag one = saved(helper, plain);
+			if (!one.equals(saved(helper, plain)) || one.equals(saved(helper, shown))) {
+				wrong.add(where + ": nothing comes of " + written);
+			}
+		}
+	}
+
+	/** The same creature on two pages: on its feet, and as a mound from the first moment. */
+	@GameTest
+	public void theMoundInTheBookIsLow(GameTestHelper helper) {
+		helper.assertTrue(height(helper, "stonewake/swamp_golem") > 2, "the swamp golem does not stand");
+		helper.assertTrue(height(helper, "stonewake/mound") < 1, "the mound stands");
+		helper.succeed();
+	}
+
+	private static float height(GameTestHelper helper, String address) {
+		Book book = Library.book();
+		Page page = book.leaf(book.find(address).orElseThrow()).page();
+		return ShownCreature.read(page.creature()).born(helper.getLevel()).orElseThrow().getBbHeight();
+	}
+
+	private static CompoundTag saved(GameTestHelper helper, ShownCreature shown) {
+		TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.getLevel().registryAccess());
+		shown.born(helper.getLevel()).orElseThrow().saveWithoutId(output);
+		CompoundTag all = output.buildResult();
+		// Each one is born with a number and a turn of its own.
+		all.remove("UUID");
+		all.remove("Rotation");
+		return all;
 	}
 
 	private static BlockState state(GameTestHelper helper, String written) {

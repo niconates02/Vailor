@@ -15,8 +15,10 @@ import com.vailor.wilds.infrastructure.kit.ReturnToWaterGoal;
 import com.vailor.wilds.infrastructure.kit.Spawning;
 import com.vailor.wilds.infrastructure.kit.WildAnimal;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -33,17 +35,23 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import org.jspecify.annotations.Nullable;
 
 /** Basks by day, waits in the water by night, and takes what comes too close. */
 public class Alligator extends WildAnimal {
-	/** Look 1 is the rare pale one. */
+	/** Look 1 is the rare pale one. The others match the water they live in: green swamp, mud under mangroves, brown river. */
 	private static final int PALE_ONE_IN = 60;
+	private static final int SWAMP = 0;
+	private static final int PALE = 1;
+	private static final int MUD = 2;
+	private static final int RIVER = 3;
 	private static final Habits HABITS = Habits.active(DailyRhythm.BY_NIGHT)
 			.eating(Diet.hunter(24000, 1800, 2))
 			.livingWithin(24)
 			.chasing(new Chase.Limits(300, 20, 50));
-	private static final Grab.Rules DEATH_ROLL = new Grab.Rules(60, 80, 20, 0.4, 6, 2, 400);
+	private static final Grab.Rules DEATH_ROLL = new Grab.Rules(90, 80, 20, 0.4, 6, 2, 400);
 	private static final TagKey<EntityType<?>> PREY = AnimalType.animalTag("alligator_prey");
 	private static final TagKey<Item> FOOD = AnimalType.itemTag("alligator_food");
 
@@ -107,18 +115,22 @@ public class Alligator extends WildAnimal {
 
 	@Override
 	protected int chooseVariant(ServerLevelAccessor level, RandomSource random) {
-		return random.nextInt(PALE_ONE_IN) == 0 ? 1 : 0;
+		if (random.nextInt(PALE_ONE_IN) == 0) {
+			return PALE;
+		}
+		Holder<Biome> home = level.getBiome(blockPosition());
+		return home.is(Biomes.MANGROVE_SWAMP) ? MUD : home.is(BiomeTags.IS_RIVER) ? RIVER : SWAMP;
 	}
 
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
 		goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.7, true));
-		goalSelector.addGoal(7, new RestGoal(this, 1, 16, (level, ground) -> Spawning.isBank(level, ground, 3)
-				&& !Spawning.isBank(level, ground, 1) && level.isEmptyBlock(ground.above()) && level.getBlockState(ground).isFaceSturdy(level, ground, Direction.UP)));
+		goalSelector.addGoal(7, new RestGoal(this, 1, 16, (level, ground) -> Spawning.isBank(level, ground, 4)
+				&& !Spawning.isBank(level, ground, 2) && level.isEmptyBlock(ground.above()) && level.getBlockState(ground).isFaceSturdy(level, ground, Direction.UP)));
 		goalSelector.addGoal(9, new ReturnToWaterGoal(this, 1));
 		goalSelector.addGoal(9, new RandomSwimmingGoal(this, 0.6, 200));
-		goalSelector.addGoal(10, new HangAtSurfaceGoal(this, 0.3));
+		goalSelector.addGoal(10, new HangAtSurfaceGoal(this, 0.15));
 		targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		targetSelector.addGoal(2, Attacks.players(this, this::isTooClose));
 	}
@@ -130,9 +142,10 @@ public class Alligator extends WildAnimal {
 				|| Attacks.threatensNest(this, player, GUARDS_NEST_WITHIN);
 	}
 
+	/** On land it warns. In the water it comes without a sound. */
 	@Override
 	public void setTarget(@Nullable LivingEntity target) {
-		if (target instanceof Player && getTarget() == null) {
+		if (target instanceof Player && getTarget() == null && !isInWater()) {
 			makeSound(HISS);
 		}
 		super.setTarget(target);
@@ -159,12 +172,12 @@ public class Alligator extends WildAnimal {
 
 	@Override
 	protected @Nullable SoundEvent getAmbientSound() {
-		return isResting() || isHolding() || isBaby() ? null : BELLOW;
+		return isResting() || isHolding() || isBaby() || isInWater() ? null : BELLOW;
 	}
 
 	@Override
 	public int getAmbientSoundInterval() {
-		return 600;
+		return 1200;
 	}
 
 	@Override

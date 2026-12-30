@@ -13,6 +13,8 @@ public final class HowOften {
 	private static final double LATCHWIGHT_NIGHTS = 4;
 	/** Out of doors: one night in so many, if it is dry and the moon is full. {@link Omens} makes it more. */
 	private static final double CORTEGE_NIGHTS = 12;
+	/** In a forest at night, or by day where its roof is dark: one night in so many. Measured in {@code WightNightTest}. */
+	private static final double WIGHT_NIGHTS = 4;
 	/** In a cave below y 40: once in so many hours of play. */
 	private static final double SNUFFWICK_HOURS = 1;
 
@@ -30,6 +32,7 @@ public final class HowOften {
 	/** What one chance is worth, from 0 to 1. */
 	public static final double LATCHWIGHT = perChance(1 / LATCHWIGHT_NIGHTS, TICKS_IN_A_NIGHT);
 	public static final double CORTEGE = perChance(1 / CORTEGE_NIGHTS, TICKS_IN_A_NIGHT);
+	public static final double WIGHT = perChance(1 / WIGHT_NIGHTS, TICKS_IN_A_NIGHT);
 	public static final double SNUFFWICK = TICKS_BETWEEN_CHANCES / (SNUFFWICK_HOURS * TICKS_IN_AN_HOUR);
 
 	private HowOften() {

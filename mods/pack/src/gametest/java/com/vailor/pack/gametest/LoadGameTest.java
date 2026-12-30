@@ -195,7 +195,7 @@ public final class LoadGameTest {
 		private final ServerLevel level;
 		private final Walker owner;
 		final BlockPos floor;
-		private final BlockPos store;
+		final BlockPos store;
 		private final List<BlockPos> chests = new ArrayList<>();
 		private Set<UUID> living = Set.of();
 		final List<Entity> movedIn = new ArrayList<>();

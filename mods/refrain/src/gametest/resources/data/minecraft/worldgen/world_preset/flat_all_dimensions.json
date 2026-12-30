@@ -1,0 +1,162 @@
+{
+	"dimensions": {
+		"minecraft:overworld": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:flat",
+				"settings": {
+					"biome": "minecraft:desert",
+					"features": false,
+					"lakes": false,
+					"layers": [
+						{
+							"block": "minecraft:bedrock",
+							"height": 1
+						},
+						{
+							"block": "minecraft:sandstone",
+							"height": 67
+						}
+					]
+				}
+			}
+		},
+		"minecraft:the_end": {
+			"type": "minecraft:the_end",
+			"generator": {
+				"type": "minecraft:flat",
+				"settings": {
+					"biome": "minecraft:the_end",
+					"features": false,
+					"lakes": false,
+					"layers": [
+						{
+							"block": "minecraft:bedrock",
+							"height": 1
+						},
+						{
+							"block": "minecraft:end_stone",
+							"height": 3
+						}
+					]
+				}
+			}
+		},
+		"minecraft:the_nether": {
+			"type": "minecraft:the_nether",
+			"generator": {
+				"type": "minecraft:flat",
+				"settings": {
+					"biome": "minecraft:basalt_deltas",
+					"features": false,
+					"lakes": false,
+					"layers": [
+						{
+							"block": "minecraft:bedrock",
+							"height": 1
+						},
+						{
+							"block": "minecraft:basalt",
+							"height": 3
+						}
+					]
+				}
+			}
+		},
+		"vailor_refrain_test:glade": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:flat",
+				"settings": {
+					"biome": "minecraft:dappled_forest",
+					"features": false,
+					"lakes": false,
+					"layers": [
+						{
+							"block": "minecraft:bedrock",
+							"height": 1
+						},
+						{
+							"block": "minecraft:grass_block",
+							"height": 3
+						}
+					]
+				}
+			}
+		},
+		"vailor_refrain_test:blooms": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:flat",
+				"settings": {
+					"biome": "minecraft:meadow",
+					"features": false,
+					"lakes": false,
+					"layers": [
+						{
+							"block": "minecraft:bedrock",
+							"height": 1
+						},
+						{
+							"block": "minecraft:grass_block",
+							"height": 3
+						}
+					]
+				}
+			}
+		},
+		"vailor_refrain_test:waste": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:flat",
+				"settings": {
+					"biome": "minecraft:desert",
+					"features": false,
+					"lakes": false,
+					"layers": [
+						{
+							"block": "minecraft:bedrock",
+							"height": 1
+						},
+						{
+							"block": "minecraft:sandstone",
+							"height": 3
+						}
+					]
+				}
+			}
+		},
+		"vailor_refrain_test:grotto": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:flat",
+				"settings": {
+					"biome": "minecraft:lush_caves",
+					"features": false,
+					"lakes": false,
+					"layers": [
+						{
+							"block": "minecraft:bedrock",
+							"height": 1
+						},
+						{
+							"block": "minecraft:stone",
+							"height": 127
+						}
+					]
+				}
+			}
+		},
+		"vailor_refrain_test:real": {
+			"type": "minecraft:overworld",
+			"generator": {
+				"type": "minecraft:noise",
+				"biome_source": {
+					"type": "minecraft:multi_noise",
+					"preset": "minecraft:overworld"
+				},
+				"settings": "minecraft:overworld"
+			}
+		}
+	}
+}

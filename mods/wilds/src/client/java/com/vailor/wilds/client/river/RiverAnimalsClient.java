@@ -12,7 +12,7 @@ public final class RiverAnimalsClient {
 
 	public static void register() {
 		AnimalRenderer.register(RiverAnimals.ALLIGATOR, AlligatorModel::new, AlligatorModel::createLayer, 0.35F, 0.9F,
-				"alligator", "alligator_pale");
+				"alligator", "alligator_pale", "alligator_mud", "alligator_river");
 		GestureRenderer.register(RiverAnimals.HIPPO, HippoModel::new, HippoModel::createLayer, 0.4F, 1.1F, "hippo");
 		PetRenderer.register(RiverAnimals.OTTER, OtterModel::new, OtterModel::createLayer, 0.55F, 0.35F, "otter");
 		GestureRenderer.register(RiverAnimals.CAPYBARA, CapybaraModel::new, CapybaraModel::createLayer, 0.45F, 0.6F, "capybara");

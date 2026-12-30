@@ -352,13 +352,18 @@ public final class DesertTest {
 		Snail wet = spawn(helper, DesertAnimals.SNAIL, 8.5, 1, 12.5);
 		Snail dry = spawn(helper, DesertAnimals.SNAIL, 24.5, 1, 12.5);
 		Vec3[] at = new Vec3[1];
+		double[] crept = {0};
 		helper.startSequence()
 				.thenWaitUntil(() -> check(helper, helper.getLevel().isRainingAt(wet.blockPosition()), "no rain"))
 				.thenIdle(45)
 				.thenExecute(() -> at[0] = wet.position())
-				.thenExecuteFor(150, () -> check(helper, !wet.isResting() && dry.isResting(), "wet one resting " + wet.isResting()
-						+ ", dry one resting " + dry.isResting()))
-				.thenExecute(() -> check(helper, wet.position().distanceTo(at[0]) > 0.8, "sits still in the rain"))
+				.thenExecuteFor(150, () -> {
+					check(helper, !wet.isResting() && dry.isResting(), "wet one resting " + wet.isResting() + ", dry one resting " + dry.isResting());
+					// The way it went, for it may turn round and end where it began.
+					crept[0] += wet.position().distanceTo(at[0]);
+					at[0] = wet.position();
+				})
+				.thenExecute(() -> check(helper, crept[0] > 0.8, "sits still in the rain, crept " + crept[0]))
 				.thenSucceed();
 	}
 

@@ -16,6 +16,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
@@ -30,6 +32,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.Vec3;
 import org.apache.commons.io.FileUtils;
 import org.jspecify.annotations.Nullable;
 
@@ -93,8 +96,19 @@ final class RealWorld {
 		return found;
 	}
 
+	/** Somebody at an exact place of a test on flat land. */
+	static Walker join(GameTestHelper helper, Vec3 at) {
+		Vec3 there = helper.absoluteVec(at);
+		Walker player = Walker.join(helper.getLevel(), BlockPos.containing(there), "w" + UUID.randomUUID().toString().substring(0, 8));
+		player.teleportTo(there.x, there.y, there.z);
+		return player;
+	}
+
 	/** In survival, so that everything takes them for prey, but nothing can kill them. */
 	static final class Walker extends ServerPlayer {
+		/** What stood above the hotbar, the keys of it. */
+		final List<String> shown = new ArrayList<>();
+
 		private Walker(ServerLevel level, CommonListenerCookie cookie) {
 			super(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
 		}
@@ -138,6 +152,12 @@ final class RealWorld {
 				setPos(x, level().getHeight(Heightmap.Types.MOTION_BLOCKING, to.getX(), to.getZ()), middle.getZ() + 0.5);
 				level().getChunkSource().move(this);
 			}
+		}
+
+		@Override
+		public void sendOverlayMessage(Component message) {
+			shown.add(message.getContents() instanceof TranslatableContents text ? text.getKey() : message.getString());
+			super.sendOverlayMessage(message);
 		}
 
 		void leave() {

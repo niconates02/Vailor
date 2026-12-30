@@ -19,6 +19,17 @@ import com.vailor.wilds.infrastructure.forest.ForestAnimals;
 import com.vailor.wilds.infrastructure.kit.WildAnimal;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import com.vailor.wilds.infrastructure.forest.BearArmor;
+import com.vailor.wilds.infrastructure.forest.BearCoat;
+import com.vailor.wilds.infrastructure.kit.AnimalType;
+import java.util.Map;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.commands.FillBiomeCommand;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
@@ -124,28 +135,61 @@ public final class ForestTest {
 				.thenSucceed();
 	}
 
-	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 300)
-	public void aRiddenBearFightsMonstersAndLeavesOthersAlone(GameTestHelper helper) {
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 400)
+	public void aTameBearIsAPetThatFightsForItsOwnerInSpikedArmour(GameTestHelper helper) {
 		field(helper);
-		TestPlayer rider = TestPlayer.join(helper, 7.5, 1, 11.5);
+		TestPlayer owner = TestPlayer.join(helper, 7.5, 1, 11.5);
 		Bear bear = fed(spawn(helper, ForestAnimals.BEAR, 5.5, 1, 11.5));
-		bear.tame(rider);
+		use(owner, bear, new ItemStack(BearArmor.ITEM));
+		check(helper, !bear.isWearingBodyArmor(), "a wild one was dressed");
+		bear.tame(owner);
 		bear.setOrderedToSit(false);
-		use(rider, bear, new ItemStack(Items.SADDLE));
-		use(rider, bear, ItemStack.EMPTY);
-		check(helper, bear.getControllingPassenger() == rider, "not riding");
-		LivingEntity cow = helper.spawnWithNoFreeWill(EntityTypes.COW, new BlockPos(5, 1, 9));
-		LivingEntity husk = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 1, 13));
-		// Something at its back, or the first blow throws it out of reach.
-		fill(helper, 3, 1, 14, 7, 3, 14, Blocks.STONE);
+		use(owner, bear, new ItemStack(Items.SADDLE));
+		use(owner, bear, new ItemStack(Items.CHEST));
+		check(helper, bear.isPet() && !bear.isSaddled() && !owner.isPassenger(), "it is a mount");
+		use(owner, bear, new ItemStack(BearArmor.ITEM));
+		check(helper, bear.isWearingBodyArmor(), "it does not wear the armour");
+		bear.setOrderedToSit(false);
+		LivingEntity cow = helper.spawnWithNoFreeWill(EntityTypes.COW, new BlockPos(5, 1, 7));
+		LivingEntity husk = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(9, 1, 15));
 		helper.startSequence()
+				.thenIdle(5)
+				.thenExecute(() -> {
+					float before = husk.getHealth();
+					bear.hurtServer(helper.getLevel(), bear.damageSources().mobAttack(husk), 4);
+					check(helper, husk.getHealth() < before, "the spikes did not hurt it");
+					check(helper, bear.getMaxHealth() - bear.getHealth() < 4, "the plates stopped nothing");
+					owner.setLastHurtByMob(husk);
+				})
 				.thenWaitUntil(() -> check(helper, !husk.isAlive(), "the husk is still there with " + husk.getHealth()))
 				.thenExecute(() -> {
 					check(helper, cow.getHealth() == cow.getMaxHealth(), "it struck a cow");
-					rider.stopRiding();
-					rider.leave();
+					owner.leave();
 				})
 				.thenSucceed();
+	}
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 100)
+	public void everyWoodHasItsOwnBearAndAnOldSaddleComesBack(GameTestHelper helper) {
+		field(helper);
+		Map<ResourceKey<Biome>, BearCoat> homes = Map.of(Biomes.TAIGA, BearCoat.BROWN, Biomes.FOREST, BearCoat.BLACK,
+				Biomes.WINDSWEPT_FOREST, BearCoat.CINNAMON, Biomes.SNOWY_TAIGA, BearCoat.SPIRIT, Biomes.JUNGLE, BearCoat.SUN,
+				Biomes.CHERRY_GROVE, BearCoat.MOON);
+		homes.forEach((biome, coat) -> {
+			FillBiomeCommand.fill(helper.getLevel(), helper.absolutePos(new BlockPos(8, 0, 8)), helper.absolutePos(new BlockPos(14, 6, 14)),
+					helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(biome));
+			Bear bear = helper.spawn(ForestAnimals.BEAR, new BlockPos(11, 1, 11), EntitySpawnReason.NATURAL);
+			check(helper, bear.coat() == coat, biome.identifier() + " has a " + bear.coat() + " bear");
+			check(helper, Math.abs(bear.getScale() - coat.size()) < 0.01, coat + " is " + bear.getScale() + " big");
+			check(helper, helper.getLevel().getBiome(bear.blockPosition()).is(AnimalType.biomes("bear")), "no bears in " + biome.identifier());
+			bear.discard();
+		});
+		Bear old = spawn(helper, ForestAnimals.BEAR, 11.5, 1, 11.5);
+		old.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(Items.SADDLE));
+		helper.succeedWhen(() -> {
+			check(helper, old.getItemBySlot(EquipmentSlot.SADDLE).isEmpty(), "still saddled");
+			helper.assertItemEntityPresent(Items.SADDLE);
+		});
 	}
 
 	// ---- Deer ----

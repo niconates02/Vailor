@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /** Moves an animal that is holding someone: into the water, then down and round. */
 final class DragAndRollGoal extends Goal {
@@ -13,6 +14,7 @@ final class DragAndRollGoal extends Goal {
 	private static final int SEARCH_EVERY = 10;
 	private final WildAnimal animal;
 	private int untilSearch;
+	private @Nullable BlockPos water;
 
 	DragAndRollGoal(WildAnimal animal) {
 		this.animal = animal;
@@ -50,6 +52,7 @@ final class DragAndRollGoal extends Goal {
 	@Override
 	public void start() {
 		untilSearch = 0;
+		water = null;
 	}
 
 	@Override
@@ -63,8 +66,15 @@ final class DragAndRollGoal extends Goal {
 			animal.setDeltaMovement(drift.x, sink, drift.z);
 		} else if (--untilSearch <= 0) {
 			untilSearch = SEARCH_EVERY;
-			waterNear(animal, SEARCH).ifPresent(pos ->
-					animal.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.3));
+			water = waterNear(animal, SEARCH).orElse(null);
+			if (water != null) {
+				animal.getNavigation().moveTo(water.getX() + 0.5, water.getY(), water.getZ() + 0.5, 1.3);
+			}
+		} else if (water != null && animal.getNavigation().isDone()) {
+			// A broad one has come to the edge and still lies across it. Straight on, until it slides in.
+			Vec3 edge = Vec3.atBottomCenterOf(water);
+			Vec3 on = edge.subtract(animal.position()).horizontal().normalize().scale(animal.getBbWidth());
+			animal.getMoveControl().setWantedPosition(edge.x + on.x, edge.y, edge.z + on.z, 1.3);
 		}
 	}
 

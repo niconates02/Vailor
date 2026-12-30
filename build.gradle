@@ -2,14 +2,15 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
 }
 
-def CONTEXTS = ['dread', 'machina', 'wilds', 'arcana', 'harvest', 'kingdom', 'encore', 'household', 'guide']
+def CONTEXTS = ['dread', 'machina', 'wilds', 'arcana', 'harvest', 'kingdom', 'encore', 'household', 'stonewake', 'refrain', 'guide']
 
 subprojects {
 	apply plugin: 'net.fabricmc.fabric-loom'
 
 	version = rootProject.version
 	group = rootProject.group
-	base { archivesName = "vailor-${project.name}" }
+	// The jars carry the names the owner gave the mods; ids and packages keep their working names.
+	base { archivesName = "vailor-" + ([refrain: "adding-allays", stonewake: "golems-galore"][project.name] ?: project.name) }
 
 	loom {
 		splitEnvironmentSourceSets()
@@ -32,6 +33,9 @@ subprojects {
 		// Runs the real game (its window stays hidden), so only the pack has one: `gradlew :pack:runClientGameTest`.
 		enableClientGameTests = project.name == 'pack'
 	}
+
+	// Left alone, each test server takes a quarter of the PC's memory. Two at once then leave nothing for the rest.
+	tasks.matching { it.name == 'runGameTest' && project.name != 'pack' }.configureEach { jvmArgs '-Xmx4g' }
 
 	test { useJUnitPlatform() }
 

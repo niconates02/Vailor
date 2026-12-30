@@ -18,9 +18,11 @@ page("first_days", "First days", """What to try first, easy things on top:
 @vailor_wilds [Win a pet](wilds/taming). Dogs are quickest.
 @vailor_machina [Grind flour](machina/first_mill) with a hand crank.
 @vailor_encore [Look for new animals](encore/start).
-@vailor_household [Find the house elves](household/start).""")
+@vailor_household [Find the house elves](household/start).
+@vailor_stonewake [Build a golem](stonewake/start) for your field.""")
 page("nights", "First nights", """Have a roof, a door and light before dark.
 @vailor_dread Some nights here are worse. Read [Dread](dread/start) before your first one.
 @vailor_wilds Some animals hunt at night. Keep away from riverbanks and tall grass.
+@vailor_stonewake Be careful in [swamps](stonewake/swamp_golem).
 @vailor_machina Stop loud machines in the evening. [Why](machina/noise)
 A bed is still the best answer.""")

@@ -1,10 +1,12 @@
 package com.vailor.dread.client;
 
 import com.vailor.dread.infrastructure.DreadContent;
+import com.vailor.dread.infrastructure.Wight;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.world.entity.EntityType;
 
 public final class DreadClient implements ClientModInitializer {
 	@Override
@@ -23,5 +25,8 @@ public final class DreadClient implements ClientModInitializer {
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, DreadContent.LATCHWIGHT, LatchwightRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, DreadContent.SNUFFWICK, SnuffwickRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, DreadContent.CORTEGE, CortegeRenderer::new);
+		for (EntityType<Wight> kind : DreadContent.WIGHTS) {
+			EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, kind, context -> new WightRenderer(context, kind.getHeight()));
+		}
 	}
 }

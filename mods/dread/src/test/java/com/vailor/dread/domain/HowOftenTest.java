@@ -13,6 +13,7 @@ class HowOftenTest {
 	@Test
 	void aNightOfChancesAddsUpToWhatIsMeant() {
 		assertEquals(1 / 4.0, inAll(HowOften.LATCHWIGHT, 25), 1.0E-9);
+		assertEquals(1 / 4.0, inAll(HowOften.WIGHT, 25), 1.0E-9);
 		assertEquals(1 / 12.0, inAll(HowOften.CORTEGE, 25), 1.0E-9);
 	}
 

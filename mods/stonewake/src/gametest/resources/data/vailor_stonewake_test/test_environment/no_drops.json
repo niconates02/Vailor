@@ -1,0 +1,2 @@
+{ "type": "minecraft:game_rules", "rules": { "minecraft:mob_drops": false,
+		"minecraft:entity_drops": false } }

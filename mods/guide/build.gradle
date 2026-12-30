@@ -1,7 +1,7 @@
 // Common setup lives in the root build.gradle. Add only what this context alone needs.
 
 // The book is about the other mods, so its in-game tests run together with them. Its code knows none of them.
-def WRITTEN_ABOUT = ['wilds', 'harvest', 'machina', 'encore', 'household', 'dread']
+def WRITTEN_ABOUT = ['wilds', 'harvest', 'machina', 'encore', 'household', 'stonewake', 'refrain', 'dread']
 
 dependencies {
 	WRITTEN_ABOUT.each { gametestRuntimeOnly project(":$it") }
