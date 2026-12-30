@@ -57,6 +57,12 @@ page("mill_line", "A mill line", """*1.* Put a chest with wheat at the start of 
 page("bellows", "Bellows", """Point it at a furnace that burns. The furnace works up to three times as fast and burns its fuel faster too.""", recipe=M+"bellows")
 page("cinderwheel", "Cinderwheel", """An engine that burns coal or wood. Strength 16, anywhere. Redstone lets it rest. It is loud.""", recipe=M+"cinderwheel")
 page("gristjaw", "Gristjaw", """Grinds raw ore into twice as much scree. Smelt the scree: two ingots from one ore. It is the loudest machine of all.""", recipe=M+"gristjaw")
+page("gremlins", "Gremlins", """Wild ones jam a running machine or steal from it. Hit one, and it drops what it took and runs.
+They live in mountains, badlands, snow, swamps, pale gardens and the Nether.""", creature=M+"gremlin")
+page("gremlin_work", "A gremlin helps", """A *small gear* wins one over.
+It lives at the nearest machine. It feeds machines from chests nearby, empties them and frees jammed ones.
+*Empty hand:* it comes along, or works here.
+Another gear heals it.""", items=[M+"small_gear", "minecraft:chest"])
 page("windlass", "Windlass", """Hang it over a gate or platform. Its shaft lifts what is below, up to 64 blocks of one kind. Redstone lowers it.""", recipe=M+"windlass")
 page("rope", "Rope", """Ties different blocks into one load for the windlass. Right-click two opposite corners. Crouch to untie.""", recipe=M+"rope")
 page("noise", "Machines are loud", """You can hear them from far off, and so can others:

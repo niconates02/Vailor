@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.Block;
@@ -80,6 +81,12 @@ final class Plants {
 	/** Something a bed is made for, and what one sows there again after somebody trampled it. */
 	static boolean isSown(BlockState state) {
 		return (state.getBlock() instanceof CropBlock || state.getBlock() instanceof StemBlock) && !state.is(StonewakeTags.HAY_GOLEM_LEAVES_ALONE);
+	}
+
+	/** What one could sow on any empty bed with this. A stem needs a free place beside it, so nobody but its owner sows one. */
+	static @Nullable Block sownWith(ItemStack seed) {
+		return seed.getItem() instanceof BlockItem item && item.getBlock() instanceof CropBlock crop && !(crop instanceof TorchflowerCropBlock)
+				&& isSown(crop.defaultBlockState()) ? crop : null;
 	}
 
 	/** How far it has grown, from 0 to 1, if bone meal would help it. Otherwise 1. */

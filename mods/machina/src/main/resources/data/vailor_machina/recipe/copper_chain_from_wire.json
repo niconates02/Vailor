@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "copper_chain",
+	"key": {
+		"W": "#c:wires/copper"
+	},
+	"pattern": [
+		"W",
+		"W",
+		"W"
+	],
+	"result": {
+		"id": "minecraft:copper_chain",
+		"count": 2
+	}
+}

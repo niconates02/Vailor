@@ -9,13 +9,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
+import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -28,6 +33,11 @@ final class Fields {
 	private static final int PAUSE = 160;
 	private static final int SHUNS_FOR = 1200;
 	private static final int MANY = 256;
+	private static final int LOOKS_FOR_SEEDS_EVERY = 200;
+	/** So many seeds it takes along at once. */
+	private static final int HANDFUL = 16;
+	/** So far it looks along a row to see what grows there. */
+	private static final int ROW = 8;
 
 	/** Shared by all golems of all worlds. */
 	private static final Claims<GlobalPos> CLAIMS = new Claims<>();
@@ -36,7 +46,7 @@ final class Fields {
 		HARVEST, TILL, SOW, FEED
 	}
 
-	/** @param crop what stood there, if something is to be sown again */
+	/** @param bed what stood there, if something is to be sown again. None for a bed that is simply empty. */
 	record Task(What what, BlockPos pos, @Nullable Bed bed) {
 	}
 
@@ -53,6 +63,8 @@ final class Fields {
 	private final Map<BlockPos, Bed> beds = new HashMap<>();
 	private @Nullable BlockPos middle;
 	private long nextSweep;
+	/** Until then it knows that no chest has anything to sow. */
+	private int seedsAgainAt;
 
 	private List<Task> known = new ArrayList<>();
 	private List<Task> found = new ArrayList<>();
@@ -124,8 +136,8 @@ final class Fields {
 			BlockState state = chunk.getBlockState(pos.set(x, y, z));
 			if (!state.isAir()) {
 				look(level, pos, state, below);
-			} else if (!beds.isEmpty() && !below.isAir()) {
-				lookAtBed(pos.below(), below);
+			} else if (below.getBlock() instanceof FarmlandBlock || !beds.isEmpty() && !below.isAir()) {
+				lookAtBed(level, pos.below(), below);
 			}
 			below = state;
 		}
@@ -155,8 +167,15 @@ final class Fields {
 	}
 
 	/** Nothing stands on it any more. */
-	private void lookAtBed(BlockPos soil, BlockState state) {
+	private void lookAtBed(ServerLevel level, BlockPos soil, BlockState state) {
 		Bed bed = beds.get(soil);
+		if (state.getBlock() instanceof FarmlandBlock) {
+			// What it has tilled itself is on the other list already. Beside a stem the place is for its fruit.
+			if (found.size() < MANY && toSow.stream().noneMatch(task -> task.pos.equals(soil)) && !isBesideStem(level, soil.above())) {
+				found.add(new Task(What.SOW, soil, null));
+			}
+			return;
+		}
 		if (bed == null) {
 			return;
 		}
@@ -164,12 +183,65 @@ final class Fields {
 			found.add(new Task(What.TILL, soil, bed));
 		} else if (toSow.stream().noneMatch(task -> task.pos.equals(soil))) {
 			// What it has tilled itself it keeps in mind: without water it may be dirt again before the seed is there.
-			// Cleared by somebody on purpose, or no soil any more.
+			// Otherwise it is no soil any more.
 			beds.remove(soil);
 		}
 	}
 
+	private static boolean isBesideStem(ServerLevel level, BlockPos pos) {
+		return beside(level, pos).anyMatch(state -> state.getBlock() instanceof StemBlock || state.getBlock() instanceof AttachedStemBlock);
+	}
+
+	private static Stream<BlockState> beside(ServerLevel level, BlockPos pos) {
+		return Direction.Plane.HORIZONTAL.stream().map(pos::relative).filter(level::isLoaded).map(level::getBlockState);
+	}
+
+	/** What belongs on this bed: what stood there, or else what grows nearest in the same field. Null if anything will do. */
+	@Nullable Block cropFor(ServerLevel level, Task task) {
+		Bed bed = task.bed == null ? beds.get(task.pos) : task.bed;
+		if (bed != null) {
+			return bed.crop;
+		}
+		for (int away = 1; away <= ROW; away++) {
+			for (Direction side : Direction.Plane.HORIZONTAL) {
+				BlockPos there = task.pos.relative(side, away);
+				if (isSameField(level, task.pos, side, away) && level.getBlockState(there.above()).getBlock() instanceof CropBlock crop
+						&& Plants.isSown(crop.defaultBlockState())) {
+					return crop;
+				}
+			}
+		}
+		return null;
+	}
+
+	/** Whether there is nothing but tilled ground on the way. */
+	private static boolean isSameField(ServerLevel level, BlockPos from, Direction side, int away) {
+		for (int i = 1; i <= away; i++) {
+			BlockPos pos = from.relative(side, i);
+			if (!level.isLoaded(pos) || !(level.getBlockState(pos).getBlock() instanceof FarmlandBlock)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	// ---- What to do next
+
+	/** The nearest bed that takes what it still has in its hand. */
+	@Nullable Task nextToSow(Predicate<Task> fits) {
+		return next(task -> task.what == What.SOW && fits.test(task));
+	}
+
+	/** How many seeds are of use right now. */
+	int handful() {
+		long beds = Stream.concat(known.stream(), toSow.stream()).filter(task -> task.what == What.SOW).count();
+		return (int) Math.clamp(beds, 1, HANDFUL);
+	}
+
+	/** No chest has a seed of any kind. */
+	void noSeeds() {
+		seedsAgainAt = golem.tickCount + LOOKS_FOR_SEEDS_EVERY;
+	}
 
 	boolean anythingRipe() {
 		return next(task -> task.what == What.HARVEST) != null;
@@ -177,7 +249,7 @@ final class Fields {
 
 	@Nullable Task next() {
 		Task task = next(one -> one.what == What.HARVEST);
-		return task != null ? task : next(one -> one.what != What.HARVEST);
+		return task != null ? task : next(one -> one.what == What.TILL || one.what == What.SOW && (one.bed != null || golem.tickCount >= seedsAgainAt));
 	}
 
 	private @Nullable Task next(Predicate<Task> kind) {

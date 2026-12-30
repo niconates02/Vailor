@@ -1,7 +1,7 @@
 """Textures of the sea animals. Run from mods/wilds: python art/ocean.py"""
 import random
 from PIL import Image
-from animal_canvas import EYE_LIGHT, PUPIL, TEXTURES, Sheet, ahead, chance, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, ahead, chance, mix, tones
 
 TOOTH, GUM, BLACK = (236, 234, 226), (168, 92, 96), (16, 18, 22)
 
@@ -414,61 +414,13 @@ if __name__ == "__main__":
     hammerhead()
     orca()
     whale()
-
-    def patch(img):
-        for at in ((5, 7), (6, 7), (7, 7), (6, 6)):
-            img.putpixel(at, (232, 234, 232, 255))
-        for x in range(4, 12):
-            img.putpixel((x, 12), (232, 234, 232, 255))
-    spawn_egg("orca", (36, 40, 50), (48, 53, 64), patch)
-
-    def grooves(img):
-        for x in range(4, 12):
-            for y in (10, 11, 12):
-                if x % 2 == 0:
-                    img.putpixel((x, y), (206, 212, 212, 255))
-    spawn_egg("whale", (62, 76, 92), (120, 134, 144), grooves)
-
-    def jaws(img):
-        for x in range(4, 12):
-            img.putpixel((x, 10), (236, 234, 226, 255) if x % 2 else (150, 70, 76, 255))
-    spawn_egg("great_white_shark", (112, 124, 134), (222, 226, 224), jaws)
-
-    def bar(img):
-        for x in range(3, 13):
-            for y in (5, 6):
-                img.putpixel((x, y), (92, 86, 70, 255))
-        for x in (3, 12):
-            img.putpixel((x, 6), (206, 178, 84, 255))
-    spawn_egg("hammerhead_shark", (146, 138, 112), (222, 216, 196), bar)
     seal("seal", (132, 138, 146), (206, 206, 200), (84, 88, 98), 41)
     seal("seal_spotted", (176, 170, 156), (222, 216, 202), (92, 82, 74), 42)
     seal("seal_dark", (84, 82, 88), (146, 142, 140), (48, 46, 52), 43)
     seal("seal_pup", (240, 238, 228), (250, 249, 244), (240, 238, 228), 44, pup=True)
 
-    def seal_face(img):
-        for x in (4, 5, 10, 11):
-            for y in (6, 7):
-                img.putpixel((x, y), (18, 16, 20, 255))
-        for x in (7, 8):
-            img.putpixel((x, 9), (26, 22, 26, 255))
-    spawn_egg("seal", (150, 154, 160), (104, 108, 116), seal_face)
-
 
     stingray()
-
-    def eyes(img):
-        for x in (6, 9):
-            img.putpixel((x, 6), (22, 20, 22, 255))
-    spawn_egg("stingray", (172, 148, 104), (74, 142, 196), eyes)
     walrus("walrus", (142, 98, 74), (190, 146, 116), 55)
     walrus("walrus_pink", (176, 122, 102), (214, 168, 144), 56)
     walrus("walrus_calf", (104, 74, 62), (140, 104, 86), 57)
-
-    def tusks(img):
-        for x in (6, 9):
-            for y in (9, 10, 11, 12):
-                img.putpixel((x, y), (242, 234, 212, 255))
-        for x in (4, 11):
-            img.putpixel((x, 6), (20, 16, 18, 255))
-    spawn_egg("walrus", (148, 104, 80), (112, 76, 58), tusks)

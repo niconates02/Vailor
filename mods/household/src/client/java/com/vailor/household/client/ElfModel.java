@@ -143,6 +143,12 @@ class ElfModel extends EntityModel<ElfRenderState> {
 			rightArm.xRot = -swing * 0.8F - stoop;
 			leftArm.xRot = swing * 0.8F - stoop;
 		}
+		if (!state.lantern.isEmpty() && !state.gathering) {
+			// Held out a little to the side, clear of its knees and of what it carries.
+			rightArm.xRot = -1.35F - stoop + swing * 0.06F;
+			rightArm.zRot = 0.1F;
+			rightArm.yRot = 0.35F;
+		}
 		ears(gladness, time);
 	}
 
@@ -200,10 +206,23 @@ class ElfModel extends EntityModel<ElfRenderState> {
 	}
 
 	/** Moves to where its hands hold something, upright and facing the way it faces. */
-	void toHands(PoseStack pose) {
+	void toHands(PoseStack pose, boolean both) {
 		body.translateAndRotate(pose);
 		pose.rotate(Axis.XP.rotation(-body.xRot));
-		pose.translate(0, -2.6F / 16, -8.5F / 16);
+		// With a lantern in the one hand, all the rest is in the other.
+		pose.translate(both ? 0 : 2 / 16F, -2.6F / 16, -8.5F / 16);
 		pose.rotateDegrees(Axis.XP, 180);
+	}
+
+	/** Moves to under its right hand, upright, and swinging as it walks. */
+	void toLantern(PoseStack pose, ElfRenderState state) {
+		body.translateAndRotate(pose);
+		rightArm.translateAndRotate(pose);
+		pose.translate(0, 5.6F / 16, 0);
+		pose.rotate(Axis.XP.rotation(-rightArm.xRot));
+		pose.rotate(Axis.YP.rotation(-rightArm.yRot));
+		pose.rotate(Axis.ZP.rotation(-rightArm.zRot));
+		float swing = 0.03F * Mth.sin(state.ageInTicks * 0.08F) + 0.2F * Math.min(1, state.walkAnimationSpeed) * Mth.sin(state.walkAnimationPos * STEP);
+		pose.rotate(Axis.XP.rotation(swing - body.xRot));
 	}
 }

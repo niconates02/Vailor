@@ -2,6 +2,7 @@ package com.vailor.machina.infrastructure.metal;
 
 import com.vailor.machina.MachinaMod;
 import com.vailor.machina.domain.metal.Momentum;
+import com.vailor.machina.domain.metal.Plating;
 import com.vailor.machina.domain.metal.Trait;
 import java.util.List;
 import java.util.Map;
@@ -74,10 +75,12 @@ final class Traits {
 			return true;
 		}
 		int pieces = 0;
+		int coated = 0;
 		for (EquipmentSlot slot : WORN) {
 			pieces += TraitItem.of(wearer.getItemBySlot(slot)).shortens() ? 1 : 0;
+			coated += Coats.shortens(wearer.getItemBySlot(slot)) ? 1 : 0;
 		}
-		int left = Trait.shortened(effect.getDuration(), pieces);
+		int left = Plating.shortened(Trait.shortened(effect.getDuration(), pieces), coated);
 		if (left == effect.getDuration()) {
 			return true;
 		}

@@ -83,7 +83,13 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("horned", ScreenshotTour::horned);
 			scenes.put("metals", ScreenshotTour::metals);
 			scenes.put("alloys", ScreenshotTour::alloys);
+			scenes.put("metalbag", ScreenshotTour::metalBag);
 			scenes.put("steel", ScreenshotTour::steel);
+			scenes.put("shop", ScreenshotTour::shop);
+			scenes.put("parts", ScreenshotTour::parts);
+			scenes.put("plating", ScreenshotTour::plating);
+			scenes.put("gear", ScreenshotTour::gear);
+			scenes.put("gremlins", ScreenshotTour::gremlins);
 			scenes.put("gray", ScreenshotTour::grayAllay);
 			scenes.put("penned", ScreenshotTour::penned);
 			scenes.put("mound", ScreenshotTour::mound);
@@ -111,6 +117,12 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("forestLooks", ScreenshotTour::forestLooks);
 			scenes.put("plainsLooks", ScreenshotTour::plainsLooks);
 			scenes.put("faces", ScreenshotTour::faces);
+			scenes.put("feet", ScreenshotTour::feet);
+			scenes.put("smallGrazers", ScreenshotTour::smallGrazers);
+			scenes.put("woods", ScreenshotTour::woods);
+			scenes.put("jungle", ScreenshotTour::jungle);
+			scenes.put("trunks", ScreenshotTour::trunks);
+			scenes.put("elfLanterns", ScreenshotTour::elfLanterns);
 			scenes.put("bigBeasts", ScreenshotTour::bigBeasts);
 			scenes.put("dogs", ScreenshotTour::dogs);
 			scenes.put("houseElves", ScreenshotTour::houseElves);
@@ -254,7 +266,8 @@ public final class ScreenshotTour implements FabricClientGameTest {
 	}
 
 	private static void kitchen(Tour tour) {
-		tour.stand(800, 1.6, 0, 0, 30);
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.stand(800, 1.6, 0, 0, 24);
 		String[] stations = {"hearthpot[contents=raw]", "hearthpot[contents=cooked]", "skillet", "clay_oven[facing=north,lit=true]"};
 		for (int i = 0; i < stations.length; i++) {
 			int x = 803 - i * 2;
@@ -266,6 +279,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			tour.run("setblock %d %d 2 vailor_harvest:%s[taken=%d]".formatted(803 - i * 2, GROUND, feasts[i], i));
 		}
 		tour.shoot("kitchen", 20);
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
 	}
 
 	private static void fields(Tour tour) {
@@ -855,6 +869,59 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.shoot("metals_in_hand", 40);
 	}
 
+	/** The metal items in an inventory, the game's own among them, to see whether they belong together. */
+	private static void metalBag(Tour tour) {
+		String[] made = {"iron", "steel", "bronze", "sterling_silver", "rose_gold", "blue_gold", "diamond_steel", "netherite", "netherite_bronze"};
+		String[] more = {"golden", "red_copper", "silicon_iron", "emerald_silver", "diamond", "netherite_steel", "netherite_silver", "gilded_netherite", "copper"};
+		String[] scree = {"iron", "gold", "copper", "tin", "silver", "nickel"};
+		String[][] pages = {bag(made, "ingot", "sword", "pickaxe", "chestplate"), bag(more, "axe", "spear", "helmet", "boots"), bag(made, "nugget", "plate", "shovel", "leggings"), new String[36]};
+		String[] states = {"%s_scree", "washed_%s_scree", "roasted_%s_scree"};
+		String[] beside = {"minecraft:gunpowder", "minecraft:sugar", "minecraft:glowstone_dust"};
+		for (int row = 0; row < 3; row++) {
+			for (int i = 0; i < 6; i++) {
+				pages[3][row * 9 + i] = "vailor_machina:" + states[row].formatted(scree[i]);
+			}
+			pages[3][row * 9 + 6] = beside[row];
+			pages[3][row * 9 + 7] = "vailor_machina:raw_" + scree[3 + row];
+			pages[3][row * 9 + 8] = "minecraft:raw_" + scree[row];
+		}
+		String[] last = {"vailor_machina:slag", "vailor_machina:muddled_metal", "minecraft:flint", "vailor_machina:tin_ingot", "vailor_machina:silver_ingot", "vailor_machina:nickel_ingot",
+				"vailor_machina:pig_iron_ingot", "vailor_machina:steel_block", "minecraft:iron_block"};
+		System.arraycopy(last, 0, pages[3], 27, 9);
+		tour.run("gamemode survival @a", "time set 2000", "weather clear");
+		for (int page = 0; page < pages.length; page++) {
+			tour.run("clear @a");
+			for (int slot = 0; slot < 36; slot++) {
+				String item = pages[page][slot];
+				if (item != null) {
+					tour.run("item replace entity @a " + (slot < 27 ? "inventory." + slot : "hotbar." + (slot - 27)) + " with " + item);
+				}
+			}
+			tour.context.waitTicks(10);
+			tour.context.runOnClient(client -> client.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(client.player)));
+			tour.context.waitTicks(5);
+			// The news of new recipes would lie over the items.
+			tour.context.runOnClient(client -> client.gui.toastManager().clear());
+			tour.shoot("metalbag_" + (page + 1), 1);
+			tour.context.setScreen(() -> null);
+		}
+		tour.run("clear @a", "gamemode creative @a");
+	}
+
+	private static String[] bag(String[] metals, String... pieces) {
+		String[] slots = new String[36];
+		for (int i = 0; i < 36; i++) {
+			String metal = metals[i % 9];
+			String piece = pieces[i / 9];
+			boolean vanilla = java.util.List.of("iron", "golden", "copper", "diamond", "netherite").contains(metal);
+			if (vanilla && (piece.equals("nugget") || piece.equals("plate")) && !metal.equals("iron")) {
+				continue;
+			}
+			slots[i] = (vanilla && !piece.equals("plate") ? "minecraft:" : "vailor_machina:") + metal + "_" + piece;
+		}
+		return slots;
+	}
+
 	/** All ten alloys: worn, hung up, as blocks, as trims on the game's own armor, and in the bag. */
 	private static void alloys(Tour tour) {
 		String m = "vailor_machina:";
@@ -922,6 +989,219 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.run("setblock %d %d %d vailor_machina:cinderwheel".formatted(x, y, z), "item replace block %d %d %d container.0 with minecraft:coal 16".formatted(x, y, z));
 	}
 
+	/** The seven families of gremlins, four looks each, wild and with their tools, then some that look after a workshop. */
+	private static void gremlins(Tour tour) {
+		String[] kinds = {"mountain", "mesa", "cold", "swamp", "pale", "nether", "soul"};
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		for (int k = 0; k < kinds.length; k++) {
+			for (int i = 0; i < 4; i++) {
+				tour.run("summon vailor_machina:gremlin %s -60 %d {kind:\"%s\",look:%d,NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]}".formatted(15206.1 - 1.4 * i, 9601 + 40 * k, kinds[k], i, 175 + 7 * i));
+			}
+			tour.stand(15204, 0.8, 9597.6 + 40 * k, 0, 26);
+			tour.shoot("gremlins_" + kinds[k], k == 0 ? 60 : 30);
+		}
+		tour.run("execute as @e[type=vailor_machina:gremlin] run data merge entity @s {laughing:1b}", "time set 18000");
+		tour.stand(15204, 0.8, 9597.6 + 160, 0, 26);
+		tour.shoot("gremlins_night", 30);
+		tour.run("time set 2000");
+		for (int k = 0; k < kinds.length; k++) {
+			tour.stand(15204, 0.8, 9597.6 + 40 * k, 0, 26);
+			tour.context.waitTicks(30); // those that were far away have to load before they can be given anything
+			tour.run("execute as @e[type=vailor_machina:gremlin] run data merge entity @s {laughing:0b,Owner:[I;1,2,3,4]}");
+			tour.shoot("gremlins_tools_" + kinds[k], 20);
+		}
+		tour.run("kill @e[type=vailor_machina:gremlin]", "kill @e[type=item]");
+
+		tour.stand(15240, 2.2, 9597, 0, 22);
+		engine(tour, 15239, -60, 9603);
+		tour.run("setblock 15240 -60 9603 vailor_machina:gristjaw", "setblock 15238 -60 9603 vailor_machina:gristjaw", "setblock 15243 -60 9601 minecraft:chest[facing=west]",
+				"item replace block 15243 -60 9601 container.0 with minecraft:raw_iron 40", "item replace block 15243 -60 9601 container.1 with minecraft:coal 20",
+				"summon vailor_machina:gremlin 15241 -60 9600 {kind:\"swamp\",look:0,Owner:[I;1,2,3,4]}", "summon vailor_machina:gremlin 15237 -60 9600 {kind:\"nether\",look:1,Owner:[I;1,2,3,4]}");
+		for (int i = 0; i < 6; i++) {
+			tour.shoot("gremlins_at_work_" + i, 40);
+		}
+		tour.run("kill @e[type=vailor_machina:gremlin]");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	/** Drawing bench, lathe and stamping press at work, from the front, closer, and from the side, and what they make. */
+	private static void parts(Tour tour) {
+		String m = "vailor_machina:";
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.stand(14300, 1.4, 9600.4, 0, 10);
+		String[] row = {"drawing_bench", "lathe", "stamping_press"};
+		String[] fed = {"minecraft:copper_ingot", "minecraft:oak_log", m + "iron_plate"};
+		for (int i = 0; i < 3; i++) {
+			int x = 14302 - 2 * i;
+			tour.run("setblock %d -60 9604 %s%s[facing=north,half=lower]".formatted(x, m, row[i]), "item replace block %d -60 9604 container.0 with %s 60".formatted(x, fed[i]));
+			engine(tour, x - 1, -60, 9604);
+		}
+		tour.shoot("parts_front", 60);
+		for (int i = 0; i < 3; i++) {
+			tour.shoot("parts_turning_" + i, 9);
+		}
+		for (int i = 0; i < 3; i++) {
+			tour.stand(14302 - 2 * i + 0.8, 1.3, 9602.1, 20, 22);
+			tour.shoot("parts_" + row[i], 12);
+		}
+		tour.stand(14304.2, 1.8, 9601.9, 50, 24);
+		tour.shoot("parts_side", 12);
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run("item replace entity @a hotbar.0 with %siron_wire 3".formatted(m), "item replace entity @a hotbar.1 with %scopper_wire 3".formatted(m),
+				"item replace entity @a hotbar.2 with minecraft:string", "item replace entity @a hotbar.3 with minecraft:iron_ingot",
+				"item replace entity @a hotbar.4 with minecraft:iron_chain", "item replace entity @a hotbar.5 with %sdrawing_bench".formatted(m),
+				"item replace entity @a hotbar.6 with %slathe".formatted(m), "item replace entity @a hotbar.7 with %sstamping_press".formatted(m),
+				"item replace entity @a hotbar.8 with %strip_hammer".formatted(m));
+		tour.shoot("parts_items", 20);
+	}
+
+	/** Our gear between the game's own, worn and in the hand. */
+	private static void gear(Tour tour) {
+		String m = "vailor_machina:";
+		tour.run("gamemode creative @a", "time set 6000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		String[] metals = {"minecraft:iron", m + "steel", m + "bronze", "minecraft:copper", m + "red_copper", m + "rose_gold", "minecraft:diamond", m + "diamond_steel", m + "blue_gold",
+				m + "emerald_silver", m + "sterling_silver", m + "silicon_iron", "minecraft:netherite", m + "netherite_steel", m + "netherite_silver", m + "netherite_bronze", m + "gilded_netherite", m + "carbon_steel"};
+		String[] tools = {"sword", "axe", "pickaxe"};
+		for (int i = 0; i < metals.length; i++) {
+			String id = metals[i];
+			tour.run("summon armor_stand %s -60 %s {Rotation:[180f,0f],ShowArms:1b,equipment:{head:{id:\"%s_helmet\"},chest:{id:\"%s_chestplate\"},legs:{id:\"%s_leggings\"},feet:{id:\"%s_boots\"},mainhand:{id:\"%s_%s\"}}}"
+					.formatted(14503 - 1.2 * (i % 6), 9604.5 + 40 * (i / 6), id, id, id, id, id, tools[i % 3]));
+		}
+		for (int row = 0; row < 3; row++) {
+			tour.stand(14500, 0.9, 9600.6 + 40 * row, 0, 9);
+			tour.shoot("gear_worn_" + row, 40);
+		}
+		tour.stand(14500, 0.9, 9608.4, 180, 9);
+		tour.shoot("gear_back", 20);
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		String[] kinds = {"sword", "pickaxe", "axe", "shovel", "hoe", "spear", "helmet", "chestplate", "leggings"};
+		tour.stand(14500, 0, 9700, 0, 0);
+		for (String id : List.of("minecraft:iron", m + "steel", "minecraft:diamond", m + "blue_gold")) {
+			for (int i = 0; i < kinds.length; i++) {
+				tour.run("item replace entity @a hotbar.%d with %s_%s".formatted(i, id, kinds[i]));
+			}
+			tour.shoot("gear_held_" + id.substring(id.indexOf(':') + 1), 60);
+		}
+	}
+
+	/** Four baths over fires, armor with a coat and a trim, and plated tools in the hand. */
+	private static void plating(Tour tour) {
+		String m = "vailor_machina:";
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.stand(14400, 1.8, 9600.6, 0, 14);
+		String[] metals = {m + "tin_ingot", m + "nickel_ingot", m + "silver_ingot", "minecraft:gold_ingot"};
+		String[] coats = {"tin", "nickel", "silver", "gold"};
+		String[] gear = {"iron_pickaxe", "diamond_chestplate", "netherite_sword", "netherite_chestplate"};
+		for (int i = 0; i < 4; i++) {
+			int x = 14403 - 2 * i;
+			tour.run("setblock %d -60 9604 campfire".formatted(x), "setblock %d -59 9604 %splating_bath[facing=north,stand=true]".formatted(x, m),
+					"item replace block %d -59 9604 container.0 with %s 9".formatted(x, metals[i]),
+					"item replace block %d -59 9604 container.%d with minecraft:%s%s".formatted(x, i < 2 ? 1 : 2, gear[i], i < 2 ? "" : "[%splating=%s]".formatted(m, coats[i])));
+		}
+		tour.shoot("plating_front", 40);
+		tour.stand(14402, 1.9, 9602, 0, 32);
+		tour.shoot("plating_close_left", 10);
+		tour.stand(14398, 1.9, 9602, 0, 32);
+		tour.shoot("plating_close_right", 10);
+		String[] made = {"iron", "diamond", "netherite", "iron", "diamond", "netherite"};
+		String[] coat = {"gold", "gold", "gold", "silver", "nickel", "tin"};
+		String[] trims = {"", "", "", "minecraft:redstone", "minecraft:gold", "minecraft:amethyst"};
+		for (int i = 0; i < 6; i++) {
+			String trim = trims[i].isEmpty() ? "" : ",\"minecraft:trim\":{pattern:\"minecraft:%s\",material:\"%s\"}".formatted(i == 4 ? "silence" : "sentry", trims[i]);
+			String more = "count:1,components:{\"%splating\":\"%s\"%s}".formatted(m, coat[i], trim);
+			tour.run("summon armor_stand %s -60 9624.5 {Rotation:[180f,0f],ShowArms:1b,equipment:{head:{id:\"%s_helmet\",%s},chest:{id:\"%s_chestplate\",%s},legs:{id:\"%s_leggings\",%s},feet:{id:\"%s_boots\",%s},mainhand:{id:\"%s_sword\",count:1,components:{\"%splating\":\"%s\"}}}}"
+					.formatted(14403 - 1.2 * i, made[i], more, made[i], more, made[i], more, made[i], more, made[i], m, coat[i]));
+		}
+		tour.stand(14400, 1.4, 9620.4, 0, 12);
+		tour.shoot("plating_worn", 40);
+		tour.stand(14402, 0.6, 9621.6, 0, 14);
+		tour.shoot("plating_worn_plain", 10);
+		tour.stand(14398, 0.6, 9621.6, 0, 14);
+		tour.shoot("plating_worn_trims", 10);
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		String[] held = {"netherite_pickaxe", "iron_axe", "diamond_sword", "copper_spear", "mace", "iron_helmet", "diamond_chestplate", "netherite_leggings"};
+		for (int i = 0; i < 8; i++) {
+			String trim = i < 5 ? "" : ",minecraft:trim={pattern:\"minecraft:sentry\",material:\"minecraft:redstone\"}";
+			tour.run("item replace entity @a hotbar.%d with minecraft:%s[%splating=%s%s]".formatted(i, held[i], m, coats[3 - i % 4], trim));
+		}
+		tour.run("item replace entity @a hotbar.8 with %splating_bath".formatted(m));
+		tour.stand(14400, 0, 9640.4, 0, 0);
+		tour.shoot("plating_items", 20);
+	}
+
+	/** The machines by themselves, pots over fires, and the shop that tools/showcase/shop.py lays out. */
+	private static void shop(Tour tour) {
+		String m = "vailor_machina:", h = "vailor_harvest:";
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+
+		tour.stand(14000, 1.4, 9600.2, 0, 10);
+		String[] row = {"coke_oven", "converter", "trip_hammer", "rolling_mill", "bloomery"};
+		for (int i = 0; i < 5; i++) {
+			tour.run("setblock %d -60 9604 %s%s[facing=north,half=lower]".formatted(14004 - 2 * i, m, row[i]));
+		}
+		tour.run("item replace block 14002 -60 9604 container.0 with %spig_iron_ingot 12".formatted(m), "data merge block 14002 -60 9604 {blown:420d}",
+				"item replace block 14000 -60 9604 container.0 with %ssteel_ingot 32".formatted(m), "item replace block 13998 -60 9604 container.0 with minecraft:copper_ingot 32",
+				"setblock 13996 -59 9604 %sbloomery[facing=north,half=upper]".formatted(m));
+		engine(tour, 13999, -60, 9604);
+		tour.shoot("shop_machines", 60);
+		for (int i = 0; i < 4; i++) {
+			tour.shoot("shop_turning_" + i, 7);
+		}
+		tour.stand(14001.6, 1.9, 9601.7, 0, 24);
+		tour.run("setblock 14003 -60 9604 %shand_crank[facing=east]".formatted(m));
+		tour.shoot("shop_machines_side", 20);
+
+		tour.stand(14039.5, 1.2, 9600.8, 0, 18);
+		String[] pots = {m + "crucible", h + "hearthpot[facing=north]", h + "skillet[facing=north]", m + "crucible"};
+		for (int i = 0; i < 4; i++) {
+			tour.run("setblock %d -60 9604 %s".formatted(14042 - 2 * i + (i > 1 ? 1 : 0), i == 3 ? "minecraft:soul_campfire" : "minecraft:campfire"),
+					"setblock %d -59 9604 %s".formatted(14042 - 2 * i + (i > 1 ? 1 : 0), pots[i]));
+		}
+		tour.shoot("shop_stands", 60);
+
+		List<String> lines;
+		try (var in = ScreenshotTour.class.getResourceAsStream("/shop.txt")) {
+			lines = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+		tour.stand(14111.8, 3.8, 9615.4, 180, 11);
+		for (String line : lines) {
+			String[] part = line.split(" ", 4);
+			tour.run("setblock %d %d %d %s".formatted(14100 + Integer.parseInt(part[0]), -61 + Integer.parseInt(part[1]), 9600 + Integer.parseInt(part[2]), part[3]));
+		}
+		int[][] engines = {{4, 3}, {11, 1}, {14, 2}, {19, 2}};
+		for (int[] at : engines) {
+			tour.run("item replace block %d -60 %d container.0 with minecraft:coal 32".formatted(14100 + at[0], 9600 + at[1]));
+		}
+		tour.run("item replace block 14110 -60 9602 container.0 with %spig_iron_ingot 12".formatted(m), "data merge block 14110 -60 9602 {blown:380d}",
+				"item replace block 14113 -60 9602 container.0 with %ssteel_ingot 48".formatted(m), "item replace block 14115 -60 9602 container.0 with minecraft:iron_ingot 48",
+				"item replace block 14118 -60 9602 container.0 with %siron_plate 60".formatted(m), "item replace block 14120 -60 9602 container.0 with minecraft:oak_log 60",
+				"item replace block 14121 -60 9602 container.0 with minecraft:copper_ingot 60",
+				"data merge block 14102 -60 9603 {burning:1b,heat:400}",
+				"summon item 14107.5 -58 9605.5 {Item:{id:\"minecraft:copper_ingot\",count:3}}", "summon item 14107.5 -58 9605.5 {Item:{id:\"%stin_ingot\",count:1}}".formatted(m),
+				"summon item 14110.5 -58 9605.5 {Item:{id:\"minecraft:gold_ingot\",count:4}}",
+				"summon armor_stand 14115.4 -60 9605.6 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],equipment:{mainhand:{id:\"%1$scarbon_steel_axe\"},head:{id:\"%1$scarbon_steel_helmet\"},chest:{id:\"%1$scarbon_steel_chestplate\"},legs:{id:\"%1$scarbon_steel_leggings\"},feet:{id:\"%1$scarbon_steel_boots\"}}}".formatted(m));
+		tour.shoot("shop_front", 200);
+		tour.shoot("shop_front_melted", 300);
+		tour.stand(14102.5, 2.8, 9610.5, 222, 14);
+		tour.shoot("shop_left", 30);
+		tour.stand(14123.4, 2.4, 9608.6, 133, 12);
+		tour.shoot("shop_right", 30);
+		tour.stand(14111.5, 1.9, 9606.6, 178, 16);
+		tour.shoot("shop_inside", 30);
+		tour.run("time set 18000");
+		tour.stand(14111.8, 3.4, 9615.0, 180, 9);
+		tour.shoot("shop_night", 60);
+		tour.run("time set 2000");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
 	/** Steel: the blast tower at work, the converter by its stages and pouring, hammer, mill and trough, gear. */
 	private static void steel(Tour tour) {
 		String m = "vailor_machina:";
@@ -929,7 +1209,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.context.runOnClient(client -> client.gui.hud.toggle());
 
 		// The front of the tower looks north, to the camera.
-		tour.stand(13004, 2.2, 9592, 25, 2);
+		tour.stand(13003, 2.6, 9594.5, 25, 8);
 		tour.run("fill 12999 -60 9600 13001 -56 9602 minecraft:bricks", "fill 13000 -60 9601 13000 -57 9601 minecraft:air",
 				"setblock 13000 -60 9600 %stower_hearth[facing=north]".formatted(m), "setblock 13000 -56 9601 %stower_mouth".formatted(m),
 				"setblock 13002 -60 9601 %sbellows[facing=west]".formatted(m));
@@ -946,7 +1226,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.run("time set 2000", "data get block 13000 -60 9600", "data get block 13002 -60 9601");
 
 		// Pig iron, steel, soft iron, and one that pours.
-		tour.stand(13040, 1.6, 9601, 0, 34);
+		tour.stand(13040.5, 1.5, 9600.8, 0, 12);
 		double[] blown = {60, 420, 580, 420};
 		for (int i = 0; i < 4; i++) {
 			int x = 13043 - 2 * i;
@@ -960,7 +1240,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		}
 
 		// Hammer, mill and trough, seen from the front with their engines beside them.
-		tour.stand(13080, 1.4, 9601, 0, 30);
+		tour.stand(13080.5, 1.4, 9601.2, 0, 10);
 		tour.run("setblock 13082 -60 9604 %strip_hammer[facing=north]".formatted(m), "setblock 13079 -60 9604 %srolling_mill[facing=north]".formatted(m),
 				"item replace block 13082 -60 9604 container.0 with %ssteel_ingot 16".formatted(m), "item replace block 13079 -60 9604 container.0 with minecraft:copper_ingot 16");
 		engine(tour, 13081, -60, 9604);
@@ -974,17 +1254,40 @@ public final class ScreenshotTour implements FabricClientGameTest {
 				"item replace block 13120 -60 9604 container.0 with %siron_scree 16".formatted(m));
 		tour.shoot("steel_trough", 80);
 
-		String[] steels = {"steel", "diamond_steel", "netherite_steel"};
+		String[] steels = {"steel", "carbon_steel", "diamond_steel", "netherite_steel"};
 		String[] parts = {"head", "helmet", "chest", "chestplate", "legs", "leggings", "feet", "boots"};
 		String[] pieces = {"sword", "pickaxe", "axe", "shovel", "hoe", "spear", "ingot", "plate"};
+
+		// Our furnaces between the game's own, and the ores and blocks beside theirs.
+		tour.stand(13200.5, 1.2, 9600.4, 0, 6);
+		String[] row = {"minecraft:furnace", m + "bloomery", m + "coke_oven", m + "tower_hearth", "minecraft:blast_furnace"};
+		for (int i = 0; i < 5; i++) {
+			tour.run("setblock %d -60 9604 %s[facing=north,lit=true]".formatted(13202 - i, row[i]));
+		}
+		tour.run("setblock 13201 -59 9604 %sbloomery[facing=north,half=upper,lit=true,layers=6]".formatted(m), "setblock 13199 -59 9604 %stower_mouth[lit=true,fill=3]".formatted(m));
+		tour.shoot("steel_furnaces", 40);
+		tour.stand(13199.5, 3.2, 9601.8, 0, 50);
+		tour.shoot("steel_furnaces_above", 20);
+		String[][] wall = {{"minecraft:iron_ore", m + "tin_ore", m + "nickel_ore", m + "silver_ore", "minecraft:gold_ore", "minecraft:deepslate_iron_ore", m + "deepslate_tin_ore", m + "deepslate_nickel_ore", m + "deepslate_silver_ore"},
+				{"minecraft:raw_iron_block", m + "raw_tin_block", m + "raw_nickel_block", m + "raw_silver_block", "minecraft:raw_gold_block", "minecraft:iron_block", m + "steel_block", m + "carbon_steel_block", m + "tin_block"},
+				{m + "nickel_block", m + "silver_block", m + "pig_iron_block", "minecraft:gold_block", m + "bronze_block", m + "rose_gold_block", m + "blue_gold_block", m + "emerald_silver_block", m + "diamond_steel_block"},
+				{"minecraft:netherite_block", m + "netherite_steel_block", m + "netherite_bronze_block", m + "netherite_silver_block", m + "gilded_netherite_block", "minecraft:copper_block", m + "red_copper_block", m + "sterling_silver_block", m + "silicon_iron_block"}};
+		tour.stand(13239.5, 0.6, 9600.3, 0, 2);
+		for (int y = 0; y < 4; y++) {
+			for (int i = 0; i < 9; i++) {
+				tour.run("setblock %d %d 9605 %s".formatted(13244 - i, -57 - y, wall[y][i]));
+			}
+		}
+		tour.shoot("steel_wall", 40);
+
 		tour.runAsPlayer("tp @s 13160.5 -60 9600.5 0 2");
 		tour.run("fill 13152 -60 9606 13168 -55 9606 minecraft:spruce_planks");
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < 4; i++) {
 			StringBuilder worn = new StringBuilder("mainhand:{id:\"" + m + steels[i] + "_sword\"}");
 			for (int p = 0; p < parts.length; p += 2) {
 				worn.append(",%s:{id:\"%s_%s\"}".formatted(parts[p], m + steels[i], parts[p + 1]));
 			}
-			tour.run("summon armor_stand %s -60 9604.2 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],equipment:{%s}}".formatted(13162.5 - 2 * i, worn));
+			tour.run("summon armor_stand %s -60 9604.2 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],equipment:{%s}}".formatted(13163.3 - 1.9 * i, worn));
 			for (int p = 0; p < pieces.length; p++) {
 				tour.run("summon item_frame %d %d 9605 {Facing:2b,Item:{id:\"%s_%s\"}}".formatted(13164 - p, -55 - i, m + steels[i], pieces[p]));
 			}
@@ -1342,6 +1645,190 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			tour.run(animal.formatted(row[i], 7600 + at[i], -5, 20, ""));
 		}
 		tour.shoot("plains_row", 40);
+		tour.run("gamemode creative @a");
+	}
+
+	/** Elves with lanterns: close by, one that carries a load as well, one that sits, and a walk in the dark. */
+	private static void elfLanterns(Tour tour) {
+		String elf = "summon vailor_household:elf %s -60 %s {looks:%d,CustomName:\"%s\",owner:[I;0,0,0,900],owner_name:\"householder\",food:1.0d,rest:1.0d,Rotation:[%df,0f],slips:[],wish:2,lantern:{id:\"minecraft:%s\",count:1}%s}";
+		int[] looks = {131592, 263172, 197379, 65793};
+		tour.run("kill @e[type=!minecraft:player]", "time set 6000", "weather clear", "gamemode spectator @a");
+		tour.run("forceload add 9880 -20 9920 8", "tp @a 9900 -60.1 0.6 180 24");
+		String still = ",NoAI:1b";
+		tour.run(elf.formatted(9899.2, -1.6, looks[0], "Hob", 335, "lantern", still), elf.formatted(9900.7, -1.6, looks[1], "Marl", 20, "soul_lantern", still));
+		tour.shoot("lantern_close", 25);
+		tour.run("tp @a 9910 -60.1 0.6 180 24");
+		tour.run(elf.formatted(9909.2, -1.4, looks[2], "Tansy", 335, "copper_lantern", still + ",bag:[{slot:0,stack:{id:\"minecraft:bread\",count:4}}]"), elf.formatted(9910.8, -1.4, looks[3], "Bodkin", 25, "lantern", still + ",sitting:1b"));
+		tour.shoot("lantern_load", 25);
+		tour.run("time set 18000", "tp @a 9890 -60 0.8 180 20");
+		for (int i = 0; i < 4; i++) {
+			tour.run(elf.formatted(9887.9 + i * 1.4, -2.6 - i % 2 * 1.2, looks[i], "Hob", 320 + i * 27, i == 1 ? "soul_lantern" : "lantern", ""));
+		}
+		tour.world.getServer().runOnServer(server -> server.overworld().getEntitiesOfClass(Elf.class, new AABB(9880, -64, -20, 9898, -50, 8))
+				.forEach(one -> one.wish(Wish.WAIT)));
+		tour.shoot("lantern_night", 60);
+		tour.run("time set 6000");
+	}
+
+	/** Gazelles among zebras, and warthogs: posed, and then a family left to itself, which soon kneels to eat. */
+	private static void smallGrazers(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s -60 %s {PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String still = ",NoAI:1b";
+		tour.run("time set 6000", "weather clear", "gamemode spectator @a");
+		tour.run("tp @a 9600 -60.1 0.5 180 10", "forceload add 9580 -20 9620 8");
+		tour.run(animal.formatted("gazelle", 9599, -3, 30, still + ",Variant:0"), animal.formatted("gazelle", 9601.2, -3, 100, still + ",Variant:1"),
+				animal.formatted("gazelle", 9600.3, -1.6, 60, still + ",Age:-24000"));
+		tour.shoot("grazers_gazelles", 25);
+		tour.run("tp @a 9640 -60.2 0.5 180 12", "forceload add 9620 -20 9660 8");
+		tour.run(animal.formatted("warthog", 9639.1, -2.6, 30, still), animal.formatted("warthog", 9641, -2.9, 100, still),
+				animal.formatted("warthog", 9640.2, -1.4, 60, still + ",Age:-24000"));
+		tour.shoot("grazers_warthogs", 25);
+		tour.run("tp @a 9700 -59.2 0.5 180 14", "forceload add 9680 -24 9720 8");
+		for (int i = 0; i < 6; i++) {
+			tour.run(animal.formatted("gazelle", 9695 + i * 1.9, -7 - i % 3 * 2.2, 40 + i * 50, still + ",Variant:" + (i % 3 == 0 ? 0 : 1)));
+		}
+		tour.run(animal.formatted("zebra", 9697, -12, 70, still), animal.formatted("zebra", 9702, -13, 120, still));
+		tour.shoot("grazers_herd", 25);
+		tour.run("forceload add 9780 -20 9820 8", "fill 9796 -60 -7 9804 -59 -1 minecraft:barrier", "fill 9797 -60 -6 9803 -59 -2 minecraft:air",
+				"tp @a 9800 -60 2.2 180 20");
+		for (int i = 0; i < 4; i++) {
+			tour.run(animal.formatted("warthog", 9797.6 + i * 1.6, -3 - i % 2 * 1.5, 60 + i * 60, i == 3 ? ",Age:-24000" : ""));
+		}
+		for (int i = 0; i < 8; i++) {
+			tour.shoot("grazers_alive_" + i, 60);
+		}
+		tour.run("gamemode creative @a");
+	}
+
+	/** The animals of the woods, among trees. */
+	private static void jungle(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		tour.run("time set 6000", "weather clear", "gamemode spectator @a", "tp @a 10500 -60.4 -0.2 180 10", "forceload add 10470 -34 10530 8");
+		int[][] trees = {{10492, -10}, {10508, -9}, {10496, -16}, {10504, -17}, {10488, -18}, {10513, -16}, {10500, -22}};
+		for (int[] tree : trees) {
+			tour.run("place feature minecraft:%s %d -60 %d".formatted(tree[0] % 4 == 0 ? "jungle_tree" : "jungle_bush", tree[0], tree[1]));
+		}
+		String[] plants = {"short_grass", "fern", "vailor_wilds:bird_of_paradise", "short_grass", "vailor_wilds:moth_orchid", "vailor_wilds:tiger_orchid", "fern"};
+		for (int i = 0; i < 42; i++) {
+			String plant = plants[i % plants.length];
+			tour.run("setblock %d -60 %d %s keep".formatted(10489 + i * 7 % 23, -7 - i * 5 % 11, plant.contains(":") ? plant : "minecraft:" + plant));
+		}
+		String[] clear = {"gamerule mob_drops false", "kill @e[type=!player]"};
+		tour.run(animal.formatted("gorilla", 10502, -60, -5.4, 115, ",Variant:1"), animal.formatted("gorilla", 10498, -60, -5.2, 325, ",Variant:0"),
+				animal.formatted("gorilla", 10499.8, -60, -3.6, 350, ",Age:-24000"));
+		tour.shoot("jungle_gorillas", 30);
+		tour.run(clear);
+		tour.shoot("jungle_clear", 100);
+		tour.run(animal.formatted("tiger", 10498, -60, -5, 300, ",Variant:0"), animal.formatted("tiger", 10502.2, -60, -5.4, 50, ",Variant:1"),
+				animal.formatted("tiger", 10500, -60, -3.4, 350, ",Age:-24000"));
+		tour.shoot("jungle_tigers", 30);
+		tour.run(clear);
+		tour.shoot("jungle_clear", 100);
+		tour.run("tp @a 10500 -61 -0.4 180 10");
+		for (int i = 0; i < 3; i++) {
+			tour.run(animal.formatted("monkey", 10498.4 + 1.6 * i, -60, i == 1 ? -2.4 : -2.8, 335 + 25 * i, ",Variant:" + i));
+		}
+		tour.shoot("jungle_monkeys", 30);
+		tour.run(clear);
+		tour.shoot("jungle_clear", 100);
+		tour.run("fill 10497 -60 -3 10503 -60 -3 minecraft:jungle_log[axis=x]", "tp @a 10500 -60.3 -0.2 180 6");
+		for (int i = 0; i < 6; i++) {
+			// Awake, or they hang in the air with their wings out.
+			tour.run(animal.replace("NoAI:1b,", "").formatted(i < 4 ? "macaw" : "toucan", 10497.5 + 1.0 * i, -59, -2.5, i < 3 ? 310 : 50, ",Variant:" + i % 4));
+		}
+		tour.shoot("jungle_birds", 8);
+		tour.shoot("jungle_birds_later", 12);
+		tour.run(clear);
+		tour.shoot("jungle_clear", 100);
+		tour.run("fill 10497 -60 -3 10503 -60 -3 minecraft:air", "fill 10496 -61 -7 10504 -61 -5 minecraft:water", "tp @a 10500 -59.6 0.5 180 22",
+				animal.formatted("anaconda", 10500, -60, -3.6, 70, ""));
+		tour.shoot("jungle_anaconda", 30);
+		tour.run(clear);
+		tour.run("gamemode creative @a");
+	}
+
+	private static void woods(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s -60 %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		tour.run("time set 6000", "weather clear", "gamemode spectator @a", "tp @a 9900 -60.2 0.5 180 8", "forceload add 9870 -30 9930 8");
+		int[][] trees = {{9893, -8}, {9897, -13}, {9903, -12}, {9908, -7}, {9890, -14}, {9911, -14}, {9900, -18}};
+		for (int[] tree : trees) {
+			tour.run("place feature minecraft:%s %d -60 %d".formatted(tree[0] % 3 == 0 ? "birch" : "oak", tree[0], tree[1]));
+		}
+		for (int i = 0; i < 40; i++) {
+			tour.run("setblock %d -60 %d minecraft:%s keep".formatted(9889 + i * 7 % 23, -4 - i * 5 % 13, i % 4 == 0 ? "fern" : i % 9 == 0 ? "oxeye_daisy" : "short_grass"));
+		}
+		tour.run(animal.formatted("deer", 9896.8, -4.6, 310, ",Variant:0"), animal.formatted("deer", 9899.2, -6, 60, ",Variant:1"),
+				animal.formatted("deer", 9898.6, -3.6, 340, ",Age:-24000"), animal.formatted("boar", 9902.6, -4.2, 35, ""),
+				animal.formatted("boar", 9904.2, -5.8, 60, ""), animal.formatted("boar", 9901.2, -3.4, 10, ",Age:-24000"));
+		tour.shoot("woods_deer_boar", 30);
+		tour.run("gamerule mob_drops false", "kill @e[type=!player]");
+		tour.shoot("woods_clear", 100);
+		tour.run("tp @a 9900 -61 0.5 180 14", animal.formatted("skunk", 9899.2, -1.9, 325, ""),
+				animal.formatted("skunk", 9900.7, -2, 50, ""), animal.formatted("raccoon", 9902, -2.8, 30, ""), animal.formatted("raccoon", 9897.8, -3, 320, ""));
+		tour.shoot("woods_skunks", 25);
+		tour.run("gamerule mob_drops false", "kill @e[type=!player]");
+		tour.shoot("woods_clear", 100);
+		tour.run("tp @a 9900 -60.4 0.5 180 12", animal.formatted("bear", 9897.7, -4.6, 325, ",Variant:0"),
+				animal.formatted("bear", 9902, -4.8, 35, ",Variant:1"), animal.formatted("bear", 9900, -3, 350, ",Variant:0,Age:-24000"));
+		tour.shoot("woods_bears", 25);
+		tour.run("kill @e[type=!player]", "gamemode creative @a");
+	}
+
+	/** Squirrels and woodpeckers going about their day on their own, so several pictures of each to choose from. */
+	private static void trunks(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s -60 %s {PersistenceRequired:1b,Rotation:[%df,0f],Variant:%d}";
+		tour.run("time set 6000", "weather clear", "gamemode spectator @a", "tp @a 10300 -60.6 0.5 180 -4", "forceload add 10280 -20 10320 8",
+				"fill 10295 -61 -7 10305 -53 0 minecraft:barrier hollow", "fill 10295 -61 -7 10305 -61 0 minecraft:grass_block");
+		int[][] trees = {{10298, -4}, {10302, -3}, {10300, -12}, {10292, -9}, {10308, -10}};
+		for (int[] tree : trees) {
+			tour.run("place feature minecraft:%s %d -60 %d".formatted(tree[0] % 4 == 2 ? "birch" : "oak", tree[0], tree[1]));
+		}
+		for (int i = 0; i < 3; i++) {
+			tour.run(animal.formatted("squirrel", 10299 + i, -2.5, 20 * i, i % 2), animal.formatted("woodpecker", 10299 + i, -4.5, 20 * i, i % 2));
+		}
+		tour.shoot("trunks_ground", 30);
+		tour.run("gamerule mob_drops false", "kill @e[type=!player]", "forceload add 10330 -20 10370 8");
+		// One tall bare trunk with nowhere else to go.
+		tour.run("fill 10347 -61 -7 10353 -55 -1 minecraft:barrier hollow", "fill 10347 -61 -7 10353 -61 -1 minecraft:grass_block");
+		for (int[] tree : new int[][] {{10350, -4}, {10342, -14}, {10346, -17}, {10356, -15}, {10360, -12}}) {
+			tour.run("fill %1$d -54 %2$d %3$d -52 %4$d minecraft:oak_leaves".formatted(tree[0] - 2, tree[1] - 2, tree[0] + 2, tree[1] + 2),
+					"fill %1$d -60 %2$d %1$d -53 %2$d minecraft:oak_log".formatted(tree[0], tree[1]));
+		}
+		// Nobody climbs where the camera cannot see it.
+		tour.run("fill 10350 -60 -5 10350 -55 -5 minecraft:barrier", "fill 10349 -60 -4 10349 -55 -4 minecraft:barrier", "tp @a 10353 -59.6 -1.3 136 -2");
+		tour.run(animal.formatted("squirrel", 10351.5, -2.5, 90, 0), animal.formatted("squirrel", 10352.5, -4.5, 90, 1), animal.formatted("squirrel", 10350.5, -2.2, 90, 0),
+				animal.formatted("squirrel", 10351.5, -5.5, 90, 1), animal.formatted("squirrel", 10348.5, -3.5, 90, 0));
+		for (int i = 1; i <= 14; i++) {
+			tour.shoot("squirrel_" + i, 40);
+		}
+		tour.run("kill @e[type=!player]");
+		tour.context.waitTicks(60);
+		tour.run(animal.formatted("woodpecker", 10351.5, -2.5, 90, 0), animal.formatted("woodpecker", 10352.5, -4.5, 90, 1), animal.formatted("woodpecker", 10350.5, -2.2, 90, 0),
+				animal.formatted("woodpecker", 10351.5, -5.5, 90, 1), animal.formatted("woodpecker", 10348.5, -3.5, 90, 0));
+		for (int i = 1; i <= 14; i++) {
+			tour.shoot("woodpecker_" + i, 40);
+		}
+		tour.run("gamerule mob_drops false", "kill @e[type=!player]", "gamemode creative @a");
+	}
+
+	/** Feet, feelers and the ostrich, each kind from ahead and from the side. */
+	private static void feet(Tour tour) {
+		String animal = "summon %s %s %s %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]}";
+		tour.run("time set 6000", "weather clear", "gamemode spectator @a");
+		// Name, how far away the camera stands, and its height above the ground.
+		Object[][] kinds = {{"vailor_wilds:lion", 4.4, 1.6}, {"vailor_wilds:tiger", 4.2, 1.6}, {"vailor_wilds:hyena", 3.4, 1.4}, {"vailor_wilds:monkey", 2.4, 1.1},
+				{"vailor_wilds:fennec", 2, .9}, {"vailor_wilds:butterfly", 1.2, .9}, {"vailor_wilds:zebra", 4.4, 1.8}, {"vailor_encore:ostrich", 5, 1.9}};
+		for (int i = 0; i < kinds.length; i++) {
+			int x = 9000 + i * 40;
+			double far = ((Number) kinds[i][1]).doubleValue();
+			double high = ((Number) kinds[i][2]).doubleValue();
+			// A spectator's eyes are 1.62 above its feet.
+			tour.run("tp @a %s %s 0.5 180 12".formatted(x, -61.62 + high), "forceload add %d -12 %d 8".formatted(x - 12, x + 12));
+			String ground = i == 5 ? "-59.6" : "-60";
+			tour.run(animal.formatted(kinds[i][0], x - far * 0.33, ground, 0.5 - far, 25), animal.formatted(kinds[i][0], x + far * 0.33, ground, 0.5 - far, 100));
+			tour.shoot("feet_" + ((String) kinds[i][0]).split(":")[1], 25);
+			tour.run("forceload remove %d -12 %d 8".formatted(x - 12, x + 12));
+		}
 		tour.run("gamemode creative @a");
 	}
 
@@ -2022,7 +2509,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 				animal.formatted("hyena", "1999", GROUND, "4", 200, ""),
 				animal.formatted("vulture", "1997", GROUND, "4", 210, "").replace("vailor_wilds", "vailor_encore"),
 				animal.formatted("rhino", "1995", GROUND, "7", 220, ""),
-				animal.formatted("zebra", "2005", GROUND, "9", 150, saddled),
+				animal.formatted("zebra", "2005", GROUND, "9", 150, ""),
 				animal.formatted("zebra", "2001.5", GROUND, "9", 160, ""),
 				animal.formatted("ostrich", "1998.5", GROUND, "8", 200, saddled).replace("vailor_wilds", "vailor_encore"));
 		tour.shoot("savanna_animals", 20);

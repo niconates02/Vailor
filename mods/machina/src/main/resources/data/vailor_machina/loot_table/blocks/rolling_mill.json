@@ -12,6 +12,13 @@
 							"minecraft:custom_name"
 						],
 						"source": "block_entity"
+					},
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "vailor_machina:rolling_mill",
+						"state": {
+							"half": "lower"
+						}
 					}
 				}
 			],

@@ -73,3 +73,28 @@ if __name__ == "__main__":
     save("duck", "quack2", quack(280, 3), 0.5)
     save("duck", "hurt", ms.voice(0.25, [420, 360, 260], BRASS, 0.01, 0.12, 0.12, 0.55, 62), 0.55)
     save("duck", "death", ms.voice(0.7, [400, 310, 210, 140], BRASS, 0.02, 0.45, 0.12, 0.55, 40), 0.55)
+
+    def chatter(pitch, gaps):
+        at, parts = 0, []
+        for gap in gaps:
+            parts.append(after(at, add(ms.voice(0.06, [pitch, pitch * 1.3, pitch * 0.8], CLEAR, 0.004, 0.035, 0.12, 0.45, 80), 0.3 * noise(0.04, 2, 0.002, 0.03))))
+            at += gap
+        return add(*parts)
+    save("squirrel", "chatter1", chatter(1250, [0.09, 0.09, 0.09, 0.14, 0.09, 0.09]), 0.4)
+    save("squirrel", "chatter2", chatter(1100, [0.16, 0.16, 0.1, 0.1]), 0.4)
+    save("squirrel", "hurt", ms.voice(0.2, [1500, 1900, 1200], CLEAR, 0.005, 0.1, 0.12, 0.35, 60), 0.5)
+    save("squirrel", "death", ms.voice(0.6, [1500, 1150, 700, 450], CLEAR, 0.01, 0.4, 0.1, 0.35, 36), 0.5)
+
+    def knock(pitch, loud):
+        # Hollow wood: a click and two short tones that die at once.
+        return loud * add(0.5 * snap(0.002, 0.03), ms.voice(0.07, [pitch, pitch * 0.92], [1, 0.1, 0.35], 0.002, 0.06, 0.0))
+
+    def drum(pitch, count, gap):
+        # Loud at first, then fading and a little faster.
+        return add(*[after(gap * n * (1 - 0.008 * n), knock(pitch, min(1, 0.6 + 0.2 * n) * (1 - 0.6 * n / count))) for n in range(count)])
+    save("woodpecker", "drum1", drum(520, 15, 0.054), 0.7)
+    save("woodpecker", "drum2", drum(440, 13, 0.06), 0.7)
+    save("woodpecker", "call1", ms.voice(0.09, [2100, 2400, 1900], CLEAR, 0.004, 0.05, 0.05, 0.25, 70), 0.4)
+    save("woodpecker", "call2", add(*[after(0.17 * n, ms.voice(0.09, [2000, 2300, 1800], CLEAR, 0.004, 0.05, 0.05, 0.25, 70)) for n in range(3)]), 0.4)
+    save("woodpecker", "hurt", ms.voice(0.25, [1900, 2300, 1500], CLEAR, 0.005, 0.15, 0.15, 0.35, 60), 0.5)
+    save("woodpecker", "death", ms.voice(0.7, [1900, 1400, 900, 600], CLEAR, 0.01, 0.45, 0.12, 0.35, 36), 0.5)

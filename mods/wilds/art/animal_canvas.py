@@ -108,20 +108,3 @@ def coat(steps, seed, top=0.5, low=-1.2, start=0, span=None, tufts=0.7, belly=No
 def ahead(face, x, fw):
     """Pixels behind the front edge, on a left or right face."""
     return x if face == "left" else fw - 1 - x
-
-
-def spawn_egg(name, base, spots, extra=None, seed=1):
-    """An egg in the shape every spawn egg shares, in two colours. extra(img) can add a feature."""
-    rnd = random.Random(seed)
-    img = Image.new("RGBA", (16, 16))
-    rows = {2: (6, 9), 3: (5, 10), 4: (4, 11), 5: (4, 11), 6: (3, 12), 7: (3, 12), 8: (3, 12), 9: (2, 13),
-            10: (2, 13), 11: (2, 13), 12: (3, 12), 13: (4, 11), 14: (6, 9)}
-    for y, (left, right) in rows.items():
-        for x in range(left, right + 1):
-            edge = x in (left, right) or y in (2, 14)
-            light = 0.62 if edge else 1.16 - (x + y) * 0.022
-            colour = spots if (x * 7 + y * 5 + x * y) % 9 in (0, 1) and not edge else base
-            img.putpixel((x, y), tuple(min(255, round(c * light * rnd.uniform(0.96, 1.04))) for c in colour) + (255,))
-    if extra:
-        extra(img)
-    img.save(TEXTURES / f"item/{name}_spawn_egg.png")

@@ -517,6 +517,17 @@ def panel(width, height, squares, name, boards_at=()):
     save(img, f"gui/container/{name}.png")
 
 
+def lantern_goes_here(name, left, top):
+    """The shape of a lantern in an empty slot, as the game marks its own."""
+    path = TEXTURES / f"gui/container/{name}.png"
+    img = Image.open(path)
+    for y, row in enumerate(("..###..", "..#.#..", ".#####.", "#.....#", "#.....#", "#.....#", "#.....#", "#######")):
+        for x, dot in enumerate(row):
+            if dot == "#":
+                img.putpixel((left + 4 + x, top + 4 + y), (98, 98, 98, 255))
+    img.save(path)
+
+
 def pockets(top):
     return [(7 + i * 18, top - 1 + row * 18) for row in range(3) for i in range(9)] + [(7 + i * 18, top + 57) for i in range(9)]
 
@@ -544,4 +555,5 @@ if __name__ == "__main__":
     for name in ITEMS:
         item(name)
     panel(176, 186, [(13 + i % 3 * 18, 33 + i // 3 * 18) for i in range(9)] + pockets(104), "chore_slip")
-    panel(176, 222, [(7 + i * 18, 17) for i in range(6)] + [(7 + i * 18, 107) for i in range(9)] + pockets(140), "elf", [(7, 38, 162, 66)])
+    panel(176, 233, [(7 + i * 18, 17) for i in range(6)] + [(7 + i * 18, 107) for i in range(9)] + [(151, 128)] + pockets(151), "elf", [(7, 38, 162, 66)])
+    lantern_goes_here("elf", 152, 129)

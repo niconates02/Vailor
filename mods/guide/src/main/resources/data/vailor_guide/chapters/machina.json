@@ -25,6 +25,8 @@
 	{"id": "bellows", "recipe": "vailor_machina:bellows"},
 	{"id": "cinderwheel", "recipe": "vailor_machina:cinderwheel"},
 	{"id": "gristjaw", "recipe": "vailor_machina:gristjaw"},
+	{"id": "gremlins", "creature": "vailor_machina:gremlin"},
+	{"id": "gremlin_work", "items": ["vailor_machina:small_gear", "minecraft:chest"]},
 	{"id": "windlass", "recipe": "vailor_machina:windlass"},
 	{"id": "rope", "recipe": "vailor_machina:rope"},
 	{"id": "noise"}

@@ -11,6 +11,12 @@ public final class Tower {
 	public static final int TICKS_TO_GO_OUT = 1200;
 	/** What a piece of raw iron gives, in nuggets. Anything else gives what it is worth. */
 	public static final int NUGGETS_OF_RAW = 12;
+	/** With limestone in the charge, which takes up the stone, raw iron gives this instead. */
+	public static final int NUGGETS_OF_RAW_WITH_LIMESTONE = 15;
+	/** How many pieces of raw iron one block of limestone serves. */
+	public static final int PIECES_TO_LIMESTONE = 8;
+	/** Coke burns so much longer than charcoal and coal. */
+	public static final int COKE = 2;
 	private static final int PIECES_TO_FUEL = 2;
 
 	private Tower() {

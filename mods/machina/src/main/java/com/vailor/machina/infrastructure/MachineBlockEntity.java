@@ -14,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -34,11 +35,14 @@ import org.jspecify.annotations.Nullable;
 /** What every machine block shares: slots with roles, a shaft, saving, the running light and noise. */
 public abstract class MachineBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, DrivePart {
 	private static final int TICKS_BETWEEN_NOISES = 20;
+	private static final int TICKS_BETWEEN_PUFFS = 8;
 
 	private final Turning turning = new Turning(this);
 	private final List<SlotRole> roles;
 	private final RunningLight light = new RunningLight();
 	private NonNullList<ItemStack> items;
+	/** Until this time of the world something is stuck in it. */
+	private long jammedUntil;
 
 	protected MachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, List<SlotRole> roles) {
 		super(type, pos, state);
@@ -47,6 +51,40 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
 	}
 
 	protected abstract void serverTick(ServerLevel level);
+
+	/** It stands still for so many ticks. What is in it and how far its work is stay as they are. */
+	public void jam(int ticks) {
+		if (level != null) {
+			jammedUntil = level.getGameTime() + ticks;
+			markUnsaved();
+		}
+	}
+
+	/** Runs again at once. */
+	public void free() {
+		jammedUntil = 0;
+		markUnsaved();
+	}
+
+	public boolean isJammed() {
+		return level != null && level.getGameTime() < jammedUntil;
+	}
+
+	/** Called in place of its own tick. @return whether it stands still this tick */
+	boolean staysJammed(ServerLevel level) {
+		if (!isJammed()) {
+			jammedUntil = 0;
+			return false;
+		}
+		rest();
+		partChanged();
+		showRunning(level, false);
+		if (level.getGameTime() % TICKS_BETWEEN_PUFFS == 0) {
+			BlockPos pos = getBlockPos();
+			level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 4, 0.25, 0.1, 0.25, 0.01);
+		}
+		return true;
+	}
 
 	/** Whether this slot has a use for the item. Not asked for output slots. */
 	protected abstract boolean isUseful(int slot, ItemStack stack);
@@ -122,6 +160,9 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, items);
+		if (jammedUntil != 0) {
+			output.putLong("jammed_until", jammedUntil);
+		}
 	}
 
 	@Override
@@ -129,6 +170,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
 		super.loadAdditional(input);
 		items = NonNullList.withSize(roles.size(), ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(input, items);
+		jammedUntil = input.getLongOr("jammed_until", 0);
 		turning.read(input);
 	}
 

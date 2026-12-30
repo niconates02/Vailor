@@ -334,6 +334,39 @@ public final class HayGolemTest {
 				.thenSucceed();
 	}
 
+	/** With what grows in the same row, or else with any seed. Beside a stem it leaves room for the fruit. */
+	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 2400)
+	public void emptyBedsAreSownFromTheChest(GameTestHelper helper) {
+		meadow(helper);
+		for (int x = 6; x <= 14; x++) {
+			helper.setBlock(new BlockPos(x, 0, 8), SOIL);
+		}
+		for (int x = 6; x <= 10; x++) {
+			helper.setBlock(new BlockPos(x, 0, 6), SOIL);
+		}
+		helper.setBlock(new BlockPos(8, 1, 6), Blocks.CARROTS);
+		helper.setBlock(new BlockPos(17, 0, 8), SOIL);
+		helper.setBlock(new BlockPos(17, 1, 8), Blocks.MELON_STEM);
+		helper.setBlock(new BlockPos(18, 0, 8), SOIL);
+		Container chest = chest(helper, 12, 1, 11, Blocks.CHEST);
+		chest.setItem(0, new ItemStack(Items.WHEAT_SEEDS, 20));
+		chest.setItem(1, new ItemStack(Items.MELON_SEEDS, 5));
+		chest.setItem(2, new ItemStack(Items.CARROT, 10));
+		HayGolem golem = hay(helper, 9.5, 11.5);
+		helper.startSequence()
+				.thenWaitUntil(() -> {
+					check(helper, Scene.count(helper, Blocks.WHEAT, 6, 1, 8, 14, 1, 8) == 9, "wheat sown: " + Scene.count(helper, Blocks.WHEAT, 6, 1, 8, 14, 1, 8));
+					check(helper, Scene.count(helper, Blocks.CARROTS, 6, 1, 6, 10, 1, 6) == 5, "carrots sown: " + Scene.count(helper, Blocks.CARROTS, 6, 1, 6, 10, 1, 6));
+				})
+				.thenIdle(200)
+				.thenExecute(() -> {
+					helper.assertBlockPresent(Blocks.AIR, 18, 1, 8);
+					check(helper, total(helper, Items.WHEAT_SEEDS, List.of(golem), chest) == 11 && total(helper, Items.CARROT, List.of(golem), chest) == 6
+							&& chest.countItem(Items.MELON_SEEDS) == 5 && golem.bundle().isEmpty(), "seeds were lost or doubled");
+				})
+				.thenSucceed();
+	}
+
 	/** Without water nearby soil dries, now and then while the seed is still on its way. */
 	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 1600)
 	public void soilThatIsDirtAgainBeforeItIsSownIsNotForgotten(GameTestHelper helper) {

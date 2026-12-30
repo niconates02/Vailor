@@ -1,0 +1,8 @@
+{
+	"type": "vailor_machina:stamping",
+	"ingredient": "#c:plates/iron",
+	"result": {
+		"id": "minecraft:heavy_weighted_pressure_plate"
+	},
+	"turns": 3
+}

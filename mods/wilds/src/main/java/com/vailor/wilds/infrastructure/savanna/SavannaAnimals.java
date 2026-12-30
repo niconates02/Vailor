@@ -26,6 +26,12 @@ public final class SavannaAnimals {
 	public static final EntityType<Zebra> ZEBRA = AnimalType.of("zebra", Zebra::new, MobCategory.CREATURE)
 			.sized(1.2F, 1.5F, 1.45F).seat(1.35F)
 			.attributes(Zebra.createAttributes()).spawning(8, 3, 5).register();
+	public static final EntityType<Gazelle> GAZELLE = AnimalType.of("gazelle", Gazelle::new, MobCategory.CREATURE)
+			.sized(0.8F, 1.35F, 1.2F)
+			.attributes(Gazelle.createAttributes()).spawning(6, 4, 6).register();
+	public static final EntityType<Warthog> WARTHOG = AnimalType.of("warthog", Warthog::new, MobCategory.CREATURE)
+			.sized(0.9F, 0.95F, 0.8F)
+			.attributes(Warthog.createAttributes()).spawning(4, 2, 4).register();
 	public static final EntityType<Giraffe> GIRAFFE = AnimalType.of("giraffe", Giraffe::new, MobCategory.CREATURE)
 			.sized(1.4F, 3.9F, 3.7F).grown(1.15F)
 			.attributes(Giraffe.createAttributes())

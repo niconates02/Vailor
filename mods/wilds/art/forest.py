@@ -1,7 +1,8 @@
 """Textures of the forest and mountain animals. Run from mods/wilds: python art/forest.py"""
 import math
 from PIL import Image
-from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
+import item_icons
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, tones
 from savanna import BLACK, SIDES, WHITE, cloth, leather, save
 
 HORN = (206, 190, 160)
@@ -12,7 +13,7 @@ def plain(colour):
     return lambda *a: colour
 
 
-def bear(name, shades, muzzle, seed, ears=None, claws=(26, 23, 24), crest=None, legs=None, brow=None):
+def bear(name, shades, muzzle, seed, ears=None, crest=None, legs=None, brow=None):
     """Soft and plain, as the game paints its own bear: light in the middle of each side, darker in wide steps to the edges.
     crest is (rows, colour) of a mark on the chest, legs a darker coat below."""
     dark, base, light = shades
@@ -68,8 +69,6 @@ def bear(name, shades, muzzle, seed, ears=None, claws=(26, 23, 24), crest=None, 
         return fur(0, 20)(face, x, y, fw, fh)
 
     def leg(face, x, y, fw, fh):
-        if face == "front" and y == fh - 1 and x in (1, 3):
-            return claws
         if face == "down":
             return low[0]
         return fur(11, 20, low)(face, x, y, fw, fh)
@@ -120,16 +119,8 @@ def bear_armor():
     s.box(58, 20, 1, 2, 1, lambda face, x, y, fw, fh: (214, 217, 222) if y == 0 else bright)
     save(s, "bear_armor", 64)
 
-    rows = ("................", "...w...w...w....", "...l...l...l....", "..wl..wl..wl....", "..ll..ll..ll..w.", ".eeeeeeeeeeeell.",
-            ".epppdpppdppdee.", ".epbpdpbpdpbdpe.", ".epppdpppdppdpp.", ".epppdpppdppdpp.", ".sssssssssssdpp.", ".tstststststsss.",
-            ".ss......ss.....", ".dd......dd.....", "................", "................")
-    look = dict(w=(214, 217, 222), l=bright, e=edge, p=plate, d=dark, b=bright, s=strap, t=stitch)
-    img = Image.new("RGBA", (16, 16))
-    for y, row in enumerate(rows):
-        for x, c in enumerate(row):
-            if c != ".":
-                img.putpixel((x, y), look[c] + (255,))
-    img.save(TEXTURES / "item/bear_armor.png")
+    look = dict(w=(214, 217, 222), l=bright, e=edge, p=plate, d=dark, s=strap, t=stitch)
+    item_icons.letters(item_icons.BEAR_ARMOR, look).save(TEXTURES / "item/bear_armor.png")
 
 
 # On the chest, below the head: the crescent of the moon bear and the rising sun of the sun bear.
@@ -540,7 +531,7 @@ def eagle(name, shades, head_shades, bill, seed):
 
 
 def skunk():
-    white, shade = (232, 229, 222), (196, 192, 186)
+    white, shade = (232, 229, 222), (204, 200, 194)
     steps = tones((28, 26, 31), (44, 41, 48), (66, 62, 72))
     fur = coat(steps, 53, 0.4, -0.8, belly=steps[0])
 
@@ -549,46 +540,50 @@ def skunk():
         if face == "up":
             back = fh - 1 - y
             return white if back < 3 and 0 < x < fw - 1 or back >= 3 and x in (0, 1, fw - 2, fw - 1) else steps[1]
-        if face in SIDES and y == 0 and ahead(face, x, fw) > 2 or face == "back" and y < 3 and x in (0, 1, fw - 2, fw - 1):
+        if face in SIDES and y == 0 and ahead(face, x, fw) > 2 or face == "back" and y < 2 and x in (0, 1, fw - 2, fw - 1):
             return white
         return fur(face, x, y, fw, fh)
 
     def head(face, x, y, fw, fh):
-        a = ahead(face, x, fw)
-        if face in SIDES and y == 1 and a in (0, 1):
-            return PUPIL if a == 0 else EYE_LIGHT
-        if x in (1, 2) and (face == "up" or face == "front" and y < 2) or face == "up" and y == 0:
-            return white
+        # Black eyes with a white corner, on the front only, as wolves have them.
+        if face == "front":
+            if y == 1 and x in (0, fw - 1):
+                return EYE_LIGHT
+            if y == 1 and x in (1, fw - 2):
+                return (8, 8, 10)
+            return white if x == 2 and y == 0 else steps[3] if y == 0 else steps[2]
+        if face == "up":
+            return white if x == 2 or y == 0 and 0 < x < fw - 1 else steps[2]
         return steps[2] if y == 0 else steps[1]
 
     def snout(face, x, y, fw, fh):
-        return (122, 88, 90) if face == "front" and y == 0 else steps[3] if face == "up" else steps[2]
+        if face == "front":
+            return (150, 104, 106) if y == 0 and x == 1 else steps[2]
+        return white if face == "up" and x == 1 else steps[3] if face == "up" else steps[2]
 
     def tail(tip):
         def paint(face, x, y, fw, fh):
-            if face == "back":
-                return shade if y == fh - 1 else white
             along = ahead(face, x, fw) if face in SIDES else fh - 1 - y
             across = y if face in SIDES else x
-            ragged = chance(across, 5, len(face)) * 3
-            if tip and along == fw - 1 and face in SIDES and y in (0, fh - 1):
-                return None
-            if tip and along > 4 + ragged:
-                return shade if across % 2 else white
+            if face == "back":
+                return white
+            if tip and along >= fw_long - 2 - (across % 2):
+                return white if across % 3 else shade
             if face == "up":
-                return white if x in (0, fw - 1) or tip and x in (1, fw - 2) else steps[1]
-            if face in SIDES and y < 2:
-                return white if along % 3 or y == 0 else shade
-            return steps[1 + (chance(along // 2, across, 9) > 0.5)]
+                return white if x in (0, fw - 1) else steps[1]
+            if face in SIDES and y == 0:
+                return white
+            return steps[1 + (chance(along // 2, across, 9) > 0.6)]
+        fw_long = 7
         return paint
 
     s = Sheet(53, 64, even=True)
     s.box(0, 0, 6, 6, 10, body)
-    s.box(32, 0, 4, 4, 4, head)
-    s.box(48, 0, 2, 2, 2, snout)
-    s.box(56, 0, 1, 1, 1, plain(steps[3]))
+    s.box(32, 0, 5, 4, 4, head)
+    s.box(50, 0, 3, 2, 2, snout)
+    s.box(50, 5, 1, 1, 1, plain(steps[3]))
     s.box(0, 16, 3, 3, 5, tail(False))
-    s.box(16, 16, 5, 5, 8, tail(True))
+    s.box(16, 16, 4, 4, 7, tail(True))
     s.box(48, 8, 2, 5, 2, plain(steps[1]))
     save(s, "skunk", 32)
 
@@ -629,6 +624,110 @@ def snake(name, back, side, belly, mark, zigzag, iris, seed):
     s.box(0, 20, 5, 3, 4, head)
     s.box(18, 20, 4, 2, 2, lambda f, x, y, w, h: back if f == "up" else belly if f == "down" or y else side)
     s.box(18, 8, 3, 0, 3, lambda f, x, y, w, h: (150, 38, 48) if (x == 1) != (y == 0) else None)
+    save(s, name, 32)
+
+
+def squirrel(name, shades, belly, tail_tip, seed):
+    steps = tones(*shades)
+    fur = coat(steps, seed, 0.5, -0.5, belly=belly)
+
+    def body(face, x, y, fw, fh):
+        return belly if face in SIDES and y == fh - 1 or face == "front" and 0 < x < fw - 1 and y else fur(face, x, y, fw, fh)
+
+    def head(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face == "front":
+            if y == 1 and x in (0, fw - 1):
+                return PUPIL
+            if y == 2 and x in (0, fw - 1) or y == 3:
+                return belly
+            return steps[3] if y == 0 else steps[2]
+        if face in SIDES:
+            if a == 0 and y in (0, 1):
+                return PUPIL if y else belly
+            if a == 1 and y == 1:
+                return belly
+            return belly if y == 3 and a < 2 else steps[2] if y < 2 else steps[1]
+        return belly if face == "down" else steps[3]
+
+    def snout(face, x, y, fw, fh):
+        return (142, 88, 78) if face == "front" and y == 0 else steps[2] if face == "up" else belly
+
+    def tail(tip):
+        def paint(face, x, y, fw, fh):
+            along = ahead(face, x, fw) if face in SIDES else fh - 1 - y if face != "down" else y
+            if face == "back":
+                return tail_tip
+            edge = (x in (0, fw - 1)) if face in ("up", "down") else y in (0, fh - 1)
+            if tip and along >= fw_long - 1 - (x + y) % 2:
+                return tail_tip
+            return tail_tip if tip and edge and along % 3 == 1 else steps[3] if edge else steps[1 + (chance(along, x + y, seed) > 0.5)]
+        fw_long = 7
+        return paint
+
+    s = Sheet(seed, 64, even=True)
+    s.box(0, 0, 4, 4, 7, body)
+    s.box(22, 0, 4, 4, 4, head)
+    s.box(38, 0, 2, 2, 1, snout)
+    s.box(38, 4, 1, 1, 1, lambda f, x, y, w, h: belly if f == "front" else steps[1])
+    s.box(44, 0, 1, 3, 1, lambda f, x, y, w, h: steps[1] if y < 2 else steps[0])
+    s.box(48, 0, 1, 3, 2, lambda f, x, y, w, h: steps[2] if y < 1 else steps[1] if y < 2 else steps[0])
+    s.box(0, 11, 3, 3, 4, tail(False))
+    s.box(14, 11, 4, 4, 7, tail(True))
+    s.box(36, 11, 2, 2, 2, lambda f, x, y, w, h: (112, 78, 46) if f == "up" or y == 0 else (176, 122, 66))
+    save(s, name, 32)
+
+
+def woodpecker(name, back, wing_bars, breast, cheek, vent, seed):
+    steps = tones(*back)
+    red, dark_red = (206, 44, 38), (160, 32, 32)
+    spotted = name == "woodpecker"
+
+    def body(face, x, y, fw, fh):
+        if face == "up":
+            return steps[2] if (x + y) % 3 else steps[1]
+        a = ahead(face, x, fw)
+        if face == "back" or face in SIDES and a > fw - 3 and y > 1 or face == "down" and y < 2:
+            return vent
+        return breast
+
+    def head(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face == "up":
+            return red if y < 3 else steps[1]
+        if face == "front":
+            return steps[1] if y == 0 else steps[1] if y == 3 and x in (0, fw - 1) else cheek
+        if face in SIDES:
+            if y == 0:
+                return red if a else steps[1]
+            if y == 1 and a in (1, 2):
+                return PUPIL if a == 1 else EYE_LIGHT
+            return steps[1] if y == 3 or a == fw - 1 or not spotted and y == 1 else cheek
+        return red if face == "back" and y < 2 else steps[1] if face == "back" else breast
+
+    def folded(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face in SIDES:
+            if spotted and y == 0 and a in (1, 2, 3):
+                return wing_bars
+            return wing_bars if a > 2 and (a + y) % 2 == 0 and y else steps[1]
+        return steps[1]
+
+    def wing(face, x, y, fw, fh):
+        if face not in ("up", "down"):
+            return steps[1]
+        out = fh - 1 - y if face == "up" else y
+        return wing_bars if out > 1 and x % 2 and (out + x // 2) % 2 else steps[1] if out else steps[2]
+
+    s = Sheet(seed, 64, even=True)
+    s.box(0, 0, 4, 4, 7, body)
+    s.box(22, 0, 4, 4, 4, head)
+    s.box(38, 0, 1, 1, 3, lambda f, x, y, w, h: (96, 92, 96) if f == "up" else (66, 62, 68))
+    s.box(38, 5, 2, 2, 2, lambda f, x, y, w, h: red if y == 0 or f == "up" else dark_red)
+    s.box(48, 0, 1, 3, 1, plain((112, 104, 98)))
+    s.box(22, 8, 3, 1, 4, lambda f, x, y, w, h: wing_bars if f in ("up", "down") and x != 1 and y % 2 else steps[1])
+    s.box(0, 11, 1, 3, 7, folded)
+    s.box(16, 13, 8, 1, 5, wing)
     save(s, name, 32)
 
 
@@ -723,9 +822,6 @@ if __name__ == "__main__":
     deer("deer_fawn", ((128, 80, 50), (176, 116, 70), (202, 144, 94)), (236, 222, 194), 45, True)
     boar("boar", ((58, 46, 40), (106, 85, 68), (148, 124, 98)), (178, 156, 126), 46)
     boar("boar_piglet", ((94, 62, 42), (140, 96, 60), (166, 120, 78)), (218, 188, 140), 47, True)
-    spawn_egg("bear", (122, 82, 50), (186, 146, 100), seed=11)
-    spawn_egg("deer", (168, 114, 70), (236, 220, 190), seed=12)
-    spawn_egg("boar", (98, 78, 62), (48, 38, 34), seed=13)
     raccoon()
     owl("owl", ((74, 53, 40), (126, 94, 66), (178, 146, 108)), (208, 184, 146), (122, 88, 60), (218, 194, 154), (232, 158, 44), 55)
     owl("owl_snowy", ((150, 150, 158), (226, 226, 230), (246, 246, 248)), (240, 240, 242), (204, 204, 212), (246, 246, 248), (240, 200, 62), 56)
@@ -740,11 +836,8 @@ if __name__ == "__main__":
     duck("duck", ((102, 93, 87), (152, 145, 138), (184, 178, 170)), (200, 196, 190), (112, 66, 48), (34, 98, 66), (236, 234, 228), (220, 188, 68), (226, 128, 46), 64)
     duck("duck_hen", ((94, 68, 48), (142, 108, 76), (176, 140, 100)), (178, 142, 102), (184, 146, 104), (172, 136, 96), (178, 142, 102), (204, 132, 62), (222, 126, 52), 65)
     duck("duckling", ((166, 132, 62), (206, 172, 84), (236, 206, 112)), (240, 212, 112), (244, 220, 124), (236, 204, 96), (242, 214, 112), (112, 98, 86), (150, 118, 76), 66)
+    squirrel("squirrel", ((112, 54, 28), (168, 84, 40), (206, 116, 60)), (238, 226, 206), (226, 154, 92), 71)
+    squirrel("squirrel_grey", ((82, 78, 76), (128, 122, 118), (166, 160, 154)), (236, 232, 224), (214, 210, 204), 72)
+    woodpecker("woodpecker", ((26, 25, 30), (42, 40, 47), (64, 62, 70)), (232, 228, 218), (226, 216, 196), (238, 234, 224), (206, 48, 42), 73)
+    woodpecker("woodpecker_green", ((62, 84, 40), (96, 126, 56), (130, 158, 76)), (186, 196, 132), (196, 204, 160), (172, 184, 136), (206, 206, 84), 74)
     stink_icon()
-    spawn_egg("raccoon", (138, 132, 126), (34, 30, 32), seed=14)
-    spawn_egg("owl", (134, 100, 68), (238, 164, 40), seed=15)
-    spawn_egg("moose", (92, 66, 50), (206, 190, 160), seed=16)
-    spawn_egg("eagle", (84, 60, 44), (240, 236, 226), seed=17)
-    spawn_egg("skunk", (32, 30, 36), (236, 234, 230), seed=18)
-    spawn_egg("snake", (104, 124, 62), (236, 206, 72), seed=19)
-    spawn_egg("duck", (32, 104, 66), (226, 196, 66), seed=20)

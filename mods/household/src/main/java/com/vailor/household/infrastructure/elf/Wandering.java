@@ -157,7 +157,7 @@ public final class Wandering {
 		beat = -1;
 		camp = null;
 		vigil = null;
-		elf.showsLantern(false);
+		elf.lamp().bringsItsOwn(false);
 		getUp();
 		elf.gathers(false);
 		elf.getNavigation().stop();
@@ -210,7 +210,7 @@ public final class Wandering {
 		if (now == Hours.Doing.TRAVEL) {
 			camp = null;
 			beat = -1;
-			elf.showsLantern(false);
+			elf.lamp().bringsItsOwn(false);
 			getUp();
 			goOn(level, band, leads);
 		} else if (party() == Party.SINGLE) {
@@ -475,7 +475,7 @@ public final class Wandering {
 
 	/** It goes about with a lantern, and later dozes with its back to a tree or a wall. */
 	private void passTheNightAlone(ServerLevel level, Hours.Doing now) {
-		elf.showsLantern(now == Hours.Doing.SIT);
+		elf.lamp().bringsItsOwn(now == Hours.Doing.SIT);
 		if (now == Hours.Doing.SIT) {
 			camp = null;
 			lead(level);

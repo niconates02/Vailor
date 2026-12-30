@@ -8,6 +8,7 @@ nickel	metal	1455	vailor_machina	nickel_ingot	yes	iron	no	403d25 67623f 8f8a5e b
 silver	metal	962	vailor_machina	silver_ingot	yes	gold	no	353b5e 5b658f 8b97bd b9c5e2 dfe7f7 ffffff
 pig_iron	metal	1200	vailor_machina	pig_iron_ingot	no	-	no	211b1b 3b3130 5a4c48 7b6a62 a08e82 cbbcab
 steel	metal	1500	vailor_machina	steel_ingot	no	-	yes	1b1d25 343945 525a6b 737d92 9fa9bd e6ecf7
+coke	fuel	0	vailor_machina	coke	no	-	no	131317 25252b 3c3c44 585862 82828d b4b4bf
 redstone	dust	0	minecraft	redstone	no	-	no	3d0400 6b0800 970d02 c81406 ff2a14 ff8a78
 lapis	gem	0	minecraft	lapis_lazuli	no	-	no	102a6b 1b3f96 2a5bc0 4573d8 7a9ff0 b9cefa
 quartz	gem	0	minecraft	quartz	no	-	no	6e5f58 9c8b83 c4b5ac e2d8d0 f3ede8 ffffff

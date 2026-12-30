@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/slag",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:coke"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:coke_oven"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.coke.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.coke.description"
+		}
+	}
+}

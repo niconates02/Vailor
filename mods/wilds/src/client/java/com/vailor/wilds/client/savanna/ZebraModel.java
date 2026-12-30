@@ -17,7 +17,6 @@ public class ZebraModel extends GestureModel {
 	private final ModelPart neck;
 	private final ModelPart head;
 	private final ModelPart tail;
-	private final ModelPart saddle;
 	private final ModelPart leftFront;
 	private final ModelPart rightFront;
 	private final ModelPart leftHind;
@@ -29,7 +28,6 @@ public class ZebraModel extends GestureModel {
 		neck = body.getChild("neck");
 		head = neck.getChild("head");
 		tail = body.getChild("tail");
-		saddle = body.getChild("saddle");
 		leftFront = root.getChild("left_front_leg");
 		rightFront = root.getChild("right_front_leg");
 		leftHind = root.getChild("left_hind_leg");
@@ -60,10 +58,6 @@ public class ZebraModel extends GestureModel {
 		body.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(114, 12).addBox(-0.5F, 0, 0, 1, 7, 1)
 				.texOffs(118, 12).addBox(-1, 6, -0.5F, 2, 6, 2), PartPose.offsetAndRotation(0, -3, 11, 0.25F, 0, 0));
-		body.addOrReplaceChild("saddle", CubeListBuilder.create()
-				.texOffs(0, 44).addBox(-5, -5, -4.5F, 10, 8, 9, new CubeDeformation(0.45F))
-				.texOffs(38, 44).addBox(-3, -7, -5, 6, 2, 2)
-				.texOffs(38, 48).addBox(-3.5F, -7, 3, 7, 2, 2), PartPose.ZERO);
 		CubeListBuilder front = CubeListBuilder.create().texOffs(60, 40).addBox(-2, 0, -2, 4, 6, 4)
 				.texOffs(96, 40).addBox(-1.5F, 6, -1.5F, 3, 4, 3)
 				.texOffs(108, 40).addBox(-1.5F, 10, -1.5F, 3, 2, 3, new CubeDeformation(0.2F, 0, 0.2F));
@@ -77,7 +71,6 @@ public class ZebraModel extends GestureModel {
 	@Override
 	public void setupAnim(AnimalRenderState state) {
 		super.setupAnim(state);
-		saddle.visible = state.saddled;
 		neck.xRot += state.xRot * Mth.DEG_TO_RAD * 0.6F;
 		neck.yRot += Math.clamp(state.yRot, -40, 40) * Mth.DEG_TO_RAD * 0.7F;
 		walk(state, 1.2F, leftFront, rightFront, leftHind, rightHind);

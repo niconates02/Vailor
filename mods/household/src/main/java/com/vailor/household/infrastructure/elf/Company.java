@@ -3,7 +3,6 @@ package com.vailor.household.infrastructure.elf;
 import com.vailor.core.game.Journeys;
 import com.vailor.household.domain.elf.Wish;
 import com.vailor.household.domain.way.AirStep;
-import com.vailor.household.infrastructure.HouseholdContent;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
@@ -17,7 +16,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -38,12 +36,10 @@ final class Company {
 	private static final double STRETCH = 2;
 	/** What it could not get at it leaves alone for so long. */
 	private static final int LEAVES_ALONE = 400;
-	private static final int DARK = 7;
 
 	private final Elf elf;
 	private int alone;
 	private int untilStep = -1;
-	private boolean lit;
 	/** The thrown thing it is walking to. */
 	private @Nullable ItemEntity seeks;
 	/** Where that lay when it set out. Things drift. */
@@ -52,10 +48,6 @@ final class Company {
 
 	Company(Elf elf) {
 		this.elf = elf;
-	}
-
-	boolean holdsLight() {
-		return lit;
 	}
 
 	void tick(ServerLevel level, UUID householder) {
@@ -68,7 +60,6 @@ final class Company {
 		}
 		Player player = level.getPlayerByUUID(householder);
 		boolean here = player != null && player.isAlive() && !player.isSpectator() && elf.distanceTo(player) < LEFT_BEHIND;
-		light(level);
 		if (elf.wish() == Wish.WAIT) {
 			elf.getNavigation().stop();
 			if (here && elf.distanceTo(player) < FAR) {
@@ -214,25 +205,11 @@ final class Company {
 		return true;
 	}
 
-	/** In the dark it holds up its lantern, and there is light where it goes. */
-	private void light(ServerLevel level) {
-		BlockPos at = elf.blockPosition();
-		int sky = level.getBrightness(LightLayer.SKY, at) - level.getSkyDarken(), lamps = level.getBrightness(LightLayer.BLOCK, at);
-		boolean mine = level.getBlockState(at).is(HouseholdContent.GLOW);
-		lit = lit ? sky <= DARK && (mine || lamps <= GlowBlock.LIGHT) : Math.max(sky, lamps) <= DARK;
-		elf.showsLantern(lit);
-		if (lit && level.getBlockState(at).isAir() && !mine) {
-			level.setBlockAndUpdate(at, HouseholdContent.GLOW.defaultBlockState());
-		}
-	}
-
 	void stop() {
 		seeks = null;
 		untilStep = -1;
 		alone = 0;
-		lit = false;
 		elf.gathers(false);
-		elf.showsLantern(false);
 		elf.getNavigation().stop();
 	}
 }

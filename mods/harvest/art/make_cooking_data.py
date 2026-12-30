@@ -207,8 +207,10 @@ def recipes():
     folder = DATA / "recipe"
     for name, (ingredients, portions, serving) in POT.items():
         assert portions <= len(ingredients), name
+        # Golden milk comes from the moobloom of another mod.
+        needs = {"fabric:load_conditions": [{"condition": "fabric:tags_populated", "registry": "minecraft:item", "values": [V + "golden_milk"]}]}
         write(folder / "hearthpot" / f"{name}.json", {
-            "type": V + "hearthpot", "ingredients": [ingredient(i) for i in ingredients], "result": {"id": full(name)},
+            **(needs if name == "golden_cheese" else {}), "type": V + "hearthpot", "ingredients": [ingredient(i) for i in ingredients], "result": {"id": full(name)},
             "portions": portions, **({"serving": {"id": M + serving}} if serving else {}), "cooking_time": 400})
     for name, raw in FRY.items():
         write(folder / "frying" / f"{name}.json", {"type": V + "frying", "ingredient": ingredient(raw),
@@ -437,7 +439,7 @@ def tags(menu):
     # Without this, water flows around a plant instead of breaking it.
     tag("minecraft", "block", "washed_away_by_fluids", ["wickroot_crop"] + [c for c in field if c != "rice_crop"]
         + [p for p in BIOMES if p != "wild_rice"])
-    tag("minecraft", "item", "chicken_food", seeds)
+    tag("minecraft", "item", "chicken_food", seeds + ["rice", "wickroot_seeds"])
     tag("minecraft", "block", "mineable/pickaxe", ["rock_salt", "skillet", "hearthpot", "clay_oven"])
     tag("minecraft", "block", "mineable/axe", ["cutting_board"])
     tag("vailor_harvest", "block", "supports_rice", ["#minecraft:dirt", "#minecraft:mud", "mc:farmland", "mc:grass_block", "mc:clay"])
@@ -577,6 +579,13 @@ def models(items):
         state(name, {"variants": {f"{extra}facing={d}": variant(d, extra, target) for d in turns for extra, target in model_of}})
         item(name, "block/" + model_of[0][1])
 
+    def on_stand(name, model_of):
+        """As facing(), with iron legs under it where there is an open fire below."""
+        facing(name, model_of)
+        parts = [{"when": {"facing": d, **dict(p.split("=") for p in extra.split(",") if p)},
+                  "apply": {"model": tex(target), **({"y": turns[d]} if turns[d] else {})}} for d in turns for extra, target in model_of]
+        state(name, {"multipart": parts + [{"when": {"stand": "true"}, "apply": {"model": "vailor_core:block/fire_stand"}}]})
+
     model("block", "cutting_board", {"parent": "minecraft:block/block", "textures": {
         "top": tex("cutting_board_top"), "side": tex("cutting_board_side"), "particle": tex("cutting_board_top")}, "elements": [
         box([1, 0, 3], [15, 2, 13], {**same("#top", "up down"), **same("#side", "north south east west", uv=[0, 0, 14, 2])})]})
@@ -591,7 +600,7 @@ def models(items):
         box([2, 1, 3], [3, 3, 13], same(iron)), box([13, 1, 3], [14, 3, 13], same(iron)),
         box([7, 2, -4], [9, 3, 2], {**same("#handle", "up down", uv=[7, 5, 9, 11]), **same("#handle", "east west", uv=[5, 7, 11, 8]),
                                        **same("#handle", "north south", uv=[7, 5, 9, 6])})]})
-    facing("skillet", [("", "skillet")])
+    on_stand("skillet", [("", "skillet")])
 
     def pot(fill):
         parts = [box([3, 0, 3], [13, 1, 13], same("#side"))]
@@ -607,7 +616,7 @@ def models(items):
     model("block", "hearthpot", pot(None))
     model("block", "hearthpot_raw", pot("hearthpot_raw"))
     model("block", "hearthpot_cooked", pot("hearthpot_cooked"))
-    facing("hearthpot", [("contents=empty,", "hearthpot"), ("contents=raw,", "hearthpot_raw"), ("contents=cooked,", "hearthpot_cooked")])
+    on_stand("hearthpot", [("contents=empty,", "hearthpot"), ("contents=raw,", "hearthpot_raw"), ("contents=cooked,", "hearthpot_cooked")])
 
     def oven(front):
         brick, dark = "#side", "#inside"
@@ -632,7 +641,7 @@ def models(items):
         lit["elements"].append(box([2, 3, z], [14, 11, z], same("#flame", "north south", uv=[0, 0, 16, 16] if z == 11 else [16, 0, 0, 16]),
                                    light_emission=15, shade_direction_override="up"))
     model("block", "clay_oven_lit", lit)
-    facing("clay_oven", [("lit=false,", "clay_oven"), ("lit=true,", "clay_oven_lit")])
+    on_stand("clay_oven", [("lit=false,", "clay_oven"), ("lit=true,", "clay_oven_lit")])
 
     model("block", "rock_salt", {"parent": "minecraft:block/cube_all", "textures": {"all": tex("rock_salt")}})
     state("rock_salt", {"variants": {"": {"model": tex("rock_salt")}}})

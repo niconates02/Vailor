@@ -1,0 +1,8 @@
+{
+	"type": "vailor_machina:stamping",
+	"ingredient": "#c:plates/iron",
+	"result": {
+		"id": "minecraft:iron_door"
+	},
+	"turns": 3
+}

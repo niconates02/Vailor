@@ -71,13 +71,28 @@ public final class MetalContent {
 	public static final BlockEntityType<CrucibleBlockEntity> CRUCIBLE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			MachinaMod.id("crucible"), FabricBlockEntityTypeBuilder.create(CrucibleBlockEntity::new, CRUCIBLE).build());
 
+	public static final Block PLATING_BATH = block("plating_bath", PlatingBathBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+			.requiresCorrectToolForDrops().strength(3, 6).sound(BlockSoundSets.METAL).noOcclusion().isRedstoneConductor((state, level, pos) -> false)
+			.lightLevel(state -> state.getValue(PlatingBathBlock.LIT) ? 8 : 0));
+	public static final BlockEntityType<PlatingBathBlockEntity> PLATING_BATH_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			MachinaMod.id("plating_bath"), FabricBlockEntityTypeBuilder.create(PlatingBathBlockEntity::new, PLATING_BATH).build());
+
 	public static final Block WASH_TROUGH = block("wash_trough", WashTroughBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
 			.instrument(NoteBlockInstrument.BASS).strength(2, 3).sound(BlockSoundSets.WOOD).noOcclusion());
 	public static final BlockEntityType<WashTroughBlockEntity> WASH_TROUGH_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			MachinaMod.id("wash_trough"), FabricBlockEntityTypeBuilder.create(WashTroughBlockEntity::new, WASH_TROUGH).build());
 	/** What the walls of a blast tower may be built of. */
 	public static final TagKey<Block> TOWER_BRICKS = TagKey.create(Registries.BLOCK, MachinaMod.id("tower_bricks"));
+	static final TagKey<Item> TOWER_FUEL = TagKey.create(Registries.ITEM, MachinaMod.id("tower_fuel"));
+	/** Takes up the stone in raw iron. The game has no limestone, but calcite and dripstone are nothing else. */
+	static final TagKey<Item> LIMESTONE = TagKey.create(Registries.ITEM, MachinaMod.id("limestone"));
 	static final TagKey<Item> PIG_IRON_INGOTS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ingots/pig_iron"));
+	public static final Block COKE_OVEN = block("coke_oven", CokeOvenBlock::new, tower().noOcclusion().pushReaction(PushReaction.IMMOVEABLE).lightLevel(state -> state.getValue(CokeOvenBlock.LIT) ? 11 : 0));
+	public static final BlockEntityType<CokeOvenBlockEntity> COKE_OVEN_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			MachinaMod.id("coke_oven"), FabricBlockEntityTypeBuilder.create(CokeOvenBlockEntity::new, COKE_OVEN).build());
+	/** Burns twice as long as coal, and gives steel its carbon. */
+	public static final Item COKE = item("coke", Item::new, new Item.Properties()
+			.cookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, MachinaMod.id("cooking/time_coke"))));
 	public static final Block TOWER_HEARTH = block("tower_hearth", TowerHearthBlock::new, tower()
 			.lightLevel(state -> state.getValue(TowerHearthBlock.LIT) ? 13 : state.getValue(TowerHearthBlock.DONE) ? 6 : 0));
 	public static final Block TOWER_MOUTH = block("tower_mouth", TowerMouthBlock::new, tower().noOcclusion()
@@ -86,6 +101,9 @@ public final class MetalContent {
 			.lightLevel(state -> state.getValue(ConverterBlock.LIT) ? 14 : 0));
 	public static final Block TRIP_HAMMER = block("trip_hammer", TripHammerBlock::new, metalworks());
 	public static final Block ROLLING_MILL = block("rolling_mill", RollingMillBlock::new, metalworks());
+	public static final Block DRAWING_BENCH = block("drawing_bench", DrawingBenchBlock::new, metalworks());
+	public static final Block LATHE = block("lathe", LatheBlock::new, metalworks());
+	public static final Block STAMPING_PRESS = block("stamping_press", StampingPressBlock::new, metalworks());
 	public static final BlockEntityType<TowerHearthBlockEntity> TOWER_HEARTH_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			MachinaMod.id("tower_hearth"), FabricBlockEntityTypeBuilder.create(TowerHearthBlockEntity::new, TOWER_HEARTH).build());
 	public static final BlockEntityType<ConverterBlockEntity> CONVERTER_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
@@ -95,6 +113,12 @@ public final class MetalContent {
 			MachinaMod.id("trip_hammer"), FabricBlockEntityTypeBuilder.create(TripHammerBlockEntity::new, TRIP_HAMMER).build());
 	public static final BlockEntityType<RollingMillBlockEntity> ROLLING_MILL_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			MachinaMod.id("rolling_mill"), FabricBlockEntityTypeBuilder.create(RollingMillBlockEntity::new, ROLLING_MILL).build());
+	public static final BlockEntityType<DrawingBenchBlockEntity> DRAWING_BENCH_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			MachinaMod.id("drawing_bench"), FabricBlockEntityTypeBuilder.create(DrawingBenchBlockEntity::new, DRAWING_BENCH).build());
+	public static final BlockEntityType<LatheBlockEntity> LATHE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			MachinaMod.id("lathe"), FabricBlockEntityTypeBuilder.create(LatheBlockEntity::new, LATHE).build());
+	public static final BlockEntityType<StampingPressBlockEntity> STAMPING_PRESS_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			MachinaMod.id("stamping_press"), FabricBlockEntityTypeBuilder.create(StampingPressBlockEntity::new, STAMPING_PRESS).build());
 
 	static {
 		for (Substance substance : Metallurgy.BOOK.substances()) {
@@ -112,6 +136,7 @@ public final class MetalContent {
 			item("roasted_" + metal.id() + "_scree", Item::new, new Item.Properties());
 		});
 		Metallurgy.PLATED.forEach(id -> item(id + "_plate", Item::new, properties(id)));
+		Metallurgy.DRAWN.forEach(id -> item(id + "_wire", Item::new, properties(id)));
 	}
 
 	public static final Item SLAG = item("slag", Item::new, new Item.Properties());
@@ -135,6 +160,7 @@ public final class MetalContent {
 	/** Loads this class, which registers all of the above, and then what has no constant. */
 	public static void register() {
 		Traits.register();
+		Coats.register();
 		ore("ore_tin", "has_tin");
 		vein("ore_tin_hills", in("has_much_tin"));
 		ore("ore_nickel", "has_nickel");
@@ -207,7 +233,7 @@ public final class MetalContent {
 
 	private static BlockBehaviour.Properties metalworks() {
 		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.5F).sound(BlockSoundSets.METAL)
-				.noOcclusion().isRedstoneConductor((state, level, pos) -> false);
+				.pushReaction(PushReaction.IMMOVEABLE).noOcclusion().isRedstoneConductor((state, level, pos) -> false);
 	}
 
 	private static BlockBehaviour.Properties tower() {

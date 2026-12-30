@@ -1,5 +1,6 @@
 package com.vailor.machina.infrastructure.metal;
 
+import com.vailor.core.game.FireStand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -12,8 +13,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -38,7 +42,7 @@ public final class CrucibleBlock extends BaseEntityBlock {
 
 	public CrucibleBlock(BlockBehaviour.Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(LIT, false));
+		registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(FireStand.STAND, false));
 	}
 
 	@Override
@@ -103,6 +107,22 @@ public final class CrucibleBlock extends BaseEntityBlock {
 	}
 
 	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		return FireStand.over(defaultBlockState(), context.getLevel(), context.getClickedPos());
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction side, BlockPos next, BlockState there,
+			RandomSource random) {
+		return FireStand.changed(super.updateShape(state, level, ticks, pos, side, next, there, random), level, pos, side);
+	}
+
+	@Override
+	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState before, boolean movedByPiston) {
+		FireStand.placed(state, level, pos);
+	}
+
+	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return SHAPE;
 	}
@@ -125,6 +145,6 @@ public final class CrucibleBlock extends BaseEntityBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(LIT);
+		builder.add(LIT, FireStand.STAND);
 	}
 }

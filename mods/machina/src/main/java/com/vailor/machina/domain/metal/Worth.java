@@ -10,6 +10,12 @@ public final class Worth {
 	public static final int INGOT = 9 * NUGGET;
 	public static final int BLOCK = 9 * INGOT;
 
+	/** Three wires are drawn of an ingot. */
+	public static final int WIRE = INGOT / 3;
+
+	/** What an ingot in old gear still gives when it is melted down. The rest has rusted and worn away. */
+	public static final int SCRAP = 3 * NUGGET;
+
 	private Worth() {
 	}
 }

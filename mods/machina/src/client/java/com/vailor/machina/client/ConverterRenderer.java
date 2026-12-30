@@ -30,8 +30,13 @@ final class ConverterRenderer implements BlockEntityRenderer<ConverterBlockEntit
 	}
 
 	private static final float ALL_THE_WAY = 118;
-	private static final float LOWEST_MELT = 10.4F / 16;
-	private static final float DEEP = 4.0F / 16;
+	/** From the shaft up to where the vessel hangs, in blocks. */
+	private static final float PIVOT = 10.0F / 16;
+	/** Within the model of the vessel, which hangs by its middle. */
+	private static final float LOWEST_MELT = 14.6F / 16;
+	private static final float DEEP = 5.0F / 16;
+	/** The melt is drawn as wide as in a crucible, but the neck is narrower. */
+	private static final float NECK = 0.7F;
 	private static final int COLD = 0xFF6A5A52;
 	private static final int[] PIG_IRON = {0xE8641A, 0xEC701C, 0xF07E22, 0xF48C28, 0xF89C30, 0xFCAC3A};
 	private static final int STEEL = 0xFFF6C8;
@@ -40,6 +45,12 @@ final class ConverterRenderer implements BlockEntityRenderer<ConverterBlockEntit
 	@Override
 	public State createRenderState() {
 		return new State();
+	}
+
+	/** The vessel hangs above the block that it belongs to. */
+	@Override
+	public boolean shouldRenderOffScreen() {
+		return true;
 	}
 
 	@Override
@@ -63,17 +74,20 @@ final class ConverterRenderer implements BlockEntityRenderer<ConverterBlockEntit
 	public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		pose.pushPose();
 		pose.translate(0.5F, 0.5F, 0.5F);
-		pose.pushPose();
-		Direction side = Direction.fromAxisAndDirection(state.facing.getClockWise().getAxis(), Direction.AxisDirection.POSITIVE);
-		TurningRenderer.stand(pose, side);
-		pose.rotateDegrees(Axis.YP, (float) (state.turned % 360));
-		TurningRenderer.draw(MovingModels.SHAFT, state, pose, collector);
-		pose.popPose();
+		for (Direction side : new Direction[] {state.facing.getClockWise(), state.facing.getCounterClockWise()}) {
+			pose.pushPose();
+			TurningRenderer.stand(pose, side);
+			pose.rotateDegrees(Axis.YP, (float) (state.turned * side.getAxisDirection().getStep() % 360));
+			TurningRenderer.draw(MovingModels.SHAFT_END, state, pose, collector);
+			pose.popPose();
+		}
+		pose.translate(0, PIVOT, 0);
 		pose.rotateDegrees(Axis.YP, (float) TurningRenderer.yaw(state.facing));
 		pose.rotateDegrees(Axis.XP, -ALL_THE_WAY * state.tilt);
 		TurningRenderer.draw(MovingModels.CONVERTER_VESSEL, state, pose, collector);
 		if (state.melt) {
-			pose.translate(-0.5F, state.height - 0.5F, -0.5F);
+			pose.translate(-0.5F * NECK, state.height - 0.5F, -0.5F * NECK);
+			pose.scale(NECK, 1, NECK);
 			collector.submitBlockModel(pose, Sheets.cutoutBlockItemSheet(), MovingModels.MELT.parts(), new int[] {state.color},
 					state.hot ? LightCoordsUtil.FULL_BRIGHT : state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 		}

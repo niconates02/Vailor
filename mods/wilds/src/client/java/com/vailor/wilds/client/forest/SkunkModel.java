@@ -42,14 +42,14 @@ public class SkunkModel extends GestureModel {
 		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-3, -4.5F, -1, 6, 6, 10), PartPose.offsetAndRotation(0, 20, -4, 0.14F, 0, 0));
 		body.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(32, 0).addBox(-2, -2, -4, 4, 4, 4)
-				.texOffs(48, 0).addBox(-1, 0, -6, 2, 2, 2)
-				.texOffs(56, 0).addBox(-2.5F, -2.5F, -2, 1, 1, 1)
-				.texOffs(56, 0).mirror().addBox(1.5F, -2.5F, -2, 1, 1, 1), PartPose.offsetAndRotation(0, -1.5F, -1, -0.05F, 0, 0));
+				.texOffs(32, 0).addBox(-2.5F, -2, -4, 5, 4, 4)
+				.texOffs(50, 0).addBox(-1.5F, 0, -6, 3, 2, 2)
+				.texOffs(50, 5).addBox(-2.5F, -3, -2, 1, 1, 1)
+				.texOffs(50, 5).mirror().addBox(1.5F, -3, -2, 1, 1, 1), PartPose.offsetAndRotation(0, -1.5F, -1, -0.05F, 0, 0));
 		PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create()
-				.texOffs(0, 16).addBox(-1.5F, -1.5F, 0, 3, 3, 5), PartPose.offsetAndRotation(0, -2.8F, 7.8F, 0.75F, 0, 0));
+				.texOffs(0, 16).addBox(-1.5F, -1.5F, 0, 3, 3, 5), PartPose.offsetAndRotation(0, -2.8F, 8, 0.6F, 0, 0));
 		tail.addOrReplaceChild("plume", CubeListBuilder.create()
-				.texOffs(16, 16).addBox(-2.5F, -2.5F, 0, 5, 5, 8), PartPose.offsetAndRotation(0, 0, 3.5F, -0.95F, 0, 0));
+				.texOffs(16, 16).addBox(-2, -2, 0, 4, 4, 7), PartPose.offsetAndRotation(0, 0, 4, -0.5F, 0, 0));
 		CubeListBuilder leg = CubeListBuilder.create().texOffs(48, 8).addBox(-1, -1, -1, 2, 5, 2);
 		legs(root, leg, leg, 20, 20, 1.6F, -3.5F, 3.4F);
 		return LayerDefinition.create(mesh, 64, 32);

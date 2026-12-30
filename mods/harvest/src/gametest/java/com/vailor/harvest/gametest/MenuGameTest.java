@@ -328,6 +328,13 @@ public final class MenuGameTest {
 	}
 
 	private static void checkModel(String model, List<String> missing) {
+		if (!Identifier.parse(model).getNamespace().equals(HarvestMod.MOD_ID)) {
+			// The stand under the pots belongs to core.
+			if (MenuGameTest.class.getResource("/assets/" + model.replace(":", "/models/") + ".json") == null) {
+				missing.add(model);
+			}
+			return;
+		}
 		JsonObject textures = json("models/" + Identifier.parse(model).getPath() + ".json").getAsJsonObject("textures");
 		textures.entrySet().forEach(entry -> {
 			Identifier texture = Identifier.parse(entry.getValue().getAsString());

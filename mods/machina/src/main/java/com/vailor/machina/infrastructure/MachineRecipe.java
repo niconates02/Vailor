@@ -4,6 +4,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.vailor.machina.MachinaMod;
 import com.vailor.machina.domain.machine.Job;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.Registry;
@@ -19,6 +21,7 @@ import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategories;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -34,7 +37,10 @@ public record MachineRecipe(Kind kind, Ingredient ingredient, ItemStackTemplate 
 		GRISTING("gristing"),
 		MILLING("milling"),
 		HAMMERING("hammering"),
-		ROLLING("rolling");
+		ROLLING("rolling"),
+		DRAWING("drawing"),
+		TURNING("turning"),
+		STAMPING("stamping");
 
 		private final String id;
 		private final RecipeType<MachineRecipe> type;
@@ -78,6 +84,15 @@ public record MachineRecipe(Kind kind, Ingredient ingredient, ItemStackTemplate 
 		return level.recipeAccess().getSynchronizedRecipes().getFirstMatch(kind.type, new SingleRecipeInput(input), level)
 				.map(found -> new WorkingBlockEntity.Work(
 						new Job(found.id().identifier().toString(), found.value().turns()), 1, found.value().result().create()));
+	}
+
+	/** All that a machine can make of an item, in the order a player goes through them: our own things first, then whatever it makes most of. */
+	static List<RecipeHolder<MachineRecipe>> choices(Kind kind, Level level, ItemStack input) {
+		return level.recipeAccess().getSynchronizedRecipes().getAllMatches(kind.type, new SingleRecipeInput(input), level)
+				.sorted(Comparator.comparing((RecipeHolder<MachineRecipe> r) -> BuiltInRegistries.ITEM.getKey(r.value().result().create().getItem()).getNamespace().equals("minecraft"))
+						.thenComparing(r -> -r.value().result().create().getCount())
+						.thenComparing(r -> r.id().identifier().toString()))
+				.toList();
 	}
 
 	@Override

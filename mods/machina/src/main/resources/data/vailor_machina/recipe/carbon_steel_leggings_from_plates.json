@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"group": "carbon_steel_leggings",
+	"key": {
+		"P": "#c:plates/carbon_steel"
+	},
+	"pattern": [
+		"P P",
+		"P P",
+		"P P"
+	],
+	"result": {
+		"id": "vailor_machina:carbon_steel_leggings"
+	}
+}

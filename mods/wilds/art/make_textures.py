@@ -109,29 +109,8 @@ CUBES = [
 ]
 
 
-def egg():
-    img = Image.new("RGBA", (16, 16))
-    for y in range(16):
-        for x in range(16):
-            half = [0, 0, 2, 3, 4, 4, 5, 5, 6, 6, 6, 6, 5, 4, 3, 0][y]
-            dx = abs(x - 7.5)
-            if dx < half:
-                edge = dx > half - 1 or y in (2, 14)
-                c = OCHRE
-                if y in (6, 7) or (x * 3 + y * 5) % 11 == 0:
-                    c = PLUM
-                if y in (10, 11) and dx < 2:
-                    c = TEAL
-                img.putpixel((x, y), shade(c, (0.65 if edge else 1.1 - (x + y) * 0.012)))
-    # horns
-    for x, y in [(2, 5), (1, 4), (1, 3), (1, 2), (13, 5), (14, 4), (14, 3), (14, 2)]:
-        img.putpixel((x, y), shade(CREAM, 0.95))
-    return img
-
-
 if __name__ == "__main__":
     skin = Image.new("RGBA", (128, 64))
     for *place, paint in CUBES:
         box(skin, *place, paint)
     skin.save(OUT / "entity/thrumhorn.png")
-    egg().save(OUT / "item/thrumhorn_spawn_egg.png")

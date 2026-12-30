@@ -1,0 +1,47 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"facing": "north"
+			},
+			"apply": {
+				"model": "vailor_machina:block/plating_bath"
+			}
+		},
+		{
+			"when": {
+				"facing": "east"
+			},
+			"apply": {
+				"model": "vailor_machina:block/plating_bath",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "south"
+			},
+			"apply": {
+				"model": "vailor_machina:block/plating_bath",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "west"
+			},
+			"apply": {
+				"model": "vailor_machina:block/plating_bath",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"stand": "true"
+			},
+			"apply": {
+				"model": "vailor_core:block/fire_stand"
+			}
+		}
+	]
+}

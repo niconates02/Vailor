@@ -207,9 +207,16 @@ public final class ConverterBlockEntity extends MachineBlockEntity implements Ai
 		if (charge() == 0) {
 			return;
 		}
+		if (tilt >= Blow.POURS_AT) {
+			Direction front = getBlockState().getValue(MachineBlock.FACING);
+			for (int i = 0; i < 2; i++) {
+				level.addParticle(ParticleTypes.FALLING_LAVA, getBlockPos().getX() + 0.5 + front.getStepX() * 0.85, getBlockPos().getY() + 0.8,
+						getBlockPos().getZ() + 0.5 + front.getStepZ() * 0.85, 0, 0, 0);
+			}
+		}
 		RandomSource random = level.getRandom();
 		double x = getBlockPos().getX() + 0.5;
-		double y = getBlockPos().getY() + 1;
+		double y = getBlockPos().getY() + 2;
 		double z = getBlockPos().getZ() + 0.5;
 		if (!blowing) {
 			if (stage() != Blow.Stage.PIG_IRON && random.nextInt(4) == 0) {

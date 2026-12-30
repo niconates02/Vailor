@@ -17,7 +17,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
@@ -45,8 +44,10 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 	public static final int INGOTS = 6;
 	public static final int NUGGETS = 7;
 	public static final int SLAG = 8;
-	private static final int SLOTS = 9;
-	private static final int[] CHARGE = IntStream.range(IRON, INGOTS).toArray();
+	/** The last, so that towers of older worlds keep what is in them. */
+	public static final int LIMESTONE = 9;
+	private static final int SLOTS = 10;
+	private static final int[] CHARGE = IntStream.concat(IntStream.range(IRON, INGOTS), IntStream.of(LIMESTONE)).toArray();
 	private static final int[] MADE = {INGOTS, NUGGETS, SLAG};
 	private static final int TICKS_BETWEEN_LOOKS = 20;
 	private static final int TICKS_BETWEEN_CATCHES = 5;
@@ -58,6 +59,8 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 	private boolean burning;
 	/** How many pieces the present fuel still smelts. */
 	private int heat;
+	/** How many pieces of raw iron the limestone that went down last still serves. */
+	private int flux;
 	private double done;
 	private int idle;
 	/** Blown in since the last tick. */
@@ -116,6 +119,11 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 	}
 
 	// ------------------------------------------------------------------------------------------------------- smelting
+
+	/** Whether the mouth takes this at all. */
+	static boolean takes(ItemStack stack) {
+		return nuggetsOf(stack) > 0 || stack.is(MetalContent.TOWER_FUEL) || stack.is(MetalContent.LIMESTONE);
+	}
 
 	/** How many nuggets of pig iron a piece gives, or 0 if it does not belong in the tower. */
 	static int nuggetsOf(ItemStack stack) {
@@ -185,8 +193,9 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 	/** A piece stays what it is until it is through, so a broken tower gives it back. */
 	private void smelt(ServerLevel level, double draught) {
 		if (heat == 0) {
-			items.get(first(FUEL, INGOTS)).shrink(1);
-			heat = Tower.piecesToFuel(plan().height());
+			ItemStack fuel = items.get(first(FUEL, INGOTS));
+			heat = Tower.piecesToFuel(plan().height()) * (fuel.is(MetalContent.COKE) ? Tower.COKE : 1);
+			fuel.shrink(1);
 			setChanged();
 		}
 		done += draught;
@@ -195,7 +204,18 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 		}
 		done = 0;
 		ItemStack piece = items.get(first(IRON, FUEL));
-		int nuggets = nuggetsOf(piece) + items.get(NUGGETS).getCount();
+		int gives = nuggetsOf(piece);
+		if (MetalItems.rawOf(piece).isPresent()) {
+			if (flux == 0 && !items.get(LIMESTONE).isEmpty()) {
+				items.get(LIMESTONE).shrink(1);
+				flux = Tower.PIECES_TO_LIMESTONE;
+			}
+			if (flux > 0) {
+				flux--;
+				gives = Tower.NUGGETS_OF_RAW_WITH_LIMESTONE;
+			}
+		}
+		int nuggets = gives + items.get(NUGGETS).getCount();
 		piece.shrink(1);
 		items.set(INGOTS, MetalItems.ingots("pig_iron", items.get(INGOTS).getCount() + nuggets / 9));
 		items.set(NUGGETS, MetalItems.nuggets("pig_iron", nuggets % 9));
@@ -279,7 +299,7 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 	/** How full it is, for a comparator at the mouth. */
 	int signal() {
 		int all = count(IRON, INGOTS);
-		return all == 0 ? 0 : 1 + 14 * all / (64 * CHARGE.length);
+		return all == 0 ? 0 : 1 + 14 * all / (64 * INGOTS);
 	}
 
 	/** How much waits to be tapped, for a comparator at the foot. */
@@ -331,7 +351,9 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 			return say("empty", plan.height(), Tower.piecesToFuel(plan.height()));
 		}
 		String next = !hasFuel() ? "no_fuel" : !burning ? "unlit" : iron == 0 ? "no_iron" : !hasRoom() ? "full" : !blown ? "no_air" : "burning";
-		return Component.empty().append(say("charge", iron, fuel)).append(" ").append(say(next));
+		int limestone = items.get(LIMESTONE).getCount();
+		Component charge = limestone > 0 || flux > 0 ? say("charge_with_limestone", iron, fuel, limestone) : say("charge", iron, fuel);
+		return Component.empty().append(charge).append(" ").append(say(next));
 	}
 
 	private static Component say(String key, Object... with) {
@@ -374,6 +396,7 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 		ContainerHelper.saveAllItems(output, items);
 		output.putBoolean("burning", burning);
 		output.putInt("heat", heat);
+		output.putInt("flux", flux);
 		output.putDouble("done", done);
 		output.putInt("idle", idle);
 	}
@@ -385,6 +408,7 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 		ContainerHelper.loadAllItems(input, items);
 		burning = input.getBooleanOr("burning", false);
 		heat = input.getIntOr("heat", 0);
+		flux = input.getIntOr("flux", 0);
 		done = input.getDoubleOr("done", 0);
 		idle = input.getIntOr("idle", 0);
 	}
@@ -411,7 +435,7 @@ public final class TowerHearthBlockEntity extends BaseContainerBlockEntity imple
 
 	@Override
 	public boolean canPlaceItem(int slot, ItemStack stack) {
-		return slot < FUEL ? nuggetsOf(stack) > 0 : slot < INGOTS && stack.is(ItemTags.COALS);
+		return slot < FUEL ? nuggetsOf(stack) > 0 : slot < INGOTS ? stack.is(MetalContent.TOWER_FUEL) : slot == LIMESTONE && stack.is(MetalContent.LIMESTONE);
 	}
 
 	/** The mouth hands on what comes to it from above. The foot itself takes nothing. */

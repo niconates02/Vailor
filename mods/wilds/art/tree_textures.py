@@ -1,8 +1,7 @@
 """Draws the wood, leaves and saplings of the three trees. Used by make_plant_textures.py."""
 import math
 
-from PIL import Image
-
+import item_icons
 from plant_canvas import BROWN, DEEP, GREEN, Canvas, ramp
 
 BARK = {
@@ -315,39 +314,6 @@ def chest_boat(c, wood):
             c.dot(x, y, ramp("4a4a4a", "8c8c8c", "c4c4c4")[(x + y) % 3])
 
 
-def sign_icon(c, wood):
-    tones = INSIDE[wood]
-    c.line([(7, 11), (7, 15)], BARK[wood])
-    c.line([(8, 11), (8, 15)], BARK[wood][1:])
-    panel(c, wood, 1, 2, 14, 9)
-    for x in range(3, 13):
-        if x != 8:
-            c.dot(x, 4, tones[0])
-        if x < 11:
-            c.dot(x, 8, tones[0])
-
-
-def hanging_sign_icon(c, wood):
-    for x in (3, 12):
-        for y in range(1, 5):
-            c.dot(x, y, CHAIN[1 + y % 2])
-    c.line([(1, 0), (14, 0)], BARK[wood][1:])
-    panel(c, wood, 1, 5, 14, 9)
-    for x in range(4, 12):
-        c.dot(x, 7, INSIDE[wood][0])
-        if x != 7:
-            c.dot(x, 11, INSIDE[wood][0])
-
-
-def boat_icon(c, wood, chest=False):
-    tones = INSIDE[wood]
-    if chest:
-        c.stamp("22222222/21111112/20033002/21111112", 4, 2, ramp("5b3f1c", "8a622e", "b98a4a", "c4c4c4"))
-    c.line([(1, 3), (5, 8)], BARK[wood][1:])
-    c.line([(14, 3), (10, 8)], BARK[wood][1:])
-    c.stamp("3..............3/33............33/2333333333333332/1222222222222221/.12222222222221./..111111111111../...0000000000...", 0, 6, tones)
-
-
 def sign_screen(c, wood):
     """The board and post shown while writing on a sign."""
     panel(c, wood, 0, 0, 24, 12)
@@ -387,17 +353,12 @@ def register(textures):
         add("block", f"{wood}_shelf", shelf, wood, 32, 32)
         add("gui/signs", wood, sign_screen, wood, 26, 24)
         add("gui/hanging_signs", wood, hanging_sign_screen, wood)
-        add("item", f"{wood}_sign", sign_icon, wood)
-        add("item", f"{wood}_hanging_sign", hanging_sign_icon, wood)
-        add("item", f"{wood}_boat", boat_icon, wood)
-        add("item", f"{wood}_chest_boat", lambda c, w: boat_icon(c, w, True), wood)
+        tones, bark_tones = INSIDE[wood], BARK[wood]
+        for name, draw in ((f"{wood}_sign", lambda t=tones, b=bark_tones: item_icons.sign(t, b)),
+                           (f"{wood}_hanging_sign", lambda t=tones, b=bark_tones: item_icons.hanging_sign(t, b)),
+                           (f"{wood}_boat", lambda t=tones: item_icons.boat(t, False)),
+                           (f"{wood}_chest_boat", lambda t=tones: item_icons.boat(t, True)),
+                           (f"{wood}_door", lambda w=wood, t=tones: item_icons.door(w, t))):
+            textures[("item", name)] = (draw, 16)
         add("entity/boat", wood, boat, wood, 64, 128)
         add("entity/chest_boat", wood, chest_boat, wood, 128, 128)
-
-        def icon(name=f"{wood}_door", wood=wood):
-            c = Canvas(name, 32)
-            door(c, wood)
-            out = Image.new("RGBA", (16, 16))
-            out.paste(c.img.resize((8, 16), Image.NEAREST), (4, 0))
-            return out
-        textures[("item", f"{wood}_door")] = (icon, 16)

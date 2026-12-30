@@ -17,6 +17,7 @@
 			"com.vailor.household.gametest.ChainGameTest",
 			"com.vailor.household.gametest.CrowdGameTest",
 			"com.vailor.household.gametest.CompanyGameTest",
+			"com.vailor.household.gametest.LanternGameTest",
 			"com.vailor.household.gametest.JourneysGameTest",
 			"com.vailor.household.gametest.ShacklesGameTest",
 			"com.vailor.household.gametest.BandsGameTest",

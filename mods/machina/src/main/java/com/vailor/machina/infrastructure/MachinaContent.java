@@ -2,6 +2,7 @@ package com.vailor.machina.infrastructure;
 
 import com.vailor.machina.MachinaMod;
 import com.vailor.machina.domain.drive.Part;
+import com.vailor.machina.infrastructure.gremlin.GremlinContent;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
@@ -139,6 +140,7 @@ public final class MachinaContent {
 					output.accept(IRON_SCREE);
 					output.accept(COPPER_SCREE);
 					output.accept(GOLD_SCREE);
+					output.accept(GremlinContent.GREMLIN_SPAWN_EGG);
 				})
 				.build());
 	}

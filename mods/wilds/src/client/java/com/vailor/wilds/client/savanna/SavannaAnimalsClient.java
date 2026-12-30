@@ -13,6 +13,10 @@ public final class SavannaAnimalsClient {
 				"elephant", "elephant_matriarch");
 		GestureRenderer.register(SavannaAnimals.LION, LionModel::new, LionModel::createLayer, 0.5F, 0.7F, "lion", "lioness");
 		GestureRenderer.register(SavannaAnimals.ZEBRA, ZebraModel::new, ZebraModel::createLayer, 0.5F, 0.7F, "zebra");
+		GestureRenderer.registerWithYoung("gazelle_fawn", SavannaAnimals.GAZELLE, GazelleModel::new, GazelleModel::createLayer, 0.5F, 0.4F,
+				"gazelle", "gazelle");
+		GestureRenderer.registerWithYoung("warthog_piglet", SavannaAnimals.WARTHOG, WarthogModel::new, WarthogModel::createLayer, 0.45F, 0.5F,
+				"warthog");
 		GestureRenderer.register(SavannaAnimals.GIRAFFE, GiraffeModel::new, GiraffeModel::createLayer, 0.5F, 0.8F, "giraffe");
 		GestureRenderer.registerWithYoung("bison_calf", SavannaAnimals.BISON, BisonModel::new, BisonModel::createLayer, 0.5F, 0.9F,
 				"bison", "bison_dark", "bison_white");

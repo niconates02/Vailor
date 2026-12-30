@@ -1,6 +1,7 @@
 package com.vailor.machina.infrastructure.metal;
 
 import com.vailor.machina.domain.metal.Bloomery;
+import com.vailor.machina.infrastructure.TwoHigh;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -52,7 +53,7 @@ import org.jspecify.annotations.Nullable;
 /** A brick stack two blocks high: a hearth with a shaft on it. All that is in it belongs to the hearth. */
 public final class BloomeryBlock extends BaseEntityBlock implements WorldlyContainerHolder {
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
-	public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
+	public static final EnumProperty<DoubleBlockHalf> HALF = TwoHigh.HALF;
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 	/** Finished metal lies in the hearth. */
 	public static final BooleanProperty DONE = BooleanProperty.create("done");
@@ -170,34 +171,26 @@ public final class BloomeryBlock extends BaseEntityBlock implements WorldlyConta
 
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-		BlockPos above = context.getClickedPos().above();
-		return above.getY() <= context.getLevel().getMaxY() && context.getLevel().getBlockState(above).canBeReplaced(context)
-				? defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()) : null;
+		return TwoHigh.fits(context) ? defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()) : null;
 	}
 
 	@Override
 	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity by, ItemStack stack) {
-		level.setBlockAndUpdate(pos.above(), state.setValue(HALF, DoubleBlockHalf.UPPER));
+		TwoHigh.raise(level, pos, state);
 	}
 
-	/** Neither half stands without the other. */
 	@Override
 	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction towards, BlockPos otherPos,
 			BlockState other, RandomSource random) {
-		DoubleBlockHalf half = state.getValue(HALF);
-		if (towards == half.getDirectionToOther() && !(other.is(this) && other.getValue(HALF) != half)) {
+		if (TwoHigh.isTorn(state, towards, other)) {
 			return Blocks.AIR.defaultBlockState();
 		}
 		return super.updateShape(state, level, ticks, pos, towards, otherPos, other, random);
 	}
 
-	/** Only the hearth has loot, so it must go without any if the shaft is broken by somebody who gets none. */
 	@Override
 	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-		if (!level.isClientSide() && state.getValue(HALF) == DoubleBlockHalf.UPPER && (player.preventsBlockDrops() || !player.hasCorrectToolForDrops(state))
-				&& level.getBlockState(pos.below()).is(this)) {
-			level.setBlock(pos.below(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
-		}
+		TwoHigh.broken(level, pos, state, player);
 		return super.playerWillDestroy(level, pos, state, player);
 	}
 

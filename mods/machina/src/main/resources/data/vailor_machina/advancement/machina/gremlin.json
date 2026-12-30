@@ -1,0 +1,24 @@
+{
+	"parent": "vailor_machina:machina/first_gear",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:gremlin_spawn_egg"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.gremlin.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.gremlin.description"
+		}
+	}
+}

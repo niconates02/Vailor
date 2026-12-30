@@ -6,9 +6,11 @@ import com.vailor.wilds.domain.animal.Trust;
 import com.vailor.wilds.infrastructure.kit.AnimalType;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
@@ -33,6 +35,12 @@ public class Toucan extends JungleBird {
 	@Override
 	protected Habits habits() {
 		return HABITS;
+	}
+
+	/** Toco or keel-billed. */
+	@Override
+	protected int chooseVariant(ServerLevelAccessor level, RandomSource random) {
+		return random.nextInt(2);
 	}
 
 	@Override

@@ -1,0 +1,34 @@
+{
+	"variants": {
+		"facing=north,half=lower": {
+			"model": "vailor_machina:block/lathe"
+		},
+		"facing=north,half=upper": {
+			"model": "vailor_machina:block/lathe_upper"
+		},
+		"facing=east,half=lower": {
+			"model": "vailor_machina:block/lathe",
+			"y": 90
+		},
+		"facing=east,half=upper": {
+			"model": "vailor_machina:block/lathe_upper",
+			"y": 90
+		},
+		"facing=south,half=lower": {
+			"model": "vailor_machina:block/lathe",
+			"y": 180
+		},
+		"facing=south,half=upper": {
+			"model": "vailor_machina:block/lathe_upper",
+			"y": 180
+		},
+		"facing=west,half=lower": {
+			"model": "vailor_machina:block/lathe",
+			"y": 270
+		},
+		"facing=west,half=upper": {
+			"model": "vailor_machina:block/lathe_upper",
+			"y": 270
+		}
+	}
+}

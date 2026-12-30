@@ -233,11 +233,11 @@ public final class BandsGameTest {
 		helper.setBlock(trunk.above(), Blocks.OAK_LOG);
 		Elf elf = band(t, 1, journey(t, 3, Party.SINGLE)).getFirst();
 		clock(t, 12_000);
-		t.until(200, () -> helper.assertTrue(elf.shown().is(Items.LANTERN), "it has no light"), () -> {
+		t.until(200, () -> helper.assertTrue(elf.lantern().is(Items.LANTERN), "it has no light"), () -> {
 			helper.assertTrue(!elf.isSitting() && fires(t, true).isEmpty(), "it makes a camp");
 			clock(t, 15_100);
 			t.until(1000, () -> {
-				helper.assertTrue(elf.isAsleep() && elf.isSitting() && elf.shown().isEmpty(), "it does not doze, " + t.about(elf));
+				helper.assertTrue(elf.isAsleep() && elf.isSitting() && elf.lantern().isEmpty(), "it does not doze, " + t.about(elf));
 				helper.assertTrue(t.place(elf).distManhattan(trunk) == 1, "it leans on nothing, " + t.about(elf));
 			}, () -> {
 				Elf again = t.reload(elf);

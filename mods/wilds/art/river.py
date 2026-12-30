@@ -2,7 +2,8 @@
 from random import Random
 
 from PIL import Image
-from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
+import item_icons
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, tones
 
 # The lighter half of an eye. Of its own colour, so that it can be shut.
 OTTER_EYE = EYE_LIGHT
@@ -568,18 +569,7 @@ def turtle_nest():
             for dy in (0, 8):
                 egg.putpixel((x, y + dy), (120, 112, 96, 255))
         egg.save(TEXTURES / f"block/snapping_turtle_eggs_{stage}.png")
-    icon = Image.new("RGBA", (16, 16))
-    for cx, cy in ((4, 8), (9, 8), (6, 5)):
-        for y in range(4):
-            for x in range(4):
-                if (x in (0, 3)) + (y in (0, 3)) < 2:
-                    f = 0.8 if x == 3 or y == 3 else 1
-                    icon.putpixel((cx + x, cy + y), tuple(round(c * f) for c in (244, 240, 228)) + (255,))
-    for y in range(10, 14):
-        inset = max(0, 12 - y)
-        for x in range(1 + inset, 15 - inset):
-            icon.putpixel((x, y), img.getpixel((x, y)))
-    icon.save(TEXTURES / "item/snapping_turtle_nest.png")
+    item_icons.nest((244, 240, 228), ((182, 160, 116), (150, 130, 92), (112, 94, 64)), True).save(TEXTURES / "item/snapping_turtle_nest.png")
 
 
 def nest():
@@ -609,22 +599,7 @@ def nest():
             for dy in (0, 8):
                 egg.putpixel((x, y + dy), (104, 96, 78, 255))
         egg.save(TEXTURES / f"block/alligator_eggs_{stage}.png")
-    icon = Image.new("RGBA", (16, 16))
-    for y in range(8, 14):
-        inset = max(0, 10 - y) * 2
-        for x in range(1 + inset, 15 - inset):
-            icon.putpixel((x, y), img.getpixel((x, y)))
-    for cx, cy in ((5, 7), (10, 7), (7, 6)):
-        for y in range(-2, 3):
-            for x in range(-1, 3):
-                if (x in (-1, 2)) + (abs(y) == 2) < 2:
-                    f = 0.78 if x == 2 or y == 2 else 1
-                    icon.putpixel((cx + x, cy + y), tuple(round(c * f) for c in (232, 226, 204)) + (255,))
-    for y in range(9, 14):
-        for x in range(1, 15):
-            if y > 9 or x % 3:
-                icon.putpixel((x, y), img.getpixel((x, y)))
-    icon.save(TEXTURES / "item/alligator_nest.png")
+    item_icons.nest((226, 220, 194), ((136, 118, 66), (100, 86, 48), (68, 58, 34))).save(TEXTURES / "item/alligator_nest.png")
 
 
 if __name__ == "__main__":
@@ -632,97 +607,19 @@ if __name__ == "__main__":
     alligator("alligator_mud", (74, 60, 46), (88, 72, 54), (126, 108, 82), (42, 34, 28), (146, 116, 58), 5)
     alligator("alligator_river", (78, 76, 60), (96, 92, 72), (138, 130, 102), (46, 46, 38), (150, 132, 70), 6)
     alligator("alligator_pale", (214, 208, 186), (226, 220, 200), (240, 236, 222), (172, 160, 140), (196, 92, 92), 4)
-
-    def snout(img):
-        for x, y in ((5, 6), (10, 6)):
-            img.putpixel((x, y), (206, 168, 52, 255))
-        for x in range(5, 11, 2):
-            img.putpixel((x, 10), (232, 226, 204, 255))
-    spawn_egg("alligator", (74, 84, 52), (38, 44, 32), snout)
     nest()
 
     hippo("hippo", ((86, 69, 76), (134, 110, 114), (164, 138, 138)), (196, 148, 140), 11)
-
-    def gape(img):
-        for x in range(5, 11):
-            for y in range(8, 11):
-                img.putpixel((x, y), (186, 92, 98, 255))
-        for x in (5, 10):
-            for y in (9, 10):
-                img.putpixel((x, y), (238, 228, 196, 255))
-        for x in (5, 10):
-            img.putpixel((x, 5), (28, 20, 22, 255))
-    spawn_egg("hippo", (126, 104, 110), (196, 142, 138), gape)
     otter("otter", ((76, 52, 38), (124, 88, 60), (158, 118, 82)), (226, 204, 170), 21)
-
-    def face(img):
-        for x in range(6, 10):
-            for y in (9, 10, 11):
-                img.putpixel((x, y), (222, 200, 164, 255))
-        for x in (5, 10):
-            img.putpixel((x, 7), (20, 14, 14, 255))
-        for x in (7, 8):
-            img.putpixel((x, 9), (40, 26, 26, 255))
-    spawn_egg("otter", (116, 82, 56), (84, 58, 42), face)
     capybara("capybara", ((112, 76, 48), (162, 116, 72), (194, 148, 98)), (190, 152, 106), (104, 74, 54), 31)
-
-    def calm(img):
-        for x in (5, 10):
-            img.putpixel((x, 7), (28, 18, 14, 255))
-        for x in range(6, 10):
-            for y in range(9, 12):
-                img.putpixel((x, y), (96, 66, 50, 255))
-        for x in (6, 9):
-            img.putpixel((x, 9), (30, 20, 18, 255))
-    spawn_egg("capybara", (156, 110, 68), (120, 82, 50), calm)
     heron("heron", (138, 150, 166), (232, 234, 232), (42, 46, 60), (222, 170, 70), (148, 128, 84), 41)
     heron("heron_white", (240, 240, 236), (250, 250, 246), (206, 208, 206), (232, 182, 58), (44, 42, 44), 42)
-
-    def bill(img):
-        for x in range(9, 14):
-            img.putpixel((x, 8), (222, 170, 70, 255))
-        for x in range(5, 10):
-            img.putpixel((x, 6), (42, 46, 60, 255))
-        img.putpixel((9, 7), (232, 196, 66, 255))
-    spawn_egg("heron", (178, 188, 200), (92, 102, 122), bill)
     snapping_turtle("snapping_turtle", ((62, 49, 38), (102, 82, 58), (136, 112, 78)), ((98, 88, 62), (144, 130, 92), (172, 158, 116)), (206, 188, 142), (88, 112, 60), 51)
     turtle_nest()
-
-    def shell(img):
-        for x, y in ((5, 5), (8, 4), (10, 6), (5, 9), (8, 8), (11, 10)):
-            img.putpixel((x, y), (40, 36, 28, 255))
-        for x in (7, 8):
-            img.putpixel((x, 12), (226, 122, 122, 255))
-    spawn_egg("snapping_turtle", (96, 90, 60), (80, 108, 56), shell)
     catfish("catfish", (104, 100, 74), (206, 196, 162), (52, 50, 40), 61)
     catfish("catfish_old", (78, 82, 76), (176, 172, 150), (34, 36, 34), 62, True)
     piranha("piranha", ((70, 82, 96), (128, 144, 154), (184, 198, 200)), (214, 78, 48), 71)
-    fish_item("catfish", [
-        "................", "................", "............oo..", "..........oomo..", ".........obbmo..", "........obdbo...",
-        ".......obbbbo.o.", "......obbdbboo..", ".....obbbbbo....", "...oobdbbblo....", "..obbbbbblo.....", ".obebbbblo......",
-        ".obbbbblo.......", "w.oblllo.w......", ".w.oooo.w.......", "..w...w........."],
-        {"o": (44, 42, 34), "b": (112, 108, 80), "d": (78, 74, 56), "m": (92, 88, 66), "l": (206, 196, 162), "e": (236, 214, 120), "w": (70, 64, 50)})
-    fish_item("piranha", [
-        "................", "................", "................", ".......ooo...oo.", ".....oosssoo.omo", "....osssgsssoomo",
-        "...osssssssgsmo.", "..oessgsssssso..", "..osssssgsssmmo.", ".otrssssssrroomo", ".otrrrrgrrro.oo.", "..orrrrrrro.....",
-        "...oorrroo......", ".....ooo........", "................", "................"],
-        {"o": (40, 44, 54), "s": (132, 144, 152), "g": (206, 214, 214), "m": (70, 78, 90), "r": (208, 68, 48), "e": (240, 84, 50), "t": (246, 244, 232)})
-
-    def whiskers(img):
-        for x, y in ((3, 10), (2, 11), (12, 10), (13, 11)):
-            img.putpixel((x, y), (206, 196, 162, 255))
-        for x in (6, 9):
-            img.putpixel((x, 8), (18, 16, 14, 255))
-        for x in range(6, 10):
-            img.putpixel((x, 11), (206, 196, 162, 255))
-    spawn_egg("catfish", (108, 104, 78), (60, 58, 46), whiskers)
-
-    def grin(img):
-        for x in range(4, 12):
-            for y in (11, 12):
-                img.putpixel((x, y), (206, 64, 44, 255))
-        for x in range(5, 11, 2):
-            img.putpixel((x, 10), (246, 244, 232, 255))
-        for x in (6, 9):
-            img.putpixel((x, 7), (228, 66, 44, 255))
-    spawn_egg("piranha", (128, 140, 148), (76, 86, 98), grin)
+    fish_item("catfish", item_icons.CATFISH,
+              {"o": (54, 49, 34), "b": (112, 106, 74), "s": (82, 77, 54), "m": (142, 134, 98), "l": (212, 202, 166), "e": (14, 14, 12), "w": (84, 76, 54)})
+    fish_item("piranha", item_icons.PIRANHA,
+              {"o": (50, 56, 70), "b": (126, 140, 150), "g": (176, 188, 192), "r": (206, 72, 50), "e": (14, 14, 16), "w": (246, 244, 232)})

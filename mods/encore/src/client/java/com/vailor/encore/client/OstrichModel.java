@@ -12,7 +12,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
-/** A long black box on thin bare legs. The neck is one thick post that rises from the front of the chest. */
+/** A long black box on thin bare legs. A thick bare neck rises straight from the chest, with a head a little wider than itself. */
 final class OstrichModel extends EntityModel<OstrichRenderState> {
 	static final ModelLayerLocation LAYER = new ModelLayerLocation(EncoreMod.id("ostrich"), "main");
 	static final ModelLayerLocation YOUNG_LAYER = new ModelLayerLocation(EncoreMod.id("ostrich"), "young");
@@ -53,21 +53,21 @@ final class OstrichModel extends EntityModel<OstrichRenderState> {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
 		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
-				.texOffs(0, 0).addBox(-5, -7, -9, 10, 13, 19)
-				.texOffs(58, 0).addBox(-4.5F, -6, -14, 9, 11, 5), PartPose.offset(0, 3, 1));
+				.texOffs(0, 0).addBox(-5, -7, -8, 10, 13, 17)
+				.texOffs(54, 0).addBox(-4, -5, -12, 8, 9, 4), PartPose.offset(0, 3, 1));
 		PartDefinition neck = body.addOrReplaceChild("neck", CubeListBuilder.create()
-				.texOffs(86, 0).addBox(-2.5F, -10, -6, 5, 11, 7), PartPose.offset(0, 3, -14));
+				.texOffs(78, 0).addBox(-2.5F, -7, -5, 5, 9, 6), PartPose.offset(0, 1, -11.5F));
 		PartDefinition post = neck.addOrReplaceChild("post", CubeListBuilder.create()
-				.texOffs(58, 16).addBox(-2.5F, -6, -2.5F, 5, 6, 5), PartPose.offset(0, -10, -2.5F));
+				.texOffs(100, 0).addBox(-2, -7, -2, 4, 7, 4), PartPose.offset(0, -7, -1.5F));
 		post.addOrReplaceChild("head", CubeListBuilder.create()
-				.texOffs(58, 27).addBox(-2.5F, -4, -2.5F, 5, 4, 5, new CubeDeformation(0.05F))
-				.texOffs(78, 27).addBox(-2, -2.5F, -6.5F, 4, 2, 4), PartPose.offset(0, -6, 0));
+				.texOffs(78, 15).addBox(-2.5F, -5, -3.5F, 5, 5, 6)
+				.texOffs(100, 15).addBox(-2, -2.6F, -7.5F, 4, 2, 4), PartPose.offset(0, -6, 0));
 		body.addOrReplaceChild("left_wing", CubeListBuilder.create()
-				.texOffs(0, 32).addBox(0, 0, 0, 1, 12, 17), PartPose.offset(5, -6.5F, -8));
+				.texOffs(0, 32).addBox(0, 0, 0, 1, 9, 14), PartPose.offset(5, -5, -6));
 		body.addOrReplaceChild("right_wing", CubeListBuilder.create().mirror()
-				.texOffs(0, 32).addBox(-1, 0, 0, 1, 12, 17), PartPose.offset(-5, -6.5F, -8));
+				.texOffs(0, 32).addBox(-1, 0, 0, 1, 9, 14), PartPose.offset(-5, -5, -6));
 		body.addOrReplaceChild("tail", CubeListBuilder.create()
-				.texOffs(94, 18).addBox(-3, 0, 0, 6, 8, 3), PartPose.offset(0, 0, 10));
+				.texOffs(54, 13).addBox(-3, 0, 0, 6, 7, 3), PartPose.offsetAndRotation(0, -4, 8.5F, 0.35F, 0, 0));
 		body.addOrReplaceChild("saddle", CubeListBuilder.create()
 				.texOffs(52, 36).addBox(-5, -7, -4, 10, 6, 8, new CubeDeformation(1.1F))
 				.texOffs(52, 51).addBox(-3, -9.5F, -5, 6, 2, 2)
@@ -79,10 +79,11 @@ final class OstrichModel extends EntityModel<OstrichRenderState> {
 
 	private static void leg(PartDefinition root, String name, boolean right) {
 		root.addOrReplaceChild(name, CubeListBuilder.create().mirror(right)
-				.texOffs(36, 32).addBox(-1, 0, -1, 2, 7, 2), PartPose.offset(right ? -2.5F : 2.5F, 9, 1))
+				.texOffs(30, 32).addBox(-1, 0, -1, 2, 7, 2)
+				.texOffs(30, 42).addBox(-2, -1, -2, 4, 3, 4), PartPose.offset(right ? -2.6F : 2.6F, 9, 1))
 				.addOrReplaceChild("shin", CubeListBuilder.create().mirror(right)
-						.texOffs(36, 42).addBox(-1, 0, -1, 2, 8, 2, new CubeDeformation(-0.01F))
-						.texOffs(36, 53).addBox(-1.5F, 7.05F, -3, 3, 1, 4), PartPose.offset(0, 7, 0));
+						.texOffs(38, 32).addBox(-1, 0, -1, 2, 8, 2, new CubeDeformation(-0.01F))
+						.texOffs(30, 50).addBox(-1.5F, 7.05F, -3, 3, 1, 4), PartPose.offset(0, 7, 0));
 	}
 
 	@Override

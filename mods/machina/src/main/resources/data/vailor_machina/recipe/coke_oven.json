@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": "minecraft:bricks",
+		"F": "minecraft:furnace",
+		"I": "#c:ingots/iron"
+	},
+	"pattern": [
+		"BBB",
+		"BFB",
+		"BIB"
+	],
+	"result": {
+		"id": "vailor_machina:coke_oven"
+	}
+}

@@ -1,78 +1,79 @@
 {
 	"parent": "minecraft:block/block",
 	"textures": {
-		"particle": "vailor_machina:block/slag_bricks",
+		"particle": "vailor_machina:block/machine_casting",
 		"brick": "vailor_machina:block/slag_bricks",
 		"iron": "vailor_machina:block/converter_rim",
-		"side": "vailor_machina:block/converter_side",
+		"cast": "vailor_machina:block/machine_casting",
 		"wood": "vailor_machina:block/gear_wood",
 		"dark": "vailor_machina:block/dark_wood",
+		"bearing": "vailor_machina:block/machine_bearing",
 		"roller": "vailor_machina:block/roller"
 	},
 	"elements": [
 		{
 			"from": [
-				5.5,
-				2.5,
-				5.5
+				4.6,
+				2.8,
+				4.6
 			],
 			"to": [
-				10.5,
-				13.5,
-				10.5
+				11.4,
+				13.2,
+				11.4
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						5.5,
-						2.5,
-						10.5,
-						13.5
+						4.6,
+						2.8000000000000007,
+						11.4,
+						13.2
 					],
 					"texture": "#roller"
 				},
 				"south": {
 					"uv": [
-						5.5,
-						2.5,
-						10.5,
-						13.5
+						4.6,
+						2.8000000000000007,
+						11.4,
+						13.2
 					],
 					"texture": "#roller"
 				},
 				"west": {
 					"uv": [
-						5.5,
-						2.5,
-						10.5,
-						13.5
+						4.6,
+						2.8000000000000007,
+						11.4,
+						13.2
 					],
 					"texture": "#roller"
 				},
 				"east": {
 					"uv": [
-						5.5,
-						2.5,
-						10.5,
-						13.5
+						4.6,
+						2.8000000000000007,
+						11.4,
+						13.2
 					],
 					"texture": "#roller"
 				},
 				"up": {
 					"uv": [
-						5.5,
-						5.5,
-						10.5,
-						10.5
+						4.6,
+						4.6,
+						11.4,
+						11.4
 					],
 					"texture": "#roller"
 				},
 				"down": {
 					"uv": [
-						5.5,
-						5.5,
-						10.5,
-						10.5
+						4.6,
+						4.6,
+						11.4,
+						11.4
 					],
 					"texture": "#roller"
 				}
@@ -80,67 +81,135 @@
 		},
 		{
 			"from": [
-				5.5,
-				2.5,
-				5.5
+				6.5,
+				0.3,
+				6.5
 			],
 			"to": [
-				10.5,
-				13.5,
-				10.5
+				9.5,
+				15.7,
+				9.5
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						5.5,
-						2.5,
-						10.5,
-						13.5
+						6.5,
+						0.3000000000000007,
+						9.5,
+						15.7
+					],
+					"texture": "#iron"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						0.3000000000000007,
+						9.5,
+						15.7
+					],
+					"texture": "#iron"
+				},
+				"west": {
+					"uv": [
+						6.5,
+						0.3000000000000007,
+						9.5,
+						15.7
+					],
+					"texture": "#iron"
+				},
+				"east": {
+					"uv": [
+						6.5,
+						0.3000000000000007,
+						9.5,
+						15.7
+					],
+					"texture": "#iron"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						6.5,
+						9.5,
+						9.5
+					],
+					"texture": "#iron"
+				},
+				"down": {
+					"uv": [
+						6.5,
+						6.5,
+						9.5,
+						9.5
+					],
+					"texture": "#iron"
+				}
+			}
+		},
+		{
+			"from": [
+				4.6,
+				2.8,
+				4.6
+			],
+			"to": [
+				11.4,
+				13.2,
+				11.4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.6,
+						2.8000000000000007,
+						11.4,
+						13.2
 					],
 					"texture": "#roller"
 				},
 				"south": {
 					"uv": [
-						5.5,
-						2.5,
-						10.5,
-						13.5
+						4.6,
+						2.8000000000000007,
+						11.4,
+						13.2
 					],
 					"texture": "#roller"
 				},
 				"west": {
 					"uv": [
-						5.5,
-						2.5,
-						10.5,
-						13.5
+						4.6,
+						2.8000000000000007,
+						11.4,
+						13.2
 					],
 					"texture": "#roller"
 				},
 				"east": {
 					"uv": [
-						5.5,
-						2.5,
-						10.5,
-						13.5
+						4.6,
+						2.8000000000000007,
+						11.4,
+						13.2
 					],
 					"texture": "#roller"
 				},
 				"up": {
 					"uv": [
-						5.5,
-						5.5,
-						10.5,
-						10.5
+						4.6,
+						4.6,
+						11.4,
+						11.4
 					],
 					"texture": "#roller"
 				},
 				"down": {
 					"uv": [
-						5.5,
-						5.5,
-						10.5,
-						10.5
+						4.6,
+						4.6,
+						11.4,
+						11.4
 					],
 					"texture": "#roller"
 				}

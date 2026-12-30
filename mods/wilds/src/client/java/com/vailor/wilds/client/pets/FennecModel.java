@@ -4,7 +4,6 @@ import com.vailor.wilds.client.kit.AnimalRenderState;
 import java.util.Map;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -50,12 +49,10 @@ public final class FennecModel extends PetModel {
 			head.addOrReplaceChild(name + "ear", CubeListBuilder.create().texOffs(26, 12).mirror(side < 0)
 					.addBox(-2, -5, -0.5F, 4, 5, 1), PartPose.offsetAndRotation(side * 2.2F, -1.6F, -1.5F, 0, side * -0.2F, side * 0.45F));
 			root.addOrReplaceChild(name + "front_leg", CubeListBuilder.create().mirror(side < 0)
-					.texOffs(36, 12).addBox(-0.5F, 0, -0.5F, 1, 5, 1)
-					.texOffs(40, 12).addBox(-0.5F, 4, -1.5F, 1, 1, 2, new CubeDeformation(0.05F)), PartPose.offset(side * 1.3F, 19, -3));
+					.texOffs(36, 12).addBox(-0.5F, 0, -0.5F, 1, 5, 1), PartPose.offset(side * 1.3F, 19, -3));
 			root.addOrReplaceChild(name + "hind_leg", CubeListBuilder.create().mirror(side < 0)
 					.texOffs(46, 12).addBox(-1, -1, -1.5F, 2, 3, 3)
-					.texOffs(56, 12).addBox(-0.5F, 2, -0.2F, 1, 3, 1)
-					.texOffs(40, 12).addBox(-0.5F, 4, -1.3F, 1, 1, 2, new CubeDeformation(0.05F)), PartPose.offset(side * 1.2F, 19, 2.7F));
+					.texOffs(56, 12).addBox(-0.5F, 2, -0.2F, 1, 3, 1), PartPose.offset(side * 1.2F, 19, 2.7F));
 		}
 		root.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(24, 0).addBox(-1.5F, -1.5F, 0, 3, 3, 8), PartPose.offsetAndRotation(0, 16.8F, 3.6F, -0.55F, 0, 0));

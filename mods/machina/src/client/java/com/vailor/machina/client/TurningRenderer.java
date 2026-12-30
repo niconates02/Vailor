@@ -17,11 +17,14 @@ import com.vailor.machina.infrastructure.MachineBlock;
 import com.vailor.machina.infrastructure.MillHubBlock;
 import com.vailor.machina.infrastructure.MillHubBlockEntity;
 import com.vailor.machina.infrastructure.MillstoneBlock;
-import com.vailor.machina.infrastructure.SawmillBlock;
 import com.vailor.machina.infrastructure.SailBlock;
+import com.vailor.machina.infrastructure.SawmillBlock;
 import com.vailor.machina.infrastructure.Sides;
 import com.vailor.machina.infrastructure.WaterWheelBlock;
+import com.vailor.machina.infrastructure.metal.DrawingBenchBlock;
+import com.vailor.machina.infrastructure.metal.LatheBlock;
 import com.vailor.machina.infrastructure.metal.RollingMillBlock;
+import com.vailor.machina.infrastructure.metal.StampingPressBlock;
 import com.vailor.machina.infrastructure.metal.TripHammerBlock;
 import java.util.ArrayList;
 import java.util.List;
@@ -88,14 +91,20 @@ final class TurningRenderer<T extends BlockEntity & DrivePart> implements BlockE
 	private static final double LID_SWING = 11;
 	private static final float HINGE_Y = -2.0F / 16;
 	private static final float HINGE_Z = -5.0F / 16;
-	/** How high the cam lifts the hammer, in degrees, how often in one turn, and which part of that time it takes to fall. */
-	private static final double HAMMER_LIFT = 24;
+	/** How high the wheels lift the hammer, in blocks, how often in one turn, and which part of that time it takes to fall. */
+	private static final double HAMMER_LIFT = 7.0 / 16;
 	private static final int BLOWS_TO_TURN = 2;
 	private static final double FALLING = 0.15;
-	private static final float HAMMER_HINGE_Y = 4.0F / 16;
-	private static final float HAMMER_HINGE_Z = 6.0F / 16;
-	/** From the shaft of the rolling mill to its upper roller, in blocks. */
-	private static final double UPPER_ROLLER = 5.0 / 16;
+	/** From one roller of the rolling mill to the next above it, in blocks. */
+	private static final double NEXT_ROLLER = 8.0 / 16;
+	/** How far the axles of the drawing bench, the lathe and the press lie above the shaft, in blocks. */
+	private static final double DRUM_UP = 13.0 / 16;
+	private static final double LATHE_WHEEL_UP = 18.0 / 16;
+	private static final double LATHE_WORK_UP = 9.5 / 16;
+	private static final double PRESS_WHEELS_UP = 18.0 / 16;
+	/** The work spins so many times as fast as the wheel. A whole number, or it would jump when the angle starts anew. */
+	private static final int LATHE_GEARING = 3;
+	private static final double PRESS_STROKE = 5.0 / 16;
 	/** As far as the game can show land at all. */
 	private static final int MILLS_SEEN_FROM = 512;
 	private final boolean big;
@@ -219,14 +228,36 @@ final class TurningRenderer<T extends BlockEntity & DrivePart> implements BlockE
 			case TripHammerBlock hammer -> {
 				Direction facing = state.getValue(MachineBlock.FACING);
 				ends(facing.getClockWise(), angle, pieces);
-				pieces.add(outwards(MovingModels.HAMMER_CAM, facing.getClockWise(), angle));
-				pieces.add(new Piece(MovingModels.HAMMER, Direction.UP, yaw(facing), 0, -HAMMER_LIFT * lifted(angle)));
+				Direction side = positive(facing.getClockWise().getAxis());
+				pieces.add(new Piece(MovingModels.HAMMER_WHEELS, side, angle, 0, 0, 1));
+				pieces.add(new Piece(MovingModels.HAMMER, Direction.UP, yaw(facing), HAMMER_LIFT * lifted(angle), 0));
 			}
 			case RollingMillBlock mill -> {
 				Direction side = state.getValue(MachineBlock.FACING).getClockWise();
 				ends(side, angle, pieces);
 				pieces.add(outwards(MovingModels.ROLLER, side, angle));
-				pieces.add(new Piece(MovingModels.ROLLER, side, -angle * side.getAxisDirection().getStep(), 0, 0, UPPER_ROLLER));
+				for (int up = 1; up <= 2; up++) {
+					// Each turns against the one below it.
+					double turned = (up == 1 ? -angle : angle) * side.getAxisDirection().getStep();
+					pieces.add(new Piece(MovingModels.ROLLER, side, turned, 0, 0, up * NEXT_ROLLER));
+				}
+			}
+			case DrawingBenchBlock bench -> {
+				Direction side = state.getValue(MachineBlock.FACING).getClockWise();
+				ends(side, angle, pieces);
+				pieces.add(raised(MovingModels.WIRE_DRUM, side, angle, DRUM_UP));
+			}
+			case LatheBlock lathe -> {
+				Direction side = state.getValue(MachineBlock.FACING).getClockWise();
+				ends(side, angle, pieces);
+				pieces.add(raised(MovingModels.LATHE_WHEEL, side, angle, LATHE_WHEEL_UP));
+				pieces.add(raised(MovingModels.LATHE_WORK, side, angle * LATHE_GEARING, LATHE_WORK_UP));
+			}
+			case StampingPressBlock press -> {
+				Direction facing = state.getValue(MachineBlock.FACING);
+				ends(facing.getClockWise(), angle, pieces);
+				pieces.add(raised(MovingModels.PRESS_WHEELS, facing.getClockWise(), angle, PRESS_WHEELS_UP));
+				pieces.add(new Piece(MovingModels.PRESS_RAM, Direction.UP, yaw(facing), PRESS_STROKE * (1 + Math.cos(Math.toRadians(angle))) / 2, 0));
 			}
 			case MachineBlock machine -> ends(state.getValue(MachineBlock.FACING).getClockWise(), angle, pieces);
 			default -> {
@@ -238,6 +269,11 @@ final class TurningRenderer<T extends BlockEntity & DrivePart> implements BlockE
 	private static double lifted(double angle) {
 		double part = Math.abs(angle) * BLOWS_TO_TURN / 360 % 1;
 		return part < 1 - FALLING ? part / (1 - FALLING) : (1 - part) / FALLING;
+	}
+
+	/** As {@link #outwards}, but on an axle that lies higher than the shaft. */
+	private static Piece raised(MovingModels model, Direction out, double angle, double up) {
+		return new Piece(model, out, angle * out.getAxisDirection().getStep(), 0, 0, up);
 	}
 
 	/** The two ends of a shaft that runs through a machine. */
@@ -278,11 +314,9 @@ final class TurningRenderer<T extends BlockEntity & DrivePart> implements BlockE
 			pose.rotateDegrees(Axis.YP, (float) (piece.angle % 360));
 			pose.translate(0, piece.along, 0);
 			if (piece.pitch != 0) {
-				float hingeY = piece.model == MovingModels.HAMMER ? HAMMER_HINGE_Y : HINGE_Y;
-				float hingeZ = piece.model == MovingModels.HAMMER ? HAMMER_HINGE_Z : HINGE_Z;
-				pose.translate(0, hingeY, hingeZ);
+				pose.translate(0, HINGE_Y, HINGE_Z);
 				pose.rotateDegrees(Axis.XP, (float) -piece.pitch);
-				pose.translate(0, -hingeY, -hingeZ);
+				pose.translate(0, -HINGE_Y, -HINGE_Z);
 			}
 			draw(piece.model, state, pose, collector);
 			if (piece.model == MovingModels.MILL_HUB) {

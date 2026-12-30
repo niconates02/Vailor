@@ -10,9 +10,9 @@ page("ores", "New ores", """*Tin:* near the surface, most of all in hills and mo
 *Silver:* deep, more of it under cold lands.
 Nickel and silver need an iron pickaxe.""", items=[M+"tin_ore", M+"nickel_ore", M+"silver_ore"])
 page("crucible", "Crucible", """A pot that melts metal. Set it on a campfire, or put the fire beside it. It holds nine ingots.""", recipe=M+"crucible")
-page("crucible_plan", "Setting it up", "", plan={"key": {"f": "minecraft:campfire[lit=true]", "c": M+"crucible", "g": "minecraft:grass_block"},
+page("crucible_plan", "Setting it up", "", plan={"key": {"f": "minecraft:campfire[lit=true]", "c": M+"crucible[stand=true]", "g": "minecraft:grass_block"},
   "steps": [[["", "", "ggg"], ["", " f", "ggg"], ["", "", "ggg"]], [["", "", ""], [" c", "", ""]]]},
-  steps=["Light a campfire.", "Set the crucible on top. Throw the metals in."])
+  steps=["Light a campfire.", "Set the crucible on top. It stands on legs. Throw the metals in."])
 page("melting", "Melting", """Look in: the pieces sink into the melt.
 *Empty hand:* tells you what is in it and what is missing. When it is ready, you take the ingots.
 *Crouch, empty hand:* takes everything out again.
@@ -35,7 +35,7 @@ page("muddled", "A wrong mixture", """It becomes Muddled Metal, but nothing is l
 *Or* use the lump on a cauldron of water: it cracks into its parts.""", items=[M+"muddled_metal", "minecraft:cauldron"])
 page("heat", "More heat", """[Bellows](machina/bellows) make the fire hotter. Point them at the crucible.
 *Silicon iron:* one.
-*Netherite bronze and silver, diamond and netherite steel:* two.
+*Netherite bronze and silver, and all steels:* two.
 *Gilded netherite:* two, and a soul campfire.""", items=["minecraft:campfire", "minecraft:soul_campfire", M+"bellows"])
 page("bronze", "Bronze", """Between stone and iron, but it lasts longer than iron. A good first metal: you need no iron for it.""", recipe=M+"bronze_pickaxe")
 page("rose_gold", "Rose gold", """Digs fast, takes enchantments well and lasts much longer than gold. Piglins leave you alone while you wear it.""", items=[M+"rose_gold_pickaxe", M+"rose_gold_helmet", M+"rose_gold_chestplate"])
@@ -48,7 +48,7 @@ page("netherite_gear", "Netherite gear", """*Netherite bronze:* the longest last
 *Netherite silver:* the bane of the undead and of Nether creatures.
 *Gilded netherite:* takes enchantments like gold.
 Plain netherite is still the best all round.""", items=[M+"netherite_bronze_pickaxe", M+"netherite_silver_sword", M+"gilded_netherite_chestplate"])
-page("trims", "Armor trims", """All ten mixtures color armor trims. Use an ingot with a trim template at the smithing table.""", items=["minecraft:smithing_table", "minecraft:coast_armor_trim_smithing_template", M+"blue_gold_ingot"])
+page("trims", "Armor trims", """All mixtures color armor trims. Use an ingot with a trim template at the smithing table.""", items=["minecraft:smithing_table", "minecraft:coast_armor_trim_smithing_template", M+"blue_gold_ingot"])
 page("bloomery", "Bloomery", """A brick furnace two blocks high. It gives a little more metal than a furnace, and slag.""", recipe=M+"bloomery")
 page("bloomery_use", "Firing it", """*1.* Put in one charcoal, then two raw ore of one kind. Repeat up to four times. Coal will not do.
 *2.* Light it with flint and steel.
@@ -68,20 +68,49 @@ page("tower_use", "Running the tower", """*1.* Put bellows against the lowest br
 *2.* Throw iron and charcoal or coal into the mouth.
 *3.* Light the hearth with flint and steel.
 *4.* Take pig iron and slag from the hearth, or put a hopper below it.""", items=["minecraft:raw_iron", "minecraft:charcoal", "minecraft:flint_and_steel", M+"bellows"])
+page("coke_oven", "Coke oven", """An oven two blocks high that bakes coal into coke. Put coal in, light it, and take the coke with an empty hand. It needs no other fuel.""", recipe=M+"coke_oven")
+page("coke", "Coke", """Burns twice as long as coal, and smelts twice as much in the [blast tower](metallurgy/tower_use).
+Melt one with three steel: *carbon steel*, the hardest without diamond.""", items=[M+"coke", M+"steel_ingot", M+"carbon_steel_ingot"])
+page("limestone", "Limestone", """Throw calcite or dripstone blocks into the tower too. Raw iron then gives a quarter more. One block is enough for eight.""", items=["minecraft:calcite", "minecraft:dripstone_block", "minecraft:raw_iron"])
+page("scrap", "Old gear", """Throw worn tools and armor into a [crucible](metallurgy/crucible), or feed them in with a hopper. You get a third of their metal back. Enchanted gear stays out.""", items=["minecraft:iron_pickaxe", M+"steel_chestplate", M+"crucible"])
 page("tower_parts", "Hearth", """The foot of the tower. Its [mouth](metallurgy/tower_mouth) goes on top. All kinds of bricks will do.""", recipe=M+"tower_hearth")
 page("tower_mouth", "Mouth", """The top of the tower. A hopper above it feeds it.""", recipe=M+"tower_mouth")
-page("converter", "Converter", """Put pig iron in and point turning bellows at it. Turn its shaft, and it tips over and pours.""", recipe=M+"converter")
+page("converter", "Converter", """A vessel two blocks high. Put pig iron in and point turning bellows at it. Turn its shaft, and it tips over and pours.""", recipe=M+"converter")
 page("converter_use", "The right moment", """Watch the color, or ask with an empty hand.
 *Too early:* still pig iron.
 *In time:* steel, after about 20 seconds.
 *Too late:* plain iron.
 A comparator gives 10 for steel. With a [clutch](machina/clutch) it can pour by itself.""", items=[M+"converter", "minecraft:comparator", M+"clutch"])
-page("steel_gear", "Three steels", """*Steel:* between iron and diamond.
+page("steel_gear", "Four steels", """*Steel:* between iron and diamond.
+*Carbon steel:* three steel, one coke. Harder.
 *Diamond steel:* three steel, one diamond. Mines what diamond mines.
-*Netherite steel:* three steel, one netherite. Nearly netherite, and does not burn.""", items=[M+"steel_pickaxe", M+"diamond_steel_pickaxe", M+"netherite_steel_pickaxe"])
-page("trip_hammer", "Trip hammer", """Beats ingots into plates, and raw metal into nuggets without fire. A hand crank can drive it.""", recipe=M+"trip_hammer")
-page("rolling_mill", "Rolling mill", """Makes plates three times as fast. It needs strength 8.""", recipe=M+"rolling_mill")
+*Netherite steel:* three steel, one netherite. Does not burn.""", items=[M+"steel_pickaxe", M+"carbon_steel_pickaxe", M+"diamond_steel_pickaxe", M+"netherite_steel_pickaxe"])
+page("trip_hammer", "Trip hammer", """Two blocks high. Beats ingots into plates, and raw metal into nuggets without fire. A hand crank can drive it.""", recipe=M+"trip_hammer")
+page("rolling_mill", "Rolling mill", """Two blocks high. Makes plates three times as fast. It needs strength 8.""", recipe=M+"rolling_mill")
 page("plates", "Plates", """Craft a helmet, chestplate or leggings from plates, and you need one less than of ingots.""", items=[M+"iron_plate", M+"bronze_plate", M+"steel_plate"])
+page("drawing_bench", "Drawing bench", """Two blocks high. Pulls an iron or copper ingot into three wires. A hand crank can drive it.""", recipe=M+"drawing_bench")
+page("wire", "Wire", """*Three in a column:* two chains.
+*Two rows of three:* eight bars.
+*Iron wire in the shape of armor:* chainmail.""", items=[M+"iron_wire", M+"copper_wire", "minecraft:iron_chain", "minecraft:chainmail_chestplate"])
+page("lathe", "Lathe", """Two blocks high. Turns round things. A hand crank can drive it. [What it makes](metallurgy/lathe_use)""", recipe=M+"lathe")
+page("lathe_use", "Turning", """*Crouch with an empty hand* to choose what comes next.
+*A log:* four shafts, twelve sticks or eight bowls.
+*Quartz or purpur:* two pillars.
+*Copper block:* four lightning rods.""", items=[M+"shaft", "minecraft:stick", "minecraft:lightning_rod"])
+page("stamping_press", "Stamping press", """Two blocks high. Stamps things from plates. It needs strength 8. [What it makes](metallurgy/press_use)""", recipe=M+"stamping_press")
+page("press_use", "Stamping", """*Crouch with an empty hand* to choose what comes next.
+*Iron plate:* four small gears, two large ones, a door, a trapdoor or a pressure plate.
+*Steel plate:* twice as many gears.
+*Copper and gold* work too.""", items=[M+"iron_plate", M+"small_gear", M+"large_gear"])
+page("plating_bath", "Plating bath", """Coats finished gear with a thin rim of metal. Set it over a fire. [How to plate](metallurgy/plating)""", recipe=M+"plating_bath")
+page("plating", "Plating", """*1.* Put tin, nickel, silver or gold ingots in.
+*2.* Hang a tool, weapon or piece of armor in it. It costs one ingot.
+*3.* Wait five seconds and take it with an empty hand.
+Trims and enchantments stay. A new coat replaces the old one. [What each does](metallurgy/coats)""")
+page("coats", "Four coats", """*Tin:* wears a quarter slower.
+*Nickel:* tools hit harder, armor is tougher.
+*Silver:* hurts the undead more. Worn, it shortens Wither and Poison.
+*Gold:* takes enchantments better. Worn, it calms piglins.""", items=[M+"tin_ingot", M+"nickel_ingot", M+"silver_ingot", "minecraft:gold_ingot"])
 page("wash_trough", "Wash trough", """Set it beside or under running water and put scree in. Now and then a nugget of another metal turns up.""", recipe=M+"wash_trough")
 page("more_metal", "More from one ore", """*1.* Grind raw ore in the [gristjaw](machina/gristjaw): two scree.
 *2.* Wash the scree.

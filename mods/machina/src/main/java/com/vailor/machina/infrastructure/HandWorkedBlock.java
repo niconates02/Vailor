@@ -25,6 +25,15 @@ public abstract class HandWorkedBlock extends MachineBlock {
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 			InteractionHand hand, BlockHitResult hit) {
+		return fill(stack, level, pos, player);
+	}
+
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		return empty(level, pos, player);
+	}
+
+	static InteractionResult fill(ItemStack stack, Level level, BlockPos pos, Player player) {
 		if (!(level.getBlockEntity(pos) instanceof HandWorkedBlockEntity machine)
 				|| !machine.canPlaceItem(WorkingBlockEntity.INPUT, stack)) {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
@@ -35,8 +44,7 @@ public abstract class HandWorkedBlock extends MachineBlock {
 		return InteractionResult.SUCCESS;
 	}
 
-	@Override
-	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+	static InteractionResult empty(Level level, BlockPos pos, Player player) {
 		if (!player.getMainHandItem().isEmpty()) {
 			return InteractionResult.PASS;
 		}

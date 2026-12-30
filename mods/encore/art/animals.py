@@ -179,61 +179,70 @@ def ostrich():
     rng = Random(12)
     img = sheet(128, 64)
 
-    def feathers(face, x, y, tall):
-        """Black, with a lighter dash here and there along the top edge."""
-        if face in ("left", "right") and y == 0:
-            return vary(rng, ASH if x % 4 < 2 else SOOT, 4)
-        if face == "bottom" or y >= tall - 2 and face != "top":
-            return vary(rng, PITCH, 3)
-        return vary(rng, COAL if (x // 2 + y // 3) % 3 else SOOT, 4)
+    skin, shade, deep, light = (228, 164, 132), (206, 138, 108), (178, 108, 82), (240, 184, 152)
 
-    def body(face, x, y):
-        # The dashes are on the wings, which cover its sides.
-        return feathers(face, x, max(y, 1), 13)
+    def feathers(face, x, y, tall):
+        """Soft tufts, two wide and three tall, each row shifted by one. A few dashes catch the light along the back."""
+        if face == "bottom":
+            return PITCH
+        row = y // 3
+        tuft = ((x + row) // 2 * 5 + row * 3) % 7
+        if face == "top":
+            return ASH if tuft == 0 and y % 3 == 0 else SOOT if tuft < 4 else COAL
+        return PITCH if y >= tall - 2 else SOOT if tuft < 2 or y == 0 else PITCH if tuft == 6 and y % 3 == 2 else COAL
 
     def wing(face, x, y):
+        """Folded: the long white plumes show at the lower back edge."""
         if face in ("left", "right"):
-            # x counts from the front of the bird on its left side and from the back on its right.
-            along = x if face == "left" else 16 - x
-            edge = {7: (9, 13), 8: (8, 14), 9: (7, 15), 10: (7, 15), 11: (8, 14)}.get(y)
-            if edge and edge[0] <= along <= edge[1]:
-                rim = along in edge or y == 7
-                return vary(rng, OLD_PLUME if rim else PLUME, 6)
-            if 3 <= along <= 6 and 5 <= y <= 9 and (along + y) % 2:
-                return vary(rng, PITCH, 3)
-        if face == "bottom" and 8 <= y <= 14:
-            return vary(rng, OLD_PLUME, 5)
-        return feathers(face, x, y, 12)
+            along = x if face == "left" else 13 - x
+            plumes = {5: 9, 6: 7, 7: 5, 8: 4}.get(y, 99)
+            if plumes <= along <= 12 + (y < 8):
+                return OLD_PLUME if along == plumes or (along + y) % 4 == 0 or y == 8 else PLUME
+            return SOOT if y == 0 or (along + y // 2) % 5 == 0 else ASH if y == 1 and along % 4 == 1 else COAL if y < 7 else PITCH
+        return OLD_PLUME if face == "bottom" and y > 4 or face == "back" and y > 4 else SOOT
 
     def bare(face, x, y, wide, tall):
-        """Skin: light at the front of the neck where the sun falls, dark at the back edge."""
+        """Skin, lit from above, a little darker toward the back."""
         if face in ("left", "right"):
             front = x if face == "left" else wide - 1 - x
-            colour = WARM if front == 0 else BRICK if front == wide - 1 else PEACH
-        else:
-            colour = {"front": WARM, "back": BRICK, "top": PEACH, "bottom": BRICK}[face]
-        return vary(rng, colour, 4)
+            return light if front == 0 and y < tall - 2 else shade if front >= wide - 1 or y == tall - 1 and front % 2 else skin
+        return {"front": light if y == 0 or (x == 1 and y < 4) else skin, "back": shade if (x + y // 2) % 3 else deep, "top": skin, "bottom": shade}[face]
 
     def head(face, x, y):
         if face in ("left", "right"):
-            front = x if face == "left" else 4 - x
+            front = x if face == "left" else 5 - x
             if y in (1, 2) and front in (1, 2):
-                return (22, 18, 20) if front == 1 and y == 1 else (244, 242, 236)
-        if y == 0 and face != "top" or face == "top" and rng.random() < 0.3:
-            return vary(rng, BRICK, 4)
-        return bare(face, x, y, 5, 4)
+                return (24, 18, 20) if front == 1 else (246, 242, 234)
+            return deep if y == 0 and front > 1 else shade if y == 4 or front == 5 else skin
+        if face == "front":
+            return light if y == 0 else skin
+        if face == "top":
+            return deep if (x + y) % 3 == 0 and y < 5 else shade
+        return shade
 
-    box(img, 0, 0, 10, 13, 19, body)
-    box(img, 58, 0, 9, 11, 5, lambda face, x, y: vary(rng, PITCH if face == "bottom" or y > 8 and face != "top" else SOOT, 4))
-    box(img, 86, 0, 5, 11, 7, lambda face, x, y: bare(face, x, y, 7, 11))
-    box(img, 58, 16, 5, 6, 5, lambda face, x, y: bare(face, x, y, 5, 6))
-    box(img, 58, 27, 5, 4, 5, head)
-    box(img, 78, 27, 4, 2, 4, lambda face, x, y: vary(rng, DARK_BEAK if face == "bottom" or face != "top" and y == 1 else BEAK, 4))
-    box(img, 0, 32, 1, 12, 17, wing)
-    box(img, 94, 18, 6, 8, 3, lambda face, x, y: vary(rng, (PLUME if (x + y) % 3 else OLD_PLUME) if face == "bottom" or face != "top" and y >= 5 else SOOT, 5))
-    box(img, 36, 32, 2, 7, 2, lambda face, x, y: vary(rng, BRICK if face == "back" else WARM if face in ("left", "right") else PEACH, 5))
-    box(img, 36, 42, 2, 8, 2, lambda face, x, y: vary(rng, BRICK if face == "back" else WARM if face in ("left", "right") else PEACH, 5))
-    box(img, 36, 53, 3, 1, 4, lambda face, x, y: vary(rng, BRICK if face != "top" else WARM, 5))
+    def beak(face, x, y):
+        return DARK_BEAK if face == "bottom" or face != "top" and y == 1 or face == "top" and y == 2 and x in (1, 2) else BEAK
+
+    def tail(face, x, y):
+        if face == "bottom" or face != "top" and y >= 4 + (x % 2 if face in ("front", "back") else 0):
+            return OLD_PLUME if (x + y) % 3 == 0 else PLUME
+        return SOOT if (x + y // 2) % 3 == 0 else COAL
+
+    def leg(face, x, y):
+        return shade if face in ("back", "bottom") else light if face == "front" and x == 0 else skin
+
+    box(img, 0, 0, 10, 13, 17, lambda face, x, y: feathers(face, x, y, 13))
+    box(img, 54, 0, 8, 9, 4, lambda face, x, y: feathers(face, x + 1, y + 1, 10))
+    box(img, 78, 0, 5, 9, 6, lambda face, x, y: bare(face, x, y, 6, 9))
+    box(img, 100, 0, 4, 7, 4, lambda face, x, y: bare(face, x, y, 4, 8))
+    box(img, 78, 15, 5, 5, 6, head)
+    box(img, 100, 15, 4, 2, 4, beak)
+    box(img, 0, 32, 1, 9, 14, wing)
+    box(img, 54, 13, 6, 7, 3, tail)
+    box(img, 30, 32, 2, 7, 2, leg)
+    box(img, 38, 32, 2, 8, 2, leg)
+    box(img, 30, 42, 4, 3, 4, lambda face, x, y: PITCH if y == 2 and x % 2 or face == "bottom" else COAL)
+    box(img, 30, 50, 3, 1, 4, lambda face, x, y: deep if face != "top" else shade)
 
     def saddle(face, x, y):
         if face == "bottom":

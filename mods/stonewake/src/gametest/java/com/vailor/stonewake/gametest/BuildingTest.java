@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 
-/** A head on two blocks comes to life, and costs exactly that. */
+/** A head on a body comes to life, and costs exactly that: one block of hay or clay, two of the others. */
 public final class BuildingTest {
 	private static final Map<Block, EntityType<? extends Golem>> BODIES = Map.of(Blocks.HAY_BLOCK, StonewakeContent.HAY_GOLEM, Blocks.CLAY, StonewakeContent.CLAY_GOLEM,
 			Blocks.MOSSY_COBBLESTONE, StonewakeContent.MOSSY_GOLEM, Blocks.AMETHYST_BLOCK, StonewakeContent.AMETHYST_GOLEM, Blocks.OBSIDIAN, StonewakeContent.OBSIDIAN_GOLEM);
@@ -39,11 +39,14 @@ public final class BuildingTest {
 		TestPlayer player = TestPlayer.join(helper, 6.5, 1, 6.5);
 		for (Block head : List.of(Blocks.CARVED_PUMPKIN, Blocks.JACK_O_LANTERN)) {
 			BODIES.forEach((block, type) -> {
-				body(helper, block, 2, 2);
+				int high = block == Blocks.HAY_BLOCK || block == Blocks.CLAY ? 1 : 2;
+				for (int y = 1; y <= high; y++) {
+					helper.setBlock(new BlockPos(2, y, 2), block);
+				}
 				// One more of the same beside it, which must stay.
 				helper.setBlock(new BlockPos(3, 1, 2), block);
 				Scene.hold(player, new ItemStack(head, 2));
-				Scene.place(helper, player, new BlockPos(2, 2, 2));
+				Scene.place(helper, player, new BlockPos(2, high, 2));
 				List<Golem> made = golems(helper);
 				check(helper, made.size() == 1 && made.getFirst().getType() == type, block + " made " + made);
 				Golem golem = made.getFirst();
@@ -61,8 +64,8 @@ public final class BuildingTest {
 	@GameTest(padding = 8, maxTicks = 60)
 	public void aDispenserMakesOneThatBelongsToWhoeverClicksItFirst(GameTestHelper helper) {
 		fill(helper, 0, 0, 0, 7, 0, 7, Blocks.STONE);
-		body(helper, Blocks.CLAY, 3, 3);
-		BlockPos at = new BlockPos(2, 3, 3);
+		helper.setBlock(new BlockPos(3, 1, 3), Blocks.CLAY);
+		BlockPos at = new BlockPos(2, 2, 3);
 		helper.setBlock(at, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.EAST));
 		DispenserBlockEntity dispenser = helper.getBlockEntity(at, DispenserBlockEntity.class);
 		dispenser.setItem(0, new ItemStack(Items.CARVED_PUMPKIN, 3));
@@ -100,10 +103,10 @@ public final class BuildingTest {
 		check(helper, helper.getEntities(EntityTypes.COPPER_GOLEM).size() == 1, "no copper golem");
 		check(helper, golems(helper).isEmpty(), "one of ours as well");
 		// Two kinds of block, and one block alone, are no body.
-		helper.setBlock(new BlockPos(1, 1, 6), Blocks.CLAY);
-		helper.setBlock(new BlockPos(1, 2, 6), Blocks.HAY_BLOCK);
+		helper.setBlock(new BlockPos(1, 1, 6), Blocks.AMETHYST_BLOCK);
+		helper.setBlock(new BlockPos(1, 2, 6), Blocks.MOSSY_COBBLESTONE);
 		Scene.place(helper, player, new BlockPos(1, 2, 6));
-		helper.setBlock(new BlockPos(3, 1, 7), Blocks.CLAY);
+		helper.setBlock(new BlockPos(3, 1, 7), Blocks.MOSSY_COBBLESTONE);
 		Scene.place(helper, player, new BlockPos(3, 1, 7));
 		check(helper, golems(helper).isEmpty() && Scene.count(helper, Blocks.CARVED_PUMPKIN, 0, 1, 0, 7, 4, 7) == 2, "a pile of blocks came to life");
 		finish(helper, player);
@@ -115,23 +118,30 @@ public final class BuildingTest {
 		TestPlayer one = TestPlayer.join(helper, 6.5, 1, 6.5), other = TestPlayer.join(helper, 6.5, 1, 5.5);
 		// A tall pillar: the head takes the two below it.
 		for (int y = 1; y <= 4; y++) {
-			helper.setBlock(new BlockPos(2, y, 2), Blocks.HAY_BLOCK);
+			helper.setBlock(new BlockPos(2, y, 2), Blocks.MOSSY_COBBLESTONE);
 		}
-		body(helper, Blocks.HAY_BLOCK, 3, 2);
+		body(helper, Blocks.MOSSY_COBBLESTONE, 3, 2);
 		Scene.hold(one, new ItemStack(Items.CARVED_PUMPKIN));
 		Scene.hold(other, new ItemStack(Items.CARVED_PUMPKIN));
 		Scene.place(helper, one, new BlockPos(2, 4, 2));
 		Scene.place(helper, other, new BlockPos(3, 2, 2));
 		check(helper, golems(helper).size() == 2, "made " + golems(helper).size());
-		check(helper, Scene.count(helper, Blocks.HAY_BLOCK, 0, 0, 0, 7, 7, 7) == 2, "four bales make two golems");
+		check(helper, Scene.count(helper, Blocks.MOSSY_COBBLESTONE, 0, 0, 0, 7, 7, 7) == 2, "four blocks make two golems");
 		check(helper, golems(helper).stream().filter(golem -> golem.isOwnedBy(one)).count() == 1 && golems(helper).stream().filter(golem -> golem.isOwnedBy(other)).count() == 1,
 				"each has one");
+		golems(helper).forEach(Golem::discard);
+		// Of a pile of hay it takes one bale and stands on the rest.
+		body(helper, Blocks.HAY_BLOCK, 5, 2);
+		Scene.hold(one, new ItemStack(Items.CARVED_PUMPKIN));
+		Scene.place(helper, one, new BlockPos(5, 2, 2));
+		check(helper, golems(helper).size() == 1 && Scene.count(helper, Blocks.HAY_BLOCK, 0, 0, 0, 7, 7, 7) == 1 && golems(helper).getFirst().getType() == StonewakeContent.HAY_GOLEM,
+				"one bale, one golem");
 		golems(helper).forEach(Golem::discard);
 		// And two heads for one body.
 		Scene.hold(one, new ItemStack(Items.CARVED_PUMPKIN));
 		Scene.place(helper, one, new BlockPos(2, 2, 2));
 		helper.setBlock(new BlockPos(2, 3, 2), Blocks.CARVED_PUMPKIN);
-		check(helper, golems(helper).size() == 1 && Scene.count(helper, Blocks.HAY_BLOCK, 0, 0, 0, 7, 7, 7) == 0 && Scene.count(helper, Blocks.CARVED_PUMPKIN, 0, 0, 0, 7, 7, 7) == 1,
+		check(helper, golems(helper).size() == 1 && Scene.count(helper, Blocks.MOSSY_COBBLESTONE, 0, 0, 0, 7, 7, 7) == 0 && Scene.count(helper, Blocks.CARVED_PUMPKIN, 0, 0, 0, 7, 7, 7) == 1,
 				"one body, one golem");
 		finish(helper, one, other);
 	}

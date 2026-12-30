@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:turning",
+	"ingredient": "minecraft:quartz_block",
+	"result": {
+		"id": "minecraft:quartz_pillar",
+		"count": 2
+	},
+	"turns": 3
+}

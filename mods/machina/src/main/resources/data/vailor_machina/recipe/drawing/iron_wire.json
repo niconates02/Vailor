@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:drawing",
+	"ingredient": "#c:ingots/iron",
+	"result": {
+		"id": "vailor_machina:iron_wire",
+		"count": 3
+	},
+	"turns": 3
+}

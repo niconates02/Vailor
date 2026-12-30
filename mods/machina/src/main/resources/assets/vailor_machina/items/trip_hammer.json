@@ -1,6 +1,6 @@
 {
 	"model": {
 		"type": "minecraft:model",
-		"model": "vailor_machina:block/trip_hammer_whole"
+		"model": "vailor_machina:item/trip_hammer"
 	}
 }

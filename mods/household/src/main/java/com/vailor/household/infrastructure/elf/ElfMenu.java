@@ -2,6 +2,7 @@ package com.vailor.household.infrastructure.elf;
 
 import com.vailor.household.domain.elf.Wish;
 import com.vailor.household.infrastructure.HouseholdContent;
+import com.vailor.household.infrastructure.HouseholdTags;
 import com.vailor.household.infrastructure.slip.SlipItem;
 import java.util.function.IntSupplier;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
@@ -20,11 +21,13 @@ import org.jspecify.annotations.Nullable;
 /** What an elf shows its householder: its slips, what it has on it, and how it is getting on. */
 public final class ElfMenu extends AbstractContainerMenu {
 	public static final int WIDTH = 176;
-	public static final int HEIGHT = 222;
+	public static final int HEIGHT = 233;
 	public static final int SLIPS_X = 8;
 	public static final int SLIPS_Y = 18;
 	public static final int BAG_Y = 108;
-	public static final int INVENTORY_Y = 140;
+	public static final int INVENTORY_Y = 151;
+	public static final int LANTERN_X = 152;
+	public static final int LANTERN_Y = 129;
 	public static final int FOLLOW = 0;
 	public static final int WAIT = 1;
 	public static final int WORK = 2;
@@ -42,10 +45,10 @@ public final class ElfMenu extends AbstractContainerMenu {
 
 	/** On the client. */
 	public ElfMenu(int id, Inventory inventory, Integer who) {
-		this(id, inventory, inventory.player.level().getEntity(who) instanceof Elf elf ? elf : null, new SimpleContainer(Elf.SLIPS), new SimpleContainer(Bag.SIZE), false);
+		this(id, inventory, inventory.player.level().getEntity(who) instanceof Elf elf ? elf : null, new SimpleContainer(Elf.SLIPS), new SimpleContainer(Bag.SIZE), new SimpleContainer(1), false);
 	}
 
-	private ElfMenu(int id, Inventory inventory, @Nullable Elf elf, Container slips, Container bag, boolean asking) {
+	private ElfMenu(int id, Inventory inventory, @Nullable Elf elf, Container slips, Container bag, Container lantern, boolean asking) {
 		super(HouseholdContent.ELF_MENU, id);
 		this.elf = elf;
 		for (int i = 0; i < Elf.SLIPS; i++) {
@@ -54,6 +57,7 @@ public final class ElfMenu extends AbstractContainerMenu {
 		for (int i = 0; i < Bag.SIZE; i++) {
 			addSlot(new BagSlot(bag, i, 8 + i * 18, BAG_Y));
 		}
+		addSlot(new LanternSlot(lantern, 0, LANTERN_X, LANTERN_Y));
 		boolean isReal = elf != null && !inventory.player.level().isClientSide();
 		wish = addDataSlot(isReal ? asked(() -> elf.wish().ordinal()) : DataSlot.standalone());
 		picksUp = addDataSlot(isReal ? asked(() -> elf.picksUp() ? 1 : 0) : DataSlot.standalone());
@@ -79,7 +83,7 @@ public final class ElfMenu extends AbstractContainerMenu {
 
 			@Override
 			public AbstractContainerMenu createMenu(int id, Inventory inventory, Player reader) {
-				return new ElfMenu(id, inventory, elf, elf.slips(), elf.bag(), asking);
+				return new ElfMenu(id, inventory, elf, elf.slips(), elf.bag(), elf.lamp().place(), asking);
 			}
 		});
 	}
@@ -155,6 +159,22 @@ public final class ElfMenu extends AbstractContainerMenu {
 		}
 	}
 
+	private static final class LanternSlot extends Slot {
+		LanternSlot(Container container, int slot, int x, int y) {
+			super(container, slot, x, y, Section.INPUT);
+		}
+
+		@Override
+		public boolean mayPlace(ItemStack stack) {
+			return stack.is(HouseholdTags.LANTERNS);
+		}
+
+		@Override
+		public int getMaxStackSize() {
+			return 1;
+		}
+	}
+
 	/** At work, what it carries is in the middle of a chore: that can be taken from it, but not added to. Along the way its bag is anybody's bag. */
 	private final class BagSlot extends Slot {
 		BagSlot(Container container, int slot, int x, int y) {
@@ -175,8 +195,9 @@ public final class ElfMenu extends AbstractContainerMenu {
 		}
 		ItemStack stack = slot.getItem();
 		ItemStack before = stack.copy();
-		int own = Elf.SLIPS + Bag.SIZE;
-		if (!(index < own ? moveItemStackTo(stack, own, slots.size(), true) : moveItemStackTo(stack, 0, own, false))) {
+		int lantern = Elf.SLIPS + Bag.SIZE, own = lantern + 1;
+		// A lantern goes into its hand before it goes into the bag.
+		if (!(index < own ? moveItemStackTo(stack, own, slots.size(), true) : moveItemStackTo(stack, lantern, own, false) || moveItemStackTo(stack, 0, lantern, false))) {
 			return ItemStack.EMPTY;
 		}
 		if (stack.isEmpty()) {

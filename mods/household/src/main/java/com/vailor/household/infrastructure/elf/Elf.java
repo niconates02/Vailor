@@ -75,6 +75,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.UseRemainder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
@@ -92,7 +93,7 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 	private static final EntityDataAccessor<Boolean> ASLEEP = SynchedEntityData.defineId(Elf.class, EntityDataSerializers.BOOLEAN);
 	/** About to step through the air. */
 	private static final EntityDataAccessor<Boolean> GATHERING = SynchedEntityData.defineId(Elf.class, EntityDataSerializers.BOOLEAN);
-	private static final EntityDataAccessor<Boolean> LANTERN = SynchedEntityData.defineId(Elf.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<ItemStack> LANTERN = SynchedEntityData.defineId(Elf.class, EntityDataSerializers.ITEM_STACK);
 	private static final EntityDataAccessor<Boolean> SITTING = SynchedEntityData.defineId(Elf.class, EntityDataSerializers.BOOLEAN);
 	/** On its back, as they carry it who live nowhere. */
 	private static final EntityDataAccessor<Boolean> PACK = SynchedEntityData.defineId(Elf.class, EntityDataSerializers.BOOLEAN);
@@ -147,6 +148,7 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 
 	private @Nullable Job job;
 	private @Nullable Fetching fetching;
+	private final Lantern lamp = new Lantern(this);
 	private final Company company = new Company(this);
 	private final Wandering wandering = new Wandering(this);
 	private final Growing growing = new Growing(this);
@@ -192,7 +194,7 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 		data.define(MOOD, 1F);
 		data.define(ASLEEP, false);
 		data.define(GATHERING, false);
-		data.define(LANTERN, false);
+		data.define(LANTERN, ItemStack.EMPTY);
 		data.define(SHACKLES, false);
 		data.define(SITTING, false);
 		data.define(PACK, true);
@@ -317,6 +319,7 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 
 	private void putDownAll(ServerLevel level) {
 		bag.spill(stack -> spawnAtLocation(level, stack));
+		spawnAtLocation(level, lamp.giveBack());
 		slips.removeAllItems().forEach(stack -> spawnAtLocation(level, stack));
 	}
 
@@ -506,13 +509,22 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 	}
 
 	boolean holdsLight() {
-		return company.holdsLight();
+		return lamp.isLit();
 	}
 
-	void showsLantern(boolean now) {
-		if (now != entityData.get(LANTERN)) {
-			entityData.set(LANTERN, now);
+	Lantern lamp() {
+		return lamp;
+	}
+
+	void holdsUp(ItemStack lantern) {
+		if (!ItemStack.matches(lantern, entityData.get(LANTERN))) {
+			entityData.set(LANTERN, lantern.copy());
 		}
+	}
+
+	/** The one in its hand, or nothing. */
+	public ItemStack lantern() {
+		return entityData.get(LANTERN);
 	}
 
 	public boolean isHoused() {
@@ -532,7 +544,7 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 	}
 
 	public ItemStack shown() {
-		return entityData.get(LANTERN) ? new ItemStack(net.minecraft.world.item.Items.LANTERN) : entityData.get(SHOWN);
+		return entityData.get(SHOWN);
 	}
 
 	public Optional<Component> speech() {
@@ -634,6 +646,7 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 		if ((tickCount + getId()) % LIVES_EVERY == 0 || tickCount <= 1) {
 			live(level);
 		}
+		lamp.tick(level);
 		if (rights == null) {
 			wandering.tick(level);
 			return;
@@ -1063,6 +1076,8 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 			}
 			wandering.trust();
 			level.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.1, getZ(), 3, 0.2, 0.1, 0.2, 0);
+		} else if (held.is(HouseholdTags.LANTERNS) && !isYoung() && (rights == null || isOwnedBy(player)) && !lamp.isLike(held)) {
+			takeLantern(level, someone, held);
 		} else if (rights != null && !isOwnedBy(player)) {
 			someone.sendOverlayMessage(Words.text("not_yours", getName()));
 		} else if (isYoung()) {
@@ -1080,6 +1095,21 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 			ElfMenu.open(someone, this, held.isEmpty() && player.isSecondaryUseActive() && wearsShackles());
 		}
 		return InteractionResult.SUCCESS_SERVER;
+	}
+
+	/** The one it had comes back. A wild one trusts whoever gives it a light. */
+	private void takeLantern(ServerLevel level, ServerPlayer player, ItemStack held) {
+		wake(level);
+		ItemStack before = lamp.take(held.consumeAndReturn(1, player));
+		if (!before.isEmpty()) {
+			player.getInventory().placeItemBackInInventory(before, Prediction.PREDICTED);
+		}
+		if (rights == null) {
+			wandering.trust();
+			level.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.1, getZ(), 3, 0.2, 0.1, 0.2, 0);
+		}
+		Blocks.LANTERN.defaultBlockState().getSounds(level).placeSound().ifPresent(sound -> playSound(sound.value(), 0.6F, 1.3F));
+		player.sendOverlayMessage(Words.text("elf.takes_lantern", getName()));
 	}
 
 	/** Two who are both given some court. A young one grows a little faster by it. */
@@ -1165,7 +1195,7 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 		}
 	}
 
-	/** All it had is left where it was: its bag, the slips and the shackles. */
+	/** All it had is left where it was: its bag, its lantern, the slips and the shackles. */
 	@Override
 	protected void dropEquipment(ServerLevel level) {
 		super.dropEquipment(level);
@@ -1283,6 +1313,7 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 		output.putInt("wish", wish.ordinal());
 		output.putBoolean("picks_up", picksUp);
 		bag.save(output);
+		lamp.save(output);
 		var written = new ArrayList<ItemStack>();
 		for (int i = 0; i < SLIPS; i++) {
 			if (!slips.getItem(i).isEmpty()) {
@@ -1317,6 +1348,7 @@ public final class Elf extends PathfinderMob implements ContainerUser {
 		}
 		picksUp = input.getBooleanOr("picks_up", false);
 		bag.load(input);
+		lamp.load(input);
 		showBag();
 		slips.clearContent();
 		List<ItemStack> written = input.read("slips", ItemStack.CODEC.listOf()).orElse(List.of());

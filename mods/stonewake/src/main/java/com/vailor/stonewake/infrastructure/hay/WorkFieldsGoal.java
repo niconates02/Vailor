@@ -46,6 +46,8 @@ final class WorkFieldsGoal extends Goal {
 
 	/** The plant it is busy with, if any. */
 	private Fields.@Nullable Task task;
+	/** What it goes to that chest for. */
+	private Predicate<ItemStack> wanted = stack -> false;
 	/** The chest it goes to now, before the plant. */
 	private @Nullable BlockPos chest;
 	private int walked;
@@ -114,6 +116,14 @@ final class WorkFieldsGoal extends Goal {
 	private boolean choose() {
 		ServerLevel level = (ServerLevel) golem.level();
 		boolean day = golem.isDaytime();
+		if (day && !golem.inHand().isEmpty() && !golem.fields().anythingRipe()) {
+			// It has more seeds in its hand: on to the next bed with them.
+			Fields.Task more = golem.fields().nextToSow(bed -> fits(golem.inHand(), bed));
+			if (more != null && golem.fields().claim(level, more)) {
+				task = more;
+				return true;
+			}
+		}
 		putHandAway();
 		if (!golem.inHand().isEmpty() || Bundle.isDue(golem.carries(), day && !golem.isStuck() && golem.fields().anythingRipe())) {
 			return goToStore();
@@ -132,7 +142,16 @@ final class WorkFieldsGoal extends Goal {
 		}
 		task = next;
 		if (next.what() == Fields.What.FEED || next.what() == Fields.What.SOW) {
-			chest = golem.fields().stores().holding(wantedFor(next));
+			wanted = wantedFor(next);
+			chest = golem.fields().stores().holding(wanted);
+			if (chest == null && next.what() == Fields.What.SOW && next.bed() == null) {
+				// Better something else than nothing.
+				wanted = stack -> Plants.sownWith(stack) != null;
+				chest = golem.fields().stores().holding(wanted);
+				if (chest == null) {
+					golem.fields().noSeeds();
+				}
+			}
 			if (chest == null) {
 				golem.fields().done(next);
 				task = null;
@@ -167,12 +186,17 @@ final class WorkFieldsGoal extends Goal {
 		if (task.what() == Fields.What.FEED) {
 			return stack -> stack.is(Items.BONE_MEAL);
 		}
-		ItemStack seed = seed(task);
-		return stack -> !seed.isEmpty() && ItemStack.isSameItem(stack, seed);
+		return stack -> fits(stack, task);
 	}
 
-	private ItemStack seed(Fields.Task task) {
-		return task.bed() == null ? ItemStack.EMPTY : task.bed().crop().defaultBlockState().getCloneItemStack(golem.level(), task.pos().above(), false);
+	/** Whether this is the seed for that bed. */
+	private boolean fits(ItemStack stack, Fields.Task task) {
+		Block crop = golem.fields().cropFor((ServerLevel) golem.level(), task);
+		return crop == null ? Plants.sownWith(stack) != null : ItemStack.isSameItem(stack, seed(task.pos(), crop));
+	}
+
+	private ItemStack seed(BlockPos soil, Block crop) {
+		return crop.defaultBlockState().getCloneItemStack(golem.level(), soil.above(), false);
 	}
 
 	// ---- On the way and there
@@ -241,7 +265,7 @@ final class WorkFieldsGoal extends Goal {
 		}
 		if (working == REACHES_IN_AT) {
 			if (task != null) {
-				golem.take(Stores.takeOne(container, wantedFor(task)));
+				golem.take(Stores.take(container, wanted, task.what() == Fields.What.SOW ? golem.fields().handful() : 1));
 			} else {
 				unload(pos, container);
 			}
@@ -330,7 +354,8 @@ final class WorkFieldsGoal extends Goal {
 	}
 
 	private void sow(ServerLevel level, Fields.Task task) {
-		Block crop = task.bed().crop();
+		Block belongs = golem.fields().cropFor(level, task);
+		Block crop = belongs != null && ItemStack.isSameItem(golem.inHand(), seed(task.pos(), belongs)) ? belongs : Plants.sownWith(golem.inHand());
 		BlockState young = crop instanceof CropBlock plant ? plant.getStateForAge(0) : crop.defaultBlockState();
 		BlockPos above = task.pos().above();
 		if (golem.inHand().isEmpty() || !(crop instanceof CropBlock || crop instanceof StemBlock) || !young.canSurvive(level, above)) {

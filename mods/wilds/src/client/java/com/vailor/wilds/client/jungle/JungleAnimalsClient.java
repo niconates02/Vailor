@@ -13,7 +13,8 @@ public final class JungleAnimalsClient {
 				"monkey_brown", "monkey_golden", "monkey_dark");
 		PetRenderer.register(JungleAnimals.MACAW, JungleBirdModel::new, JungleBirdModel::createMacaw, 0.5F, 0.25F,
 				"macaw_scarlet", "macaw_blue", "macaw_green", "macaw_hyacinth");
-		PetRenderer.register(JungleAnimals.TOUCAN, JungleBirdModel::new, JungleBirdModel::createToucan, 0.5F, 0.25F, "toucan");
+		PetRenderer.register(JungleAnimals.TOUCAN, JungleBirdModel::new, JungleBirdModel::createToucan, 0.5F, 0.25F,
+				"toucan", "toucan_keel");
 		PetRenderer.register(JungleAnimals.TIGER, TigerModel::new, TigerModel::createLayer, 0.5F, 0.7F,
 				"tiger", "tiger_white");
 		PetRenderer.register(JungleAnimals.GORILLA, GorillaModel::new, GorillaModel::createLayer, 0.5F, 0.8F,

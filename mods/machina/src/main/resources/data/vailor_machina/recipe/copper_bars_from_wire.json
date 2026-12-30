@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "copper_bars",
+	"key": {
+		"W": "#c:wires/copper"
+	},
+	"pattern": [
+		"WWW",
+		"WWW"
+	],
+	"result": {
+		"id": "minecraft:copper_bars",
+		"count": 8
+	}
+}

@@ -35,6 +35,8 @@ public final class HouseholdTags {
 	public static final TagKey<Item> FUEL = item("fuel");
 	/** Given to two house elves, it makes them court. Other mods add to it. */
 	public static final TagKey<Item> COURTING_FOOD = item("elf_courting_food");
+	/** What an elf takes in its hand to light the way. */
+	public static final TagKey<Item> LANTERNS = item("elf_lanterns");
 	public static final TagKey<Item> NOT_A_MEAL = item("not_a_meal");
 
 	private HouseholdTags() {

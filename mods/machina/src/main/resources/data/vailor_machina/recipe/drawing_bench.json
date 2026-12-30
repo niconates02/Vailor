@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"P": "#minecraft:planks",
+		"S": "vailor_machina:shaft",
+		"#": "#minecraft:logs",
+		"I": "#c:plates/iron",
+		"B": "#minecraft:stone_crafting_materials"
+	},
+	"pattern": [
+		"P P",
+		"S#S",
+		"BIB"
+	],
+	"result": {
+		"id": "vailor_machina:drawing_bench"
+	}
+}

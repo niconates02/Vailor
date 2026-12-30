@@ -1,19 +1,47 @@
 {
-	"variants": {
-		"facing=north": {
-			"model": "vailor_harvest:block/skillet"
+	"multipart": [
+		{
+			"when": {
+				"facing": "north"
+			},
+			"apply": {
+				"model": "vailor_harvest:block/skillet"
+			}
 		},
-		"facing=east": {
-			"model": "vailor_harvest:block/skillet",
-			"y": 90
+		{
+			"when": {
+				"facing": "east"
+			},
+			"apply": {
+				"model": "vailor_harvest:block/skillet",
+				"y": 90
+			}
 		},
-		"facing=south": {
-			"model": "vailor_harvest:block/skillet",
-			"y": 180
+		{
+			"when": {
+				"facing": "south"
+			},
+			"apply": {
+				"model": "vailor_harvest:block/skillet",
+				"y": 180
+			}
 		},
-		"facing=west": {
-			"model": "vailor_harvest:block/skillet",
-			"y": 270
+		{
+			"when": {
+				"facing": "west"
+			},
+			"apply": {
+				"model": "vailor_harvest:block/skillet",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"stand": "true"
+			},
+			"apply": {
+				"model": "vailor_core:block/fire_stand"
+			}
 		}
-	}
+	]
 }

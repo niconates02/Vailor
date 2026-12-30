@@ -39,12 +39,10 @@ page("hound", "Hound", """Finds animals. Crouch and show it what the animal eats
 page("terrier", "Terrier", """Finds buried things: suspicious sand and gravel, and chests nobody has opened. Crouch and show it any item. It digs, you take the find.""", creature=W+"terrier")
 page("mountain_dog", "Mountain dog", """Lives near cold villages. Beside it nobody freezes. Right-click with a chest to give it a pack, crouch and click to open it.""", creature=W+"mountain_dog")
 page("riding", "Animals to ride", """Win it, then right-click with a saddle. Right-click again to get on.""" + """
-[Zebra](wilds/zebra): the fastest.
-[Moose](wilds/moose): swims rivers.
+[Moose](wilds/moose): the best jumper. Swims rivers.
 [Elephant](wilds/elephant): carries a chest.
 They need 7 to 10 meals. Count on four days.""", items=["minecraft:saddle"])
-page("zebra", "Zebra", """Savanna. Likes wheat, carrots and apples. Eight meals, two a day. Faster than nearly any horse. Hold the jump key for a long leap.""", creature=W+"zebra")
-page("moose", "Moose", """Taiga, swamps and snowy woods. Likes sweet berries and apples. Too near, and it charges. Ridden, it steps over walls and swims with you.""", creature=W+"moose")
+page("moose", "Moose", """Taiga, swamps and snowy woods. Likes sweet berries and apples. Too near, and it charges. Ridden, it leaps (hold the jump key), steps over walls and swims with you.""", creature=W+"moose")
 page("bear", "Bear", """Every wood has its own bear. Likes salmon, berries and honeycomb. If it roars, back away. Never go near a cub. Tame, it fights for you. Old chests rarely hold *spiked armor* for it.""", creature=W+"bear")
 page("elephant", "Elephant", """Savanna. Likes melon, apples and sugar cane. Keep off its young. It remembers who hurt its family. Right-click with a chest to load it.""", creature=W+"elephant")
 page("otter", "Otter", """Rivers. Likes fish. Brings you things that lie about, and every few minutes dives up a find: clay, fish, gold bits, rarely an emerald.""", creature=W+"otter")
@@ -61,13 +59,18 @@ page("small_pets", "More small pets", """*Gecko* and *hedgehog* eat pests.
 *Capybara* calms angry animals.
 *Roadrunner* keeps snakes and scorpions away.""")
 page("fennec", "Fennec fox", """Desert, by night. Likes berries, rabbit and eggs. It hears what moves under the ground and points its nose there. Dig with care: it may be a monster.""", creature=W+"fennec")
-page("woods", "Where: woods", """*Forest:* deer, boar, bear, raccoon, owl, skunk, snake, hedgehog.
-*Taiga:* bear, moose, deer, owl, ferret.
-*Plains and meadow:* bison, thrumhorn, hedgehog, ferret, duck, snake.
-*Mountains:* eagle, guinea pig.
+page("woods", "Where: woods", """*Forest:* deer, boar, bear, raccoon, owl, skunk, snake, hedgehog, squirrel, woodpecker.
+*Taiga:* bear, moose, deer, owl, ferret, squirrel, woodpecker.
+*Plains and meadow:* bison, thrumhorn, hedgehog, ferret, duck, snake.""")
+page("hills", "Where: hills", """*Mountains:* eagle, guinea pig.
 *Cherry grove:* red panda, guinea pig, butterfly.""")
+page("squirrel", "Squirrel", """Woods, by day. Red or gray. It runs up a trunk when you come near: crouch, or hold seeds. It buries nuts, and rarely a tree grows where it forgot one. Likes seeds, apples and berries.""", creature=W+"squirrel")
+page("woodpecker", "Woodpecker", """Woods, by day. Follow the drumming and look up: it clings to a trunk. It does not harm the tree. At night it sleeps there. Likes seeds and berries.""", creature=W+"woodpecker")
 page("thrumhorn", "Thrumhorn", """Plains and savanna. The herd hums while all is well. If the hum stops, danger is near: look around. Likes wheat and beetroot.""", creature=W+"thrumhorn")
-page("hot_lands", "Where: hot lands", """*Savanna:* elephant, lion, zebra, giraffe, rhino, hyena, tortoise.
+page("zebra", "Zebra", """Savanna, in herds, often beside giraffes. When a giraffe runs, they all run. Wild for good: nobody tames or rides one. Two fed with wheat, carrots or apples have a foal.""", creature=W+"zebra")
+page("gazelle", "Gazelle", """Savanna, in herds, often among zebras. It sees you early and leaves in high leaps. Bucks have long horns, does short ones. Two fed with wheat, carrots or apples have a fawn.""", creature=W+"gazelle")
+page("warthog", "Warthog", """Savanna, in small families. It kneels to eat, and runs with its tail straight up. Do not hit one that has piglets near: it charges once. Likes beetroot, carrots, potatoes and mushrooms.""", creature=W+"warthog")
+page("hot_lands", "Where: hot lands", """*Savanna:* elephant, lion, zebra, gazelle, warthog, giraffe, rhino, hyena, tortoise.
 *Desert:* fennec fox, hamster, roadrunner, scorpion, rattlesnake, lizard.
 *Badlands:* roadrunner, scorpion, rattlesnake, tortoise.
 *Jungle:* monkey, macaw, toucan, gorilla, tiger, anaconda, chameleon.""")

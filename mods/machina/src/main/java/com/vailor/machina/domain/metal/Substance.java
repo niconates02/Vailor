@@ -11,8 +11,8 @@ package com.vailor.machina.domain.metal;
  * @param color as it looks when cold, 0xRRGGBB
  */
 public record Substance(String id, Kind kind, int meltsAt, String home, String piece, boolean mined, String beside, int color) {
-	/** Gems and dusts never melt alone. They wait whole in the pot until they complete an alloy. */
+	/** Gems, dusts and what gives only its carbon never melt alone. They wait whole in the pot until they complete an alloy. */
 	public enum Kind {
-		METAL, GEM, DUST
+		METAL, GEM, DUST, FUEL
 	}
 }

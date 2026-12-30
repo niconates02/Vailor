@@ -1,18 +1,33 @@
 {
 	"variants": {
-		"facing=north": {
+		"facing=north,half=lower": {
 			"model": "vailor_machina:block/converter"
 		},
-		"facing=east": {
+		"facing=north,half=upper": {
+			"model": "vailor_machina:block/converter_upper"
+		},
+		"facing=east,half=lower": {
 			"model": "vailor_machina:block/converter",
 			"y": 90
 		},
-		"facing=south": {
+		"facing=east,half=upper": {
+			"model": "vailor_machina:block/converter_upper",
+			"y": 90
+		},
+		"facing=south,half=lower": {
 			"model": "vailor_machina:block/converter",
 			"y": 180
 		},
-		"facing=west": {
+		"facing=south,half=upper": {
+			"model": "vailor_machina:block/converter_upper",
+			"y": 180
+		},
+		"facing=west,half=lower": {
 			"model": "vailor_machina:block/converter",
+			"y": 270
+		},
+		"facing=west,half=upper": {
+			"model": "vailor_machina:block/converter_upper",
 			"y": 270
 		}
 	}

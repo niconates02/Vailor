@@ -4,6 +4,7 @@ import com.vailor.wilds.client.kit.AnimalRenderState;
 import com.vailor.wilds.client.pets.PetModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -28,11 +29,19 @@ public class ButterflyModel extends PetModel {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
 		PartDefinition all = root.addOrReplaceChild("all", CubeListBuilder.create()
-				.texOffs(0, 0).addBox(-0.5F, -1, -2.5F, 1, 1, 5)
-				.texOffs(12, 0).addBox(-1.5F, -2.5F, -4.5F, 3, 2, 2), PartPose.offset(0, 23.5F, 0));
+				.texOffs(0, 0).addBox(-0.5F, -1, -2.5F, 1, 1, 5), PartPose.offset(0, 23.5F, 0));
+		feeler(all, "left_feeler", 1);
+		feeler(all, "right_feeler", -1);
 		wings(all, "left_wings", 1);
 		wings(all, "right_wings", -1);
 		return LayerDefinition.create(mesh, 32, 32);
+	}
+
+	/** A thin rod from the head, forward, up and outward. */
+	private static void feeler(PartDefinition all, String name, int side) {
+		all.addOrReplaceChild(name, CubeListBuilder.create()
+				.texOffs(12, 0).addBox(-0.5F, -0.5F, -2.8F, 1, 1, 3, new CubeDeformation(-0.36F)),
+				PartPose.offsetAndRotation(0.25F * side, -0.8F, -2.2F, -0.55F, -0.4F * side, 0));
 	}
 
 	private static void wings(PartDefinition all, String name, int side) {

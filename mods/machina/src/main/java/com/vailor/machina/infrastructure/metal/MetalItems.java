@@ -8,6 +8,7 @@ import com.vailor.machina.domain.metal.Substance;
 import com.vailor.machina.domain.metal.Washing;
 import com.vailor.machina.domain.metal.Worth;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -27,6 +28,13 @@ public final class MetalItems {
 
 	private static final MetalBook BOOK = Metallurgy.BOOK;
 	private static final List<Rule> RULES = new ArrayList<>();
+	private static final Map<String, Integer> INGOTS_IN = Map.of("sword", 2, "spear", 1, "pickaxe", 3, "axe", 3, "shovel", 1, "hoe", 2, "helmet", 5,
+			"chestplate", 8, "leggings", 7, "boots", 4);
+
+	/** Filled when a crucible first asks, for by then there is gear. */
+	private static final class Scrap {
+		static final Map<Item, Mix> ALL = scrap();
+	}
 
 	static {
 		for (Substance substance : BOOK.substances()) {
@@ -45,6 +53,7 @@ public final class MetalItems {
 				}
 				case GEM -> rule(common("gems/" + id), id, Worth.INGOT);
 				case DUST -> rule(common("dusts/" + id), id, Worth.INGOT);
+				case FUEL -> rule(common("fuels/" + id), id, Worth.INGOT);
 			}
 		}
 		BOOK.alloys().forEach(alloy -> metal(alloy.id()));
@@ -58,6 +67,9 @@ public final class MetalItems {
 		rule(common("nuggets/" + id), id, Worth.NUGGET);
 		rule(common("storage_blocks/" + id), id, Worth.BLOCK);
 		rule(common("plates/" + id), id, Worth.INGOT);
+		if (Metallurgy.DRAWN.contains(id)) {
+			rule(common("wires/" + id), id, Worth.WIRE);
+		}
 	}
 
 	private static void rule(Identifier tag, String id, int grains) {
@@ -83,6 +95,25 @@ public final class MetalItems {
 			}
 		}
 		return Mix.EMPTY;
+	}
+
+	/** What this brings into a crucible: metal, or old gear at a third of what went into it. Enchanted gear is nobody's scrap. */
+	static Mix melted(ItemStack stack) {
+		return stack.isEnchanted() ? of(stack) : Scrap.ALL.getOrDefault(stack.getItem(), of(stack));
+	}
+
+	private static Map<Item, Mix> scrap() {
+		Map<Item, Mix> scrap = new HashMap<>();
+		INGOTS_IN.forEach((kind, ingots) -> {
+			Metallurgy.GEAR.forEach(gear -> scrap.put(item(MachinaMod.MOD_ID, gear.id() + "_" + kind), BOOK.made(gear.id(), ingots * Worth.SCRAP)));
+			Map.of("iron", "iron", "copper", "copper", "golden", "gold").forEach((name, id) -> scrap.put(item("minecraft", name + "_" + kind),
+					BOOK.made(id, ingots * Worth.SCRAP)));
+		});
+		return Map.copyOf(scrap);
+	}
+
+	private static Item item(String home, String name) {
+		return BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath(home, name)).orElseThrow();
 	}
 
 	/** The metal whose raw ore this is. */
@@ -140,6 +171,11 @@ public final class MetalItems {
 		}
 		parts.removeIf(ItemStack::isEmpty);
 		return parts;
+	}
+
+	/** One of the six shades of a metal, 0 the darkest. */
+	static int shade(String id, int which) {
+		return Metallurgy.SHADES.get(id).get(which);
 	}
 
 	static Component name(String id) {

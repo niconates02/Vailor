@@ -1,0 +1,86 @@
+{
+	"entity.gremlin.ambient": {
+		"subtitle": "subtitles.vailor_machina.entity.gremlin.ambient",
+		"sounds": [
+			{
+				"name": "minecraft:entity.pillager.ambient",
+				"type": "event",
+				"volume": 0.6,
+				"pitch": 1.75
+			},
+			{
+				"name": "minecraft:entity.witch.ambient",
+				"type": "event",
+				"volume": 0.5,
+				"pitch": 1.8
+			}
+		]
+	},
+	"entity.gremlin.laugh": {
+		"subtitle": "subtitles.vailor_machina.entity.gremlin.laugh",
+		"sounds": [
+			{
+				"name": "minecraft:entity.witch.celebrate",
+				"type": "event",
+				"volume": 0.7,
+				"pitch": 1.7
+			},
+			{
+				"name": "minecraft:entity.pillager.celebrate",
+				"type": "event",
+				"volume": 0.6,
+				"pitch": 1.8
+			}
+		]
+	},
+	"entity.gremlin.hurt": {
+		"subtitle": "subtitles.vailor_machina.entity.gremlin.hurt",
+		"sounds": [
+			{
+				"name": "minecraft:entity.vex.hurt",
+				"type": "event",
+				"volume": 0.8,
+				"pitch": 0.8
+			}
+		]
+	},
+	"entity.gremlin.death": {
+		"subtitle": "subtitles.vailor_machina.entity.gremlin.death",
+		"sounds": [
+			{
+				"name": "minecraft:entity.vex.death",
+				"type": "event",
+				"volume": 0.8,
+				"pitch": 0.75
+			}
+		]
+	},
+	"entity.gremlin.tinker": {
+		"subtitle": "subtitles.vailor_machina.entity.gremlin.tinker",
+		"sounds": [
+			{
+				"name": "minecraft:entity.iron_golem.repair",
+				"type": "event",
+				"volume": 0.5,
+				"pitch": 1.5
+			}
+		]
+	},
+	"entity.gremlin.jam": {
+		"subtitle": "subtitles.vailor_machina.entity.gremlin.jam",
+		"sounds": [
+			{
+				"name": "minecraft:block.grindstone.use",
+				"type": "event",
+				"volume": 0.7,
+				"pitch": 0.6
+			},
+			{
+				"name": "minecraft:entity.item.break",
+				"type": "event",
+				"volume": 0.9,
+				"pitch": 0.6
+			}
+		]
+	}
+}

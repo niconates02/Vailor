@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Predicate;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelResolver;
+import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -18,9 +20,12 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.EntityAttachment;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
 final class ElfRenderer extends MobRenderer<Elf, ElfRenderState, ElfModel> {
@@ -28,17 +33,22 @@ final class ElfRenderer extends MobRenderer<Elf, ElfRenderState, ElfModel> {
 	private static final int LETTERS_PER_LINE = 32;
 	private static final float LINE_HEIGHT = 0.26F;
 
+	private static final BlockDisplayContext IN_HAND = BlockDisplayContext.create();
+
 	private final ItemModelResolver items;
+	private final BlockModelResolver blocks;
 
 	ElfRenderer(EntityRendererProvider.Context context) {
 		super(context, new ElfModel(context.bakeLayer(ElfModel.LAYER)), 0.25F);
 		items = context.getItemModelResolver();
+		blocks = context.getBlockModelResolver();
 		addLayer(new Eyes(this));
 		addLayer(new Cloth(this, new ElfModel(context.bakeLayer(ElfModel.CLOTH_LAYER))));
 		addLayer(new Hair(this, new ElfModel(context.bakeLayer(ElfModel.HAIR_LAYER))));
 		addLayer(new Extra(this, new ShacklesModel(context.bakeLayer(ElfModel.SHACKLES_LAYER)), "shackles", state -> state.shackles));
 		addLayer(new Extra(this, new ElfModel(context.bakeLayer(ElfModel.PACK_LAYER)), "pack", state -> state.pack));
 		addLayer(new Burden(this));
+		addLayer(new Light(this));
 	}
 
 	static Identifier texture(String part, Enum<?> which) {
@@ -63,6 +73,11 @@ final class ElfRenderer extends MobRenderer<Elf, ElfRenderState, ElfModel> {
 		state.gathering = elf.isGathering();
 		items.updateForLiving(state.load, state.asleep ? ItemStack.EMPTY : elf.shown(), ItemDisplayContext.FIXED, elf);
 		state.loadIsBlock = state.load.usesBlockLight();
+		if (elf.lantern().getItem() instanceof BlockItem lantern && !state.asleep) {
+			blocks.update(state.lantern, lantern.getBlock().defaultBlockState().trySetValue(BlockStateProperties.HANGING, !state.sitting), IN_HAND);
+		} else {
+			state.lantern.clear();
+		}
 		state.speech = state.distanceToCameraSq > HEARD_WITHIN * HEARD_WITHIN ? List.of() : elf.speech().map(text -> wrap(text.getString())).orElse(List.of());
 		if (!state.speech.isEmpty() && state.nameTagAttachment == null) {
 			state.nameTagAttachment = elf.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, elf.getYRot(partialTicks));
@@ -187,11 +202,39 @@ final class ElfRenderer extends MobRenderer<Elf, ElfRenderState, ElfModel> {
 				return;
 			}
 			pose.pushPose();
-			getParentModel().toHands(pose);
+			getParentModel().toHands(pose, state.lantern.isEmpty());
 			pose.rotateDegrees(Axis.YP, 180);
 			float size = state.loadIsBlock ? BLOCK : FLAT;
 			pose.scale(size, size, size);
 			state.load.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
+			pose.popPose();
+		}
+	}
+
+	/** Its lantern hangs from its right hand. When it sits, it has put it on the ground beside it. */
+	private static final class Light extends RenderLayer<ElfRenderState, ElfModel> {
+		private static final float SIZE = 0.5F;
+		private static final int BRIGHT = 13;
+
+		Light(ElfRenderer renderer) {
+			super(renderer);
+		}
+
+		@Override
+		public void submit(PoseStack pose, SubmitNodeCollector collector, int light, ElfRenderState state, float yRot, float xRot) {
+			if (state.lantern.isEmpty()) {
+				return;
+			}
+			pose.pushPose();
+			if (state.sitting) {
+				pose.translate(-6 / 16F, 24 / 16F, -2 / 16F);
+			} else {
+				getParentModel().toLantern(pose, state);
+			}
+			pose.scale(-SIZE, -SIZE, SIZE);
+			pose.translate(-0.5F, state.sitting ? 0 : -1, -0.5F);
+			int glow = LightCoordsUtil.withBlock(light, Math.max(BRIGHT, LightCoordsUtil.block(light)));
+			state.lantern.submit(pose, collector, glow, OverlayTexture.NO_OVERLAY, state.outlineColor);
 			pose.popPose();
 		}
 	}

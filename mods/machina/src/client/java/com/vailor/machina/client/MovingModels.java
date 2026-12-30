@@ -54,8 +54,16 @@ enum MovingModels {
 	ROPE("rope"),
 	CONVERTER_VESSEL("converter_vessel"),
 	HAMMER("hammer"),
-	HAMMER_CAM("hammer_cam"),
+	/** Two flywheels on one axle, between which the hammer hangs. */
+	HAMMER_WHEELS("hammer_wheels"),
 	ROLLER("roller"),
+	/** The drum of the drawing bench with its wire. */
+	WIRE_DRUM("wire_drum"),
+	LATHE_WHEEL("lathe_wheel"),
+	/** What is between the centers of the lathe. */
+	LATHE_WORK("lathe_work"),
+	PRESS_RAM("press_ram"),
+	PRESS_WHEELS("press_wheels"),
 	/** The top of what is in a crucible, tinted. The only one with a corner of the block for its origin. */
 	MELT("melt");
 

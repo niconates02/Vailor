@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:turning",
+	"ingredient": "minecraft:purpur_block",
+	"result": {
+		"id": "minecraft:purpur_pillar",
+		"count": 2
+	},
+	"turns": 3
+}

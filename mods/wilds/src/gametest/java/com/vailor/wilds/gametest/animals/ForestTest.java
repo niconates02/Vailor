@@ -251,7 +251,7 @@ public final class ForestTest {
 		}
 		Boar boar = spawn(helper, ForestAnimals.BOAR, 6.5, 1, 11.5);
 		helper.startSequence()
-				.thenWaitUntil(() -> check(helper, !finds(helper).isEmpty(), "found nothing yet"))
+				.thenWaitUntil(() -> check(helper, !finds(helper).isEmpty(), "found nothing yet, at " + helper.relativePos(boar.blockPosition()) + " on " + boar.getBlockStateOn() + ", " + boar.getPose() + ", resting " + boar.isResting()))
 				.thenExecute(() -> check(helper, finds(helper).size() == 1, "too much at once"))
 				.thenExecuteFor(1200, () -> check(helper, finds(helper).size() == 1, "found more the same day"))
 				.thenExecute(() -> {

@@ -16,7 +16,11 @@ import com.vailor.machina.infrastructure.WaterWheelBlockEntity;
 import com.vailor.machina.infrastructure.WindlassBlockEntity;
 import com.vailor.machina.infrastructure.metal.ConverterBlockEntity;
 import com.vailor.machina.infrastructure.metal.CrucibleBlockEntity;
+import com.vailor.machina.infrastructure.metal.DrawingBenchBlockEntity;
+import com.vailor.machina.infrastructure.metal.LatheBlockEntity;
+import com.vailor.machina.infrastructure.metal.PlatingBathBlockEntity;
 import com.vailor.machina.infrastructure.metal.RollingMillBlockEntity;
+import com.vailor.machina.infrastructure.metal.StampingPressBlockEntity;
 import com.vailor.machina.infrastructure.metal.TripHammerBlockEntity;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
@@ -38,6 +42,7 @@ public final class MachinaClient implements ClientModInitializer {
 
 		MovingModels.register();
 		AlloyTrims.register();
+		GremlinRenderer.register();
 		renderer("turning", TurningRenderer.<TurningBlockEntity>big());
 		renderer("hand_crank", TurningRenderer.<HandCrankBlockEntity>small());
 		renderer("water_wheel", TurningRenderer.<WaterWheelBlockEntity>big());
@@ -51,8 +56,12 @@ public final class MachinaClient implements ClientModInitializer {
 		renderer("cinderwheel", TurningRenderer.<CinderwheelBlockEntity>small());
 		renderer("gristjaw", TurningRenderer.<GristjawBlockEntity>small());
 		renderer("crucible", (BlockEntityRendererProvider<CrucibleBlockEntity, CrucibleRenderer.State>) CrucibleRenderer::new);
-		renderer("trip_hammer", TurningRenderer.<TripHammerBlockEntity>small());
-		renderer("rolling_mill", TurningRenderer.<RollingMillBlockEntity>small());
+		renderer("plating_bath", (BlockEntityRendererProvider<PlatingBathBlockEntity, PlatingBathRenderer.State>) PlatingBathRenderer::new);
+		renderer("trip_hammer", TurningRenderer.<TripHammerBlockEntity>big());
+		renderer("rolling_mill", TurningRenderer.<RollingMillBlockEntity>big());
+		renderer("drawing_bench", TurningRenderer.<DrawingBenchBlockEntity>big());
+		renderer("lathe", TurningRenderer.<LatheBlockEntity>big());
+		renderer("stamping_press", TurningRenderer.<StampingPressBlockEntity>big());
 		renderer("converter", (BlockEntityRendererProvider<ConverterBlockEntity, ConverterRenderer.State>) context -> new ConverterRenderer());
 	}
 

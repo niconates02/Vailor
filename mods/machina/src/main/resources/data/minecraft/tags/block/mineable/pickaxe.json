@@ -39,6 +39,12 @@
 		"vailor_machina:diamond_steel_block",
 		"vailor_machina:netherite_steel_block",
 		"vailor_machina:trip_hammer",
-		"vailor_machina:rolling_mill"
+		"vailor_machina:rolling_mill",
+		"vailor_machina:carbon_steel_block",
+		"vailor_machina:coke_oven",
+		"vailor_machina:drawing_bench",
+		"vailor_machina:lathe",
+		"vailor_machina:stamping_press",
+		"vailor_machina:plating_bath"
 	]
 }

@@ -60,11 +60,11 @@ summon vailor_wilds:lion 7422.7 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation
 summon vailor_wilds:lion 7419.3 -60 5.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[215f,0f],Variant:1}
 summon vailor_wilds:lion 7417.5 -60 4.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[230f,0f],Variant:0,Age:-24000}
 
-# -- Zebras, one with a rider (camera: tp @s 7480.5 -60 0.5 0 10, facing south)
+# -- Zebras (camera: tp @s 7480.5 -60 0.5 0 10, facing south)
 tp @s 7480.5 -60 0.5 0 10
 summon vailor_wilds:zebra 7483.3 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[130f,0f]}
 summon vailor_wilds:zebra 7480.3 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[200f,0f]}
-summon vailor_wilds:zebra 7477.1 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[240f,0f],Owner:[I;0,0,0,1],equipment:{saddle:{id:"minecraft:saddle",count:1}},Passengers:[{id:"minecraft:mannequin",hide_description:1b}]}
+summon vailor_wilds:zebra 7477.1 -60 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[240f,0f]}
 
 # -- Hyenas (camera: tp @s 7540.5 -60 0.5 0 15, facing south)
 tp @s 7540.5 -60 0.5 0 15

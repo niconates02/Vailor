@@ -48,9 +48,9 @@ public class GorillaModel extends PetModel {
 				.texOffs(106, 6).addBox(4, -2, -1, 1, 2, 2)
 				.texOffs(106, 6).mirror().addBox(-5, -2, -1, 1, 2, 2),
 				PartPose.offsetAndRotation(0, -5, -17, -SLOPE, 0, 0));
-		// The crown rises to the back and runs into the heavy neck.
+		// The crown stands in one step on top and runs into the heavy neck.
 		head.addOrReplaceChild("crown", CubeListBuilder.create()
-				.texOffs(80, 0).addBox(-3, 0, 0, 6, 3, 7), PartPose.offsetAndRotation(0, -6.6F, -4.2F, 0.28F, 0, 0));
+				.texOffs(80, 0).addBox(-3, -2, 0, 6, 2, 6), PartPose.offset(0, -6, -3.5F));
 		body.addOrReplaceChild("nape", CubeListBuilder.create()
 				.texOffs(50, 16).addBox(-5, 0, 0, 10, 4, 9), PartPose.offsetAndRotation(0, -10.6F, -16.5F, -0.16F, 0, 0));
 		arm(body, "left_arm", 1);

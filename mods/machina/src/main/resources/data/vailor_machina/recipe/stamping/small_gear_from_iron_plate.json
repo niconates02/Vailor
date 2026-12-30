@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:stamping",
+	"ingredient": "#c:plates/iron",
+	"result": {
+		"id": "vailor_machina:small_gear",
+		"count": 4
+	},
+	"turns": 3
+}

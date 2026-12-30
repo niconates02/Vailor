@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "iron_chain",
+	"key": {
+		"W": "#c:wires/iron"
+	},
+	"pattern": [
+		"W",
+		"W",
+		"W"
+	],
+	"result": {
+		"id": "minecraft:iron_chain",
+		"count": 2
+	}
+}

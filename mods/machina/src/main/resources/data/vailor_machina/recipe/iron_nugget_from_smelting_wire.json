@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.1,
+	"ingredient": [
+		"vailor_machina:iron_wire"
+	],
+	"result": {
+		"id": "minecraft:iron_nugget",
+		"count": 3
+	}
+}

@@ -3,12 +3,11 @@ package com.vailor.wilds.infrastructure.savanna;
 import com.vailor.wilds.domain.HerdMood;
 import com.vailor.wilds.domain.animal.DailyRhythm;
 import com.vailor.wilds.domain.animal.Habits;
-import com.vailor.wilds.domain.animal.Trust;
 import com.vailor.wilds.infrastructure.kit.AnimalType;
 import com.vailor.wilds.infrastructure.kit.HerdAnimal;
 import com.vailor.wilds.infrastructure.kit.HerdBond;
 import com.vailor.wilds.infrastructure.kit.HerdLife;
-import com.vailor.wilds.infrastructure.mounts.LeapingAnimal;
+import com.vailor.wilds.infrastructure.kit.WildAnimal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -19,6 +18,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -27,6 +27,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,10 +35,10 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
-/** Grazes with giraffes and trusts their eyes. Hard to win, and faster than nearly any horse once it is. */
-public class Zebra extends LeapingAnimal implements HerdAnimal {
+/** Grazes with giraffes and trusts their eyes. Wild for good: nobody tames it, and nobody rides it. */
+public class Zebra extends WildAnimal implements HerdAnimal {
 	private static final double BOLDNESS = 0.3;
-	private static final Habits HABITS = Habits.active(DailyRhythm.ALWAYS).wonBy(new Trust.Rules(8, 2));
+	private static final Habits HABITS = Habits.active(DailyRhythm.ALWAYS);
 	private static final TagKey<Item> FOOD = AnimalType.itemTag("zebra_food");
 	private static final SoundEvent BARK = AnimalType.sound("entity.zebra.bark");
 	private static final SoundEvent HURT = AnimalType.sound("entity.zebra.hurt");
@@ -52,7 +53,7 @@ public class Zebra extends LeapingAnimal implements HerdAnimal {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 22).add(Attributes.MOVEMENT_SPEED, 0.32)
-				.add(Attributes.JUMP_STRENGTH, 0.75).add(Attributes.STEP_HEIGHT, 1).add(Attributes.SAFE_FALL_DISTANCE, 6);
+				.add(Attributes.STEP_HEIGHT, 1).add(Attributes.SAFE_FALL_DISTANCE, 6);
 	}
 
 	@Override
@@ -95,8 +96,21 @@ public class Zebra extends LeapingAnimal implements HerdAnimal {
 
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
+		if (isTame() || isSaddled()) {
+			setFree(level);
+		}
 		bond().tick(level);
 		super.customServerAiStep(level);
+	}
+
+	/** Zebras could once be tamed and ridden. One from such a world goes back to the herd and leaves its saddle behind. */
+	private void setFree(ServerLevel level) {
+		ejectPassengers();
+		spawnAtLocation(level, getItemBySlot(EquipmentSlot.SADDLE).copy());
+		setItemSlot(EquipmentSlot.SADDLE, ItemStack.EMPTY);
+		setTame(false, false);
+		setOwnerReference(null);
+		setOrderedToSit(false);
 	}
 
 	@Override

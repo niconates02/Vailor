@@ -5,13 +5,13 @@ page("start", "Golems", """Five golems work for you, and you build them yourself
 *2.* Beside your field, [build](stonewake/build) a [hay golem](stonewake/hay_golem).
 *3.* Put a chest there. The golem starts to work by itself.""")
 page("build", "Building a golem", "", plan={"key": {"h": "minecraft:hay_block", "p": "minecraft:carved_pumpkin[facing=south]", "g": "minecraft:grass_block"},
-  "steps": [[["", "", "", "ggg"], ["", " h", " h", "ggg"], ["", "", "", "ggg"]], [["", "", "", ""], [" p", "", "", ""]]]},
-  steps=["Stack two blocks of the same kind. See [Which block?](stonewake/blocks)", "Set the carved pumpkin on top, and it comes to life. Always place it last."])
-page("blocks", "Which block?", """Two of one kind, and a carved pumpkin or a jack o'lantern on top:
-*Hay bale:* [hay golem](stonewake/hay_golem).
-*Clay:* [clay golem](stonewake/clay_golem).
-*Mossy cobblestone:* [mossy golem](stonewake/mossy_golem).
-*Block of amethyst:* [amethyst golem](stonewake/amethyst_golem).
+  "steps": [[["", "", "", "ggg"], ["", "", " h", "ggg"], ["", "", "", "ggg"]], [["", "", "", ""], ["", " p", "", ""]]]},
+  steps=["Set down one hay bale or clay block. Others need two, stacked. See [Which block?](stonewake/blocks)", "Set the carved pumpkin on top, and it comes to life. Always place it last."])
+page("blocks", "Which block?", """A carved pumpkin goes on top.
+*One hay bale:* [hay golem](stonewake/hay_golem).
+*One clay:* [clay golem](stonewake/clay_golem).
+*Two mossy cobble:* [mossy golem](stonewake/mossy_golem).
+*Two amethyst:* [amethyst golem](stonewake/amethyst_golem).
 *Obsidian:* [obsidian golem](stonewake/obsidian_golem), in [three sizes](stonewake/obsidian_sizes).""", items=["minecraft:hay_block", "minecraft:clay", "minecraft:mossy_cobblestone", "minecraft:amethyst_block", "minecraft:obsidian", "minecraft:carved_pumpkin"])
 page("orders", "Golem orders", """Right-click it with an empty hand. Each click gives the next order:
 *Rest:* it stands still.
@@ -29,9 +29,9 @@ They never go through a portal alone.
 They never work far from home. To move one, let it *follow* you. At the new place click until it *works* again.
 A golem that dies is gone. It leaves only a little of what it was made of.""")
 page("hay_golem", "Hay golem", """Your farmer. It cuts what is ripe, plants it again and puts the harvest into a chest or barrel. It works by day and rests at night.""", creature=G+"hay_golem")
-page("hay_field", "A field for it", """Build it in the field, near a chest. It works 16 blocks around.
-It also picks berries, cocoa, melons, pumpkins and sugar cane.
-*Bone meal* in the chest helps slow plants, *seeds* mend trampled beds.
+page("hay_field", "A field for it", """Build it in the field, near a chest. It works 16 blocks around, and picks fruit and sugar cane too.
+*Seeds* in the chest: it sows empty farmland, to match the row.
+*Bone meal* helps slow plants.
 Is its back full? Then no chest has room.""", items=["minecraft:chest", "minecraft:bone_meal", "minecraft:wheat_seeds"])
 page("hay_danger", "Keep it safe", """A hay golem cannot fight. Zombies and raiders hunt it, as they hunt iron golems.
 *1.* Put a fence around the field.

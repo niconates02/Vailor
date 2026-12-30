@@ -337,6 +337,7 @@ final class TestHouse {
 			}
 		}
 		for (Elf elf : elves()) {
+			add(goods, elf.lantern());
 			add(goods, elf.wearsShackles() ? new ItemStack(HouseholdContent.SHACKLES) : ItemStack.EMPTY);
 			for (int slot = 0; slot < elf.bag().getContainerSize(); slot++) {
 				add(goods, elf.bag().getItem(slot));

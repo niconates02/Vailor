@@ -9,7 +9,8 @@ public interface HerdAnimal {
 		ELEPHANTS,
 		GRAZERS,
 		DEER,
-		BISON
+		BISON,
+		WARTHOGS
 	}
 
 	Society society();

@@ -78,6 +78,19 @@ public final class KitchenGameTest {
 
 	// --- hearthpot -----------------------------------------------------------------------------
 
+	/** Pot and skillet stand on legs over a campfire, and not over a furnace. */
+	@GameTest
+	public void potsStandOverAnOpenFire(GameTestHelper helper) {
+		for (Block pot : java.util.List.of(CookingContent.HEARTHPOT, CookingContent.SKILLET, CookingContent.CLAY_OVEN)) {
+			helper.setBlock(STATION.below(), Blocks.CAMPFIRE);
+			helper.setBlock(STATION, pot);
+			helper.assertTrue(helper.getBlockState(STATION).getValue(com.vailor.core.game.FireStand.STAND), "over a campfire");
+			helper.setBlock(STATION.below(), Blocks.FURNACE);
+			helper.assertFalse(helper.getBlockState(STATION).getValue(com.vailor.core.game.FireStand.STAND), "over a furnace");
+		}
+		helper.succeed();
+	}
+
 	@GameTest(maxTicks = 600)
 	public void aSoupCooksInAnyOrderAndIsServedInBowls(GameTestHelper helper) {
 		ServerPlayer player = survivor(helper);

@@ -67,15 +67,13 @@ public class MonkeyModel extends PetModel {
 
 	private static void arm(PartDefinition root, String name, float x, boolean right) {
 		root.addOrReplaceChild(name, CubeListBuilder.create().mirror(right)
-				.texOffs(0, 16).addBox(-1, -1, -1, 2, 11, 2)
-				.texOffs(8, 16).addBox(-1, 10, -2, 2, 2, 3), PartPose.offset(x, 12, -2.5F));
+				.texOffs(0, 16).addBox(-1, -1, -1, 2, 13, 2), PartPose.offset(x, 12, -2.5F));
 	}
 
 	private static void leg(PartDefinition root, String name, float x, boolean right) {
 		root.addOrReplaceChild(name, CubeListBuilder.create().mirror(right)
 				.texOffs(20, 16).addBox(-1, -1, -2, 2, 5, 3)
-				.texOffs(20, 24).addBox(-1, 4, -1, 2, 3, 2)
-				.texOffs(30, 18).addBox(-1, 7, -3, 2, 1, 4), PartPose.offset(x, 16, 4));
+				.texOffs(20, 24).addBox(-1, 4, -1, 2, 4, 2), PartPose.offset(x, 16, 4));
 	}
 
 	public static Map<String, AnimalRenderState> previewPoses() {

@@ -1,0 +1,82 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_machina:block/bloomery_side",
+		"front": "vailor_machina:block/coke_oven",
+		"side": "vailor_machina:block/bloomery_side",
+		"brick": "vailor_machina:block/kiln_bricks",
+		"stone": "vailor_machina:block/kiln_stone",
+		"iron": "vailor_machina:block/converter_rim",
+		"hole": "vailor_machina:block/bloomery_inside"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#front"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#side"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#side"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#side"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#stone"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#stone"
+				}
+			}
+		}
+	]
+}

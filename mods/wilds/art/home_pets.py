@@ -2,7 +2,7 @@
 import json
 import random
 from PIL import Image
-from animal_canvas import EYE_LIGHT, TEXTURES, Sheet, ahead, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, TEXTURES, Sheet, ahead, coat, mix, tones
 from pets import EYE, NOSE, SIDES, tile
 
 WHITE, BLACK = (244, 240, 232), (38, 32, 34)
@@ -89,7 +89,6 @@ def fennec(name, seed, back, belly, ear, tip):
     s.box(18, 12, 2, 2, 2, lambda f, x, y, w, h: NOSE if y == 0 and f == "front" else mix(back, belly, 0.5) if f == "up" else belly)
     s.box(26, 12, 4, 5, 1, flap)
     s.box(36, 12, 1, 5, 1, lambda f, x, y, w, h: mix(back, belly, 0.3 if y < 3 else 0.7))
-    s.box(40, 12, 1, 1, 2, lambda *a: belly)
     s.box(46, 12, 2, 3, 3, lambda f, x, y, w, h: steps[2] if y < 2 else mix(back, belly, 0.35))
     s.box(56, 12, 1, 3, 1, lambda *a: mix(back, belly, 0.5))
     s.save(name)
@@ -284,10 +283,6 @@ def main():
     hamster("hamster_grey", 2, (150, 146, 148), (242, 240, 238), (78, 72, 76))
     hamster("hamster_cream", 3, (240, 214, 170), (252, 248, 240))
     blocks()
-    for n, (name, base, spots) in enumerate((("red_panda", (182, 84, 40), (54, 34, 32)), ("fennec", (230, 196, 140), (84, 62, 50)),
-            ("tortoise", (110, 82, 50), (214, 182, 112)), ("chameleon", (111, 168, 74), (232, 214, 96)), ("gecko", (98, 188, 74), (216, 78, 48)),
-            ("guinea_pig", (238, 230, 214), (168, 98, 52)), ("hamster", (216, 146, 74), (250, 240, 222)))):
-        spawn_egg(name, base, spots, seed=10 + n)
 
 
 if __name__ == "__main__":

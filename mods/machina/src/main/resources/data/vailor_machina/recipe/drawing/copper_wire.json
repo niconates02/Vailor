@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:drawing",
+	"ingredient": "#c:ingots/copper",
+	"result": {
+		"id": "vailor_machina:copper_wire",
+		"count": 3
+	},
+	"turns": 3
+}

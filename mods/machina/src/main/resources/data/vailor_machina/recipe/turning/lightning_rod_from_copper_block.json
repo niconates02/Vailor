@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:turning",
+	"ingredient": "minecraft:copper_block",
+	"result": {
+		"id": "minecraft:lightning_rod",
+		"count": 4
+	},
+	"turns": 3
+}

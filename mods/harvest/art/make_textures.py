@@ -103,64 +103,22 @@ draw("item", "wickroot_seeds", [
     "................",
     "................",
     "....f...........",
-    "...rsr..........",
-    "...rsr....f.....",
-    "....r....rsr....",
-    ".........rsr....",
-    "......f...r.....",
-    ".....rsr........",
-    ".....rsr....f...",
-    "..f...r....rsr..",
-    ".rsr.......rsr..",
-    ".rsr....f...r...",
-    "..r....rsr......",
-    ".......rsr......",
-    "........r......."])
-draw("item", "compost", [
-    "................",
-    "................",
-    "................",
-    "................",
-    ".......uv.......",
-    "......uvvu......",
-    ".....tuuvju.....",
-    "....tuvuuuut....",
-    "....uuutvuuu....",
-    "...tuijuuvuut...",
-    "...uvuuutuuvu...",
-    "..tuuutuvucuut..",
-    "..uuvuuuuutuvu..",
-    ".tuutucuuvuuuut.",
-    ".ttutttuuttuttt.",
+    "...rs....f......",
+    "...rr...rs......",
+    "........rr......",
+    "............f...",
+    "...f..f....rs...",
+    "..rs.rs....rr...",
+    "..rr.rr.........",
+    ".........f......",
+    "...f....rs......",
+    "..rs....rr..f...",
+    "..rr.......rs...",
+    "...........rr...",
     "................"])
 
 
-def bowl(name, dark, light, garnish, steam):
-    """D and L are the filling, G its garnish, S the steam."""
-    rows = [
-        "......S...S.....",
-        ".....S...S......",
-        "......S...S.....",
-        "................",
-        "....llllllll....",
-        "..llDDDDDDDDll..",
-        ".lDLLcGLLLdcLDl.",
-        ".lLdcLLLGLLcbLl.",
-        ".mlDLLdcLLLGDlm.",
-        ".kmmlDDDDDDlmmk.",
-        ".kmmmllllllmmmk.",
-        "..kmmmmmmmmmmk..",
-        "..klmmmmmmmmlk..",
-        "...kllmmmmllk...",
-        "....kkllllkk....",
-        "......kkkk......"]
-    fill = str.maketrans({"D": dark, "L": light, "G": garnish, "S": steam})
-    draw("item", name, [row.translate(fill) for row in rows])
-
-
-bowl("raw_wickroot_pottage", "n", "o", "j", ".")
-bowl("wickroot_pottage", "p", "q", "g", "o")
-
+# Compost and the two pottages are in food_icons.py, with the other bowls.
 if len(sys.argv) > 1:
     preview = Image.new("RGBA", (len(sheets) * 136, 136), (110, 130, 110, 255))
     for n, image in enumerate(sheets.values()):

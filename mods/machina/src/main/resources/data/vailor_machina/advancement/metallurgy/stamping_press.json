@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/rolling_mill",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:stamping_press"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:stamping_press"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.stamping_press.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.stamping_press.description"
+		}
+	}
+}

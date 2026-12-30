@@ -34,6 +34,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
@@ -88,10 +89,14 @@ public final class CrucibleBlockEntity extends BaseContainerBlockEntity implemen
 
 	/** Where its fire is: the hottest, and of equals the one below. */
 	@Nullable BlockPos firePos() {
+		return firePos(level, getBlockPos());
+	}
+
+	static @Nullable BlockPos firePos(@Nullable Level level, BlockPos pot) {
 		BlockPos best = null;
 		int most = 0;
 		for (Direction side : FIRES) {
-			BlockPos pos = getBlockPos().relative(side);
+			BlockPos pos = pot.relative(side);
 			Heat.Fire fire = level == null || !level.isLoaded(pos) ? null : fireAt(level, pos);
 			if (fire != null && fire.reaches(0) > most) {
 				best = pos;
@@ -137,7 +142,7 @@ public final class CrucibleBlockEntity extends BaseContainerBlockEntity implemen
 			if (piece.isEmpty()) {
 				continue;
 			}
-			Mix mix = MetalItems.of(piece);
+			Mix mix = MetalItems.melted(piece);
 			if (BOOK.waits(mix)) {
 				waiting = waiting.plus(mix);
 				continue;
@@ -214,7 +219,7 @@ public final class CrucibleBlockEntity extends BaseContainerBlockEntity implemen
 
 	private Mix worth(int slot) {
 		ItemStack stack = items.get(slot);
-		Mix one = MetalItems.of(stack);
+		Mix one = MetalItems.melted(stack);
 		Mix all = Mix.EMPTY;
 		for (int i = 0; i < stack.getCount(); i++) {
 			all = all.plus(one);
@@ -245,7 +250,7 @@ public final class CrucibleBlockEntity extends BaseContainerBlockEntity implemen
 	public Mix contents() {
 		Mix all = melt();
 		for (int slot = 0; slot < PIECES; slot++) {
-			all = all.plus(MetalItems.of(items.get(slot)));
+			all = all.plus(MetalItems.melted(items.get(slot)));
 		}
 		return all;
 	}
@@ -343,7 +348,7 @@ public final class CrucibleBlockEntity extends BaseContainerBlockEntity implemen
 		int needed = isLiquid() ? 0 : BOOK.meltsAt(melt());
 		for (int slot = 0; slot < PIECES; slot++) {
 			ItemStack piece = items.get(slot);
-			needed = Math.max(needed, piece.isEmpty() ? 0 : BOOK.meltsAt(MetalItems.of(piece)));
+			needed = Math.max(needed, piece.isEmpty() ? 0 : BOOK.meltsAt(MetalItems.melted(piece)));
 		}
 		if (needed > heat.degrees()) {
 			String key = fire.reaches(0) >= needed ? "warming" : !fire.breathes() ? "weak_fire" : fire.reaches(2) >= needed ? "bellows" : "too_hard";
@@ -480,7 +485,7 @@ public final class CrucibleBlockEntity extends BaseContainerBlockEntity implemen
 
 	@Override
 	public boolean canPlaceItem(int slot, ItemStack stack) {
-		Mix piece = MetalItems.of(stack);
+		Mix piece = MetalItems.melted(stack);
 		return slot < PIECES && items.get(slot).isEmpty() && !piece.isEmpty() && contents().total() + piece.total() <= ROOM;
 	}
 
@@ -495,7 +500,7 @@ public final class CrucibleBlockEntity extends BaseContainerBlockEntity implemen
 		if (!canPlaceItem(slot, stack)) {
 			return false;
 		}
-		Mix piece = MetalItems.of(stack);
+		Mix piece = MetalItems.melted(stack);
 		// Nor do they melt down an alloy only to make the same again.
 		String same = BOOK.clean(piece).filter(MetalBook.Clean::alloy).map(MetalBook.Clean::id).orElse("");
 		return face == null || BOOK.advice(contents().plus(piece), Math.min(Worth.INGOT, piece.total()), ROOM).stream()

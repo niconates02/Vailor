@@ -20,3 +20,7 @@ snake forest.SnakeModel createLayer snake
 snake_adder forest.SnakeModel createLayer snake_adder
 duck forest.DuckModel createLayer duck young=0.5:duckling
 duck_hen forest.DuckModel createLayer duck_hen variant=1 young=0.5:duckling
+squirrel forest.SquirrelModel createLayer squirrel young=0.5
+squirrel_grey forest.SquirrelModel createLayer squirrel_grey variant=1 young=0.5
+woodpecker forest.WoodpeckerModel createLayer woodpecker young=0.5
+woodpecker_green forest.WoodpeckerModel createLayer woodpecker_green variant=1 young=0.5

@@ -1,6 +1,8 @@
 package com.vailor.harvest.infrastructure.cooking;
 
+import com.vailor.core.game.FireStand;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -10,19 +12,24 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
 
 /** Fries one thing fast, and burns it if you walk away. */
 final class SkilletBlock extends StationBlock<SkilletBlockEntity> {
 	SkilletBlock(BlockBehaviour.Properties properties) {
 		super(SkilletBlockEntity.class, SkilletBlockEntity::new, Block.column(12.0, 0.0, 3.0), properties);
+		registerDefaultState(defaultBlockState().setValue(FireStand.STAND, false));
 	}
 
 	@Override
@@ -68,5 +75,27 @@ final class SkilletBlock extends StationBlock<SkilletBlockEntity> {
 		if (random.nextInt(4) == 0) {
 			level.playLocalSound(pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.6F, 1.6F, false);
 		}
+	}
+
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		return FireStand.over(super.getStateForPlacement(context), context.getLevel(), context.getClickedPos());
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction side, BlockPos next, BlockState there,
+			RandomSource random) {
+		return FireStand.changed(super.updateShape(state, level, ticks, pos, side, next, there, random), level, pos, side);
+	}
+
+	@Override
+	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState before, boolean movedByPiston) {
+		FireStand.placed(state, level, pos);
+	}
+
+	@Override
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		super.createBlockStateDefinition(builder);
+		builder.add(FireStand.STAND);
 	}
 }

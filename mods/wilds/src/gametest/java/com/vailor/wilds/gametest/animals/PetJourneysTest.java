@@ -10,7 +10,7 @@ import static com.vailor.wilds.gametest.animals.Animals.spawn;
 import com.vailor.wilds.domain.pets.Order;
 import com.vailor.wilds.infrastructure.kit.WildAnimal;
 import com.vailor.wilds.infrastructure.pets.PetAnimals;
-import com.vailor.wilds.infrastructure.savanna.SavannaAnimals;
+import com.vailor.wilds.infrastructure.forest.ForestAnimals;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -110,7 +110,8 @@ public final class PetJourneysTest {
 	private static void with(GameTestHelper helper, ServerPlayer owner, List<UUID> pets, String when) {
 		for (UUID id : pets) {
 			TamableAnimal pet = only(helper, id);
-			check(helper, pet.level() == owner.level() && pet.distanceTo(owner) < 8, pet.getPlainTextName() + " stayed behind, " + when);
+			// They stroll about a little. One that was left is thousands of blocks away.
+			check(helper, pet.level() == owner.level() && pet.distanceTo(owner) < 12, pet.getPlainTextName() + " stayed behind, " + when);
 			check(helper, pet.isAlive() && pet.getHealth() == pet.getMaxHealth() && pet.isOwnedBy(owner), pet.getPlainTextName() + " suffered, " + when);
 			check(helper, pet.level().noCollision(pet, pet.getBoundingBox().deflate(0.01)), pet.getPlainTextName() + " is in a wall, " + when);
 		}
@@ -285,7 +286,7 @@ public final class PetJourneysTest {
 		fill(helper, 10, 2, 14, 11, 5, 14, Blocks.AIR);
 		helper.setBlock(10, 2, 14, Blocks.FIRE);
 		helper.assertBlockPresent(Blocks.NETHER_PORTAL, 10, 2, 14);
-		TamableAnimal mount = spawn(helper, SavannaAnimals.ZEBRA, HOME.x, 1, HOME.z);
+		TamableAnimal mount = spawn(helper, ForestAnimals.MOOSE, HOME.x, 1, HOME.z);
 		mount.tame(player);
 		mount.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(Items.SADDLE));
 		UUID id = mount.getUUID();

@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:turning",
+	"ingredient": "#minecraft:planks",
+	"result": {
+		"id": "minecraft:bowl",
+		"count": 2
+	},
+	"turns": 3
+}

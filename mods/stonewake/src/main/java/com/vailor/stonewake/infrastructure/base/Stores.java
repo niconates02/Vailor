@@ -142,11 +142,11 @@ public record Stores(Golem golem, LandRights rights, Predicate<BlockPos> shunned
 		return HopperBlockEntity.addItem(null, container, stack, null);
 	}
 
-	/** Takes one thing out, or nothing. */
-	public static ItemStack takeOne(Container container, Predicate<ItemStack> wanted) {
+	/** Takes some of the first such thing out, or nothing. */
+	public static ItemStack take(Container container, Predicate<ItemStack> wanted, int most) {
 		for (int slot = 0; slot < container.getContainerSize(); slot++) {
 			if (wanted.test(container.getItem(slot))) {
-				ItemStack taken = container.removeItem(slot, 1);
+				ItemStack taken = container.removeItem(slot, most);
 				container.setChanged();
 				return taken;
 			}

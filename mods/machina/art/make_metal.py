@@ -18,6 +18,8 @@ PLATED = plated()
 SCREES = [r["id"] for r in SUBSTANCES if r["mined"] == "yes"]
 MINED = [r["id"] for r in OURS if r["mined"] == "yes"]
 MADE = [r["id"] for r in OURS if r["mined"] == "no"]
+DRAWN = ("iron", "copper")
+PARTS_MACHINES = ("drawing_bench", "lathe", "stamping_press")
 METALS = MINED + MADE + [r["id"] for r in ALLOYS]
 TOOLS = ("sword", "spear", "pickaxe", "axe", "shovel", "hoe")
 ARMOR = {"helmet": "head", "chestplate": "chest", "leggings": "leg", "boots": "foot"}
@@ -121,6 +123,66 @@ def pot(low, high, out, wall, floor, outside, top, inside):
         box((i, low, i), (b, floor, b), {"": outside, "up": inside}, only=("up", "down"))]
 
 
+def raised(by, elements):
+    """The same boxes higher up, with the parts of the texture they had below. For what stands out of the top of its block."""
+    return [{**e, "from": [e["from"][0], e["from"][1] + by, e["from"][2]], "to": [e["to"][0], e["to"][1] + by, e["to"][2]]} for e in elements]
+
+
+def tall(start, end, texture, only=None):
+    """A cuboid of a machine two blocks high, counted from its foot. Cut where the blocks meet, so that each part has its own piece of the texture."""
+    (x0, y0, z0), (x1, y1, z1) = start, end
+    parts = []
+    while y0 < y1:
+        block = int(y0 // 16)
+        top = min(y1, 16 * (block + 1))
+        faces = [f for f in ("north", "south", "east", "west", "up", "down")
+                 if (not only or f in only) and not (f == "up" and top < y1) and not (f == "down" and y0 > start[1])]
+        parts += raised(16 * block, [box((x0, y0 - 16 * block, z0), (x1, top - 16 * block, z1), texture, only=faces)])
+        y0 = top
+    return parts
+
+
+def round_box(r, low, high, texture, cut=1.5, middle=8):
+    """An upright drum: two boxes across each other, which take the corners off."""
+    a, b = r, r - cut
+    return [e for x, z in ((a, b), (b, a)) for e in tall((8 - x, low, middle - z), (8 + x, high, middle + z), texture)]
+
+
+def moved(elements, up=0.0, size=1.0):
+    """The same elements elsewhere: smaller about the middle of the floor, then higher up."""
+    done = json.loads(json.dumps(elements))
+    for e in done:
+        for point in [e["from"], e["to"]] + ([e["rotation"]["origin"]] if "rotation" in e else []):
+            point[:] = [8 + (point[0] - 8) * size, point[1] * size + up, 8 + (point[2] - 8) * size]
+    return done
+
+
+def halves(elements):
+    """Cuts a machine two blocks high into the models of its blocks."""
+    lower = [e for e in elements if e["from"][1] < 16]
+    return lower, moved([e for e in elements if e["from"][1] >= 16], -16)
+
+
+def two_high(name, skin, still, moving=(), lit=None):
+    """The models and states of a machine two blocks high, and both halves in one for the hand."""
+    lower, upper = halves(still)
+    head = {"parent": "minecraft:block/block", "textures": skin}
+    block_model(name, {**head, "elements": lower})
+    block_model(name + "_upper", {**head, "elements": upper})
+    block_model(name + "_whole", {**head, "elements": still + list(moving)})
+    if lit:
+        block_model(name + "_lit", {**head, "textures": lit, "elements": lower})
+    variants = {}
+    for facing, turn in TURNS.items():
+        for half in ("lower", "upper"):
+            for burning in ("false", "true") if lit else ("",):
+                model = name + ("_upper" if half == "upper" else "_lit" if burning == "true" else "")
+                variants[f"facing={facing},half={half}" + (f",lit={burning}" if lit else "")] = {"model": NS + "block/" + model, **({"y": turn} if turn else {})}
+    state(name, {"variants": variants})
+    write(ASSETS / f"models/item/{name}.json", {**head, "elements": moved(still + list(moving), size=0.5)})
+    shown(name)
+
+
 def furnaces():
     def textures(**names):
         return {k: NS + "block/" + v for k, v in names.items()}
@@ -132,7 +194,7 @@ def furnaces():
                  box((1.5, 11.5, 2), (2, 13.5, 14), lip), box((14, 11.5, 2), (14.5, 13.5, 14), lip)]
     block_model("crucible", {"parent": "minecraft:block/block", "textures": textures(
         particle="crucible_side", side="crucible_side", top="crucible_top", inside="crucible_inside"), "elements": elements})
-    state("crucible", {"variants": {"": {"model": NS + "block/crucible"}}})
+    state("crucible", {"multipart": [{"apply": {"model": NS + "block/crucible"}}, {"when": {"stand": "true"}, "apply": {"model": "vailor_core:block/fire_stand"}}]})
     shown("crucible", NS + "block/crucible")
     block_model("moving/melt", {"ambientocclusion": False, "textures": textures(particle="melt", melt="melt"), "elements": [
         {"from": [4, 0, 4], "to": [12, 0.01, 12], "faces": {"up": {"uv": [4, 4, 12, 12], "texture": "#melt", "tintindex": 0}}, "shade": False}]})
@@ -143,7 +205,7 @@ def furnaces():
             front="bloomery_front" + name, side="bloomery_side", top="bloomery_top")})
     block_model("bloomery_shaft", {"parent": "minecraft:block/block", "textures": textures(
         particle="bloomery_side", side="bloomery_shaft", top="bloomery_top", inside="bloomery_inside"),
-        "elements": pot(0, 16, 1, 3, 3, "side", "top", "inside")})
+        "elements": pot(0, 6, 1, 3, 3, "side", "top", "inside") + pot(6, 13, 2, 2, 6, "side", "top", "inside")[:4] + pot(13, 16, 1, 3, 13, "side", "top", "inside")[:4]})
     parts = []
     for facing, turn in TURNS.items():
         for lit, done, name in (("false", "false", ""), ("true", "false", "_lit"), ("false", "true", "_done")):
@@ -184,7 +246,7 @@ def steelworks():
     # The foot of the tower, and its mouth with what can be seen in it.
     for name in ("", "_lit", "_done"):
         block_model("tower_hearth" + name, {"parent": "minecraft:block/orientable", "textures": textures(
-            front="tower_hearth" + name, side="bloomery_side", top="bloomery_top")})
+            front="tower_hearth" + name, side="kiln_bricks", top="kiln_bricks")})
     variants = {}
     for facing, turn in TURNS.items():
         for lit in ("false", "true"):
@@ -195,8 +257,16 @@ def steelworks():
                 variants[f"done={done},facing={facing},lit={lit}"] = apply
     state("tower_hearth", {"variants": variants})
     shown("tower_hearth", NS + "block/tower_hearth")
+    # Coke oven: the iron door in its wall, and a round brick hood with a flue on it.
+    skin = textures(particle="bloomery_side", front="coke_oven", side="bloomery_side", brick="kiln_bricks", stone="kiln_stone", iron="converter_rim", hole="bloomery_inside")
+    still = tall((0, 0, 0), (16, 16, 16), {"": "side", "north": "front", "up": "stone", "down": "stone"})
+    still += tall((0, 16, 0), (16, 18, 16), "stone") + tall((1, 18, 1), (15, 21, 15), {"": "brick"}) + round_box(6.5, 21, 24, "brick") + round_box(5, 24, 26, "brick")
+    still += tall((4.5, 26, 4.5), (11.5, 27, 11.5), "stone") + raised(16, pot(11, 15, 5, 1.5, 11, "iron", "iron", "hole")[:4] + pot(15, 16, 4.5, 2, 15, "iron", "iron", "hole")[:4])
+    still += [box((6.5, 27, 6.5), (9.5, 27.2, 9.5), "hole", only=("up",))]
+    two_high("coke_oven", skin, still, lit={**skin, "front": NS + "block/coke_oven_lit"})
     block_model("tower_mouth", {"parent": "minecraft:block/block", "textures": textures(
-        particle="bloomery_side", side="tower_mouth_side", top="tower_mouth_top", inside="bloomery_inside"), "elements": pot(0, 16, 0, 3, 4, "side", "top", "inside")})
+        particle="kiln_bricks", side="tower_mouth_side", top="tower_mouth_top", inside="bloomery_inside", collar="tower_mouth_collar"),
+        "elements": pot(0, 16, 0, 3, 4, "side", "top", "inside") + raised(16, pot(0, 3, 2, 1, 0, "collar", "top", "collar")[:4] + pot(3, 6, 1, 2, 3, "collar", "top", "collar")[:4])})
     parts = [{"apply": {"model": NS + "block/tower_mouth"}}]
     for fill, top in ((0, 5), (1, 7), (2, 10), (3, 13)):
         for lit, texture in (("false", "bloomery_ore"), ("true", "bloomery_embers")):
@@ -209,54 +279,194 @@ def steelworks():
     state("tower_mouth", {"multipart": parts})
     shown("tower_mouth", NS + "block/tower_mouth")
 
-    # Converter: two posts on bricks, and between them the vessel, which is made upright and facing north.
-    skin = textures(particle="converter_side", side="converter_side", rim="converter_rim", inside="bloomery_inside", brick="bloomery_side", iron="iron_fitting")
-    frame = [box((1, 0, 1), (15, 2, 15), "brick")]
-    for x in (1, 13.5):
-        frame += [box((x, 2, 5), (x + 1.5, 11, 11), {"": "iron"}), box((x - 0.25, 5.5, 5.5), (x + 1.75, 10.5, 10.5), {"": "side"})]
-    vessel = [box((3, 5, 3), (13, 11, 13), {"": "side", "up": "rim"}), box((4, 3, 4), (12, 5, 12), "side")]
-    vessel += [box((2.6, 7, 2.6), (13.4, 9, 13.4), "rim")]
-    vessel += pot(11, 16, 4, 1.5, 11.2, "side", "rim", "inside")
-    block_model("converter", {"parent": "minecraft:block/block", "textures": skin, "elements": frame})
-    block_model("moving/converter_vessel", {"parent": "minecraft:block/block", "textures": skin, "elements": vessel})
-    block_model("converter_whole", {"parent": "minecraft:block/block", "textures": skin, "elements": frame + vessel})
-    turned("converter")
+    # Converter: a great pear-shaped vessel between two housings. It hangs by its middle, 18 pixels up, and is made upright and facing north.
+    skin = textures(particle="machine_casting", shell="converter_shell", neck="converter_neck", rim="converter_rim", inside="bloomery_inside", brick="slag_bricks", cast="machine_casting", bearing="machine_bearing")
+    frame = tall((0, 0, 0), (16, 3, 16), "brick")
+    for x in (0, 14):
+        frame += tall((x, 3, 3), (x + 2, 9, 13), "cast") + tall((x, 9, 4), (x + 2, 16, 12), "cast") + tall((x, 16, 5), (x + 2, 21, 11), "cast")
+        frame += tall((x + (1.8 if x == 0 else -0.8), 16, 6), (x + (2.8 if x == 0 else 0.2), 20, 10), "rim")
+        frame += tall((x - 0.3, 16.5, 6.5), (x + 2.3, 19.5, 9.5), "bearing")
+    vessel = round_box(3.5, 6.5, 8, "rim") + round_box(4.6, 8, 10, "shell") + round_box(5.5, 10, 23, "shell") + round_box(5.8, 16, 20, "rim") + round_box(4.8, 23, 25, "neck")
+    vessel += raised(16, [e for e in pot(9, 15, 4, 1.2, 9.2, "neck", "rim", "inside")])
+    two_high("converter", skin, frame, vessel)
+    block_model("moving/converter_vessel", {"parent": "minecraft:block/block", "textures": skin, "elements": moved(vessel, -10)})
 
-    # Trip hammer: an anvil at the front, the hammer hinged between two posts at the back.
-    skin = textures(particle="slag_bricks", brick="slag_bricks", iron="converter_rim", side="converter_side", wood="gear_wood", dark="dark_wood")
-    frame = [box((0, 0, 0), (16, 4, 16), "brick"), box((4, 4, 1), (12, 6, 6), "side"), box((3, 5.5, 0.5), (13, 7, 6.5), "iron")]
-    frame += [box((x, 4, 11.5), (x + 2, 15, 15.5), "dark") for x in (2, 12)]
-    frame += [box((x, 4, 5.5), (x + 2, 10.5, 10.5), "wood") for x in (1, 13)]
-    hammer = [box((7, 11, 4), (9, 13, 15), "wood"), box((5, 7, 1.5), (11, 14, 5.5), "side"), box((5.5, 7, 1), (10.5, 9, 6), "iron"),
-              box((3.5, 11.5, 13.2), (12.5, 12.5, 14.2), "iron")]
-    # Standing on the shaft, with two noses that lift the beam.
-    cam = [box((6, 0, 6), (10, 16, 10), "wood"), box((6.5, 6, 4.5), (9.5, 10, 11.5), "iron")]
-    block_model("trip_hammer", {"parent": "minecraft:block/block", "textures": skin, "elements": frame})
+    # Trip hammer: an anvil at the front, two tall posts with a beam across, two flywheels between them, and the hammer between the wheels.
+    skin = textures(particle="slag_bricks", brick="slag_bricks", iron="converter_rim", cast="machine_casting", wood="gear_wood", dark="dark_wood", bearing="machine_bearing")
+    frame = tall((0, 0, 0), (16, 3, 16), "brick")
+    frame += tall((3, 3, 0.5), (13, 5, 8), "cast") + tall((5, 5, 1.5), (11, 7, 7), "iron") + tall((3.5, 7, 0.5), (12.5, 10, 8), "iron")
+    frame += tall((3, 3, 9), (13, 13, 15.5), "cast") + tall((4, 13, 10), (12, 14, 14.5), "iron")
+    for x in (0, 13.5):
+        frame += tall((x, 3, 5), (x + 2.5, 32, 9), "dark") + tall((x, 3, 12), (x + 2.5, 20, 15), "dark") + tall((x, 18, 9), (x + 2.5, 20.5, 12), "dark")
+        frame += tall((x - 0.2, 22, 6), (x + 2.7, 26, 10), "bearing")
+    frame += tall((2.5, 28.5, 5.5), (13.5, 31.5, 8.5), "dark") + tall((5, 27.5, 1), (11, 29, 5.5), "iron")
+    hammer = tall((5, 10, 1), (11, 16, 7), "cast") + tall((5.5, 16, 1.5), (10.5, 17.5, 6.5), "iron") + tall((7, 17.5, 3), (9, 25, 5), "iron")
+    # Standing on their axle, which lies 24 pixels up.
+    wheels = [box((7, 0, 7), (9, 16, 9), "iron")]
+    for y in (3, 11.6):
+        rim = [box((5.4, y, 1.8), (10.6, y + 1.4, 3.6), "cast"), box((5.4, y, 12.4), (10.6, y + 1.4, 14.2), "cast"),
+               box((1.8, y, 5.4), (3.6, y + 1.4, 10.6), "cast"), box((12.4, y, 5.4), (14.2, y + 1.4, 10.6), "cast")]
+        wheels += rim + [{**e, "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}} for e in rim]
+        wheels += [box((7.3, y + 0.3, 3), (8.7, y + 1.1, 13), "wood"), box((3, y + 0.3, 7.3), (13, y + 1.1, 8.7), "wood")]
+    # The same wheels lying down, for the pictures of the whole.
+    seen = []
+    for x in (3, 11.6):
+        seen += tall((x, 17.8, 5.4), (x + 1.4, 19.6, 10.6), "cast") + tall((x, 28.4, 5.4), (x + 1.4, 30.2, 10.6), "cast")
+        seen += tall((x, 21.4, 1.8), (x + 1.4, 26.6, 3.6), "cast") + tall((x, 21.4, 12.4), (x + 1.4, 26.6, 14.2), "cast")
+        seen += [{**e, "rotation": {"origin": [8, 24, 8], "axis": "x", "angle": 45}} for e in seen[-4:]]
+        seen += tall((x + 0.3, 19, 7.3), (x + 1.1, 29, 8.7), "wood") + tall((x + 0.3, 23.3, 3), (x + 1.1, 24.7, 13), "wood")
+    seen += tall((2.5, 23, 7), (13.5, 25, 9), "iron")
+    two_high("trip_hammer", skin, frame, hammer + seen)
     block_model("moving/hammer", {"parent": "minecraft:block/block", "textures": skin, "elements": hammer})
-    block_model("moving/hammer_cam", {"parent": "minecraft:block/block", "textures": skin, "elements": cam})
-    block_model("trip_hammer_whole", {"parent": "minecraft:block/block", "textures": skin, "elements": frame + hammer})
-    turned("trip_hammer")
-    shown("trip_hammer", NS + "block/trip_hammer_whole")
+    block_model("moving/hammer_wheels", {"parent": "minecraft:block/block", "textures": skin, "elements": wheels})
 
-    # Rolling mill: two rollers between iron cheeks, with a screw on top to press them together.
-    skin = {**skin, **textures(roller="roller")}
-    frame = [box((0, 0, 0), (16, 5, 16), "brick"), box((2.5, 5, 1), (13.5, 7, 4), "iron"), box((2.5, 5, 12), (13.5, 7, 15), "iron")]
-    for x in (1, 13.5):
-        frame.append(box((x, 5, 4), (x + 1.5, 16, 12), "side"))
-    frame.append(box((2.5, 14.8, 6.5), (13.5, 16, 9.5), "iron"))
-
-    def rolled(low, high, across):
-        faces = {"": "roller"}
-        return [box(*(tuple(p) for p in across(low, high)), faces)]
-    roll = rolled(2.5, 13.5, lambda a, b: ((5.5, a, 5.5), (10.5, b, 10.5)))
+    # Rolling mill: three rollers above each other between two heavy housings with a window in each, and a screw on each to press them together.
+    skin = {**skin, **textures(roller="roller", particle="machine_casting")}
+    frame = tall((0, 0, 0), (16, 3, 16), "brick")
+    for x in (0.3, 13.2):
+        frame += tall((x, 3, 2), (x + 2.5, 29, 5), "cast") + tall((x, 3, 11), (x + 2.5, 29, 14), "cast")
+        frame += tall((x, 3, 5), (x + 2.5, 5.5, 11), "cast") + tall((x, 27, 5), (x + 2.5, 29, 11), "cast")
+        for y in (6, 14, 22):
+            frame += tall((x + 0.4, y, 5), (x + 2.1, y + 4, 11), "bearing")
+        frame += tall((x + 0.6, 29, 7.3), (x + 1.9, 31, 8.7), "iron") + tall((x - 0.2, 30.5, 5.5), (x + 2.7, 32, 10.5), "iron")
+    frame += tall((2.8, 27.3, 6), (13.2, 28.7, 10), "iron")
+    # The tables that the metal runs in and out on.
+    for z0, z1 in ((0, 4), (12, 16)):
+        frame += tall((2.8, 10.6, z0), (13.2, 11.8, z1), "iron")
+        frame += [e for x in (3, 11.5) for e in tall((x, 3, z0 + 1), (x + 1.5, 10.6, z0 + 3), "cast")]
+    roll = [box((4.6, 2.8, 4.6), (11.4, 13.2, 11.4), "roller"), box((6.5, 0.3, 6.5), (9.5, 15.7, 9.5), "iron")]
     roll += [{**roll[0], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}}]
-    lying = [box((2.5, y, 5.5), (13.5, y + 5, 10.5), "roller") for y in (5.5, 10.5)]
-    block_model("rolling_mill", {"parent": "minecraft:block/block", "textures": skin, "elements": frame})
+    lying = [e for y in (8, 16, 24) for e in tall((2.8, y - 3.4, 4.6), (13.2, y + 3.4, 11.4), "roller")]
+    two_high("rolling_mill", skin, frame, lying)
     block_model("moving/roller", {"parent": "minecraft:block/block", "textures": skin, "elements": roll})
-    block_model("rolling_mill_whole", {"parent": "minecraft:block/block", "textures": skin, "elements": frame + lying})
-    turned("rolling_mill")
-    shown("rolling_mill", NS + "block/rolling_mill_whole")
-    shown("converter", NS + "block/converter_whole")
+
+
+def shapers():
+    """The machines that make parts: drawing bench, lathe and stamping press."""
+    names = dict(particle="machine_casting", brick="slag_bricks", iron="converter_rim", cast="machine_casting", wood="gear_wood", dark="dark_wood", bearing="machine_bearing",
+                 wire="wire_windings", work="gear_wood", belt="bellows_leather")
+    skin = {k: NS + "block/" + v for k, v in names.items()}
+    head = {"parent": "minecraft:block/block", "textures": skin}
+
+    def crossed(elements):
+        return elements + [{**e, "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}} for e in elements]
+
+    def drum(r, low, high, texture):
+        """About the upright axis, of eight sides."""
+        w = r * 0.42
+        return crossed([box((8 - r, low, 8 - w), (8 + r, high, 8 + w), texture), box((8 - w, low, 8 - r), (8 + w, high, 8 + r), texture)])
+
+    def rim(r, y, thick, texture, wide=1.8):
+        w = r * 0.44
+        return crossed([box((8 - w, y, 8 - r), (8 + w, y + thick, 8 - r + wide), texture), box((8 - w, y, 8 + r - wide), (8 + w, y + thick, 8 + r), texture),
+                        box((8 - r, y, 8 - w), (8 - r + wide, y + thick, 8 + w), texture), box((8 + r - wide, y, 8 - w), (8 + r, y + thick, 8 + w), texture)])
+
+    def spokes(r, y, thick, texture):
+        return [box((7.2, y, 8 - r), (8.8, y + thick, 8 + r), texture), box((8 - r, y, 7.2), (8 + r, y + thick, 8.8), texture)]
+
+    def lying(elements, height):
+        """What turns, laid on its axle as it lies in the machine, for the picture of the whole. Up in the model is east; its west side looks up."""
+        done = []
+        for e in elements:
+            (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
+            seen = {"up": "west", "down": "east", "east": "up", "west": "down", "north": "north", "south": "south"}
+            new = {"from": [y0, height - (x1 - 8), z0], "to": [y1, height - (x0 - 8), z1], "faces": {}}
+            for face, look in e["faces"].items():
+                new["faces"][seen[face]] = {**look, **({"rotation": 90} if face in ("north", "south", "east", "west") else {})}
+            if "rotation" in e:
+                new["rotation"] = {"origin": [8, height, 8], "axis": "x", "angle": e["rotation"]["angle"]}
+            done.append(new)
+        return done
+
+    # Drawing bench: a great drum between two frames. The rod stands in front, and is pulled up through the die as wire.
+    frame = tall((0, 0, 0), (16, 3, 16), "brick")
+    for x in (0, 13.5):
+        frame += tall((x, 3, 5), (x + 2.5, 25, 8), "dark") + tall((x, 3, 12), (x + 2.5, 25, 15), "dark") + tall((x, 14, 8), (x + 2.5, 17, 12), "dark")
+        frame += tall((x - 0.2, 19, 6), (x + 2.7, 23, 10), "bearing") + tall((x, 25, 5), (x + 2.5, 27, 15), "dark") + tall((x + 0.2, 3, 1), (x + 2.2, 13, 4.5), "cast")
+    frame += tall((2.5, 3, 8), (13.5, 12, 14.5), "cast") + tall((2.5, 25, 12.5), (13.5, 27, 14.5), "dark")
+    frame += tall((1, 11, 0.8), (15, 13, 4.6), "iron") + tall((6, 10.6, 0.6), (10, 13.4, 4.8), "bearing")
+    frame += tall((7, 3, 1.7), (9, 11, 3.7), "iron") + tall((7.6, 13, 2.2), (8.4, 21, 3), "wire")
+    wound = drum(5.2, 4, 12, "wire") + drum(6.4, 3, 4, "wood") + drum(6.4, 12, 13, "wood") + [box((7, 0.4, 7), (9, 15.6, 9), "iron")]
+    two_high("drawing_bench", skin, frame, lying(wound, 21))
+    block_model("moving/wire_drum", {**head, "elements": wound})
+
+    # Lathe: a wooden bench with an iron bed, the work between its centers, and a great wheel on a stand behind it.
+    frame = tall((0, 0, 0), (16, 3, 16), "brick")
+    for x in (0, 13):
+        frame += tall((x, 3, 3), (x + 3, 11, 6), "dark") + tall((x, 3, 11), (x + 3, 11, 14), "dark") + tall((x + 0.3, 4, 6), (x + 2.7, 11, 11), "cast")
+    frame += tall((3, 5, 7), (13, 10, 12), "dark") + tall((0, 11, 3), (16, 13, 12), "dark") + tall((0, 13, 4.5), (16, 14, 6.5), "iron") + tall((0, 13, 9), (16, 14, 11), "iron")
+    frame += tall((0.2, 14, 4.8), (3.8, 20.5, 11), "cast") + tall((3.8, 16, 6.3), (4.4, 19, 9.7), "bearing")
+    frame += tall((13, 14, 5.3), (15.8, 19.7, 10.5), "cast") + tall((12.5, 16.4, 6.8), (13, 18.6, 9.2), "bearing")
+    # The rest and the blade on it.
+    frame += tall((6, 13, 3.2), (11, 16.4, 4.4), "cast") + tall((7.5, 16.4, 1.2), (8.7, 17.4, 5.6), "iron") + tall((7.4, 16.2, -1.4), (8.8, 17.6, 1.2), "wood")
+    for x in (0, 13.8):
+        frame += tall((x, 11, 12), (x + 2.2, 31, 14.6), "dark")
+    frame += tall((2.2, 29, 12.4), (13.8, 31, 14.2), "dark")
+    for x in (0, 6.6):
+        frame += tall((x, 25, 7), (x + 1.4, 27, 14.4), "dark") + tall((x - 0.1, 24.5, 6.5), (x + 1.5, 27.5, 9.5), "bearing")
+    frame += tall((6.6, 11, 12.4), (8, 29, 14.2), "dark")
+    for z in (3.1, 12.3):
+        frame += tall((1.8, 20.5, z), (3.4, 26, z + 0.6), "belt")
+    wheel = rim(5, 1.6, 2, "wood") + spokes(4.6, 2, 1.2, "dark") + drum(1.6, 1.4, 3.8, "bearing") + [box((7.2, 0.2, 7.2), (8.8, 8, 8.8), "iron")]
+    wheel += rim(5, 4, 1.6, "cast", 1.4) + spokes(4.6, 4.2, 1.1, "iron")
+    work = [box((7.4, 3.6, 7.4), (8.6, 13, 8.6), "iron")]
+    for low, high, r in ((4.6, 6, 2.4), (6, 6.8, 1.4), (6.8, 9.6, 2.2), (9.6, 10.3, 1.4), (10.3, 11, 2), (11, 12.2, 2.5)):
+        work += crossed([box((8 - r, low, 8 - r), (8 + r, high, 8 + r), "work")]) if r > 2 else [box((8 - r, low, 8 - r), (8 + r, high, 8 + r), "work")]
+    two_high("lathe", skin, frame, lying(wheel, 26) + lying(work, 17.5))
+    block_model("moving/lathe_wheel", {**head, "elements": wheel})
+    block_model("moving/lathe_work", {**head, "elements": work})
+
+    # Stamping press: a ram between two columns, driven down by a crank between two flywheels.
+    frame = tall((0, 0, 0), (16, 3, 16), "brick")
+    for x in (0, 13):
+        frame += tall((x, 3, 2), (x + 3, 20, 14), "cast") + tall((x, 20, 4), (x + 3, 24, 12), "cast") + tall((x + 0.4, 24, 5.5), (x + 2.6, 28.5, 10.5), "cast")
+        frame += tall((x - 0.2, 24.3, 6.3), (x + 3.2, 27.7, 9.7), "bearing") + tall((x + (2.6 if x == 0 else -0.6), 9, 4), (x + (3.6 if x == 0 else 0.4), 20, 8), "iron")
+    frame += tall((3, 3, 12), (13, 20, 14), "cast") + tall((3, 3, 0.6), (13, 8, 12), "cast") + tall((3.6, 8, 1.2), (12.4, 9.2, 11), "iron")
+    frame += tall((5, 9.2, 2.2), (11, 10, 9), "bearing")
+    ram = tall((3.7, 10.8, 2.2), (12.3, 14.6, 10.5), "cast") + tall((5, 10, 2.8), (11, 10.8, 8.6), "iron") + tall((6.6, 14.6, 6.4), (9.4, 21.5, 9.6), "iron") + tall((6.2, 21.5, 5.8), (9.8, 25.5, 10.2), "bearing")
+    wheels = [box((7, 0.6, 7), (9, 6, 9), "iron"), box((7, 10, 7), (9, 15.4, 9), "iron")]
+    for y in (3.3, 10.9):
+        wheels += rim(6, y, 1.8, "cast", 2) + spokes(5, y + 0.3, 1.2, "iron") + drum(1.8, y - 0.1, y + 2, "bearing")
+    # The crank, pushed out to where the ram hangs.
+    wheels += [box((3.9, 5.1, 6.6), (9, 6.4, 9.4), "iron"), box((3.9, 9.6, 6.6), (9, 10.9, 9.4), "iron"), box((4.3, 6.4, 6.8), (6.7, 9.6, 9.2), "iron")]
+    two_high("stamping_press", skin, frame, moved(ram, 5) + lying(wheels, 26))
+    block_model("moving/press_ram", {**head, "elements": ram})
+    block_model("moving/press_wheels", {**head, "elements": wheels})
+
+
+def bath():
+    """The plating bath: a riveted tub with a beam over it. A hook hangs from the beam, between windings of copper wire."""
+    skin = {k: NS + "block/" + v for k, v in dict(particle="bath_side", shell="bath_side", lip="bath_lip", top="bath_top", inside="crucible_inside", post="dark_wood",
+                                                 iron="converter_rim", wire="wire_windings").items()}
+    skin["chain"] = "minecraft:block/iron_chain"
+    wall, lip = {"": "shell", "up": "top"}, {"": "lip", "up": "top"}
+    e = [box((1, 1, 2), (15, 10, 3.5), {**wall, "south": "inside"}), box((1, 1, 12.5), (15, 10, 14), {**wall, "north": "inside"}),
+         box((1, 1, 3.5), (2.5, 10, 12.5), {**wall, "east": "inside"}, only=("east", "west", "up", "down")), box((13.5, 1, 3.5), (15, 10, 12.5), {**wall, "west": "inside"}, only=("east", "west", "up", "down")),
+         box((2.5, 1, 3.5), (13.5, 3, 12.5), {"": "shell", "up": "inside"}, only=("up", "down"))]
+    # A brass lip, and feet.
+    e += [box((0.5, 9, 1.5), (15.5, 11, 3), lip), box((0.5, 9, 13), (15.5, 11, 14.5), lip), box((0.5, 9, 3), (2, 11, 13), lip), box((14, 9, 3), (15.5, 11, 13), lip)]
+    e += [box((x, 0, z), (x + 2, 1, z + 2), "lip") for x in (1.5, 12.5) for z in (2.5, 11.5)]
+    # Slim posts in brass shoes, with brass knobs on top.
+    for x in (-0.75, 14.75):
+        e += tall((x, 2, 7), (x + 2, 25, 9), "post") + tall((x - 0.25, 3, 6.5), (x + 2.25, 5, 9.5), "lip")
+        e += tall((x - 0.25, 22.5, 6.5), (x + 2.25, 25.5, 9.5), lip) + tall((x + 0.25, 25.5, 7.25), (x + 1.75, 26.5, 8.75), lip)
+    # The beam with two coils. From each a wire runs down into the bath.
+    e += tall((1.25, 23.5, 7.5), (14.75, 24.5, 8.5), "iron")
+    for x in (2.75, 11.25):
+        e += tall((x, 22.75, 6.75), (x + 2, 25.25, 9.25), "wire")
+    for x in (3.5, 12):
+        e += tall((x, 5, 7.75), (x + 0.5, 22.75, 8.25), "wire", only=("north", "south", "east", "west"))
+    # A short chain and its hook.
+    for turn in (45, -45):
+        e.append({"from": [6.5, 21, 8], "to": [9.5, 23.5, 8], "rotation": {"angle": turn, "axis": "y", "origin": [8, 16, 8]}, "shade": False,
+                  "faces": {f: {"uv": [0 if turn > 0 else 3, 3, 3 if turn > 0 else 6, 5.5], "texture": "#chain"} for f in ("north", "south")}})
+    e += tall((7.6, 20.4, 7.6), (8.4, 21.2, 8.4), "iron")
+    head = {"parent": "minecraft:block/block", "textures": skin}
+    block_model("plating_bath", {**head, "elements": e})
+    state("plating_bath", {"multipart": [{"when": {"facing": f}, "apply": {"model": NS + "block/plating_bath", **({"y": turn} if turn else {})}} for f, turn in TURNS.items()]
+                           + [{"when": {"stand": "true"}, "apply": {"model": "vailor_core:block/fire_stand"}}]})
+    write(ASSETS / "models/item/plating_bath.json", {**head, "elements": moved(e, size=0.6)})
+    shown("plating_bath")
 
 
 def trough():
@@ -333,6 +543,8 @@ def looks():
         flat(f"{id}_nugget")
     for id in PLATED:
         flat(f"{id}_plate")
+    for id in DRAWN:
+        flat(f"{id}_wire")
     for id in SCREES:
         flat(f"washed_{id}_scree")
         flat(f"roasted_{id}_scree")
@@ -366,10 +578,12 @@ def looks():
     for name in names:
         for piece in ARMOR:
             item_model(f"trim/{piece}_{name}", layer0=f"minecraft:trims/items/{piece}_trim_vailor_{name}")
-    for name in ("slag", "muddled_metal"):
+    for name in ("slag", "muddled_metal", "coke"):
         flat(name)
     furnaces()
     steelworks()
+    shapers()
+    bath()
     trough()
     slag()
 
@@ -451,6 +665,7 @@ def recipes():
     shaped("bloomery", "bloomery", 1, ["B B", "B B", "BFB"], {"B": "minecraft:bricks", "F": "minecraft:furnace"}, "minecraft:brick", "misc")
     shaped("crucible", "crucible", 1, ["B B", "B B", "BBB"], {"B": "minecraft:brick"}, "minecraft:brick", "misc")
     fire = NS + "bloomery"
+    shaped("coke_oven", "coke_oven", 1, ["BBB", "BFB", "BIB"], {"B": "minecraft:bricks", "F": "minecraft:furnace", "I": "#c:ingots/iron"}, "minecraft:brick", "misc")
     shaped("tower_hearth", "tower_hearth", 1, ["BIB", "BFB", "BIB"], {"B": "minecraft:bricks", "I": "#c:ingots/iron", "F": fire}, fire, "misc")
     shaped("tower_mouth", "tower_mouth", 1, ["I I", "B B", "B B"], {"B": "minecraft:bricks", "I": "#c:ingots/iron"}, fire, "misc")
     shaped("converter", "converter", 1, ["I I", "SCS", "III"], {"I": "#c:ingots/iron", "S": NS + "shaft", "C": NS + "crucible"}, NS + "pig_iron_ingot", "redstone")
@@ -465,11 +680,15 @@ def recipes():
         for piece, shape in {"helmet": ["PPP", " P "], "chestplate": ["P P", "PPP", "P P"], "leggings": ["P P", "P P", "P P"]}.items():
             recipe(f"{id}_{piece}_from_plates", {"type": "minecraft:crafting_shaped", "category": "equipment", "group": f"{id}_{piece}", "key": {"P": f"#c:plates/{id}"},
                                                 "pattern": shape, "result": {"id": f"{home}:{name}_{piece}"}}, f"#c:plates/{id}")
+    parts()
     for row in SUBSTANCES:
         if row["mined"] == "yes":
             # Beaten cold, a ninth more than a furnace gives.
             write(DATA / f"vailor_machina/recipe/hammering/{row['id']}_nugget.json", {"type": NS + "hammering", "ingredient": f"#c:raw_materials/{row['id']}",
                   "result": {"id": f"{row['home']}:{row['id']}_nugget", "count": 10}, "turns": 6})
+    write(DATA / "vailor_machina/context_int_provider/cooking/time_coke.json", {"type": "minecraft:div", "left": 3200, "right": {
+        "type": "minecraft:conditional", "condition": "minecraft:block/fast_cooking", "on_false": "minecraft:cooking/normal_burn_time_reduction_factor",
+        "on_true": "minecraft:cooking/fast_burn_time_reduction_factor"}})
     slag = NS + "slag"
     shaped("slag_bricks", "slag_bricks", 4, ["SS", "SS"], {"S": slag}, slag, "building")
     shapeless("slag_gravel", "slag_gravel", 2, [slag, "minecraft:gravel"], slag, "building")
@@ -480,6 +699,41 @@ def recipes():
     for made, count in (("stairs", 1), ("slab", 2), ("wall", 1)):
         recipe(f"slag_brick_{made}_from_stonecutting", {"type": "minecraft:stonecutting", "ingredient": bricks,
                                                          "result": result(f"{NS}slag_brick_{made}", count)}, bricks)
+
+
+def worked(kind, name, source, made, count, turns):
+    """What one of our machines makes. Counts are per item put in."""
+    write(DATA / f"vailor_machina/recipe/{kind}/{name}.json", {"type": NS + kind, "ingredient": source, "result": result(made, count), "turns": turns})
+
+
+def parts():
+    """The machines that make parts, what they make, and what wire is for."""
+    iron, steel, shaft, plate = "#c:ingots/iron", "#c:ingots/steel", NS + "shaft", "#c:plates/iron"
+    shaped("drawing_bench", "drawing_bench", 1, ["P P", "S#S", "BIB"], {"P": "#minecraft:planks", "S": shaft, "#": "#minecraft:logs", "I": plate, "B": "#minecraft:stone_crafting_materials"}, NS + "iron_plate", "redstone")
+    shaped("lathe", "lathe", 1, ["GP ", "SIS", "P P"], {"G": NS + "large_gear", "P": "#minecraft:planks", "S": shaft, "I": iron}, NS + "large_gear", "redstone")
+    shaped("stamping_press", "stamping_press", 1, ["GSG", "PIP", "BBB"], {"G": NS + "large_gear", "S": shaft, "P": plate, "I": steel, "B": NS + "slag_bricks"}, NS + "steel_ingot", "redstone")
+    shaped("plating_bath", "plating_bath", 1, ["WSW", "P P", "PPP"], {"W": "#c:wires/copper", "S": "minecraft:iron_chain", "P": plate}, NS + "copper_wire", "misc")
+    for id in DRAWN:
+        wire, wires = NS + f"{id}_wire", f"#c:wires/{id}"
+        worked("drawing", f"{id}_wire", f"#c:ingots/{id}", wire, 3, 3)
+        smelted(f"{id}_nugget", [wire], "wire", 0.1, None, 3, "minecraft")
+        for made, count, pattern in ((f"{id}_chain", 2, ["W", "W", "W"]), (f"{id}_bars", 8, ["WWW", "WWW"])):
+            recipe(f"{made}_from_wire", {"type": "minecraft:crafting_shaped", "category": "building", "group": made, "key": {"W": wires}, "pattern": pattern,
+                                        "result": result("minecraft:" + made, count)}, wires)
+    for piece, pattern in {"helmet": ["XXX", "X X"], "chestplate": ["X X", "XXX", "XXX"], "leggings": ["XXX", "X X", "X X"], "boots": ["X X", "X X"]}.items():
+        recipe(f"chainmail_{piece}_from_wire", {"type": "minecraft:crafting_shaped", "category": "equipment", "key": {"X": "#c:wires/iron"}, "pattern": pattern,
+                                               "result": {"id": f"minecraft:chainmail_{piece}"}}, "#c:wires/iron")
+    turned = {"logs": ("#minecraft:logs", ((shaft, 4), ("minecraft:stick", 12), ("minecraft:bowl", 8))), "planks": ("#minecraft:planks", (("minecraft:stick", 3), ("minecraft:bowl", 2))),
+              "copper_block": ("minecraft:copper_block", (("minecraft:lightning_rod", 4),)),
+              "quartz_block": ("minecraft:quartz_block", (("minecraft:quartz_pillar", 2),)), "purpur_block": ("minecraft:purpur_block", (("minecraft:purpur_pillar", 2),))}
+    stamped = {"iron_plate": (plate, ((NS + "small_gear", 4), (NS + "large_gear", 2), ("minecraft:iron_trapdoor", 1), ("minecraft:iron_door", 1), ("minecraft:heavy_weighted_pressure_plate", 1))),
+               "copper_plate": ("#c:plates/copper", (("minecraft:copper_trapdoor", 1), ("minecraft:copper_door", 1))),
+               "gold_plate": ("#c:plates/gold", (("minecraft:light_weighted_pressure_plate", 1),)),
+               "steel_plate": ("#c:plates/steel", ((NS + "small_gear", 8), (NS + "large_gear", 4)))}
+    for kind, made, turns in (("turning", turned, 3), ("stamping", stamped, 3)):
+        for name, (source, things) in made.items():
+            for thing, count in things:
+                worked(kind, f"{thing.split(':')[1]}_from_{name}", source, thing, count, turns)
 
 
 # ----------------------------------------------------------------------------------------------------------- loot, tags
@@ -504,10 +758,11 @@ def loot():
     for name in [f"{id}_block" for id in METALS] + ["slag_bricks", "slag_brick_stairs", "slag_brick_wall", "slag_gravel"]:
         drops(name, itself(name))
     named = {"type": "minecraft:copy_components", "include": ["minecraft:custom_name"], "source": "block_entity"}
-    for name in ("crucible", "tower_hearth", "converter", "trip_hammer", "rolling_mill", "wash_trough"):
+    for name in ("crucible", "tower_hearth", "wash_trough", "plating_bath"):
         drops(name, itself(name, modifier=named))
     drops("tower_mouth", itself("tower_mouth"))
-    drops("bloomery", itself("bloomery", modifier=named, condition={"type": "minecraft:match_block", "blocks": NS + "bloomery", "state": {"half": "lower"}}))
+    for name in ("bloomery", "coke_oven", "converter", "trip_hammer", "rolling_mill", *PARTS_MACHINES):
+        drops(name, itself(name, modifier=named, condition={"type": "minecraft:match_block", "blocks": NS + name, "state": {"half": "lower"}}))
     drops("slag_brick_slab", itself("slag_brick_slab", modifier=[
         {"type": "minecraft:set_count", "count": 2, "condition": {
             "type": "minecraft:match_block", "blocks": NS + "slag_brick_slab", "state": {"type": "double"}}},
@@ -554,6 +809,9 @@ def tagged():
     for id in PLATED:
         tag(f"c/item/plates/{id}", NS + f"{id}_plate")
         tag("c/item/plates", f"#c:plates/{id}")
+    for id in DRAWN:
+        tag(f"c/item/wires/{id}", NS + f"{id}_wire")
+        tag("c/item/wires", f"#c:wires/{id}")
     for id in MADE + [r["id"] for r in ALLOYS]:
         tag(pick, NS + f"{id}_block")
         tag(f"minecraft/block/needs_{level(id)}_tool", NS + f"{id}_block")
@@ -575,7 +833,13 @@ def tagged():
             tag("minecraft/item/piglin_loved", *(NS + f"{id}_{form}" for form in ("ingot", "block", *TOOLS, *ARMOR)))
         tag(f"vailor_machina/item/repairs_{id}", f"#c:ingots/{id}")
     tag("minecraft/block/mineable/shovel", NS + "slag_gravel")
-    tag(pick, *(NS + n for n in ("bloomery", "crucible", "tower_hearth", "tower_mouth", "converter", "trip_hammer", "rolling_mill", "slag_bricks", "slag_brick_stairs", "slag_brick_slab", "slag_brick_wall")))
+    tag("c/item/fuels/coke", NS + "coke")
+    tag("vailor_machina/item/tower_fuel", "#minecraft:coals", "#c:fuels/coke")
+    tag("vailor_machina/item/limestone", "minecraft:calcite", "minecraft:dripstone_block")
+    # Whatever is made of metal and can wear out, except gear that is mostly wood.
+    tag("vailor_machina/item/plateable", *(f"minecraft:{m}_{k}" for m in ("copper", "iron", "golden", "diamond", "netherite") for k in (*TOOLS, *ARMOR)),
+        *(f"minecraft:chainmail_{k}" for k in ARMOR), "minecraft:shears", "minecraft:mace", *(NS + f"{g['id']}_{k}" for g in GEAR for k in (*TOOLS, *ARMOR)))
+    tag(pick, *(NS + n for n in ("bloomery", "crucible", "plating_bath", "coke_oven", "tower_hearth", "tower_mouth", "converter", "trip_hammer", "rolling_mill", *PARTS_MACHINES, "slag_bricks", "slag_brick_stairs", "slag_brick_slab", "slag_brick_wall")))
     tag("vailor_machina/block/tower_bricks", NS + "slag_bricks", *("minecraft:" + n for n in (
         "bricks", "stone_bricks", "cracked_stone_bricks", "mossy_stone_bricks", "chiseled_stone_bricks", "nether_bricks", "cracked_nether_bricks",
         "chiseled_nether_bricks", "red_nether_bricks", "deepslate_bricks", "cracked_deepslate_bricks", "mud_bricks", "tuff_bricks",
@@ -692,11 +956,17 @@ def steps_to_steel():
     step("steel", "pig_iron", "converter", "The Moment Between", "Blow air through pig iron in a converter. When white sparks fly, turn its shaft and pour: that is steel. Too soon it is still pig iron, too late soft iron.",
          NS + "steel_ingot", frame="goal")
     step("steel_gear", "steel", "steel_pickaxe", "Man of Steel", "Craft any tool, weapon or armor of steel. It is better than iron in everything.", *[NS + f"steel_{kind}" for kind in (*TOOLS, *ARMOR)])
+    step("coke", "slag", "coke_oven", "Baked Coal", "Make a coke oven, put coal in and light it. Coke burns twice as long as coal, and a blast tower needs half as much of it.", NS + "coke")
+    step("carbon_steel", "steel_gear", "carbon_steel_ingot", "Hard as Nails", "Melt three steel with one coke over a fire with bellows. It is harder than steel, and worn gear thrown into a crucible gives a third of its metal back.", NS + "carbon_steel_ingot")
     step("washed_scree", "root", "wash_trough", "Panning Out", "Set a washing trough beside flowing water and put scree from the gristjaw in. It gives a little more metal, and now and then a nugget of another.", "#vailor_machina:washed_scree")
     step("roasted_scree", "washed_scree", "roasted_iron_scree", "Roast Before Use", "Roast washed scree on a campfire or in a smoker. Smelted after that it gives a third more than an ingot.", "#vailor_machina:roasted_scree")
     step("trip_hammer", "crucible", "trip_hammer", "Heavy Hitter", "Make a trip hammer and turn its shaft. It beats raw metal clean without a fire, and ingots into plates.", NS + "trip_hammer")
     step("plates", "trip_hammer", "iron_plate", "Flat Out", "Beat or roll an ingot into a plate. Helmets, chestplates and leggings of plates need one less than of ingots.", "#c:plates")
     step("rolling_mill", "plates", "rolling_mill", "On a Roll", "Make a rolling mill of steel. It makes plates three times as fast as the hammer, but needs a strong shaft.", NS + "rolling_mill")
+    step("wire", "plates", "iron_wire", "Down to the Wire", "Make a drawing bench and put iron or copper in. Three wires make two chains, and iron wire makes chainmail.", *[NS + f"{id}_wire" for id in DRAWN])
+    step("plating", "wire", "plating_bath", "A Shiny Coat", "Make a plating bath and set it over a fire. Put tin, nickel, silver or gold in, then hang a tool, weapon or piece of armor on the hook.", NS + "plating_bath")
+    step("lathe", "trip_hammer", "lathe", "One Good Turn", "Make a lathe and put logs in. It makes more shafts and sticks of them than a crafting table. Sneak with an empty hand to choose.", NS + "lathe")
+    step("stamping_press", "rolling_mill", "stamping_press", "Stamp of Approval", "Make a stamping press of steel and put plates in. It makes gears, doors and trapdoors of them. Sneak with an empty hand to choose.", NS + "stamping_press")
     step("diamond_steel", "steel_gear", "diamond_steel_pickaxe", "Four from One", "Melt three steel with one diamond over a fire with bellows. A pickaxe of it mines obsidian.", NS + "diamond_steel_ingot")
     step("netherite_steel", "diamond_steel", "netherite_steel_ingot", "Black Steel", "Melt three steel with one netherite ingot over a fire with strong bellows. It hardly falls short of netherite, and fire does not touch it.",
          NS + "netherite_steel_ingot", frame="challenge")
@@ -717,6 +987,8 @@ def say():
             words[f"item.vailor_machina.{done}_{id}_scree"] = f"{title(done)} {title(id)} Scree"
     for id in PLATED:
         words[f"item.vailor_machina.{id}_plate"] = f"{title(id)} Plate"
+    for id in DRAWN:
+        words[f"item.vailor_machina.{id}_wire"] = f"{title(id)} Wire"
     for row in SUBSTANCES + ALLOYS:
         words[f"metal.vailor_machina.{row['id']}"] = {"redstone": "Redstone Dust", "lapis": "Lapis Lazuli", "quartz": "Nether Quartz"}.get(row["id"], title(row["id"]))
     for row in GEAR:
@@ -724,11 +996,14 @@ def say():
     for row in GEAR:
         for kind in (*TOOLS, *ARMOR):
             words[f"item.vailor_machina.{row['id']}_{kind}"] = f"{title(row['id'])} {title(kind)}"
-    for kind, names in (("block", ("bloomery", "crucible", "tower_hearth", "tower_mouth", "converter", "trip_hammer", "rolling_mill", "wash_trough", "slag_gravel", "slag_bricks", "slag_brick_stairs", "slag_brick_slab", "slag_brick_wall")),
-                        ("item", ("slag", "muddled_metal"))):
+    for kind, names in (("block", ("bloomery", "crucible", "plating_bath", "coke_oven", "tower_hearth", "tower_mouth", "converter", "trip_hammer", "rolling_mill", *PARTS_MACHINES, "wash_trough", "slag_gravel", "slag_bricks", "slag_brick_stairs", "slag_brick_slab", "slag_brick_wall")),
+                        ("item", ("slag", "muddled_metal", "coke"))):
         words.update({f"{kind}.vailor_machina.{name}": title(name) for name in names})
     words.update({
         "itemGroup.vailor_machina.metallurgy": "Machina: Metallurgy Expanded",
+        "work.vailor_machina.makes": "Makes: %s",
+        "work.vailor_machina.makes_choice": "Makes: %s. Sneak and use an empty hand for something else.",
+        "work.vailor_machina.choose_empty": "Put something in first, then choose what to make of it.",
         "metal.vailor_machina.amount": "%s %s",
         "trait.vailor_machina.silver.tools": "Hurts the undead",
         "trait.vailor_machina.silver.armor": "Shortens Wither and Poison",
@@ -748,6 +1023,25 @@ def say():
         "trait.vailor_machina.gilded.tools": "Enchants like gold",
         "trait.vailor_machina.gilded.armor": "Enchants like gold",
         "trait.vailor_machina.gilded.boots": "Enchants like gold",
+        "plating.vailor_machina.tin": "Tin-plated",
+        "plating.vailor_machina.tin.tools": "Wears a quarter slower",
+        "plating.vailor_machina.tin.armor": "Wears a quarter slower",
+        "plating.vailor_machina.nickel": "Nickel-plated",
+        "plating.vailor_machina.nickel.tools": "Hits harder",
+        "plating.vailor_machina.nickel.armor": "Tougher",
+        "plating.vailor_machina.silver": "Silver-plated",
+        "plating.vailor_machina.silver.tools": "Hurts the undead more",
+        "plating.vailor_machina.silver.armor": "Shortens Wither and Poison a little",
+        "plating.vailor_machina.gold": "Gold-plated",
+        "plating.vailor_machina.gold.tools": "Takes enchantments better",
+        "plating.vailor_machina.gold.armor": "Calms piglins, takes enchantments better",
+        "plating.vailor_machina.bath.no_metal": "Empty. Put tin, nickel, silver or gold ingots in.",
+        "plating.vailor_machina.bath.no_fire": "Needs a fire under it or beside it.",
+        "plating.vailor_machina.bath.no_gear": "%s, enough for %s. Now hang a tool, weapon or piece of armor in it.",
+        "plating.vailor_machina.bath.working": "Taking on a coat of %s.",
+        "plating.vailor_machina.bath.has_it": "This already has a coat of %s. Sneak and use an empty hand to take it out.",
+        "plating.vailor_machina.bath.done": "%s is done. Take it with an empty hand.",
+        "plating.vailor_machina.bath.not_now": "That does not go in now.",
         "crucible.vailor_machina.empty": "Empty. Put metal in: ingots, nuggets, blocks or raw ore.",
         "crucible.vailor_machina.no_fire": "Needs a fire under it or beside it.",
         "crucible.vailor_machina.warming": "Getting hot: %s of %s degrees.",
@@ -768,7 +1062,14 @@ def say():
         "tower.vailor_machina.plan.too_high": "Too high: at most %s layers. Set a tower mouth in the middle at %s.",
         "tower.vailor_machina.empty": "The tower stands, %s high. One charcoal or coal smelts %s iron in it. Fill it at the top.",
         "tower.vailor_machina.charge": "%s iron, %s fuel.",
-        "tower.vailor_machina.no_fuel": "It needs charcoal or coal.",
+        "tower.vailor_machina.charge_with_limestone": "%s iron, %s fuel, %s limestone.",
+        "tower.vailor_machina.no_fuel": "It needs charcoal, coal or coke.",
+        "coke_oven.vailor_machina.empty": "Empty. Put coal in.",
+        "coke_oven.vailor_machina.charge": "%s coal, %s coke.",
+        "coke_oven.vailor_machina.unlit": "Light it.",
+        "coke_oven.vailor_machina.burning": "It bakes.",
+        "coke_oven.vailor_machina.full": "No room for more coke. Take it with an empty hand.",
+        "coke_oven.vailor_machina.done": "Take the coke with an empty hand.",
         "tower.vailor_machina.unlit": "Light the hearth.",
         "tower.vailor_machina.no_iron": "It needs iron: ingots, raw iron or scree.",
         "tower.vailor_machina.full": "No room at the foot. Tap it.",
@@ -805,7 +1106,7 @@ def say():
         if kind == "item" and (space == "c" or "scree/" in name):
             last = title(name.split("/")[-1])
             form = {"ingots": "Ingots", "nuggets": "Nuggets", "ores": "Ores", "storage_blocks": "Storage Blocks", "raw_materials": "Raw Materials",
-                    "scree": "Scree", "plates": "Plates", "washed_scree": "Washed Scree", "roasted_scree": "Roasted Scree"}.get(name.split("/")[0])
+                    "scree": "Scree", "plates": "Plates", "wires": "Wire", "fuels": "Fuel", "washed_scree": "Washed Scree", "roasted_scree": "Roasted Scree"}.get(name.split("/")[0])
             if form and "/" in name:
                 words[f"tag.item.{space}.{name.replace('/', '.')}"] = f"{last} {form}"
     path = ASSETS / "lang/en_us.json"

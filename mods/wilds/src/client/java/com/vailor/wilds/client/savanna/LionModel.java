@@ -70,10 +70,9 @@ public class LionModel extends GestureModel {
 				.addOrReplaceChild("tail_tip", CubeListBuilder.create()
 						.texOffs(68, 37).addBox(-0.5F, 0, 0, 1, 1, 9)
 						.texOffs(88, 37).addBox(-1, -0.5F, 8, 2, 2, 4), PartPose.offsetAndRotation(0, 0, 8.5F, 0.7F, 0, 0));
-		CubeListBuilder front = CubeListBuilder.create().texOffs(0, 56).addBox(-2, -1, -2, 4, 11, 4)
-				.texOffs(16, 56).addBox(-2.5F, 9, -3.5F, 5, 2, 6);
+		CubeListBuilder front = CubeListBuilder.create().texOffs(0, 56).addBox(-2, -1, -2, 4, 12, 4);
 		CubeListBuilder hind = CubeListBuilder.create().texOffs(38, 56).addBox(-2, -4, -3, 4, 9, 6)
-				.texOffs(58, 56).addBox(-1.5F, 5, -1, 3, 5, 3).texOffs(16, 56).addBox(-2.5F, 9, -3, 5, 2, 6);
+				.texOffs(58, 56).addBox(-1.5F, 5, -1, 3, 6, 3);
 		legs(root, front, hind, 13, 13, 2.9F, -7, 8);
 		return LayerDefinition.create(mesh, 128, 72);
 	}

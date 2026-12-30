@@ -107,7 +107,7 @@ public final class AlloyGameTest {
 	/** Steel with a diamond, and with netherite, over a plain campfire. */
 	@GameTest(maxTicks = 1600)
 	public void strongBellowsAlloySteel(GameTestHelper helper) {
-		smelts(helper, List.of("diamond_steel", "netherite_steel"), Blocks.CAMPFIRE, 2);
+		smelts(helper, List.of("carbon_steel", "diamond_steel", "netherite_steel"), Blocks.CAMPFIRE, 2);
 	}
 
 	/** Two bellows at one campfire, each with its engine. */

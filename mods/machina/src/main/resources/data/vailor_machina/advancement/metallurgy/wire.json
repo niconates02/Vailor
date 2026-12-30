@@ -1,0 +1,34 @@
+{
+	"parent": "vailor_machina:metallurgy/plates",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"vailor_machina:iron_wire",
+							"vailor_machina:copper_wire"
+						]
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:iron_wire"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.wire.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.wire.description"
+		}
+	}
+}

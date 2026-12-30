@@ -11,3 +11,8 @@ bison savanna.BisonModel createLayer bison
 bison_dark savanna.BisonModel createLayer bison_dark
 bison_white savanna.BisonModel createLayer bison_white
 bison_calf savanna.BisonModel createLayer bison_calf
+gazelle savanna.GazelleModel createLayer gazelle
+gazelle_doe savanna.GazelleModel createLayer gazelle variant=1
+gazelle_fawn savanna.GazelleModel createLayer gazelle_fawn
+warthog savanna.WarthogModel createLayer warthog
+warthog_piglet savanna.WarthogModel createLayer warthog_piglet

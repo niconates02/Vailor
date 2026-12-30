@@ -1,6 +1,8 @@
 package com.vailor.machina.infrastructure.metal;
 
 import com.vailor.machina.infrastructure.MachineBlock;
+import com.vailor.machina.infrastructure.TallMachineBlock;
+import com.vailor.machina.infrastructure.TwoHigh;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -20,12 +22,14 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-/** A vessel hung between two posts. The shaft through its sides tips it towards its front, where it pours. */
-public final class ConverterBlock extends MachineBlock {
-	private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 16, 15);
+/** A great vessel hung high between two housings. The shaft through its sides tips it towards its front, where it pours. */
+public final class ConverterBlock extends TallMachineBlock {
+	private static final VoxelShape SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 3, 16), Block.box(0, 3, 3, 16, 16, 13));
+	private static final VoxelShape UPPER = Shapes.or(Block.box(0, 0, 3, 16, 7, 13), Block.box(4, 7, 4, 12, 15, 12));
 
 	public ConverterBlock(BlockBehaviour.Properties properties) {
 		super(properties, ConverterBlockEntity::new);
@@ -42,8 +46,9 @@ public final class ConverterBlock extends MachineBlock {
 	}
 
 	@Override
-	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos clicked, Player player, InteractionHand hand,
 			BlockHitResult hit) {
+		BlockPos pos = TwoHigh.foot(state, clicked);
 		if (!ConverterBlockEntity.isPigIron(stack) || !(level.getBlockEntity(pos) instanceof ConverterBlockEntity converter)) {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
@@ -60,7 +65,8 @@ public final class ConverterBlock extends MachineBlock {
 
 	/** Tells how things stand. Sneaking takes a charge out again that was not blown yet. */
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos clicked, Player player, BlockHitResult hit) {
+		BlockPos pos = TwoHigh.foot(state, clicked);
 		if (!player.getMainHandItem().isEmpty()) {
 			return InteractionResult.PASS;
 		}
@@ -80,12 +86,12 @@ public final class ConverterBlock extends MachineBlock {
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return SHAPE;
+		return TwoHigh.isUpper(state) ? UPPER : SHAPE;
 	}
 
 	/** 0 empty, 1 to 6 pig iron, 10 steel, 15 soft iron. */
 	@Override
-	protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+	protected int signal(BlockState state, Level level, BlockPos pos, Direction direction) {
 		return level.getBlockEntity(pos) instanceof ConverterBlockEntity converter ? converter.signal() : 0;
 	}
 }

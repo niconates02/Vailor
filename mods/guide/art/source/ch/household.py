@@ -65,12 +65,15 @@ A chest is full, or empty.
 There is no fuel.
 It has six slips already. That is the most.
 Elves work at night and nap around noon.""")
-page("orders", "Take it along", """Right-click your elf: *Come*, *Stay* or *Work*. It carries things and lights the way. Stay close to it, and it comes through portals too. If it cannot, you are told where it waits.
+page("orders", "Take it along", """Right-click your elf: *Come*, *Stay* or *Work*. It carries things for you. Stay close to it, and it comes through portals too. If it cannot, you are told where it waits.
 Or say it in the chat, with its name: Hob, come. Hob, stay. Hob, go home.
 At home it fetches: Hob, bring me 10 torches.""")
 page("young", "Young elves", """Two house elves can have a young one.
 *1.* Both need a nook, good food and a good mood.
 *2.* Give each a [golden cheese](encore/golden_milk).
 *3.* After two days the young one is grown. More cheese makes it quicker. Then it needs shackles and a nook.""", items=["vailor_harvest:golden_cheese"], needs=["vailor_harvest", "vailor_encore"])
+page("lantern", "Lanterns", """Right-click an elf with a lantern. It carries it wherever it goes, also at work, and lights up the dark. Any kind will do.
+Another lantern swaps them. To take it back, open its screen and empty the slot with the lantern.
+Wild elves take one too, and trust you for it.""", items=["minecraft:lantern", "minecraft:soul_lantern"])
 page("free", "Setting one free", """Crouch and right-click your elf with an empty hand. It asks if you mean it. Click *Take them off*.
 You get back the shackles and all it carried for you. Then it goes back to the wild.""", items=[H+"shackles"])

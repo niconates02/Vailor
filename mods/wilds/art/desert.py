@@ -1,6 +1,6 @@
 """Textures of the desert animals and small life. Run from mods/wilds: python art/desert.py"""
-from PIL import Image
-from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, coat, mix, spawn_egg, tones
+import item_icons
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, coat, mix, tones
 
 WHITE = (238, 236, 226)
 SIDES = ("left", "right")
@@ -185,14 +185,8 @@ def lizard(name, back, side, belly, mark, seed, collar=None):
 
 def lizard_tail():
     """Lying on the ground, still bent from its last twitch."""
-    img = Image.new("RGBA", (16, 16))
-    line = [(3, 11), (4, 12), (5, 12), (6, 12), (7, 11), (8, 10), (9, 9), (10, 8), (11, 8), (12, 7), (13, 6), (13, 5)]
-    for i, (x, y) in enumerate(line):
-        thick = 3 if i < 3 else 2 if i < 8 else 1
-        for d in range(thick):
-            colour = (150, 56, 48) if i == 0 else mix((206, 170, 112), (120, 86, 54), 0.75 if i % 3 == 0 else 0.35 if d == thick - 1 else 0)
-            img.putpixel((x, y - 1 + d), tuple(round(c) for c in colour) + (255,))
-    img.save(TEXTURES / "item/lizard_tail.png")
+    item_icons.letters(item_icons.LIZARD_TAIL, {"o": (92, 64, 38), "b": (206, 170, 112), "s": (158, 118, 74), "r": (176, 66, 54), "R": (118, 40, 34)}
+                       ).save(TEXTURES / "item/lizard_tail.png")
 
 
 def snail(name, flesh, shell, band, seed):
@@ -261,23 +255,17 @@ if __name__ == "__main__":
     scorpion("scorpion_black", (58, 52, 60), (92, 82, 84), (28, 24, 30), 70)
     # What it adds to the light, so dark means little.
     scorpion("scorpion_glow", (22, 92, 84), (30, 116, 100), (8, 48, 52), 70)
-    spawn_egg("scorpion", (202, 160, 92), (104, 68, 40), seed=70)
     rattlesnake()
-    spawn_egg("rattlesnake", (190, 158, 112), (92, 62, 40), seed=71)
     roadrunner()
-    spawn_egg("roadrunner", (112, 88, 64), (74, 132, 186), seed=72)
     lizard("lizard", (198, 160, 104), (212, 180, 126), (236, 222, 188), (142, 102, 64), 73)
     lizard("lizard_olive", (98, 112, 66), (124, 132, 82), (208, 206, 160), (54, 62, 40), 73)
     lizard("lizard_collared", (74, 142, 128), (98, 164, 142), (222, 222, 186), (214, 196, 104), 73, (24, 26, 30))
     lizard_tail()
-    spawn_egg("lizard", (198, 160, 104), (74, 142, 128), seed=73)
     snail("snail", (176, 152, 118), (196, 148, 92), (112, 70, 42), 74)
     snail("snail_yellow", (190, 176, 140), (232, 206, 104), (142, 96, 48), 74)
     snail("snail_dark", (98, 92, 84), (92, 74, 62), (44, 36, 34), 74)
-    spawn_egg("snail", (196, 148, 92), (112, 70, 42), seed=74)
     beetle("beetle_ladybird", (206, 44, 36), (206, 44, 36), (26, 22, 24), 75, spots=True)
     beetle("beetle_stag", (92, 46, 30), (128, 70, 44), (34, 22, 20), 75, jaws=(120, 52, 30))
     beetle("beetle_rhinoceros", (66, 40, 32), (104, 66, 48), (26, 18, 18), 75, horn=(62, 38, 30))
     beetle("beetle_jewel", (34, 142, 88), (92, 206, 150), (22, 52, 60), 75)
     beetle("beetle_scarab", (44, 48, 60), (88, 96, 116), (18, 18, 24), 75)
-    spawn_egg("beetle", (34, 142, 88), (206, 44, 36), seed=75)

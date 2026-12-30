@@ -2,6 +2,7 @@ package com.vailor.household.client;
 
 import com.vailor.household.domain.elf.Looks;
 import java.util.List;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.network.chat.Component;
@@ -21,5 +22,7 @@ final class ElfRenderState extends LivingEntityRenderState {
 	boolean gathering;
 	final ItemStackRenderState load = new ItemStackRenderState();
 	boolean loadIsBlock;
+	/** As it hangs from its hand, or stands beside it. */
+	final BlockModelRenderState lantern = new BlockModelRenderState();
 	List<Component> speech = List.of();
 }

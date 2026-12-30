@@ -48,6 +48,12 @@ public final class ForestAnimals {
 			.sized(0.5F, 0.6F, 0.5F)
 			.attributes(Duck.createAttributes()).placed(Spawning.ON_LAND_OR_IN_WATER, Spawning::atTheWatersEdge)
 			.spawning(4, 2, 5).register();
+	public static final EntityType<Squirrel> SQUIRREL = AnimalType.of("squirrel", Squirrel::new, MobCategory.CREATURE)
+			.sized(0.4F, 0.45F, 0.35F)
+			.attributes(Squirrel.createAttributes()).spawning(2, 1, 3).register();
+	public static final EntityType<Woodpecker> WOODPECKER = AnimalType.of("woodpecker", Woodpecker::new, MobCategory.CREATURE)
+			.sized(0.4F, 0.6F, 0.45F)
+			.attributes(Woodpecker.createAttributes()).spawning(2, 1, 1).register();
 
 	private ForestAnimals() {
 	}

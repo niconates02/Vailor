@@ -10,7 +10,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A big bird that stays wild. Give it a FLYING_SPEED and a {@link SoarGoal}. */
+/** A bird that stays wild. Give it a FLYING_SPEED and a goal that flies, such as {@link SoarGoal}. */
 public abstract class SoaringAnimal extends WildAnimal implements Gestures.Owner {
 	private final Gestures gestures = new Gestures(this);
 

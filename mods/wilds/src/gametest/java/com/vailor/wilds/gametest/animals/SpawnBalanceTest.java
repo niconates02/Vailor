@@ -21,8 +21,8 @@ import net.minecraft.world.level.biome.MobSpawnSettings;
  * decision, not an accident: count again with {@link SurveyTest} first.
  */
 public final class SpawnBalanceTest {
-	private static final String BIRCH_FOREST = "boar 3, deer 4, duck 4, owl 2, raccoon 2, skunk 2, snake 2";
-	private static final String SAVANNA = "elephant 3, giraffe 4, hyena 2, lion 3, rhino 1, zebra 8";
+	private static final String BIRCH_FOREST = "boar 3, deer 4, duck 4, owl 2, raccoon 2, skunk 2, snake 2, squirrel 2, woodpecker 2";
+	private static final String SAVANNA = "elephant 3, gazelle 6, giraffe 4, hyena 2, lion 3, rhino 1, warthog 4, zebra 8";
 	private static final String OLD_GROWTH = "bear 2, deer 6, moose 2, owl 2";
 
 	/** Other groups may add animals of their own; these have to be there with these weights. */

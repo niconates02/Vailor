@@ -2,7 +2,7 @@
 	"parent": "minecraft:block/orientable",
 	"textures": {
 		"front": "vailor_machina:block/tower_hearth",
-		"side": "vailor_machina:block/bloomery_side",
-		"top": "vailor_machina:block/bloomery_top"
+		"side": "vailor_machina:block/kiln_bricks",
+		"top": "vailor_machina:block/kiln_bricks"
 	}
 }

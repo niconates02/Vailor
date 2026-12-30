@@ -1,6 +1,7 @@
 package com.vailor.machina.infrastructure.metal;
 
 import com.vailor.machina.infrastructure.BellowsBlockEntity;
+import com.vailor.machina.infrastructure.TwoHigh;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +25,9 @@ public interface AirFed {
 		}
 		if (level.getBlockState(nozzle).is(MetalContent.TOWER_BRICKS)) {
 			return TowerHearthBlockEntity.around(level, nozzle).map(t -> t);
+		}
+		if (level.getBlockState(nozzle).getBlock() instanceof ConverterBlock) {
+			return level.getBlockEntity(TwoHigh.foot(level.getBlockState(nozzle), nozzle)) instanceof AirFed fed ? Optional.of(fed) : Optional.empty();
 		}
 		if (level.getBlockEntity(nozzle) instanceof AirFed fed) {
 			return Optional.of(fed);

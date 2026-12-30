@@ -1,5 +1,5 @@
 """Textures of the jungle animals. Run from mods/wilds: python art/jungle.py"""
-from animal_canvas import EYE_LIGHT, PUPIL, Sheet, ahead, chance, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, ahead, chance, coat, mix, tones
 
 SIDES = ("left", "right")
 BLACK = (24, 22, 24)
@@ -42,8 +42,13 @@ def monkey(name, shades, face, cap, seed):
 
     arm_fur = coat(steps, seed + 1, 0.3, -0.9, tufts=0.4)
 
-    def hand(face_, x, y, fw, fh):
-        return mix((92, 64, 52), skin, 0.25 * (x % 2))
+    hand = mix((92, 64, 52), skin, 0.2)
+
+    def arm(face_, x, y, fw, fh):
+        return hand if y > 10 or face_ == "down" else arm_fur(face_, x, y, fw, 11)
+
+    def shank(face_, x, y, fw, fh):
+        return hand if y == 3 or face_ == "down" else steps[1]
 
     def tail(tip):
         def paint(face_, x, y, fw, fh):
@@ -56,11 +61,9 @@ def monkey(name, shades, face, cap, seed):
     s.box(30, 0, 6, 5, 5, head)
     s.box(30, 11, 3, 2, 2, muzzle)
     s.box(42, 11, 2, 2, 1, ear)
-    s.box(0, 16, 2, 11, 2, arm_fur)
-    s.box(8, 16, 2, 2, 3, hand)
+    s.box(0, 16, 2, 13, 2, arm)
     s.box(20, 16, 2, 5, 3, arm_fur)
-    s.box(20, 24, 2, 3, 2, lambda *a: steps[1])
-    s.box(30, 18, 2, 1, 4, hand)
+    s.box(20, 24, 2, 4, 2, shank)
     s.box(0, 34, 2, 2, 7, tail(False))
     s.box(18, 34, 2, 2, 6, tail(False))
     s.box(34, 34, 2, 2, 5, tail(True))
@@ -93,14 +96,11 @@ def bird(s, body, belly, tail_top, tail_tip, wing, legs, bib=None):
     def leg(face, x, y, fw, fh):
         return legs
 
-    def foot(face, x, y, fw, fh):
-        return legs if y >= 1 or x == 0 else mix(legs, BLACK, 0.4)
-
     s.box(0, 0, 5, 8, 5, trunk)
     s.box(16, 14, 1, 7, 4, feathers(False))
     s.box(28, 14, 1, 6, 3, feathers(True))
     s.box(0, 26, 1, 4, 1, leg)
-    s.box(4, 26, 2, 0, 3, foot)
+    s.box(4, 26, 2, 0, 3, leg)
     return tail
 
 
@@ -133,11 +133,10 @@ def macaw(name, body, belly, tail_tip, wing, patch, beak_top, crown, seed):
     s.save_asleep(name, (20, 18, 20))
 
 
-def toucan():
-    s = Sheet(31, 64)
-    body, bib = (30, 28, 34), (244, 236, 206)
+def toucan(name, bib, patch, bill_top, bill_side, bill_low, tip, seed):
+    s = Sheet(seed, 64)
+    body = (30, 28, 34)
     tail = bird(s, body, (38, 34, 40), body, (22, 20, 26), [(34, 32, 40), (28, 26, 32), (22, 20, 26)], (86, 118, 148), bib)
-    orange, yellow, tip = (240, 134, 30), (250, 192, 58), (34, 26, 28)
 
     def head(face, x, y, fw, fh):
         if face in SIDES:
@@ -145,7 +144,7 @@ def toucan():
             if near == 1 and y == 1:
                 return (16, 14, 16)
             if near < 3 and y < 3 and not (near == 2 and y == 0):
-                return (72, 150, 196)
+                return patch
             if y >= 3 and near < 4:
                 return bib
         if face == "front" and y >= 3 or face == "down":
@@ -155,19 +154,19 @@ def toucan():
     def bill(face, x, y, fw, fh):
         along = ahead(face, x, fw) / fw if face in SIDES else 1 - y / fh if face in ("up", "down") else 0
         if face == "up":
-            return yellow
-        return mix(orange, yellow, max(0, 0.8 - along) * (0.9 if y == 0 else 0.35))
+            return bill_top
+        return mix(bill_side, bill_top, max(0, 0.8 - along) * (0.9 if y == 0 else 0.35))
 
     def lower(face, x, y, fw, fh):
-        return mix(orange, (206, 84, 26), 0.6)
+        return bill_low
 
     s.box(0, 14, 3, 6, 1, tail(False))
     s.box(20, 0, 4, 5, 5, head)
     s.box(38, 0, 2, 3, 7, bill)
     s.box(38, 10, 2, 1, 6, lower)
     s.box(56, 0, 2, 3, 1, lambda *a: tip)
-    s.save("toucan")
-    s.save_asleep("toucan", (16, 14, 16))
+    s.save(name)
+    s.save_asleep(name, (16, 14, 16))
 
 
 def tiger(name, shades, white, stripe, eye, nose, seed):
@@ -249,9 +248,6 @@ def tiger(name, shades, white, stripe, eye, nose, seed):
             return mix(white, orange, 0.35) if face == inner or at > 8 else fur(face, x, y, fw, fh)
         return paint
 
-    def paw(face, x, y, fw, fh):
-        return mix(white, stripe, 0.45) if face == "front" and y == 1 and x % 2 else (92, 70, 64) if face == "down" else white
-
     def ring(start):
         def paint(face, x, y, fw, fh):
             along = start + (ahead(face, x, fw) if face in SIDES else fh - 1 - y if face in ("up", "down") else 0 if face == "front" else fh)
@@ -268,10 +264,9 @@ def tiger(name, shades, white, stripe, eye, nose, seed):
     s.box(95, 22, 3, 3, 1, ear)
     s.box(76, 30, 4, 1, 4, lambda f, x, y, w, h: (170, 84, 84) if f == "up" and 0 < x < w - 1 else white)
     s.box(76, 36, 11, 6, 2, ruff)
-    s.box(0, 44, 4, 11, 4, leg(0, "front"))
-    s.box(16, 44, 5, 2, 6, paw)
+    s.box(0, 44, 4, 13, 4, leg(0, "front"))
     s.box(38, 44, 4, 9, 6, leg(0, "none"))
-    s.box(58, 44, 3, 4, 3, leg(8, "front"))
+    s.box(58, 44, 3, 6, 3, leg(8, "front"))
     s.save(name)
 
 
@@ -318,22 +313,22 @@ def gorilla(name, silver, seed):
         return mix(skin, shine, 0.5) if face == "up" else skin
 
     def crown(face, x, y, fw, fh):
-        return mix(hair(face, x, y, fw, fh), (112, 72, 52), 0.45 if silver else 0.15)
+        return mix(hair(face, x, y, fw, fh), (112, 72, 52), 0.28 if silver else 0.1)
 
     limb = coat(steps, seed + 1, 0.4, -0.5, tufts=0.7)
     s.box(0, 0, 14, 12, 11, chest)
     s.box(0, 23, 12, 10, 9, hips)
     s.box(50, 0, 8, 9, 7, head)
     s.box(50, 16, 10, 4, 9, hair)
-    s.box(80, 0, 6, 3, 7, crown)
+    s.box(80, 0, 6, 2, 6, crown)
     s.box(80, 10, 8, 2, 1, lambda f, x, y, w, h: mix(skin, shine, 0.5) if y == 0 else mix(skin, steps[0], 0.6))
     s.box(106, 0, 5, 4, 2, muzzle)
     s.box(106, 6, 1, 2, 2, lambda *a: skin)
     s.box(0, 44, 5, 11, 5, limb)
     s.box(22, 44, 6, 8, 6, limb)
-    s.box(48, 44, 5, 3, 5, lambda f, x, y, w, h: mix(skin, steps[0], 0.6) if f == "front" and x % 2 else skin)
+    s.box(48, 44, 5, 3, 5, lambda *a: skin)
     s.box(0, 62, 5, 9, 6, limb)
-    s.box(24, 62, 5, 2, 2, lambda f, x, y, w, h: mix(skin, steps[0], 0.6) if f == "front" and x % 2 else skin)
+    s.box(24, 62, 5, 2, 2, lambda *a: skin)
     s.save(name)
 
 
@@ -417,7 +412,7 @@ def butterfly(name, shape, colour, under=None, seed=1):
     top = wings(lambda x, row: colour(x, row, edge(x, row)))
     below = wings(lambda x, row: (under or colour)(x, row, edge(x, row)))
     s.box(0, 0, 1, 1, 5, lambda *a: (44, 36, 32))
-    s.box(12, 0, 3, 2, 2, lambda f, x, y, w, h: (30, 26, 24) if f in SIDES and False or f == "front" and x in (0, 2) else None)
+    s.box(12, 0, 1, 1, 3, lambda *a: (30, 26, 24))
     s.box(0, 8, 6, 0, 9, lambda face, *a: (top if face == "up" else below)(face, *a))
     s.save("butterfly_" + name)
 
@@ -474,13 +469,6 @@ def butterflies():
     butterfly("birdwing", TAILED[:7] + WING[7:], birdwing, seed=8)
 
 
-def dots(points, colour):
-    def draw(img):
-        for x, y in points:
-            img.putpixel((x, y), tuple(colour) + (255,))
-    return draw
-
-
 if __name__ == "__main__":
     monkey("monkey_brown", ((80, 56, 40), (126, 90, 60), (156, 118, 82)), (226, 200, 160), (54, 38, 30), 11)
     monkey("monkey_golden", ((150, 100, 46), (200, 146, 72), (224, 178, 106)), (240, 222, 184), (120, 72, 34), 12)
@@ -492,18 +480,12 @@ if __name__ == "__main__":
     macaw("macaw_blue", (34, 118, 204), yellow, (28, 70, 170), [(34, 118, 204), (30, 104, 192), (32, 62, 156)], white, (52, 50, 54), (84, 170, 88), 22)
     macaw("macaw_green", green, (92, 176, 70), (170, 52, 44), [green, (52, 136, 74), blue], (236, 214, 202), (66, 62, 62), (204, 58, 48), 23)
     macaw("macaw_hyacinth", (44, 58, 178), (54, 72, 196), (30, 38, 130), [(44, 58, 178), (38, 48, 158), (28, 34, 120)], (246, 208, 60), (42, 40, 44), (52, 68, 190), 24)
-    toucan()
+    toucan("toucan", (244, 236, 206), (72, 150, 196), (250, 192, 58), (240, 134, 30), (220, 104, 28), (34, 26, 28), 31)
+    # The keel-billed one: yellow breast, and a green bill with an orange flash, a blue underside and a red tip.
+    toucan("toucan_keel", (246, 214, 62), (150, 196, 76), (150, 200, 70), (236, 142, 44), (92, 164, 206), (184, 44, 44), 32)
     tiger("tiger", ((168, 88, 36), (212, 124, 52), (230, 154, 80)), (244, 236, 218), (32, 26, 26), (224, 196, 66), (206, 120, 110), 41)
     tiger("tiger_white", ((196, 192, 186), (226, 222, 214), (242, 240, 234)), (250, 250, 248), (62, 52, 50), (110, 184, 226), (222, 160, 156), 42)
     gorilla("gorilla", False, 43)
     gorilla("gorilla_silverback", True, 44)
     anaconda()
     butterflies()
-
-    spawn_egg("monkey", (122, 86, 56), (226, 200, 160), dots(((6, 6), (9, 6)), (30, 22, 18)))
-    spawn_egg("macaw", red, blue, dots([(x, y) for x in range(5, 11) for y in (8, 9)], yellow))
-    spawn_egg("toucan", (36, 34, 40), (240, 134, 30), dots([(x, 6) for x in range(6, 10)] + [(7, 7), (8, 7)], (244, 236, 206)))
-    spawn_egg("tiger", (226, 128, 42), (32, 26, 26), dots(((6, 13), (7, 13), (8, 13), (9, 13)), (244, 236, 218)))
-    spawn_egg("gorilla", (52, 50, 58), (156, 158, 164))
-    spawn_egg("anaconda", (104, 108, 54), (34, 34, 24), dots(((5, 10), (8, 11), (11, 9)), (212, 172, 74)))
-    spawn_egg("butterfly", (44, 128, 232), (24, 28, 52), dots(((5, 6), (10, 6), (6, 11), (10, 11)), white))

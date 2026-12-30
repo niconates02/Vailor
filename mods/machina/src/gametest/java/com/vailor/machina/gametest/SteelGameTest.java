@@ -1,10 +1,6 @@
 package com.vailor.machina.gametest;
 
-import static com.vailor.machina.gametest.DriveGameTest.engine;
-import static com.vailor.machina.gametest.DriveGameTest.player;
-import static com.vailor.machina.gametest.MetallurgyGameTest.item;
-import static com.vailor.machina.gametest.MetallurgyGameTest.use;
-
+import com.vailor.core.game.FireStand;
 import com.vailor.machina.MachinaMod;
 import com.vailor.machina.domain.metal.Blow;
 import com.vailor.machina.domain.metal.Metallurgy;
@@ -18,8 +14,12 @@ import com.vailor.machina.infrastructure.HandCrankBlock;
 import com.vailor.machina.infrastructure.MachinaContent;
 import com.vailor.machina.infrastructure.MachineBlock;
 import com.vailor.machina.infrastructure.MachineRecipe;
+import com.vailor.machina.infrastructure.TwoHigh;
 import com.vailor.machina.infrastructure.WorkingBlockEntity;
+import com.vailor.machina.infrastructure.metal.CokeOvenBlock;
+import com.vailor.machina.infrastructure.metal.CokeOvenBlockEntity;
 import com.vailor.machina.infrastructure.metal.ConverterBlockEntity;
+import com.vailor.machina.infrastructure.metal.CrucibleBlockEntity;
 import com.vailor.machina.infrastructure.metal.MetalContent;
 import com.vailor.machina.infrastructure.metal.MetalItems;
 import com.vailor.machina.infrastructure.metal.TowerHearthBlock;
@@ -55,6 +55,10 @@ import net.minecraft.world.level.block.RedstoneWallTorchBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.phys.Vec3;
+import static com.vailor.machina.gametest.DriveGameTest.engine;
+import static com.vailor.machina.gametest.DriveGameTest.player;
+import static com.vailor.machina.gametest.MetallurgyGameTest.item;
+import static com.vailor.machina.gametest.MetallurgyGameTest.use;
 
 /** Pig iron and steel: the blast tower and the converter. */
 public final class SteelGameTest {
@@ -85,11 +89,11 @@ public final class SteelGameTest {
 		keys.forEach(k -> helper.assertTrue(GuidanceGameTest.words().has(k), "no words for " + k));
 	}
 
-	private static void leave(GameTestHelper helper, ServerPlayer player) {
+	static void leave(GameTestHelper helper, ServerPlayer player) {
 		helper.getLevel().getServer().getPlayerList().remove(player);
 	}
 
-	private static Map<Item, Integer> lying(GameTestHelper helper) {
+	static Map<Item, Integer> lying(GameTestHelper helper) {
 		Map<Item, Integer> lying = new HashMap<>();
 		for (ItemEntity entity : helper.getEntities(EntityTypes.ITEM)) {
 			lying.merge(entity.getItem().getItem(), entity.getItem().getCount(), Integer::sum);
@@ -210,6 +214,87 @@ public final class SteelGameTest {
 		});
 	}
 
+	/** Coke smelts twice the pieces, and limestone gets more out of raw iron but not out of ingots. */
+	@GameTest(maxTicks = 700)
+	public void cokeAndLimestoneMakeMoreOfACharge(GameTestHelper helper) {
+		TowerHearthBlockEntity hearth = tower(helper, Blocks.BRICKS, Tower.LOWEST);
+		BlockPos mouth = FOOT.offset(0, 4, 1);
+		ServerPlayer player = player(helper);
+		for (ItemStack stack : List.of(new ItemStack(Items.RAW_IRON, 3), new ItemStack(Items.IRON_INGOT), new ItemStack(MetalContent.COKE), new ItemStack(Items.CALCITE, 2))) {
+			use(helper, player, mouth, stack);
+			helper.assertTrue(stack.isEmpty(), "the mouth takes " + stack);
+		}
+		says(helper, hearth.report(), "tower.vailor_machina.charge_with_limestone");
+		use(helper, player, FOOT, new ItemStack(Items.FLINT_AND_STEEL));
+		leave(helper, player);
+		helper.onEachTick(() -> hearth.blow(2));
+		helper.succeedWhen(() -> {
+			helper.assertValueEqual(hearth.countItem(MetalContent.SLAG), 1, "one coke for all four");
+			helper.assertValueEqual(hearth.countItem(item("pig_iron_ingot")) * 9 + hearth.countItem(item("pig_iron_nugget")),
+					3 * Tower.NUGGETS_OF_RAW_WITH_LIMESTONE + 9, "nuggets of pig iron");
+			helper.assertValueEqual(hearth.countItem(Items.CALCITE), 1, "limestone left");
+		});
+	}
+
+	/** By hoppers, then by hand; what is not baked through is still coal. */
+	@GameTest(maxTicks = 800)
+	public void anOvenBakesCoalIntoCoke(GameTestHelper helper) {
+		// With the hopper right on it, as before ovens had a hood.
+		helper.setBlock(VESSEL, MetalContent.COKE_OVEN);
+		helper.setBlock(VESSEL.above(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
+		helper.setBlock(VESSEL.below(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
+		Container in = helper.getBlockEntity(VESSEL.above(), HopperBlockEntity.class);
+		Container out = helper.getBlockEntity(VESSEL.below(), HopperBlockEntity.class);
+		CokeOvenBlockEntity oven = helper.getBlockEntity(VESSEL, CokeOvenBlockEntity.class);
+		ServerPlayer player = player(helper);
+		says(helper, oven.report(), "coke_oven.vailor_machina.empty");
+		use(helper, player, VESSEL, new ItemStack(Items.FLINT_AND_STEEL));
+		helper.assertFalse(oven.isLit(), "an empty oven must not burn");
+		in.setItem(0, new ItemStack(Items.COAL, 2));
+		in.setItem(1, new ItemStack(Items.CHARCOAL));
+		helper.runAfterDelay(60, () -> {
+			says(helper, oven.report(), "coke_oven.vailor_machina.unlit");
+			use(helper, player, VESSEL, new ItemStack(Items.FLINT_AND_STEEL));
+			helper.assertBlockProperty(VESSEL, CokeOvenBlock.LIT, true);
+			says(helper, oven.report(), "coke_oven.vailor_machina.burning");
+			leave(helper, player);
+		});
+		helper.runAfterDelay(300, () -> helper.assertValueEqual(oven.countItem(Items.COAL), 2, "coal while the first still bakes"));
+		helper.runAfterDelay(700, () -> {
+			helper.assertValueEqual(out.countItem(MetalContent.COKE), 2, "coke below");
+			helper.assertValueEqual(in.countItem(Items.CHARCOAL), 1, "charcoal stays outside");
+			helper.assertTrue(oven.isEmpty(), "nothing left in it");
+			helper.succeed();
+		});
+	}
+
+	/** Old gear thrown in gives a third of its metal; what is enchanted stays out, and so does what is only held to it. */
+	@GameTest(maxTicks = 700)
+	public void scrapAndCokeBecomeCarbonSteel(GameTestHelper helper) {
+		CrucibleBlockEntity pot = MetallurgyGameTest.pot(helper, Blocks.CAMPFIRE);
+		ServerPlayer player = player(helper);
+		ItemStack held = new ItemStack(item("steel_sword"));
+		use(helper, player, MetallurgyGameTest.POT, held);
+		helper.assertValueEqual(held.getCount(), 1, "a sword in the hand");
+		leave(helper, player);
+		helper.assertValueEqual(MetallurgyGameTest.POT.getY(), MetallurgyGameTest.FIRE.getY() + 1, "pot over the fire");
+		Vec3 above = Vec3.atCenterOf(MetallurgyGameTest.POT);
+		// Eight ingots and one: nine at a third are three.
+		for (String old : List.of("steel_chestplate", "steel_shovel")) {
+			helper.spawnItem(item(old), above);
+		}
+		helper.spawnItem(MetalContent.COKE, above);
+		ItemStack dear = new ItemStack(Items.IRON_AXE);
+		dear.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.EFFICIENCY), 1);
+		helper.assertFalse(pot.canPlaceItem(0, dear), "enchanted gear is not scrap");
+		helper.assertTrue(pot.canPlaceItem(0, new ItemStack(Items.IRON_AXE)), "plain gear is");
+		helper.onEachTick(() -> pot.blow(2));
+		helper.succeedWhen(() -> {
+			helper.assertTrue(pot.isFinished(), "not yet: " + pot.report().getString());
+			helper.assertValueEqual(pot.countItem(item("carbon_steel_ingot")), 4, "carbon steel");
+		});
+	}
+
 	/** What goes in never comes out as more than the gristjaw makes of it, and a taller tower needs less fuel for it. */
 	@GameTest(maxTicks = 40)
 	public void aTallerTowerSavesFuel(GameTestHelper helper) {
@@ -289,7 +374,7 @@ public final class SteelGameTest {
 	public void aComparatorAndAClutchMakeSteelAlone(GameTestHelper helper) {
 		ConverterBlockEntity converter = converter(helper);
 		bellows(helper, VESSEL.south());
-		helper.setBlock(VESSEL.above(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
+		helper.setBlock(VESSEL.above(2), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
 		helper.setBlock(VESSEL.north(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
 		BlockPos.betweenClosed(1, 1, 1, 6, 1, 3).forEach(pos -> helper.setBlock(pos, Blocks.STONE));
 		helper.setBlock(new BlockPos(1, 2, 3), Blocks.REDSTONE_WIRE);
@@ -304,7 +389,7 @@ public final class SteelGameTest {
 		}
 		helper.setBlock(new BlockPos(6, 2, 3), MachinaContent.CLUTCH.defaultBlockState().setValue(ClutchBlock.AXIS, Direction.Axis.X).setValue(ClutchBlock.POWERED, true));
 		engine(helper, new BlockPos(7, 2, 3));
-		Container in = helper.getBlockEntity(VESSEL.above(), HopperBlockEntity.class);
+		Container in = helper.getBlockEntity(VESSEL.above(2), HopperBlockEntity.class);
 		Container out = helper.getBlockEntity(VESSEL.north(), HopperBlockEntity.class);
 		in.setItem(0, new ItemStack(item("pig_iron_ingot"), 32));
 		helper.succeedWhen(() -> {
@@ -338,6 +423,58 @@ public final class SteelGameTest {
 	}
 
 	// ------------------------------------------------------------------------------------------------ hammer and mill
+
+	/** Every tall machine grows its upper half, falls in one piece, and is worked, fed and read from either half. */
+	@GameTest(maxTicks = 120)
+	public void tallMachinesAreOneThing(GameTestHelper helper) {
+		List<Block> tall = List.of(MetalContent.CONVERTER, MetalContent.TRIP_HAMMER, MetalContent.ROLLING_MILL, MetalContent.COKE_OVEN);
+		List<ItemStack> fed = List.of(new ItemStack(item("pig_iron_ingot"), 2), new ItemStack(item("steel_ingot"), 2), new ItemStack(item("steel_ingot"), 2), new ItemStack(Items.COAL, 2));
+		ServerPlayer player = player(helper);
+		for (int i = 0; i < 4; i++) {
+			helper.setBlock(new BlockPos(1 + 2 * (i % 2), 2, 1 + 3 * (i / 2)), tall.get(i));
+		}
+		helper.runAfterDelay(30, () -> {
+			for (int i = 0; i < 4; i++) {
+				BlockPos foot = new BlockPos(1 + 2 * (i % 2), 2, 1 + 3 * (i / 2));
+				helper.assertBlockPresent(tall.get(i), foot.above());
+				helper.assertTrue(TwoHigh.isUpper(helper.getBlockState(foot.above())), "upper half");
+				helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(foot.above())) == null, "all belongs to the lower half");
+				ItemStack stack = fed.get(i);
+				Item what = stack.getItem();
+				use(helper, player, foot.above(), stack);
+				Container inside = (Container) helper.getLevel().getBlockEntity(helper.absolutePos(foot));
+				helper.assertTrue(stack.isEmpty() && inside.countItem(what) == 2, "fed by its upper half: " + tall.get(i));
+				helper.assertTrue(HopperBlockEntity.getContainerAt(helper.getLevel(), helper.absolutePos(foot.above())) == inside, "a hopper finds it from above");
+				int above = helper.getBlockState(foot.above()).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(foot.above()), Direction.NORTH);
+				helper.assertTrue(above > 0, "a comparator reads the upper half");
+				// One is broken above, the next below.
+				helper.getLevel().destroyBlock(helper.absolutePos(i % 2 == 0 ? foot.above() : foot), true);
+				helper.assertBlockPresent(Blocks.AIR, foot);
+				helper.assertBlockPresent(Blocks.AIR, foot.above());
+			}
+		});
+		helper.runAfterDelay(35, () -> {
+			Map<Item, Integer> lies = lying(helper);
+			for (Block block : tall) {
+				helper.assertValueEqual(lies.getOrDefault(block.asItem(), 0), 1, "dropped " + block + " in " + lies);
+			}
+			leave(helper, player);
+			helper.succeed();
+		});
+	}
+
+	/** Over an open fire a crucible stands on legs, over anything else it does not, whichever came first. */
+	@GameTest
+	public void aCrucibleStandsOverAnOpenFire(GameTestHelper helper) {
+		helper.setBlock(FOOT, Blocks.CAMPFIRE);
+		helper.setBlock(FOOT.above(), MetalContent.CRUCIBLE);
+		helper.assertTrue(helper.getBlockState(FOOT.above()).getValue(FireStand.STAND), "over a campfire");
+		helper.setBlock(FOOT, Blocks.MAGMA_BLOCK);
+		helper.assertFalse(helper.getBlockState(FOOT.above()).getValue(FireStand.STAND), "over magma");
+		helper.setBlock(FOOT, Blocks.SOUL_CAMPFIRE);
+		helper.assertTrue(helper.getBlockState(FOOT.above()).getValue(FireStand.STAND), "over a soul campfire");
+		helper.succeed();
+	}
 
 	/** The same three ingots under the hammer and in the mill, each with its engine. The mill is done long before. */
 	@GameTest(maxTicks = 900)

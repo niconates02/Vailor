@@ -1,6 +1,7 @@
 package com.vailor.machina.infrastructure.metal;
 
-import com.vailor.machina.infrastructure.HandWorkedBlock;
+import com.vailor.machina.infrastructure.TallHandWorkedBlock;
+import com.vailor.machina.infrastructure.TwoHigh;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,9 +18,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Two steel rollers in a frame, one on the shaft and one above it. */
-public final class RollingMillBlock extends HandWorkedBlock {
-	private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Shapes.or(Block.box(0, 0, 0, 16, 5, 16), Block.box(1, 5, 4, 15, 16, 12)));
+/** Three steel rollers above each other in a tall frame, the lowest on the shaft. */
+public final class RollingMillBlock extends TallHandWorkedBlock {
+	private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Shapes.or(Block.box(0, 0, 0, 16, 3, 16), Block.box(0, 3, 2, 16, 16, 14)));
+	private static final Map<Direction, VoxelShape> UPPER = Shapes.rotateHorizontal(Shapes.or(Block.box(0, 0, 2, 16, 13, 14), Block.box(1, 13, 5, 15, 16, 11)));
 
 	public RollingMillBlock(BlockBehaviour.Properties properties) {
 		super(properties, RollingMillBlockEntity::new);
@@ -27,13 +29,13 @@ public final class RollingMillBlock extends HandWorkedBlock {
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return SHAPES.get(state.getValue(FACING));
+		return (TwoHigh.isUpper(state) ? UPPER : SHAPES).get(state.getValue(FACING));
 	}
 
 	@Override
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
 		super.animateTick(state, level, pos, random);
-		if (!state.getValue(LIT)) {
+		if (TwoHigh.isUpper(state) || !state.getValue(LIT)) {
 			return;
 		}
 		if (random.nextInt(3) == 0) {

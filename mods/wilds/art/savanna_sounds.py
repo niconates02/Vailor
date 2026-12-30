@@ -65,6 +65,18 @@ if __name__ == "__main__":
     save("bison", "hurt", ms.voice(0.5, [190, 150, 104], DEEP, 0.01, 0.3, 0.14, 0.5, 30), 0.7)
     save("bison", "death", ms.voice(1.6, [160, 118, 76, 46], DEEP, 0.03, 1.0, 0.12, 0.5, 19), 0.7)
 
+    save("gazelle", "grunt1", ms.voice(0.28, [250, 220, 180], BRASS[:6], 0.01, 0.14, 0.1, 0.3, 33), 0.35)
+    save("gazelle", "grunt2", ms.voice(0.34, [280, 230, 200], BRASS[:6], 0.01, 0.16, 0.1, 0.3, 30), 0.35)
+    save("gazelle", "snort", add(noise(0.25, 7, 0.01, 0.15, 0.3, 40), after(0.3, noise(0.3, 8, 0.01, 0.2, 0.3, 40))), 0.6)
+    save("gazelle", "hurt", ms.voice(0.4, [520, 610, 420], BRASS[:6], 0.01, 0.2, 0.1, 0.35, 36), 0.6)
+    save("gazelle", "death", ms.voice(1.0, [560, 430, 300, 170], BRASS[:6], 0.02, 0.6, 0.1, 0.35, 22), 0.6)
+
+    save("warthog", "grunt1", ms.voice(0.42, [118, 96, 82], DEEP, 0.02, 0.2, 0.16, 0.6, 27), 0.5)
+    save("warthog", "grunt2", add(ms.voice(0.3, [126, 100], DEEP, 0.02, 0.15, 0.16, 0.6, 29), after(0.38, ms.voice(0.36, [112, 88], DEEP, 0.02, 0.2, 0.16, 0.6, 26))), 0.5)
+    save("warthog", "snort", add(noise(0.4, 7, 0.01, 0.25, 0.35, 32), 0.5 * ms.voice(0.5, [260, 340, 210], BRASS, 0.02, 0.25, 0.14, 0.5, 34)), 0.7)
+    save("warthog", "hurt", ms.voice(0.42, [480, 560, 330], BRASS, 0.01, 0.22, 0.14, 0.5, 39), 0.65)
+    save("warthog", "death", ms.voice(1.2, [520, 400, 220, 96], BRASS, 0.02, 0.7, 0.14, 0.5, 24), 0.65)
+
     save("hyena", "whoop", ms.voice(1.5, [230, 260, 330, 620, 540], CLEAR, 0.1, 0.35, 0.03, 0.08, 9), 0.5)
     save("hyena", "laugh1", laugh(520, 8, 0.5, 1), 0.55)
     save("hyena", "laugh2", laugh(600, 11, 0.35, 2), 0.55)

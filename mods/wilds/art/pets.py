@@ -1,7 +1,7 @@
 """Textures of the pets and of what players make for them. Run from mods/wilds: python art/pets.py"""
 import random
 from PIL import Image
-from animal_canvas import EYE_LIGHT, TEXTURES, Sheet, ahead, chance, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, TEXTURES, Sheet, ahead, chance, coat, mix, tones
 
 SIDES = ("left", "right")
 DYES = {"white": (233, 236, 236), "orange": (240, 118, 19), "magenta": (189, 68, 179), "light_blue": (58, 175, 217),
@@ -208,11 +208,6 @@ def dogs():
     dog("mountain_dog_golden", MOUNTAIN_DOG, 12, back=(186, 116, 58), side=(204, 138, 76), belly=(232, 206, 168), bib=white, face=(92, 62, 48),
         muzzle=white, ear=(76, 50, 42), leg=(214, 156, 96), sock=white, tail=(190, 122, 64), tip=white, blaze=white, collar=white, shaggy=0.05)
 
-    spawn_egg("sheepdog", (44, 42, 48), (240, 236, 228), seed=1)
-    spawn_egg("hound", (178, 108, 60), (52, 44, 44), seed=2)
-    spawn_egg("terrier", (236, 230, 216), (168, 100, 52), seed=3)
-    spawn_egg("mountain_dog", (40, 38, 42), (184, 104, 52), seed=4)
-
 
 def ferret(name, seed, back, side, belly, face, mask, legs, tail, eye=EYE, nose=(196, 128, 124)):
     s = Sheet(seed, 64, even=True)
@@ -322,8 +317,6 @@ def small_ones():
     hedgehog("hedgehog_brown", 1, spine=(98, 72, 52), tip=(222, 200, 164), fur=(150, 116, 84), face=(186, 148, 110))
     hedgehog("hedgehog_grey", 2, spine=(78, 74, 76), tip=(214, 210, 204), fur=(160, 150, 142), face=(204, 192, 178))
     hedgehog("hedgehog_blonde", 3, spine=(204, 164, 104), tip=(250, 238, 208), fur=(236, 214, 178), face=(242, 222, 190))
-    spawn_egg("ferret", (206, 186, 150), (66, 48, 40), seed=5)
-    spawn_egg("hedgehog", (104, 78, 58), (226, 204, 168), seed=6)
 
 
 if __name__ == "__main__":

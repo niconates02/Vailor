@@ -602,6 +602,101 @@
 			"vailor_wilds:entity/giraffe/death"
 		]
 	},
+	"entity.squirrel.chatter": {
+		"subtitle": "subtitles.vailor_wilds.entity.squirrel.chatter",
+		"sounds": [
+			"vailor_wilds:entity/squirrel/chatter1",
+			"vailor_wilds:entity/squirrel/chatter2"
+		]
+	},
+	"entity.squirrel.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.squirrel.hurt",
+		"sounds": [
+			"vailor_wilds:entity/squirrel/hurt"
+		]
+	},
+	"entity.squirrel.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.squirrel.death",
+		"sounds": [
+			"vailor_wilds:entity/squirrel/death"
+		]
+	},
+	"entity.woodpecker.drum": {
+		"subtitle": "subtitles.vailor_wilds.entity.woodpecker.drum",
+		"sounds": [
+			"vailor_wilds:entity/woodpecker/drum1",
+			"vailor_wilds:entity/woodpecker/drum2"
+		]
+	},
+	"entity.woodpecker.call": {
+		"subtitle": "subtitles.vailor_wilds.entity.woodpecker.call",
+		"sounds": [
+			"vailor_wilds:entity/woodpecker/call1",
+			"vailor_wilds:entity/woodpecker/call2"
+		]
+	},
+	"entity.woodpecker.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.woodpecker.hurt",
+		"sounds": [
+			"vailor_wilds:entity/woodpecker/hurt"
+		]
+	},
+	"entity.woodpecker.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.woodpecker.death",
+		"sounds": [
+			"vailor_wilds:entity/woodpecker/death"
+		]
+	},
+	"entity.gazelle.grunt": {
+		"subtitle": "subtitles.vailor_wilds.entity.gazelle.grunt",
+		"sounds": [
+			"vailor_wilds:entity/gazelle/grunt1",
+			"vailor_wilds:entity/gazelle/grunt2"
+		]
+	},
+	"entity.gazelle.snort": {
+		"subtitle": "subtitles.vailor_wilds.entity.gazelle.snort",
+		"sounds": [
+			"vailor_wilds:entity/gazelle/snort"
+		]
+	},
+	"entity.gazelle.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.gazelle.hurt",
+		"sounds": [
+			"vailor_wilds:entity/gazelle/hurt"
+		]
+	},
+	"entity.gazelle.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.gazelle.death",
+		"sounds": [
+			"vailor_wilds:entity/gazelle/death"
+		]
+	},
+	"entity.warthog.grunt": {
+		"subtitle": "subtitles.vailor_wilds.entity.warthog.grunt",
+		"sounds": [
+			"vailor_wilds:entity/warthog/grunt1",
+			"vailor_wilds:entity/warthog/grunt2"
+		]
+	},
+	"entity.warthog.snort": {
+		"subtitle": "subtitles.vailor_wilds.entity.warthog.snort",
+		"sounds": [
+			"vailor_wilds:entity/warthog/snort"
+		]
+	},
+	"entity.warthog.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.warthog.hurt",
+		"sounds": [
+			"vailor_wilds:entity/warthog/hurt"
+		]
+	},
+	"entity.warthog.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.warthog.death",
+		"sounds": [
+			"vailor_wilds:entity/warthog/death"
+		]
+	},
 	"entity.bison.grunt": {
 		"subtitle": "subtitles.vailor_wilds.entity.bison.grunt",
 		"sounds": [

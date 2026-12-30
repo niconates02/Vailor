@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:stamping",
+	"ingredient": "#c:plates/steel",
+	"result": {
+		"id": "vailor_machina:large_gear",
+		"count": 4
+	},
+	"turns": 3
+}

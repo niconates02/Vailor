@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/trip_hammer",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:lathe"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:lathe"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.lathe.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.lathe.description"
+		}
+	}
+}

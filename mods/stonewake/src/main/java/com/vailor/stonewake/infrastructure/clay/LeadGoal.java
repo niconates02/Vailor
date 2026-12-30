@@ -173,7 +173,7 @@ final class LeadGoal extends Goal {
 		}
 		if (working == REACHES_IN_AT) {
 			for (; missing > 0; missing--) {
-				ItemStack lead = Stores.takeOne(container, stack -> stack.is(Items.LEAD));
+				ItemStack lead = Stores.take(container, stack -> stack.is(Items.LEAD), 1);
 				if (lead.isEmpty()) {
 					break;
 				}

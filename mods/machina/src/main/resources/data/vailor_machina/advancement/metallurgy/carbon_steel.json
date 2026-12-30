@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/steel_gear",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:carbon_steel_ingot"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:carbon_steel_ingot"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.carbon_steel.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.carbon_steel.description"
+		}
+	}
+}

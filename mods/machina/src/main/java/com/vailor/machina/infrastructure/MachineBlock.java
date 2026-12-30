@@ -53,7 +53,9 @@ public class MachineBlock extends BaseEntityBlock {
 		}
 		return (tickLevel, pos, tickState, entity) -> {
 			if (entity instanceof MachineBlockEntity machine) {
-				machine.serverTick(server);
+				if (!machine.staysJammed(server)) {
+					machine.serverTick(server);
+				}
 			}
 		};
 	}

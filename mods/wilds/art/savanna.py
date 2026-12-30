@@ -2,7 +2,7 @@
 import math
 import random
 from PIL import Image
-from animal_canvas import EYE_LIGHT, PUPIL, Sheet, TEXTURES, ahead, chance, coat, mix, spawn_egg, tones
+from animal_canvas import EYE_LIGHT, PUPIL, Sheet, ahead, chance, coat, mix, tones
 
 SIDES = ("left", "right")
 BLACK, WHITE = (24, 22, 22), (236, 232, 222)
@@ -211,9 +211,6 @@ def lion(name, shades, belly, hair_shades, seed):
     def leg(face, x, y, fw, fh):
         return mix(steps[2], belly, 0.45) if face == "back" or y > fh - 4 else leg_fur(face, x, y, fw, fh)
 
-    def paw(face, x, y, fw, fh):
-        return steps[1] if face == "front" and x % 2 and y else mix(steps[3], belly, 0.5)
-
     s = Sheet(seed, even=True)
     s.box(0, 0, 9, 9, 10, side(0, 9))
     s.box(0, 19, 8, 7, 11, side(0, 9))
@@ -228,10 +225,9 @@ def lion(name, shades, belly, hair_shades, seed):
     s.box(74, 50, 7, 7, 5, hair(-0.8, -1.8))
     s.box(68, 37, 1, 1, 9, lambda *a: steps[2])
     s.box(88, 37, 2, 2, 4, lambda *a: (56, 38, 28))
-    s.box(0, 56, 4, 11, 4, leg)
-    s.box(16, 56, 5, 2, 6, paw)
+    s.box(0, 56, 4, 12, 4, leg)
     s.box(38, 56, 4, 9, 6, fur(1, 12))
-    s.box(58, 56, 3, 5, 3, leg)
+    s.box(58, 56, 3, 6, 3, leg)
     save(s, name, 72)
 
 
@@ -317,10 +313,6 @@ def zebra():
     s.box(76, 40, 4, 7, 6, thigh)
     s.box(96, 40, 3, 4, 3, leg(1))
     s.box(108, 40, 3, 2, 3, lambda *a: hoof)
-    s.box(0, 44, 10, 8, 9, lambda face, x, y, fw, fh: None if face == "down" else IRON if face in SIDES and y == 6 and x in (4, 5)
-          else STRAP if y == fh - 1 or face in SIDES and x in (4, 5) else LEATHER)
-    s.box(38, 44, 6, 2, 2, leather)
-    s.box(38, 48, 7, 2, 2, leather)
     save(s, "zebra", 64)
 
 
@@ -533,6 +525,147 @@ def bison(name, wool, hide, horn=(196, 184, 156), calf=False):
     save(s, name, 64)
 
 
+def gazelle(name, shades, band):
+    steps = tones(*shades)
+    white = (240, 234, 220)
+
+    def body(face, x, y, fw, fh):
+        if face == "down":
+            return white
+        if face == "up":
+            return steps[1] if x in (fw // 2, (fw - 1) // 2) else steps[2]
+        if face == "back":
+            # A white seat between two dark lines.
+            return band if x in (0, fw - 1) and y < 5 else white
+        if y >= 5 or face == "front" and y > 2 and 0 < x < fw - 1:
+            return white
+        return band if y == 4 else steps[3] if y == 3 else steps[2]
+
+    def neck(face, x, y, fw, fh):
+        if face in ("up", "down"):
+            return steps[2]
+        return white if face == "front" and 0 < x < fw - 1 else steps[1] if face == "back" and 0 < x < fw - 1 else steps[2]
+
+    def head(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face in SIDES:
+            if y == 1 and a in (1, 2):
+                return PUPIL if a == 1 else (112, 76, 50)
+            if y == 2 and a < 3:
+                return band
+            return white if y == 3 or y == 0 and a in (1, 2) else steps[2]
+        if face == "down":
+            return white
+        return steps[1] if 0 < x < fw - 1 else steps[2]
+
+    def muzzle(face, x, y, fw, fh):
+        nose = (40, 33, 34)
+        if face == "front":
+            return nose if y == 0 or y == 1 and x == 1 else white
+        if face == "up":
+            return nose if y == fh - 1 else steps[1] if x == 1 else white
+        if face == "down":
+            return white
+        return band if y == 1 and ahead(face, x, fw) > 0 else white
+
+    def ear(face, x, y, fw, fh):
+        if face in ("front", "back"):
+            if y == 0 and x == (1 if face == "front" else 0):
+                return None
+            return steps[0] if y == 0 else (226, 196, 172) if face == "front" and x == 1 else steps[2]
+        return steps[1]
+
+    def horn(top):
+        return lambda f, x, y, w, h: (52, 44, 42) if top and y < 3 or y % 2 else (92, 78, 68)
+
+    def leg(face, x, y, fw, fh):
+        if face == "down" or face != "up" and y == fh - 1:
+            return (48, 41, 41)
+        return white if face == "back" and y < 5 else steps[3] if y > 3 and face != "up" else steps[2]
+
+    def thigh(face, x, y, fw, fh):
+        return white if face == "back" else steps[1] if y == fh - 1 and face != "up" else steps[2]
+
+    s = Sheet(41, even=True)
+    s.box(0, 0, 6, 7, 7, body)
+    s.box(26, 0, 5, 6, 8, body)
+    s.box(52, 0, 3, 10, 4, neck)
+    s.box(52, 14, 4, 5, 4, neck)
+    s.box(66, 0, 4, 4, 5, head)
+    s.box(84, 0, 3, 3, 3, muzzle)
+    s.box(98, 0, 2, 4, 1, ear)
+    s.box(106, 0, 1, 4, 1, horn(False))
+    s.box(110, 0, 1, 4, 1, horn(True))
+    s.box(114, 0, 1, 4, 1, lambda f, x, y, w, h: steps[1] if y == 0 else (46, 38, 38))
+    s.box(0, 16, 2, 12, 2, leg)
+    s.box(8, 16, 3, 8, 4, thigh)
+    s.box(22, 16, 2, 8, 2, leg)
+    save(s, name, 32)
+
+
+def warthog(name, shades, hair, seed, piglet=False):
+    dark, base, light = shades
+    steps = tones(*shades)
+    skin = coat(steps, seed, 0.6, -1.3, tufts=0.5, belly=steps[1])
+    face_skin = coat(steps, seed + 1, 0.6, -0.5, tufts=0.4, belly=steps[1])
+    whiskers = (222, 210, 190)
+
+    def head(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face in SIDES:
+            if y == 1 and a in (1, 2):
+                return PUPIL if a == 1 else (188, 156, 120)
+            if y == 2 and a in (1, 2):
+                return steps[0]
+            if y >= fh - 2 and a > 1:
+                # Pale bristles along the jaw.
+                return whiskers if y == fh - 1 or chance(a, seed) > 0.4 else steps[2]
+        return face_skin(face, x, y, fw, fh)
+
+    def snout(face, x, y, fw, fh):
+        disc = mix((150, 108, 98), base, 0.25)
+        if face == "front":
+            return (62, 42, 42) if y == 1 and x in (1, fw - 2) else mix(disc, dark, 0.35) if y == fh - 1 else disc
+        if face in SIDES and ahead(face, x, fw) == 0:
+            return mix(disc, dark, 0.25)
+        return steps[3] if face == "up" and 0 < x < fw - 1 else steps[1] if face == "down" or y == fh - 1 else steps[2]
+
+    def mane(face, x, y, fw, fh):
+        along = ahead(face, x, fw) if face in SIDES else fh - 1 - y if face in ("up", "down") else 0
+        # The hair hangs in locks of different length.
+        if face in SIDES and y == 1 and chance(along // 2, seed, 3) > 0.55:
+            return None
+        lock = chance(along // 2, x if face == "up" else 9, seed)
+        return hair[2] if lock > 0.7 else hair[0] if lock < 0.3 else hair[1]
+
+    def ear(face, x, y, fw, fh):
+        if face in ("front", "back") and y == 0 and x == (1 if face == "front" else 0):
+            return None
+        return mix(base, (170, 118, 104), 0.6) if face == "front" and y else steps[1]
+
+    leg_skin = coat(steps, seed + 2, 0, -1.4, tufts=0.4)
+
+    def leg(face, x, y, fw, fh):
+        return (44, 37, 36) if face == "down" or face != "up" and y == fh - 1 else leg_skin(face, x, y, fw, fh)
+
+    ivory = lambda f, x, y, w, h: None if piglet else (240, 230, 206) if y == 0 else (212, 194, 158)
+    s = Sheet(seed, even=True)
+    s.box(0, 0, 8, 9, 8, skin)
+    s.box(32, 0, 7, 8, 8, skin)
+    s.box(62, 0, 3, 2, 14, mane)
+    s.box(0, 20, 7, 7, 6, head)
+    s.box(28, 20, 5, 4, 6, snout)
+    s.box(52, 20, 1, 2, 2, lambda f, x, y, w, h: steps[3] if f == "up" else steps[1])
+    s.box(60, 20, 2, 1, 1, ivory)
+    s.box(68, 20, 1, 3, 1, ivory)
+    s.box(74, 20, 2, 3, 1, ear)
+    s.box(82, 20, 1, 6, 1, lambda f, x, y, w, h: steps[1])
+    s.box(88, 20, 2, 3, 1, lambda f, x, y, w, h: hair[1] if y < 2 else hair[0])
+    s.box(96, 20, 3, 8, 3, leg)
+    s.box(108, 20, 3, 9, 3, leg)
+    save(s, name, 36)
+
+
 def hyena():
     steps = tones((128, 100, 68), (182, 150, 104), (210, 182, 134))
     pale, spot, dark = (218, 196, 154), (84, 61, 45), (52, 42, 38)
@@ -583,9 +716,6 @@ def hyena():
     def leg(face, x, y, fw, fh):
         return mix(dark, steps[1], 0.25) if y > fh - 4 else leg_fur(face, x, y, fw, fh)
 
-    def paw(face, x, y, fw, fh):
-        return (30, 26, 26) if face == "front" and x % 2 and y else dark
-
     s = Sheet(24, even=True)
     s.box(0, 0, 8, 10, 9, fur())
     s.box(34, 0, 7, 7, 8, fur(1))
@@ -598,10 +728,9 @@ def hyena():
     s.box(50, 19, 3, 1, 5, lambda face, *a: (168, 84, 80) if face == "up" else dark)
     s.box(84, 15, 2, 4, 2, lambda *a: steps[1])
     s.box(92, 15, 3, 5, 3, lambda f, x, y, w, h: steps[0] if y == 0 else mix(dark, steps[0], 0.25 if x % 2 else 0))
-    s.box(0, 31, 3, 12, 3, leg)
-    s.box(12, 31, 4, 2, 4, paw)
+    s.box(0, 31, 3, 13, 3, leg)
     s.box(28, 31, 3, 8, 5, fur(1, 12))
-    s.box(44, 31, 2, 6, 3, leg)
+    s.box(44, 31, 2, 7, 3, leg)
     save(s, "hyena", 48)
 
 
@@ -618,10 +747,7 @@ if __name__ == "__main__":
     bison("bison_dark", ((42, 32, 29), (74, 54, 45), (106, 80, 64)), ((68, 49, 38), (108, 78, 57), (134, 103, 76)))
     bison("bison_white", ((166, 154, 138), (212, 203, 188), (238, 232, 220)), ((178, 166, 148), (222, 213, 198), (240, 235, 225)), (120, 108, 92))
     bison("bison_calf", ((122, 72, 40), (172, 108, 62), (204, 142, 88)), ((130, 80, 46), (182, 118, 70), (210, 150, 96)), calf=True)
-    spawn_egg("bison", (108, 76, 52), (48, 33, 27), seed=7)
-    spawn_egg("elephant", (134, 128, 126), (206, 196, 170), seed=1)
-    spawn_egg("lion", (204, 158, 88), (122, 68, 30), seed=2)
-    spawn_egg("zebra", (232, 226, 212), (34, 30, 32), seed=3)
-    spawn_egg("giraffe", (228, 200, 146), (170, 100, 46), seed=4)
-    spawn_egg("rhino", (138, 132, 126), (84, 74, 66), seed=5)
-    spawn_egg("hyena", (176, 146, 100), (74, 54, 40), seed=6)
+    gazelle("gazelle", ((160, 104, 58), (202, 144, 86), (222, 172, 114)), (50, 38, 36))
+    gazelle("gazelle_fawn", ((166, 116, 72), (206, 156, 104), (224, 182, 130)), (134, 94, 64))
+    warthog("warthog", ((88, 72, 64), (130, 110, 96), (158, 138, 120)), ((66, 42, 32), (100, 64, 44), (134, 90, 60)), 42)
+    warthog("warthog_piglet", ((112, 82, 68), (156, 122, 102), (182, 148, 124)), ((66, 42, 32), (100, 64, 44), (134, 90, 60)), 43, piglet=True)

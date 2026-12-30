@@ -1,0 +1,31 @@
+{
+	"parent": "vailor_machina:metallurgy/wire",
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_machina:plating_bath"
+					}
+				]
+			}
+		}
+	},
+	"requirements": [
+		[
+			"done"
+		]
+	],
+	"display": {
+		"icon": {
+			"id": "vailor_machina:plating_bath"
+		},
+		"title": {
+			"translate": "advancements.vailor_machina.metallurgy.plating.title"
+		},
+		"description": {
+			"translate": "advancements.vailor_machina.metallurgy.plating.description"
+		}
+	}
+}

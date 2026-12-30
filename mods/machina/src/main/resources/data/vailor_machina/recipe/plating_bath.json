@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"W": "#c:wires/copper",
+		"S": "minecraft:iron_chain",
+		"P": "#c:plates/iron"
+	},
+	"pattern": [
+		"WSW",
+		"P P",
+		"PPP"
+	],
+	"result": {
+		"id": "vailor_machina:plating_bath"
+	}
+}

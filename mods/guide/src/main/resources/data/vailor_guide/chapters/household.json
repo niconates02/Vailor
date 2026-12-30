@@ -17,5 +17,6 @@
 	{"id": "limits"},
 	{"id": "orders"},
 	{"id": "young", "items": ["vailor_harvest:golden_cheese"], "needs": ["vailor_harvest", "vailor_encore"]},
+	{"id": "lantern", "items": ["minecraft:lantern", "minecraft:soul_lantern"]},
 	{"id": "free", "items": ["vailor_household:shackles"]}
 ]}

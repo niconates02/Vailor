@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:turning",
+	"ingredient": "#minecraft:logs",
+	"result": {
+		"id": "minecraft:bowl",
+		"count": 8
+	},
+	"turns": 3
+}

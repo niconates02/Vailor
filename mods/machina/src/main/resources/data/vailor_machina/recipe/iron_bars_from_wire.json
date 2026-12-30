@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "iron_bars",
+	"key": {
+		"W": "#c:wires/iron"
+	},
+	"pattern": [
+		"WWW",
+		"WWW"
+	],
+	"result": {
+		"id": "minecraft:iron_bars",
+		"count": 8
+	}
+}

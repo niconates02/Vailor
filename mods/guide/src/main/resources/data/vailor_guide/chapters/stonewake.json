@@ -1,6 +1,6 @@
 {"order": 8, "needs": ["vailor_stonewake"], "icon": "minecraft:carved_pumpkin", "pages": [
 	{"id": "start"},
-	{"id": "build", "plan": {"key": {"h": "minecraft:hay_block", "p": "minecraft:carved_pumpkin[facing=south]", "g": "minecraft:grass_block"}, "steps": [[["", "", "", "ggg"], ["", " h", " h", "ggg"], ["", "", "", "ggg"]], [["", "", "", ""], [" p", "", "", ""]]]}},
+	{"id": "build", "plan": {"key": {"h": "minecraft:hay_block", "p": "minecraft:carved_pumpkin[facing=south]", "g": "minecraft:grass_block"}, "steps": [[["", "", "", "ggg"], ["", "", " h", "ggg"], ["", "", "", "ggg"]], [["", "", "", ""], ["", " p", "", ""]]]}},
 	{"id": "blocks", "items": ["minecraft:hay_block", "minecraft:clay", "minecraft:mossy_cobblestone", "minecraft:amethyst_block", "minecraft:obsidian", "minecraft:carved_pumpkin"]},
 	{"id": "orders"},
 	{"id": "mending", "items": ["minecraft:wheat", "minecraft:clay_ball", "minecraft:moss_block", "minecraft:vine", "minecraft:amethyst_shard", "minecraft:obsidian"]},

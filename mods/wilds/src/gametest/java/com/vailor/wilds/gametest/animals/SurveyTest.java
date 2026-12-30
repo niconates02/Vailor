@@ -59,7 +59,7 @@ public class SurveyTest {
 	private static final int CROWD = 60;
 	private static final int ENDS = 4600;
 	/** Seen in groups, so they come in groups here too. */
-	private static final List<String> HERDS = List.of("zebra", "deer", "lion", "hyena", "capybara", "duck", "piranha", "monkey", "elephant");
+	private static final List<String> HERDS = List.of("zebra", "gazelle", "warthog", "deer", "lion", "hyena", "capybara", "duck", "piranha", "monkey", "elephant");
 	private static final List<EntityType<?>> VANILLA = List.of(EntityTypes.COW, EntityTypes.SHEEP, EntityTypes.PIG, EntityTypes.CHICKEN,
 			EntityTypes.WOLF, EntityTypes.FOX, EntityTypes.RABBIT, EntityTypes.HORSE, EntityTypes.GOAT, EntityTypes.PARROT,
 			EntityTypes.DOLPHIN, EntityTypes.SQUID, EntityTypes.COD, EntityTypes.TURTLE, EntityTypes.POLAR_BEAR);

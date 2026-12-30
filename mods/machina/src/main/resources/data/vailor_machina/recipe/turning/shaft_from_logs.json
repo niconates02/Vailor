@@ -1,0 +1,9 @@
+{
+	"type": "vailor_machina:turning",
+	"ingredient": "#minecraft:logs",
+	"result": {
+		"id": "vailor_machina:shaft",
+		"count": 4
+	},
+	"turns": 3
+}

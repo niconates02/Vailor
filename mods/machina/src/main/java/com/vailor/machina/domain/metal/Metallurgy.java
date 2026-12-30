@@ -29,6 +29,12 @@ public final class Metallurgy {
 	public static final List<String> PLATED = Stream.concat(rows("substances", row -> row.get("plate").equals("yes") ? row.get("id") : "").stream(),
 			GEAR.stream().map(Gear::id)).filter(id -> !id.isEmpty()).distinct().toList();
 
+	/** What can be drawn into wire. */
+	public static final List<String> DRAWN = List.of("iron", "copper");
+
+	/** The six shades of every metal the tables know, from dark to light. */
+	public static final Map<String, List<Integer>> SHADES = shades();
+
 	private Metallurgy() {
 	}
 
@@ -56,6 +62,14 @@ public final class Metallurgy {
 			parts.put(halves[0], Integer.parseInt(halves[1]));
 		}
 		return parts;
+	}
+
+	private static Map<String, List<Integer>> shades() {
+		Map<String, List<Integer>> shades = new HashMap<>();
+		for (String table : List.of("substances", "alloys")) {
+			rows(table, row -> shades.put(row.get("id"), Arrays.stream(row.get("shades").split(" ")).map(s -> Integer.parseInt(s, 16)).toList()) == null);
+		}
+		return Map.copyOf(shades);
 	}
 
 	/** The fourth of the six shades, which is what most of an ingot has. */

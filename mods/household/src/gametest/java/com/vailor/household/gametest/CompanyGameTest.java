@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.Prediction;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -43,12 +44,14 @@ public final class CompanyGameTest {
 	public void itFollowsWithALightAndGoesHomeWhenTold(GameTestHelper helper) {
 		TestHouse t = new TestHouse(helper);
 		Elf elf = t.elf();
+		t.owner.setItemInHand(InteractionHand.MAIN_HAND, some(Items.LANTERN, 1));
+		t.use(elf, t.owner);
 		Listening.hear(t.owner, elf.getPlainTextName() + ", follow me!");
 		helper.assertValueEqual(elf.wish(), Wish.FOLLOW, "wish");
 		goes(t, new Vec3(16.5, 1, 22.5));
 		t.until(300, () -> {
 			helper.assertTrue(elf.distanceTo(t.owner) < 3.5, "it does not come, " + t.about(elf));
-			helper.assertTrue(elf.shown().is(Items.LANTERN) && lights(t) > 0, "no light in the dark");
+			helper.assertTrue(elf.lantern().is(Items.LANTERN) && lights(t) > 0, "no light in the dark");
 		}, () -> {
 			goes(t, new Vec3(4.5, 1, 26.5));
 			t.until(300, () -> helper.assertTrue(elf.distanceTo(t.owner) < 3.5, "it lost its way, " + t.about(elf)), () -> {

@@ -21,6 +21,8 @@
 	"vailor_household.elf.asks_to_go": "Take the shackles off %s? You get them back, and what it carries for you. It goes back to the wild.",
 	"vailor_household.elf.too_far": "%s: \"That is too far from my nook.\"",
 	"vailor_household.elf.enough_slips": "%s: \"Six slips are all I can keep in my head.\"",
+	"vailor_household.elf.takes_lantern": "%s takes the lantern and holds on to it.",
+	"tag.item.vailor_household.elf_lanterns": "Lanterns for Elves",
 	"vailor_household.elf.takes_slip": "%s: \"I will see to it.\"",
 	"vailor_household.place.nowhere": "the place on the slip",
 	"vailor_household.place.far": "the place at %s, %s, %s",

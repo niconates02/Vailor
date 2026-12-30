@@ -25,5 +25,8 @@ public final class ForestAnimalsClient {
 		GestureRenderer.register(ForestAnimals.SNAKE, SnakeModel::new, SnakeModel::createLayer, 0.5F, 0.2F, "snake", "snake_adder");
 		GestureRenderer.registerWithYoung("duckling", ForestAnimals.DUCK, DuckModel::new, DuckModel::createLayer, 0.5F, 0.25F,
 				"duck", "duck_hen");
+		GestureRenderer.register(ForestAnimals.SQUIRREL, SquirrelModel::new, SquirrelModel::createLayer, 0.5F, 0.2F, "squirrel", "squirrel_grey");
+		GestureRenderer.register(ForestAnimals.WOODPECKER, WoodpeckerModel::new, WoodpeckerModel::createLayer, 0.5F, 0.2F,
+				"woodpecker", "woodpecker_green");
 	}
 }

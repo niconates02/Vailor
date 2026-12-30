@@ -331,28 +331,39 @@ public final class DriveGameTest {
 		BlockPos.betweenClosed(start.east(), end).forEach(at ->
 				level.setBlockAndUpdate(at, axle(MachinaContent.SHAFT, Direction.Axis.X)));
 		int[] fire = {0};
-		helper.runAfterDelay(20, () -> {
-			helper.assertValueEqual(speedAt(level, end), 32.0, "speed with the engine in reach");
-			force(level, first, row, 0, 4, false);
+		int[] ticks = {0};
+		int[] awayAt = {0};
+		// The game waits for a chunk's animals to load before it runs the chunk, which takes real time.
+		helper.onEachTick(() -> {
+			ticks[0]++;
+			if (awayAt[0] == 0) {
+				// It lights its coal a moment after it begins to pull.
+				if (speedAt(level, end) == 32.0 && wheel.screenData().get(4) > 0) {
+					force(level, first, row, 0, 4, false);
+					awayAt[0] = ticks[0];
+				}
+			} else if (ticks[0] == awayAt[0] + 20) {
+				helper.assertFalse(level.hasChunk(first, row), "the engine should be out of reach");
+				helper.assertFalse(wheel.isRemoved(), "the engine should still be in memory");
+				helper.assertValueEqual(speedAt(level, end), 0.0, "speed with the engine out of reach");
+				fire[0] = wheel.screenData().get(4);
+			} else if (ticks[0] == awayAt[0] + 60) {
+				helper.assertValueEqual(wheel.screenData().get(4), fire[0], "fire left while out of reach");
+				force(level, first, row, 0, 4, true);
+			}
 		});
-		helper.runAfterDelay(40, () -> {
-			helper.assertFalse(level.hasChunk(first, row), "the engine should be out of reach");
-			helper.assertFalse(wheel.isRemoved(), "the engine should still be in memory");
-			helper.assertValueEqual(speedAt(level, end), 0.0, "speed with the engine out of reach");
-			fire[0] = wheel.screenData().get(4);
-		});
-		helper.runAfterDelay(80, () -> {
-			helper.assertValueEqual(wheel.screenData().get(4), fire[0], "fire left while out of reach");
-			force(level, first, row, 0, 4, true);
-		});
-		// The game waits for the chunk's animals to load before it runs the chunk, which takes real time.
-		helper.runAfterDelay(81, () -> helper.succeedWhen(() -> {
-			boolean burning = wheel.screenData().get(4) < fire[0];
-			helper.assertTrue(burning || speedAt(level, end) == 0.0, "it pulls without burning");
+		helper.succeedWhen(() -> {
+			helper.assertTrue(awayAt[0] > 0, "it should pull while the engine is in reach");
+			helper.assertTrue(ticks[0] > awayAt[0] + 60, "the engine is still kept out of reach");
+			// If the chunk was gone for good, another wheel was read from the disk in place of the first.
+			CinderwheelBlockEntity back = (CinderwheelBlockEntity) level.getBlockEntity(start);
+			int left = back.screenData().get(4);
+			boolean burning = left < fire[0];
+			helper.assertTrue(burning || speedAt(level, end) == 0.0, "it pulls without burning: fire " + fire[0] + " then " + left);
 			helper.assertTrue(burning && speedAt(level, end) == 32.0, "it should pull again");
 			BlockPos.betweenClosed(start, end).forEach(at -> level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState()));
 			force(level, first, row, 0, 5, false);
-		}));
+		});
 	}
 
 	static void force(ServerLevel level, int first, int row, int from, int to, boolean load) {

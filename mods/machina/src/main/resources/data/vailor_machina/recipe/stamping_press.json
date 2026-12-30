@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"G": "vailor_machina:large_gear",
+		"S": "vailor_machina:shaft",
+		"P": "#c:plates/iron",
+		"I": "#c:ingots/steel",
+		"B": "vailor_machina:slag_bricks"
+	},
+	"pattern": [
+		"GSG",
+		"PIP",
+		"BBB"
+	],
+	"result": {
+		"id": "vailor_machina:stamping_press"
+	}
+}

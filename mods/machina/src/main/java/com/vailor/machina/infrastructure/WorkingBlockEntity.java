@@ -74,6 +74,9 @@ public abstract class WorkingBlockEntity extends MachineBlockEntity {
 
 	/** One line for a player who asks: how the shaft is doing and, if that is not the trouble, what is. */
 	public Component report() {
+		if (isJammed()) {
+			return Component.translatable("work.vailor_machina.jammed");
+		}
 		Component drive = turning().report();
 		ItemStack input = getItem(INPUT);
 		Optional<Work> wanted = level == null ? Optional.empty() : workFor(level, input);

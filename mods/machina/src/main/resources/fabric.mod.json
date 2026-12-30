@@ -8,6 +8,7 @@
 	"license": "All-Rights-Reserved",
 	"environment": "*",
 	"entrypoints": { "main": ["com.vailor.machina.MachinaMod"], "client": ["com.vailor.machina.client.MachinaClient"] },
+	"mixins": ["vailor_machina.mixins.json", { "config": "vailor_machina.client.mixins.json", "environment": "client" }],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4.1",

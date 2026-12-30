@@ -1,6 +1,7 @@
 package com.vailor.machina;
 
 import com.vailor.machina.infrastructure.MachinaContent;
+import com.vailor.machina.infrastructure.gremlin.GremlinContent;
 import com.vailor.machina.infrastructure.metal.MetalContent;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
@@ -20,6 +21,7 @@ public final class MachinaMod implements ModInitializer {
 	public void onInitialize() {
 		MachinaContent.register();
 		MetalContent.register();
+		GremlinContent.register();
 		LOGGER.info("Machina ready");
 	}
 }

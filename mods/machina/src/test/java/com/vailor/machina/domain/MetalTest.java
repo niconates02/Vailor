@@ -359,7 +359,7 @@ class MetalTest {
 	@Test
 	void theSteelsClimbBetweenIronAndNetherite() {
 		double[] last = {250, 6, 2, 15, 0, 15};
-		for (String id : List.of("steel", "diamond_steel", "netherite_steel")) {
+		for (String id : List.of("steel", "carbon_steel", "diamond_steel", "netherite_steel")) {
 			double[] now = numbers(gear(id));
 			for (int i = 0; i < now.length; i++) {
 				assertTrue(now[i] > last[i], id + " at number " + i + ": " + now[i] + " after " + last[i]);

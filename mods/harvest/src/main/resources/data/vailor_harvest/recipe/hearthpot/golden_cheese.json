@@ -3,7 +3,9 @@
 		{
 			"condition": "fabric:tags_populated",
 			"registry": "minecraft:item",
-			"values": ["vailor_harvest:golden_milk"]
+			"values": [
+				"vailor_harvest:golden_milk"
+			]
 		}
 	],
 	"type": "vailor_harvest:hearthpot",

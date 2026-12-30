@@ -23,16 +23,19 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-/** A carved pumpkin on two blocks of the same kind: a head on a body. Obsidian makes three sizes, from one, two or four blocks. */
+/** A carved pumpkin on a body: one block of hay or clay, two of anything else. Obsidian makes three sizes, from one, two or four blocks. */
 public final class GolemBuilding {
 	private static final double WITNESSES_WITHIN = 5;
 
 	private static final Map<Block, EntityType<? extends Golem>> BODIES = Map.of(
-			Blocks.HAY_BLOCK, StonewakeContent.HAY_GOLEM,
-			Blocks.CLAY, StonewakeContent.CLAY_GOLEM,
 			Blocks.MOSSY_COBBLESTONE, StonewakeContent.MOSSY_GOLEM,
 			Blocks.AMETHYST_BLOCK, StonewakeContent.AMETHYST_GOLEM,
 			Blocks.OBSIDIAN, StonewakeContent.OBSIDIAN_GOLEM);
+
+	/** Made of one block, whatever lies below it. */
+	private static final Map<Block, EntityType<? extends Golem>> SMALL_BODIES = Map.of(
+			Blocks.HAY_BLOCK, StonewakeContent.HAY_GOLEM,
+			Blocks.CLAY, StonewakeContent.CLAY_GOLEM);
 
 	/** Whoever is placing a block this very moment. A pumpkin comes to life before the game says who set it down. */
 	private static @Nullable ServerPlayer builder;
@@ -70,6 +73,9 @@ public final class GolemBuilding {
 		boolean stacked = level.getBlockState(lower).is(block);
 		if (block == Blocks.CRYING_OBSIDIAN) {
 			return level.getBlockState(lower).is(Blocks.OBSIDIAN) ? great(level, upper, lower) : null;
+		}
+		if (SMALL_BODIES.containsKey(block)) {
+			return new Body(SMALL_BODIES.get(block), upper, List.of(upper));
 		}
 		if (stacked && BODIES.containsKey(block)) {
 			return new Body(BODIES.get(block), lower, List.of(upper, lower));

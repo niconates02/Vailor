@@ -122,22 +122,6 @@ def hopper_top():
     return im
 
 
-def scree(base, seed):
-    """A loose pile of broken stone chips, each lit from the top left."""
-    rng = random.Random(seed)
-    im = Image.new("RGBA", (16, 16))
-    d = ImageDraw.Draw(im)
-    chips = [(5, 5), (8, 4), (3, 8), (7, 8), (10, 7), (1, 11), (5, 11), (9, 11), (12, 11)]
-    for x, y in chips:
-        w, h, tone = rng.randint(3, 4), rng.randint(2, 3), rng.randint(-22, 14)
-        x = min(x, 15 - w)
-        d.rectangle((x, y, x + w - 1, y + h), fill=shade(base, tone))
-        d.line((x, y, x + w - 2, y), fill=shade(base, tone + 45))
-        d.line((x, y + h, x + w - 1, y + h), fill=shade(base, tone - 55))
-        im.putpixel((x + w - 1, y), (0, 0, 0, 0))
-    return im
-
-
 PANEL = (203, 197, 188)
 
 
@@ -518,9 +502,6 @@ def main():
              "block/gristjaw_front_lit", 3)
     save(vents(STEEL, 24), "block/gristjaw_side")
     save(hopper_top(), "block/gristjaw_top")
-    save(scree((196, 160, 134), 3), "item/iron_scree")
-    save(scree((206, 108, 72), 4), "item/copper_scree")
-    save(scree((226, 178, 58), 5), "item/gold_scree")
     save(cinderwheel_screen(), "gui/container/cinderwheel")
     save(gristjaw_screen(), "gui/container/gristjaw")
 

@@ -7,8 +7,9 @@ import static com.vailor.wilds.gametest.animals.Animals.check;
 import static com.vailor.wilds.gametest.animals.Animals.fill;
 import static com.vailor.wilds.gametest.animals.Animals.spawn;
 
+import com.vailor.wilds.infrastructure.forest.ForestAnimals;
+import com.vailor.wilds.infrastructure.forest.Moose;
 import com.vailor.wilds.infrastructure.kit.WildAnimal;
-import com.vailor.wilds.infrastructure.mounts.LeapingAnimal;
 import com.vailor.wilds.infrastructure.mounts.Mount;
 import com.vailor.wilds.infrastructure.savanna.SavannaAnimals;
 import com.vailor.wilds.infrastructure.savanna.Zebra;
@@ -60,27 +61,27 @@ public final class MountTest {
 	@GameTest(structure = FIELD, padding = APART, environment = DAY)
 	public void mountsTakeDaysToWin(GameTestHelper helper) {
 		field(helper);
-		isWonAfter(helper, SavannaAnimals.ZEBRA, Items.CARROT, 2);
+		isWonAfter(helper, ForestAnimals.MOOSE, Items.APPLE, 2);
 		isWonAfter(helper, SavannaAnimals.ELEPHANT, Items.APPLE, 3);
 		helper.succeed();
 	}
 
 	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 200)
-	public void aZebraLeapsAFence(GameTestHelper helper) {
+	public void aMooseLeapsAFence(GameTestHelper helper) {
 		field(helper);
 		fill(helper, 14, 1, 0, 14, 1, 23, Blocks.OAK_FENCE);
 		TestPlayer player = TestPlayer.join(helper, 7.5, 1, 11.5);
-		LeapingAnimal zebra = ridden(helper, player, SavannaAnimals.ZEBRA);
+		Moose moose = ridden(helper, player, ForestAnimals.MOOSE);
 		double fence = helper.absoluteVec(new Vec3(14, 0, 0)).x;
 		helper.onEachTick(() -> {
 			player.setYRot(-90);
 			player.zza = 1;
-			if (zebra.onGround() && fence - zebra.getX() < 2.5 && fence > zebra.getX()) {
-				zebra.onPlayerJump(100);
+			if (moose.onGround() && fence - moose.getX() < 2.5 && fence > moose.getX()) {
+				moose.onPlayerJump(100);
 			}
 		});
 		helper.succeedWhen(() -> {
-			check(helper, zebra.getX() > fence + 1.5, "did not get over");
+			check(helper, moose.getX() > fence + 1.5, "did not get over");
 			player.leave();
 		});
 	}
@@ -89,20 +90,59 @@ public final class MountTest {
 	public void aSaddledMountWaitsWhereItsRiderGotOffAndAnUnsaddledOneFollows(GameTestHelper helper) {
 		field(helper);
 		TestPlayer player = TestPlayer.join(helper, 7.5, 1, 11.5);
-		Zebra zebra = ridden(helper, player, SavannaAnimals.ZEBRA);
-		Vec3 left = zebra.position();
+		Moose moose = ridden(helper, player, ForestAnimals.MOOSE);
+		Vec3 left = moose.position();
 		Vec3 away = helper.absoluteVec(new Vec3(28.5, 1, 11.5));
 		player.stopRiding();
 		player.teleportTo(away.x, away.y, away.z);
 		helper.startSequence()
-				.thenExecuteFor(400, () -> check(helper, zebra.position().distanceTo(left) < Mount.WAITS_WITHIN + 3, "did not wait"))
+				.thenExecuteFor(400, () -> check(helper, moose.position().distanceTo(left) < Mount.WAITS_WITHIN + 3, "did not wait"))
 				.thenExecute(() -> {
-					Zebra loaded = Animals.saveAndLoad(helper, zebra);
+					Moose loaded = Animals.saveAndLoad(helper, moose);
 					check(helper, loaded.isWaitingMount(), "forgot that it was waiting");
-					zebra.setItemSlot(EquipmentSlot.SADDLE, ItemStack.EMPTY);
+					moose.setItemSlot(EquipmentSlot.SADDLE, ItemStack.EMPTY);
 				})
-				.thenWaitUntil(() -> check(helper, zebra.distanceTo(player) < 6, "does not follow without a saddle"))
+				.thenWaitUntil(() -> check(helper, moose.distanceTo(player) < 6, "does not follow without a saddle"))
 				.thenExecute(player::leave)
 				.thenSucceed();
+	}
+
+	/** Fed for as long as you like, it stays wild, and it takes no saddle. */
+	@GameTest(structure = FIELD, padding = APART, environment = DAY)
+	public void aZebraIsNeitherTamedNorRidden(GameTestHelper helper) {
+		field(helper);
+		TestPlayer player = TestPlayer.join(helper, 7.5, 1, 11.5);
+		Zebra zebra = spawn(helper, SavannaAnimals.ZEBRA, 5.5, 1, 11.5);
+		zebra.setNoAi(true);
+		for (int i = 0; i < 20; i++) {
+			use(player, zebra, new ItemStack(Items.CARROT));
+		}
+		check(helper, !zebra.isTame(), "tamed");
+		ItemStack saddle = new ItemStack(Items.SADDLE);
+		use(player, zebra, saddle);
+		check(helper, !zebra.isSaddled() && saddle.getCount() == 1, "took a saddle");
+		use(player, zebra, ItemStack.EMPTY);
+		check(helper, player.getVehicle() == null, "lets itself be ridden");
+		player.leave();
+		helper.succeed();
+	}
+
+	/** From a world where zebras could still be tamed. */
+	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 100)
+	public void aTameZebraGoesWildAndLeavesItsSaddle(GameTestHelper helper) {
+		field(helper);
+		TestPlayer player = TestPlayer.join(helper, 7.5, 1, 11.5);
+		Zebra zebra = spawn(helper, SavannaAnimals.ZEBRA, 5.5, 1, 11.5);
+		zebra.setTame(true, true);
+		zebra.setOwner(player);
+		zebra.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(Items.SADDLE));
+		Zebra loaded = Animals.saveAndLoad(helper, zebra);
+		zebra.discard();
+		helper.getLevel().addFreshEntity(loaded);
+		helper.succeedWhen(() -> {
+			check(helper, !loaded.isTame() && loaded.getOwnerReference() == null && !loaded.isSaddled(), "still somebody's");
+			helper.assertItemEntityPresent(Items.SADDLE);
+			player.leave();
+		});
 	}
 }

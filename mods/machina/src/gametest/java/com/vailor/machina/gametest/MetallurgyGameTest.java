@@ -86,7 +86,7 @@ public final class MetallurgyGameTest {
 	private static final List<String> STEPS = List.of("root", "crucible", "bronze", "muddled_metal", "bronze_gear", "bloomery", "slag", "silver",
 			"sterling_silver", "undead", "rose_gold", "nickel", "red_copper", "silicon_iron", "blue_gold", "emerald_silver", "netherite_alloy",
 			"gilded_netherite", "pig_iron", "steel", "steel_gear", "washed_scree", "roasted_scree", "trip_hammer",
-			"plates", "rolling_mill", "diamond_steel", "netherite_steel");
+			"plates", "rolling_mill", "diamond_steel", "netherite_steel", "coke", "carbon_steel");
 	static final List<String> KINDS = List.of("sword", "spear", "pickaxe", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots");
 
 	// ------------------------------------------------------------------------------------------------------- crucible

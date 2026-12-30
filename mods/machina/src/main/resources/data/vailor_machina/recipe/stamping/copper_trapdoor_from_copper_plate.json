@@ -1,0 +1,8 @@
+{
+	"type": "vailor_machina:stamping",
+	"ingredient": "#c:plates/copper",
+	"result": {
+		"id": "minecraft:copper_trapdoor"
+	},
+	"turns": 3
+}

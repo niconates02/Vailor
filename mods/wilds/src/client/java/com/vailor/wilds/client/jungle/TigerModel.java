@@ -59,10 +59,9 @@ public class TigerModel extends PetModel {
 		head.addOrReplaceChild("jaw", CubeListBuilder.create()
 				.texOffs(76, 30).addBox(-2, 0, -3.6F, 4, 1, 4), PartPose.offset(0, 2.4F, -5.5F));
 
-		CubeListBuilder front = CubeListBuilder.create().texOffs(0, 44).addBox(-2, -2, -2, 4, 11, 4)
-				.texOffs(16, 44).addBox(-2.5F, 9, -3.5F, 5, 2, 6);
+		CubeListBuilder front = CubeListBuilder.create().texOffs(0, 44).addBox(-2, -2, -2, 4, 13, 4);
 		CubeListBuilder hind = CubeListBuilder.create().texOffs(38, 44).addBox(-2, -4, -3, 4, 9, 6)
-				.texOffs(58, 44).addBox(-1.5F, 5, -1, 3, 4, 3).texOffs(16, 44).addBox(-2.5F, 9, -3, 5, 2, 6);
+				.texOffs(58, 44).addBox(-1.5F, 5, -1, 3, 6, 3);
 		root.addOrReplaceChild("left_front_leg", front, PartPose.offset(3.2F, 13, -8));
 		root.addOrReplaceChild("right_front_leg", front, PartPose.offset(-3.2F, 13, -8));
 		root.addOrReplaceChild("left_hind_leg", hind, PartPose.offset(3, 13, 8.6F));

@@ -64,10 +64,9 @@ public class HyenaModel extends GestureModel {
 		body.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(84, 15).addBox(-1, 0, -1, 2, 4, 2)
 				.texOffs(92, 15).addBox(-1.5F, 3.5F, -1.5F, 3, 5, 3), PartPose.offsetAndRotation(0, -3, 8.5F, 0.6F, 0, 0));
-		CubeListBuilder front = CubeListBuilder.create().texOffs(0, 31).addBox(-1.5F, 0, -1.5F, 3, 12, 3)
-				.texOffs(12, 31).addBox(-2, 11, -2.7F, 4, 2, 4);
+		CubeListBuilder front = CubeListBuilder.create().texOffs(0, 31).addBox(-1.5F, 0, -1.5F, 3, 13, 3);
 		CubeListBuilder hind = CubeListBuilder.create().texOffs(28, 31).addBox(-1.5F, -4, -2.5F, 3, 8, 5)
-				.texOffs(44, 31).addBox(-1, 3, -0.3F, 2, 6, 3).texOffs(12, 31).addBox(-2, 8, -1.7F, 4, 2, 4);
+				.texOffs(44, 31).addBox(-1, 3, -0.3F, 2, 7, 3);
 		legs(root, front, hind, 11, 14, 2.6F, -5.5F, 6);
 		return LayerDefinition.create(mesh, 128, 48);
 	}

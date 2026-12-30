@@ -1,5 +1,6 @@
 package com.vailor.harvest.infrastructure.cooking;
 
+import com.vailor.core.game.FireStand;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,7 +13,10 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -31,7 +35,7 @@ public final class ClayOvenBlock extends StationBlock<ClayOvenBlockEntity> {
 
 	ClayOvenBlock(BlockBehaviour.Properties properties) {
 		super(ClayOvenBlockEntity.class, ClayOvenBlockEntity::new, Shapes.block(), properties);
-		registerDefaultState(defaultBlockState().setValue(LIT, false));
+		registerDefaultState(defaultBlockState().setValue(LIT, false).setValue(FireStand.STAND, false));
 	}
 
 	@Override
@@ -80,8 +84,24 @@ public final class ClayOvenBlock extends StationBlock<ClayOvenBlockEntity> {
 	}
 
 	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		return FireStand.over(super.getStateForPlacement(context), context.getLevel(), context.getClickedPos());
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction side, BlockPos next, BlockState there,
+			RandomSource random) {
+		return FireStand.changed(super.updateShape(state, level, ticks, pos, side, next, there, random), level, pos, side);
+	}
+
+	@Override
+	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState before, boolean movedByPiston) {
+		FireStand.placed(state, level, pos);
+	}
+
+	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
-		builder.add(LIT);
+		builder.add(LIT, FireStand.STAND);
 	}
 }
