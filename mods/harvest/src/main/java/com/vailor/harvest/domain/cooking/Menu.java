@@ -38,6 +38,7 @@ public final class Menu {
 
 			new Dish("apple_pie", PIES, 10, 0.8F, COMFORT, HAND),
 			new Dish("berry_pie", PIES, 10, 0.8F, NONE, HAND),
+			new Dish("cranberry_pie", PIES, 11, 0.8F, COMFORT, HAND),
 			new Dish("meat_pie", PIES, 13, 0.9F, WORK, HAND),
 			new Dish("chicken_pie", PIES, 13, 0.9F, TRAVEL, HAND),
 			new Dish("cheese_and_onion_pie", PIES, 12, 0.9F, WORK, HAND),
@@ -51,6 +52,7 @@ public final class Menu {
 			new Dish("roast_vegetables", ROASTS, 11, 0.8F, NONE, BOWL),
 			new Dish("savanna_skewers", ROASTS, 13, 0.9F, TRAVEL, HAND),
 			new Dish("melon_glazed_roast", ROASTS, 13, 0.9F, COMFORT, HAND),
+			new Dish("cranberry_glazed_bird", ROASTS, 14, 0.9F, COMFORT, HAND),
 
 			new Dish("fried_egg", BREAKFASTS, 5, 0.6F, NONE, HAND),
 			new Dish("fried_bacon", BREAKFASTS, 5, 0.8F, NONE, HAND),
@@ -96,6 +98,7 @@ public final class Menu {
 			new Dish("pickled_onions", PRESERVES, 5, 0.5F, NONE, BOTTLE),
 			new Dish("sauerkraut", PRESERVES, 5, 0.5F, NONE, BOTTLE),
 			new Dish("berry_jam", PRESERVES, 5, 0.4F, NONE, BOTTLE),
+			new Dish("cranberry_sauce", PRESERVES, 5, 0.4F, NONE, BOWL),
 			new Dish("jerky", PRESERVES, 6, 0.6F, NONE, HAND),
 			new Dish("salt_fish", PRESERVES, 5, 0.6F, NONE, HAND),
 			new Dish("dried_tomatoes", PRESERVES, 4, 0.5F, NONE, HAND),

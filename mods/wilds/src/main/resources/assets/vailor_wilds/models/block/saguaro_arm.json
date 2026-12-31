@@ -1,0 +1,108 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_wilds:block/saguaro_side",
+		"side": "vailor_wilds:block/saguaro_side",
+		"arm": "vailor_wilds:block/saguaro_arm",
+		"top": "vailor_wilds:block/saguaro_top",
+		"blossom": "vailor_wilds:block/saguaro_blossom"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				4
+			],
+			"to": [
+				16,
+				16,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#arm"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#arm"
+				}
+			}
+		},
+		{
+			"from": [
+				4,
+				0,
+				0
+			],
+			"to": [
+				12,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#arm"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#arm"
+				}
+			}
+		},
+		{
+			"from": [
+				4,
+				0,
+				4
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#top"
+				},
+				"down": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#top"
+				}
+			}
+		}
+	]
+}

@@ -41,6 +41,7 @@ def ingredient(name):
 WORDS = {"@fish": "fish", "@meat": "raw meat", "#c:foods/bread": "bread", "#c:eggs": "egg", "#c:mushrooms": "mushroom",
          "#c:buckets/milk": "milk", "#c:buckets/water": "water", "#c:foods/raw_meat": "raw meat", "#c:seeds": "seeds",
          "#c:foods/cooked_meat": "cooked meat", "#c:flours/wheat": "flour", "#c:foods/berry": "berries",
+         "@cranberry": "cranberries", "@bird": "raw poultry",
          "@salt": "salt", "@cheese": "cheese", "@butter": "butter", "@dough": "dough", "@oil": "cooking oil",
          "mc:beef": "raw beef", "mc:chicken": "raw chicken", "mc:rabbit": "raw rabbit", "mc:mutton": "raw mutton",
          "mc:porkchop": "raw porkchop", "mc:honey_bottle": "honey", "mc:glass_bottle": "bottle", "mc:cocoa_beans": "cocoa"}
@@ -76,6 +77,7 @@ POT = {
     "pickled_onions": (["@onion", "@onion", SALT], 2, "glass_bottle"),
     "sauerkraut": (["@cabbage", "@cabbage", "@cabbage", SALT], 3, "glass_bottle"),
     "berry_jam": ([BERRY, BERRY, BERRY, "mc:sugar"], 3, "glass_bottle"),
+    "cranberry_sauce": (["@cranberry", "@cranberry", "@cranberry", "mc:honey_bottle"], 3, "bowl"),
     "cheese": ([MILK, MILK, SALT], 2, None),
     "golden_cheese": (["#vailor_harvest:golden_milk", "#vailor_harvest:golden_milk", SALT], 2, None),
     # Wild food: any meat, fish or egg will do, and the rest is vanilla.
@@ -93,7 +95,8 @@ FRY = {"flatbread": DOUGH, "fried_egg": EGG, "fried_bacon": "raw_bacon", "hash_b
 BAKE = {
     "mc:bread": (DOUGH, 1), "cornbread": ("corn_dough", 1), "onion_loaf": ("unbaked_onion_loaf", 1),
     "cheese_rolls": ("unbaked_cheese_rolls", 1), "seed_loaf": ("unbaked_seed_loaf", 1),
-    "apple_pie": ("unbaked_apple_pie", 1), "berry_pie": ("unbaked_berry_pie", 1), "meat_pie": ("unbaked_meat_pie", 1),
+    "apple_pie": ("unbaked_apple_pie", 1), "berry_pie": ("unbaked_berry_pie", 1),
+    "cranberry_pie": ("unbaked_cranberry_pie", 1), "meat_pie": ("unbaked_meat_pie", 1),
     "chicken_pie": ("unbaked_chicken_pie", 1), "cheese_and_onion_pie": ("unbaked_cheese_and_onion_pie", 1),
     "fishermans_pie": ("unbaked_fishermans_pie", 1), "honey_glazed_ham": ("raw_honey_ham", 1),
     "roast_mutton": ("raw_mutton_joint", 1), "mushroom_rabbit": ("raw_mushroom_rabbit", 1),
@@ -103,6 +106,7 @@ BAKE = {
     "jerky": ("salted_meat", 1), "salt_fish": ("salted_fish", 1), "dried_tomatoes": ("tomato_slices", 1),
     "hardtack": ("unbaked_hardtack", 2),
     "savanna_skewers": ("raw_savanna_skewers", 1), "melon_glazed_roast": ("raw_melon_roast", 1),
+    "cranberry_glazed_bird": ("raw_cranberry_glazed_bird", 1),
     "baked_eggs": ("unbaked_eggs", 1), "leaf_wrapped_fish": ("raw_leaf_wrapped_fish", 1),
 }
 # ingredient: (piece, how many)
@@ -119,6 +123,9 @@ CRAFT = {
     "unbaked_seed_loaf": ([DOUGH, "mc:pumpkin_seeds", "mc:melon_seeds"], 1),
     "unbaked_apple_pie": (["pie_crust", "mc:apple", "mc:apple", "mc:sugar"], 1),
     "unbaked_berry_pie": (["pie_crust", BERRY, BERRY, BERRY, "mc:sugar"], 1),
+    # An apple tells it from the berry pie, which takes cranberries like any other berry.
+    # The cranberries come first because the first ingredient unlocks the recipe: without the mod that grows them, nothing does.
+    "unbaked_cranberry_pie": (["@cranberry", "@cranberry", "pie_crust", "mc:apple", "mc:sugar"], 1),
     "unbaked_meat_pie": (["pie_crust", "@meat", "@meat", "@onion"], 1),
     "unbaked_chicken_pie": (["pie_crust", "mc:chicken", "mc:carrot", BUTTER], 1),
     "unbaked_cheese_and_onion_pie": (["pie_crust", CHEESE, "@onion", EGG], 1),
@@ -139,6 +146,7 @@ CRAFT = {
     "scramble_mix": ([EGG, EGG, "#c:mushrooms", "#c:crops/potato"], 1),
     "unbaked_eggs": ([EGG, EGG, "#c:crops/beetroot", MILK, "mc:bowl"], 1),
     "raw_melon_roast": (["@meat", "mc:melon_slice", "mc:melon_slice", "mc:sugar"], 1),
+    "raw_cranberry_glazed_bird": (["cranberry_sauce", "@bird", BUTTER], 1),
     "raw_leaf_wrapped_fish": (["@fish", "#minecraft:leaves", BERRY], 1),
     "raw_fish_skewers": (["@fish", "@fish", "#c:crops/beetroot", "mc:stick"], 1),
     "raw_kelp_crusted_fish": (["@fish", "mc:dried_kelp", "mc:dried_kelp", EGG], 1),
@@ -193,6 +201,7 @@ NAMES = {
     "drovers_stew": "Drover's Stew", "herders_scramble": "Herder's Scramble", "leaf_wrapped_fish": "Leaf-Wrapped Fish",
     "raw_leaf_wrapped_fish": "Raw Leaf-Wrapped Fish", "kelp_crusted_fish": "Kelp-Crusted Fish",
     "raw_kelp_crusted_fish": "Raw Kelp-Crusted Fish", "melon_glazed_roast": "Melon-Glazed Roast", "raw_melon_roast": "Raw Melon-Glazed Roast",
+    "cranberry_glazed_bird": "Cranberry-Glazed Bird", "raw_cranberry_glazed_bird": "Raw Cranberry-Glazed Bird",
     "raw_mutton_joint": "Raw Mutton Joint", "harvest_roast": "Harvest Roast Feast", "stuffed_pumpkin": "Stuffed Pumpkin Feast",
 }
 BLOCK_NAMES = ["cutting_board", "skillet", "hearthpot", "clay_oven", "rock_salt"] + FEASTS
@@ -299,7 +308,7 @@ def language(items, dishes):
     for name in dishes:
         lang[f"dish.vailor_harvest.{name}.how"] = how[name]
         lang[f"dish.vailor_harvest.{name}.hint"] = hint[name]
-    for name in ("onion", "tomato", "cabbage", "corn", "meat", "to_mince", "whole_fish", "fish", "salt", "cheese", "butter", "dough", "oil"):
+    for name in ("onion", "tomato", "cabbage", "corn", "meat", "to_mince", "whole_fish", "fish", "salt", "cheese", "butter", "dough", "oil", "cranberry", "bird"):
         lang[f"tag.item.vailor_harvest.ingredients.{name}"] = f"Any {title(name)}"
     for name in (*(f"crops/{crop}" for crop in CROPS), "flours", "flours/wheat", "flours/corn", "dusts/salt", "foods/cheese",
                  "foods/butter", "foods/dough/wheat", "cooking_oils", "tools/knife"):
@@ -420,6 +429,10 @@ def tags(menu):
     item("ingredients/butter", ["#c:foods/butter"])
     item("ingredients/dough", ["#c:foods/dough/wheat"])
     item("ingredients/oil", ["#c:cooking_oils"])
+
+    # Another mod grows the berries, and other birds can join the chicken.
+    item("ingredients/cranberry", [optional("vailor_wilds:cranberries")])
+    item("ingredients/bird", ["mc:chicken"])
 
     item("cutting_tools", ["#c:tools/knife", "#minecraft:axes"])
     item("seasonings", ["@salt", "@butter", "mc:sugar", MILK, "mc:honey_bottle", "mc:cocoa_beans", "mc:dandelion"])

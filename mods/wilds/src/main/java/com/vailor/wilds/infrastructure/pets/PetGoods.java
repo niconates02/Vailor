@@ -28,6 +28,10 @@ public final class PetGoods {
 			.mapColor(MapColor.WOOD).strength(1).sound(BlockSoundSets.WOOD).noOcclusion().ignitedByLava());
 	public static final Block HAMSTER_WHEEL = block("hamster_wheel", HamsterWheelBlock::new, BlockBehaviour.Properties.of()
 			.mapColor(MapColor.WOOD).strength(0.6F).sound(BlockSoundSets.WOOD).noOcclusion().ignitedByLava());
+	public static final Block BIRD_CAGE = block("bird_cage", BirdCageBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.METAL).strength(1).sound(BlockSoundSets.LANTERN).noOcclusion());
+	public static final Block RABBIT_HUTCH = block("rabbit_hutch", RabbitHutchBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.WOOD).strength(1).sound(BlockSoundSets.WOOD).noOcclusion().ignitedByLava());
 
 	private PetGoods() {
 	}

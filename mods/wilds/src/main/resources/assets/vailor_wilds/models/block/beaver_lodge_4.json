@@ -1,0 +1,509 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_wilds:block/beaver_lodge_side",
+		"side": "vailor_wilds:block/beaver_lodge_side",
+		"top": "vailor_wilds:block/beaver_lodge_top",
+		"stick": "vailor_wilds:block/beaver_lodge_stick"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"up": {
+					"texture": "#top"
+				},
+				"down": {
+					"texture": "#top",
+					"cullface": "down"
+				},
+				"north": {
+					"texture": "#side",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"south": {
+					"texture": "#side",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#side",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"west": {
+					"texture": "#side",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				15,
+				3
+			],
+			"to": [
+				14,
+				17,
+				5
+			],
+			"faces": {
+				"up": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						13,
+						2
+					]
+				},
+				"down": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						13,
+						2
+					]
+				},
+				"north": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						13,
+						2
+					]
+				},
+				"south": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						13,
+						2
+					]
+				},
+				"east": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				},
+				"west": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				}
+			},
+			"rotation": {
+				"origin": [
+					8,
+					16,
+					4
+				],
+				"axis": "y",
+				"angle": 22.5
+			}
+		},
+		{
+			"from": [
+				10,
+				15,
+				2
+			],
+			"to": [
+				12,
+				16.8,
+				15
+			],
+			"faces": {
+				"up": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						13,
+						2
+					],
+					"rotation": 90
+				},
+				"down": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						13,
+						2
+					],
+					"rotation": 90
+				},
+				"north": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				},
+				"south": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						13,
+						2
+					]
+				},
+				"west": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						13,
+						2
+					]
+				}
+			},
+			"rotation": {
+				"origin": [
+					11,
+					16,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			}
+		},
+		{
+			"from": [
+				2,
+				15,
+				10
+			],
+			"to": [
+				13,
+				16.6,
+				12
+			],
+			"faces": {
+				"up": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						11,
+						2
+					]
+				},
+				"down": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						11,
+						2
+					]
+				},
+				"north": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						11,
+						2
+					]
+				},
+				"south": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						11,
+						2
+					]
+				},
+				"east": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				},
+				"west": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				}
+			},
+			"rotation": {
+				"origin": [
+					8,
+					16,
+					11
+				],
+				"axis": "y",
+				"angle": -22.5
+			}
+		},
+		{
+			"from": [
+				4,
+				13,
+				-1.5
+			],
+			"to": [
+				6,
+				15,
+				3
+			],
+			"faces": {
+				"up": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						4.5,
+						2
+					],
+					"rotation": 90
+				},
+				"down": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						4.5,
+						2
+					],
+					"rotation": 90
+				},
+				"north": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				},
+				"south": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						4.5,
+						2
+					]
+				},
+				"west": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						4.5,
+						2
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				-1.5,
+				12.5,
+				9
+			],
+			"to": [
+				3,
+				14.5,
+				11
+			],
+			"faces": {
+				"up": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						4.5,
+						2
+					]
+				},
+				"down": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						4.5,
+						2
+					]
+				},
+				"north": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						4.5,
+						2
+					]
+				},
+				"south": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						4.5,
+						2
+					]
+				},
+				"east": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				},
+				"west": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				12,
+				12.8,
+				12
+			],
+			"to": [
+				14,
+				14.8,
+				17.5
+			],
+			"faces": {
+				"up": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						5.5,
+						2
+					],
+					"rotation": 90
+				},
+				"down": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						5.5,
+						2
+					],
+					"rotation": 90
+				},
+				"north": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				},
+				"south": {
+					"texture": "#stick",
+					"uv": [
+						14,
+						14,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						5.5,
+						2
+					]
+				},
+				"west": {
+					"texture": "#stick",
+					"uv": [
+						0,
+						0,
+						5.5,
+						2
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,61 @@
+{
+	"variants": {
+		"facing=up": [
+			{
+				"model": "vailor_wilds:block/red_starfish"
+			},
+			{
+				"model": "vailor_wilds:block/red_starfish",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/red_starfish",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/red_starfish",
+				"y": 270
+			}
+		],
+		"facing=down": [
+			{
+				"model": "vailor_wilds:block/red_starfish",
+				"x": 180
+			},
+			{
+				"model": "vailor_wilds:block/red_starfish",
+				"y": 90,
+				"x": 180
+			},
+			{
+				"model": "vailor_wilds:block/red_starfish",
+				"y": 180,
+				"x": 180
+			},
+			{
+				"model": "vailor_wilds:block/red_starfish",
+				"y": 270,
+				"x": 180
+			}
+		],
+		"facing=north": {
+			"model": "vailor_wilds:block/red_starfish_wall",
+			"x": 90
+		},
+		"facing=east": {
+			"model": "vailor_wilds:block/red_starfish_wall",
+			"x": 90,
+			"y": 90
+		},
+		"facing=south": {
+			"model": "vailor_wilds:block/red_starfish_wall",
+			"x": 90,
+			"y": 180
+		},
+		"facing=west": {
+			"model": "vailor_wilds:block/red_starfish_wall",
+			"x": 90,
+			"y": 270
+		}
+	}
+}

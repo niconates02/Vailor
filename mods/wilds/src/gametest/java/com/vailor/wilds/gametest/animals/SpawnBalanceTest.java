@@ -47,7 +47,7 @@ public final class SpawnBalanceTest {
 			check(helper, weights.getOrDefault("minecraft:polar_bear", 0) * 2 >= all, "polar bears are fewer than half in " + ice.identifier().getPath() + ": " + weights);
 		}
 		Map<String, Integer> mangroves = weights(helper, Biomes.MANGROVE_SWAMP);
-		check(helper, mangroves.getOrDefault("minecraft:frog", 0) == 20, "frogs in mangrove swamps: " + mangroves);
+		check(helper, mangroves.getOrDefault("minecraft:frog", 0) == 23, "frogs in mangrove swamps: " + mangroves);
 		helper.succeed();
 	}
 

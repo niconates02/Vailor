@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_wilds:block/scallop_shell"
+			},
+			{
+				"model": "vailor_wilds:block/scallop_shell",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/scallop_shell",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/scallop_shell",
+				"y": 270
+			}
+		]
+	}
+}

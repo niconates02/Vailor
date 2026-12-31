@@ -1,8 +1,10 @@
 {
 	"values": [
 		"minecraft:cod",
+		"vailor_wilds:tuna",
 		"minecraft:salmon",
 		"minecraft:tropical_fish",
-		"minecraft:squid"
+		"minecraft:squid",
+		"vailor_wilds:octopus"
 	]
 }

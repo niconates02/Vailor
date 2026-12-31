@@ -62,6 +62,7 @@ public final class Wandering {
 	private static final int SEEKS_AGAIN_AFTER = 40;
 	private static final double LAST_STEP = 1.6;
 	private static final double PUSHED_AWAY = 1;
+	private static final double ELBOW_ROOM = 0.8;
 	private static final double BY_THE_FIRE = 3.5;
 	private static final double UNSEEN_FROM = 32;
 	private static final double GONE_FROM = 64;
@@ -413,7 +414,13 @@ public final class Wandering {
 		}
 		Ring ring = Ring.seat(band.indexOf(elf), band.size());
 		double fromFire = elf.position().distanceTo(Vec3.atBottomCenterOf(camp));
-		if (elf.isSitting() && fromFire > ring.far() + PUSHED_AWAY) {
+		Vec3 seat = new Vec3(camp.getX() + 0.5 + Math.cos(ring.way()) * ring.far(), camp.getY(), camp.getZ() + 0.5 + Math.sin(ring.way()) * ring.far());
+		// Not higher than a step, or a seat in a wall would be on the roof.
+		Vec3 ground = floor(level, BlockPos.containing(seat), 1, 2);
+		if (ground != null) {
+			seat = new Vec3(seat.x, ground.y, seat.z);
+		}
+		if (elf.isSitting() && (fromFire > ring.far() + PUSHED_AWAY || ground != null && sitsInAnothers(band, seat))) {
 			elf.sits(false);
 		}
 		if (elf.isSitting()) {
@@ -428,12 +435,6 @@ public final class Wandering {
 				playsAt = elf.tickCount;
 			}
 			return;
-		}
-		Vec3 seat = new Vec3(camp.getX() + 0.5 + Math.cos(ring.way()) * ring.far(), camp.getY(), camp.getZ() + 0.5 + Math.sin(ring.way()) * ring.far());
-		// Not higher than a step, or a seat in a wall would be on the roof.
-		Vec3 ground = floor(level, BlockPos.containing(seat), 1, 2);
-		if (ground != null) {
-			seat = new Vec3(seat.x, ground.y, seat.z);
 		}
 		boolean stopped = elf.getNavigation().isDone();
 		// Where its seat is no ground, any place in the circle will do. Otherwise it would sit down in another's.
@@ -454,6 +455,12 @@ public final class Wandering {
 		} else if (stopped && seeksAgain()) {
 			elf.getNavigation().moveTo(seat.x, seat.y, seat.z, 0, 0.8);
 		}
+	}
+
+	/** Seats are counted by who is there. When a straggler comes, it may be on the place of somebody else by now. */
+	private boolean sitsInAnothers(List<Elf> band, Vec3 seat) {
+		return elf.position().distanceTo(seat) > PUSHED_AWAY
+				&& band.stream().anyMatch(other -> other != elf && other.isSitting() && other.distanceTo(elf) < ELBOW_ROOM);
 	}
 
 	/** Where they are, or a step beside it. Without a fire if the ground does not allow one, and not yet if others camp close by. */

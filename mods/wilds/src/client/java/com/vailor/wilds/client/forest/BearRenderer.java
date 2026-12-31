@@ -30,7 +30,7 @@ final class BearRenderer extends GestureRenderer<Bear> {
 		ModelLayerRegistry.registerModelLayer(ARMOUR,
 				() -> BearModel.createArmour().apply(MeshTransformer.scaling(AnimalType.grown(ForestAnimals.BEAR))));
 		register(ForestAnimals.BEAR, BearRenderer::new, BearModel::new, BearModel::createLayer, 0.5F, 0.7F,
-				looks(null, "bear", "bear_black", "bear_cinnamon", "bear_spirit", "bear_sun", "bear_moon"));
+				looks(null, "bear", "bear_black", "bear_cinnamon", "bear_spirit", "bear_sun", "bear_moon", "bear_rust"));
 	}
 
 	private static final class Armour extends RenderLayer<AnimalRenderState, AnimalModel> {

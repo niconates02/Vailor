@@ -7,6 +7,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -24,6 +26,8 @@ final class SleepInBed extends Goal {
 	private static final double AS_HIGH_AS = 0.6;
 	/** Blocks per tick. */
 	private static final double GLIDE = 0.06;
+	private static final double RISES_WITHIN = 1.6;
+	private static final double RISE = 0.1;
 	private static final double IN_THE_MIDDLE = 0.05;
 	private static final double LIES_WITHIN = 0.12;
 	private static final int LOOKS_WHO_ELSE_EVERY = 40;
@@ -113,8 +117,19 @@ final class SleepInBed extends Goal {
 		double aside = crowded ? 0.2 : 0;
 		Vec3 middle = Vec3.atBottomCenterOf(bed).add((pet.getId() & 1) == 0 ? aside : -aside, HEIGHT_OF_BED,
 				(pet.getId() & 2) == 0 ? aside : -aside);
+		Vec3 place = keeping().place();
+		if (place != null) {
+			middle = place;
+		}
 		Vec3 way = middle.subtract(pet.position());
 		double off = way.horizontalDistance();
+		if (place != null && off <= GLIDES_WITHIN && way.y > 0 && way.y < RISES_WITHIN && pet.getNavigation() instanceof FlyingPathNavigation) {
+			// A path ends below a hanging home, so wings carry it the last bit up.
+			pet.getNavigation().stop();
+			double far = Math.min(off, GLIDE) / Math.max(off, GLIDE);
+			pet.setDeltaMovement(way.x * far, Math.min(way.y + 0.02, RISE), way.z * far);
+			return;
+		}
 		if (off > GLIDES_WITHIN || Math.abs(way.y) > AS_HIGH_AS) {
 			pet.setResting(false);
 			pet.walkRightTo(middle, 1);
@@ -139,9 +154,10 @@ final class SleepInBed extends Goal {
 		}
 	}
 
-	/** There a long back has the most room. */
+	/** There a long back has the most room. In a home with places of its own it looks out of the door. */
 	private void lieFromCornerToCorner() {
-		float yaw = Mth.floor(pet.getYRot() / 90) * 90 + 45;
+		BlockState under = pet.level().getBlockState(pet.blockPosition());
+		float yaw = under.getBlock() instanceof PetHome house ? house.facing(under) : Mth.floor(pet.getYRot() / 90) * 90 + 45;
 		pet.snapTo(pet.getX(), pet.getY(), pet.getZ(), yaw, 0);
 		pet.yBodyRot = pet.yHeadRot = yaw;
 	}

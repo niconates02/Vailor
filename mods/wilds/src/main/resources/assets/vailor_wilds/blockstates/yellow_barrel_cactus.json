@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_wilds:block/yellow_barrel_cactus"
+			},
+			{
+				"model": "vailor_wilds:block/yellow_barrel_cactus",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/yellow_barrel_cactus",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/yellow_barrel_cactus",
+				"y": 270
+			}
+		]
+	}
+}

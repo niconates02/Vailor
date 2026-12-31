@@ -13,12 +13,18 @@ import com.vailor.wilds.domain.animal.Appetite;
 import com.vailor.wilds.infrastructure.ocean.GreatWhiteShark;
 import com.vailor.wilds.infrastructure.ocean.HammerheadShark;
 import com.vailor.wilds.infrastructure.ocean.OceanAnimals;
+import com.vailor.wilds.infrastructure.ocean.Stingray;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.commands.FillBiomeCommand;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.vehicle.boat.Boat;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -121,9 +127,34 @@ public final class OceanTest {
 		MobCategory water = MobCategory.WATER_CREATURE;
 		check(helper, spawnsIn(helper, OceanAnimals.GREAT_WHITE_SHARK, water, Biomes.DEEP_OCEAN)
 				&& spawnsIn(helper, OceanAnimals.HAMMERHEAD_SHARK, water, Biomes.WARM_OCEAN), "missing from its sea");
-		check(helper, !spawnsIn(helper, OceanAnimals.GREAT_WHITE_SHARK, water, Biomes.WARM_OCEAN)
-				&& !spawnsIn(helper, OceanAnimals.HAMMERHEAD_SHARK, water, Biomes.DEEP_OCEAN)
+		// The tiger shark of warm seas is a look of the great white.
+		check(helper, spawnsIn(helper, OceanAnimals.GREAT_WHITE_SHARK, water, Biomes.WARM_OCEAN), "no tiger sharks");
+		check(helper, !spawnsIn(helper, OceanAnimals.HAMMERHEAD_SHARK, water, Biomes.DEEP_OCEAN)
 				&& !spawnsIn(helper, OceanAnimals.GREAT_WHITE_SHARK, water, Biomes.RIVER), "in the wrong water");
 		helper.succeed();
+	}
+
+	@GameTest(structure = FIELD, padding = FAR_APART)
+	public void warmSeasHaveTigerSharksAndColourfulRays(GameTestHelper helper) {
+		sea(helper);
+		BlockPos at = helper.absolutePos(new BlockPos(16, 3, 11));
+		looksIn(helper, at, Biomes.WARM_OCEAN, true);
+		looksIn(helper, at, Biomes.OCEAN, false);
+		helper.succeed();
+	}
+
+	private static void looksIn(GameTestHelper helper, BlockPos at, ResourceKey<Biome> key, boolean warm) {
+		var biome = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(key);
+		check(helper, FillBiomeCommand.fill(helper.getLevel(), at.offset(-8, -4, -8), at.offset(8, 8, 8), biome).left().isPresent(),
+				"the biome did not change");
+		GreatWhiteShark shark = OceanAnimals.GREAT_WHITE_SHARK.spawn(helper.getLevel(), at, EntitySpawnReason.NATURAL);
+		check(helper, shark.variant() == (warm ? GreatWhiteShark.TIGER : GreatWhiteShark.GREAT_WHITE), "wrong shark in " + key);
+		check(helper, shark.getName().getString().equals(warm ? "Tiger Shark" : "Great White Shark"), "called " + shark.getName().getString());
+		shark.discard();
+		for (int i = 0; i < 12; i++) {
+			Stingray ray = OceanAnimals.STINGRAY.spawn(helper.getLevel(), at, EntitySpawnReason.NATURAL);
+			check(helper, (ray.variant() == Stingray.GREY) != warm, "wrong ray in " + key);
+			ray.discard();
+		}
 	}
 }

@@ -1,0 +1,17 @@
+{
+	"type": "vailor_harvest:hearthpot",
+	"ingredients": [
+		"#vailor_harvest:ingredients/cranberry",
+		"#vailor_harvest:ingredients/cranberry",
+		"#vailor_harvest:ingredients/cranberry",
+		"minecraft:honey_bottle"
+	],
+	"result": {
+		"id": "vailor_harvest:cranberry_sauce"
+	},
+	"portions": 3,
+	"serving": {
+		"id": "minecraft:bowl"
+	},
+	"cooking_time": 400
+}

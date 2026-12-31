@@ -2,7 +2,6 @@
 	"values": [
 		"minecraft:forest",
 		"minecraft:dark_forest",
-		"minecraft:swamp",
-		"minecraft:dappled_forest"
+		"minecraft:swamp"
 	]
 }

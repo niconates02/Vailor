@@ -2,10 +2,22 @@ package com.vailor.pack.gametest;
 
 import com.vailor.household.domain.elf.Wish;
 import com.vailor.household.infrastructure.elf.Elf;
+import com.vailor.wilds.infrastructure.coast.CoastAnimals;
+import com.vailor.wilds.infrastructure.coast.Pelican;
+import com.vailor.wilds.infrastructure.coast.SeaOtter;
+import com.vailor.wilds.infrastructure.dappled.DappledAnimals;
 import com.vailor.wilds.infrastructure.kit.WildAnimal;
 import com.vailor.wilds.domain.pets.Order;
 import com.vailor.arcana.infrastructure.ward.Wards;
+import com.vailor.wilds.domain.pets.Trick;
+import com.vailor.wilds.infrastructure.ocean.Narwhal;
+import com.vailor.wilds.infrastructure.ocean.OceanAnimals;
 import com.vailor.wilds.infrastructure.ocean.Orca;
+import com.vailor.wilds.infrastructure.opensea.MantaRay;
+import com.vailor.wilds.infrastructure.opensea.OpenSeaAnimal;
+import com.vailor.wilds.infrastructure.opensea.OpenSeaAnimals;
+import com.vailor.wilds.infrastructure.opensea.WhaleShark;
+import com.vailor.wilds.infrastructure.pets.dogs.Dog;
 import com.vailor.wilds.infrastructure.river.Alligator;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -16,11 +28,14 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.InactivityFpsLimit;
@@ -33,7 +48,25 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 /** Photographs everything Vailor adds, for a person to look at. The camera faces south (+z). */
 public final class ScreenshotTour implements FabricClientGameTest {
@@ -81,6 +114,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("guideNew", ScreenshotTour::guideNew);
 			scenes.put("obsidian", ScreenshotTour::obsidian);
 			scenes.put("horned", ScreenshotTour::horned);
+			scenes.put("healing", ScreenshotTour::healing);
 			scenes.put("metals", ScreenshotTour::metals);
 			scenes.put("alloys", ScreenshotTour::alloys);
 			scenes.put("metalbag", ScreenshotTour::metalBag);
@@ -88,6 +122,8 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("shop", ScreenshotTour::shop);
 			scenes.put("parts", ScreenshotTour::parts);
 			scenes.put("plating", ScreenshotTour::plating);
+			scenes.put("metalGear", MetalGear::tour);
+			scenes.put("metalGearMore", MetalGear::more);
 			scenes.put("gear", ScreenshotTour::gear);
 			scenes.put("gremlins", ScreenshotTour::gremlins);
 			scenes.put("gray", ScreenshotTour::grayAllay);
@@ -98,6 +134,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("petBeds", ScreenshotTour::petBeds);
 			scenes.put("petJourneys", ScreenshotTour::petJourneys);
 			scenes.put("golems", ScreenshotTour::golems);
+			scenes.put("glows", ScreenshotTour::glows);
 			scenes.put("allays", ScreenshotTour::allays);
 			scenes.put("elfJourneys", ScreenshotTour::elfJourneys);
 			scenes.put("elfEnd", ScreenshotTour::elfEnd);
@@ -121,15 +158,28 @@ public final class ScreenshotTour implements FabricClientGameTest {
 			scenes.put("smallGrazers", ScreenshotTour::smallGrazers);
 			scenes.put("woods", ScreenshotTour::woods);
 			scenes.put("jungle", ScreenshotTour::jungle);
+			scenes.put("river", ScreenshotTour::river);
 			scenes.put("trunks", ScreenshotTour::trunks);
+			scenes.put("beavers", ScreenshotTour::beavers);
+			scenes.put("dappled", ScreenshotTour::dappled);
 			scenes.put("elfLanterns", ScreenshotTour::elfLanterns);
 			scenes.put("bigBeasts", ScreenshotTour::bigBeasts);
 			scenes.put("dogs", ScreenshotTour::dogs);
+			scenes.put("newDogs", ScreenshotTour::newDogs);
+			scenes.put("newPets", NewPetsScene::tour);
 			scenes.put("houseElves", ScreenshotTour::houseElves);
 			scenes.put("wildfire", ScreenshotTour::wildfire);
 			scenes.put("pets", ScreenshotTour::pets);
 			scenes.put("homePets", ScreenshotTour::homePets);
 			scenes.put("oceanAnimals", ScreenshotTour::oceanAnimals);
+			scenes.put("seaTour", ScreenshotTour::seaTour);
+			scenes.put("openSea", ScreenshotTour::openSea);
+			scenes.put("deepSquid", ScreenshotTour::deepSquid);
+			scenes.put("whales", ScreenshotTour::whales);
+			scenes.put("coastLife", ScreenshotTour::coastLife);
+			scenes.put("seaScenery", ScreenshotTour::seaScenery);
+			scenes.put("desertScenery", DesertScenery::tour);
+			scenes.put("dryLife", DryLifeScene::tour);
 			scenes.put("deathRoll", ScreenshotTour::deathRoll);
 			scenes.put("riverAnimals", ScreenshotTour::riverAnimals);
 			scenes.put("forestAnimals", ScreenshotTour::forestAnimals);
@@ -792,6 +842,29 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.shoot("horned_beside_the_games", 40);
 		tour.run("time set 18000");
 		tour.shoot("horned_night", 40);
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	/** Of each size one that is whole, on the left, and one whose cracks close and shine. */
+	private static void healing(Tour tour) {
+		tour.run("gamemode creative @a", "time set 2000", "weather clear", "clear @a");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		String[] looks = {"small_obsidian_golem", "cube", "obsidian_golem", "bull", "great_obsidian_golem", "demon"};
+		double[] apart = {0.9, 1.2, 2}, off = {3, 4, 7};
+		for (int size = 0; size < 3; size++) {
+			int x = 12300 + 30 * size;
+			tour.runAsPlayer("tp @s %s -60 9700.5 0 8".formatted(x + 0.5));
+			for (int side : new int[] {1, -1}) {
+				tour.runAsPlayer("summon vailor_stonewake:%s %s -60 %s {look:\"%s\",order:\"REST\",Health:%s,Rotation:[180f,0f]}".formatted(looks[2 * size], x + 0.5 + side * apart[size], 9700.5 + off[size],
+						looks[2 * size + 1], side == 1 ? "160f" : "5f"));
+			}
+			tour.run("time set 2000");
+			for (int i = 1; i <= 3; i++) {
+				tour.shoot("healing_" + looks[2 * size] + "_day_" + i, i == 1 ? 60 : 12);
+			}
+			tour.run("time set 18000");
+			tour.shoot("healing_" + looks[2 * size] + "_night", 40);
+		}
 		tour.context.runOnClient(client -> client.gui.hud.toggle());
 	}
 
@@ -1577,6 +1650,153 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		}
 	}
 
+	/** The seven later breeds in all their coats, their tricks, and each at what it does best. */
+	private static void newDogs(Tour tour) {
+		String dog = "summon vailor_wilds:%s %s -60 %s {PersistenceRequired:1b,Rotation:[%df,0f],Variant:%d%s}";
+		String[] kinds = {"pomeranian", "dachshund", "corgi", "stabyhoun", "husky", "doberman", "greyhound"};
+		int[] coats = {4, 4, 3, 3, 4, 3, 4};
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run("time set 3000", "weather clear", "clear @a", "gamerule spawn_mobs false", "gamerule mob_drops false", "gamemode creative @a", "forceload add 15980 -16 16250 32");
+		int x = 16000;
+		for (int shot = 0; shot < 4; shot++) {
+			tour.stand(x, shot == 3 ? 0.4 : 0, -1, 0, 14);
+			wipe(tour);
+			for (int i = 0; i < kinds.length; i++) {
+				tour.run(dog.formatted(kinds[i], x + 0.5 + (3 - i) * 1.15, "3.4", shot == 1 ? 90 : shot == 2 ? 20 : 180 + (3 - i) * -10, 0, ",NoAI:1b" + (shot == 3 ? ",Age:-24000" : "")));
+			}
+			ownDogs(tour, shot == 2);
+			tour.shoot("newdogs_" + new String[] {"front", "side", "sitting", "puppies"}[shot], 30);
+		}
+		wipe(tour);
+		tour.stand(x, 3, -2, 0, 30);
+		for (int i = 0; i < kinds.length; i++) {
+			for (int coat = 0; coat < coats[i]; coat++) {
+				tour.run(dog.formatted(kinds[i], x + 0.5 + (3 - i) * 1.5, 1.6 + coat * 1.7, 160, coat, ",NoAI:1b"));
+			}
+		}
+		tour.shoot("newdogs_coats", 30);
+
+		wipe(tour);
+		String[] artists = {"corgi", "doberman", "pomeranian", "mountain_dog"};
+		for (int i = 0; i < artists.length; i++) {
+			tour.run(dog.formatted(artists[i], x + 0.5 + (1.5 - i) * 1.7, "2.4", 180, 0, ""));
+		}
+		// Told to sit, they come back to their places after each trick.
+		ownDogs(tour, true);
+		tour.stand(x, 0, -1, 0, 14);
+		for (Trick trick : Trick.values()) {
+			for (int moment = 0; moment < (trick == Trick.ROLL_OVER ? 3 : 1); moment++) {
+				if (moment == 0) {
+					tour.world.getServer().runOnServer(server -> dogs(server.overworld()).forEach(one -> one.perform(trick, server.getPlayerList().getPlayers().getFirst())));
+				}
+				tour.shoot("newdogs_trick_" + trick.name().toLowerCase(Locale.ROOT) + (moment == 0 ? "" : "_" + moment), moment == 0 ? 16 : 5);
+			}
+			tour.context.waitTicks(70);
+		}
+
+		// A stick for the husky.
+		wipe(tour);
+		tour.run(dog.formatted("husky", x + 0.5, "2", 110, 0, ""));
+		ownDogs(tour, true);
+		tour.world.getServer().runOnServer(server -> dogs(server.overworld()).getFirst().setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK)));
+		tour.stand(x, 0, 0, 0, 25);
+		tour.shoot("newdogs_stick", 12);
+
+		wipe(tour);
+		tour.run("time set 14000", "effect give @a minecraft:night_vision 600 0 true", dog.formatted("doberman", x + 0.5, "4", 180, 0, ""));
+		ownDogs(tour, false);
+		tour.world.getServer().runOnServer(server -> dogs(server.overworld()).getFirst().keeping().order(Order.STAY_HOME));
+		tour.run("summon minecraft:zombie %s -60 8 {PersistenceRequired:1b}".formatted(x + 2.5), "summon minecraft:creeper %s -60 8 {PersistenceRequired:1b,NoAI:1b}".formatted(x - 3.5));
+		tour.stand(x, 2, -3, 0, 22);
+		for (int i = 0; i < 7; i++) {
+			tour.shoot("newdogs_guard_" + i, 16);
+		}
+
+		wipe(tour);
+		tour.run("time set 3000", dog.formatted("pomeranian", x + 0.5, "2", 180, 0, ""), "fill %d -60 5 %d -58 5 minecraft:stone_bricks".formatted(x - 3, x + 1),
+				"summon minecraft:creeper %s -60 8.5 {PersistenceRequired:1b,NoAI:1b}".formatted(x - 0.5));
+		ownDogs(tour, true);
+		tour.stand(x + 5, 3, -1, 45, 30);
+		boolean barks = false;
+		for (int i = 0; i < 60 && !barks; i++) {
+			tour.context.waitTicks(2);
+			barks = tour.world.getServer().computeOnServer(server -> dogs(server.overworld()).stream().anyMatch(one -> one.act() == Dog.Act.SPEAKS));
+		}
+		tour.shoot("newdogs_alarm", 6);
+		tour.run("fill %d -60 5 %d -58 5 minecraft:air".formatted(x - 3, x + 1));
+
+		points(tour, dog.formatted("stabyhoun", x + 0.5, "2", 180, 1, ""), "newdogs_pointer",
+				"summon minecraft:rabbit %s -60 11.5 {PersistenceRequired:1b,NoAI:1b,Rotation:[90f,0f]}".formatted(x - 1.5), "fill %d -60 9 %d -60 13 minecraft:short_grass".formatted(x - 5, x + 4));
+		tour.run("fill %d -60 9 %d -60 13 minecraft:air".formatted(x - 5, x + 4));
+		points(tour, dog.formatted("dachshund", x + 0.5, "2", 180, 0, ""), "newdogs_nest", "fill %d -60 5 %d -59 5 minecraft:stone".formatted(x - 2, x + 1),
+				"setblock %d -60 5 minecraft:infested_stone".formatted(x - 1));
+		tour.run("fill %d -60 5 %d -59 5 minecraft:air".formatted(x - 2, x + 1));
+
+		wipe(tour);
+		tour.run(dog.formatted("greyhound", x + 9.5, "6", 90, 0, ""), "summon minecraft:rabbit %s -60 6 {PersistenceRequired:1b}".formatted(x + 3.5));
+		ownDogs(tour, false);
+		tour.stand(x, 1, -4, 0, 12);
+		for (int i = 0; i < 5; i++) {
+			tour.shoot("newdogs_chase_" + i, 7);
+		}
+
+		wipe(tour);
+		tour.run(dog.formatted("corgi", x + 2.5, "0", 0, 0, ""));
+		for (int i = 0; i < 3; i++) {
+			tour.run("summon minecraft:cow %s -60 %d {PersistenceRequired:1b}".formatted(x + 6.5 - i * 6, 12 + i));
+		}
+		ownDogs(tour, false);
+		tour.stand(x, 2, -3, 0, 16);
+		tour.world.getServer().runOnServer(server -> dogs(server.overworld()).getFirst().sendToWork(new ItemStack(Items.WHEAT)));
+		for (int i = 0; i < 4; i++) {
+			tour.shoot("newdogs_herding_" + i, 60);
+		}
+
+		wipe(tour);
+		tour.run("fill %d -60 -8 %d -60 16 minecraft:snow".formatted(x - 12, x + 12), dog.formatted("husky", x + 0.5, "3", 150, 1, ""), dog.formatted("husky", x + 2.1, "3.6", 170, 0, ""));
+		ownDogs(tour, false);
+		tour.stand(x, 0, -1, 0, 14);
+		tour.world.getServer().runOnServer(server -> dogs(server.overworld()).forEach(one -> one.setLeashedTo(server.getPlayerList().getPlayers().getFirst(), true)));
+		tour.shoot("newdogs_snow", 40);
+		wipe(tour);
+	}
+
+	/** Everybody is gone at once, without the smoke that death leaves in the picture. */
+	private static void wipe(Tour tour) {
+		tour.world.getServer().runOnServer(server -> {
+			List<Entity> all = new ArrayList<>();
+			server.overworld().getAllEntities().forEach(all::add);
+			all.stream().filter(entity -> !(entity instanceof Player)).forEach(Entity::discard);
+		});
+		tour.context.waitTicks(3);
+	}
+
+	private static void points(Tour tour, String dog, String name, String... around) {
+		wipe(tour);
+		tour.run(dog);
+		tour.run(around);
+		ownDogs(tour, false);
+		tour.stand(16003, 1, -1, 25, 16);
+		boolean points = false;
+		for (int i = 0; i < 300 && !points; i++) {
+			tour.context.waitTicks(2);
+			points = tour.world.getServer().computeOnServer(server -> dogs(server.overworld()).stream().anyMatch(one -> one.act() == Dog.Act.POINT));
+		}
+		tour.shoot(name, 20);
+	}
+
+	private static List<? extends Dog> dogs(ServerLevel level) {
+		return level.getEntitiesOfClass(Dog.class, new AABB(15950, -64, -40, 16050, -40, 40), Dog::isAlive);
+	}
+
+	private static void ownDogs(Tour tour, boolean sit) {
+		tour.world.getServer().runOnServer(server -> dogs(server.overworld()).forEach(one -> {
+			one.tame(server.getPlayerList().getPlayers().getFirst());
+			one.setInSittingPose(sit);
+			one.setOrderedToSit(sit);
+		}));
+	}
+
 	/** The four dogs beside the game's own wolf: standing, from the side, sitting, and in all their coats. */
 	private static void dogs(Tour tour) {
 		String dog = "summon %s %s -60 %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f],Owner:[I;0,0,0,1]%s}";
@@ -1747,6 +1967,44 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.run("gamemode creative @a");
 	}
 
+	/** A bank with reeds, and every animal of the rivers on it or in the water. */
+	private static void river(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {NoAI:1b,OnGround:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		tour.run("time set 6000", "weather clear", "gamemode spectator @a", "tp @a 11100 -60.2 0.5 180 14", "forceload add 11070 -30 11130 8",
+				"fill 11080 -63 -20 11120 -61 -7 minecraft:water", "fill 11080 -64 -20 11120 -64 -7 minecraft:clay", "fill 11080 -61 -6 11120 -61 -6 minecraft:mud");
+		for (int i = 0; i < 30; i++) {
+			tour.run("setblock %d -63 %d minecraft:seagrass".formatted(11085 + i * 7 % 29, -8 - i * 5 % 11),
+					"setblock %d -60 %d minecraft:short_grass keep".formatted(11088 + i * 11 % 25, -3 - i % 3));
+		}
+		for (int x : new int[] {11091, 11092, 11094, 11107, 11108, 11110}) {
+			tour.run("fill %d -60 -6 %d %d -6 minecraft:sugar_cane".formatted(x, x, -59 + x % 2));
+		}
+		String[] clear = {"gamerule mob_drops false", "kill @e[type=!player]"};
+		String[][] shots = {
+				{"hippos", "tp @a 11100 -60.2 0.5 180 14", animal.formatted("hippo", 11098, -60, -4.6, 325, ""), animal.formatted("hippo", 11102.4, -60, -3.6, 20, ",Age:-24000"),
+						animal.formatted("hippo", 11103.5, -62.2, -9, 20, "")},
+				{"alligators", "tp @a 11100 -59 1.6 180 24", animal.formatted("alligator", 11096.8, -60, -4, 320, ",Variant:0"), animal.formatted("alligator", 11100, -60, -4.6, 340, ",Variant:1"),
+						animal.formatted("alligator", 11103.2, -60, -4, 30, ",Variant:2")},
+				{"otters", "tp @a 11100 -61 0.4 180 14", animal.formatted("otter", 11098.6, -60, -1.9, 320, ""), animal.formatted("otter", 11099.9, -60, -2.2, 60, ""),
+						animal.formatted("snapping_turtle", 11101.3, -60, -1.9, 40, ""), animal.formatted("otter", 11100.6, -60, -1.2, 350, ",Age:-24000")},
+				{"capybaras", "tp @a 11100 -61 0.4 180 14", animal.formatted("capybara", 11098.7, -60, -2.8, 310, ""), animal.formatted("capybara", 11101, -60, -2.6, 40, ""),
+						animal.formatted("capybara", 11099.8, -60, -1.7, 350, ",Age:-24000")},
+				{"herons", "tp @a 11100 -60.8 0.4 180 8", animal.formatted("heron", 11098.8, -60, -2.4, 310, ",Variant:0"), animal.formatted("heron", 11101, -60, -2.6, 50, ",Variant:1")}};
+		for (String[] shot : shots) {
+			tour.run(java.util.Arrays.copyOfRange(shot, 1, shot.length));
+			tour.shoot("river_" + shot[0], 30);
+			tour.run(clear);
+			tour.context.waitTicks(80);
+		}
+		tour.run("fill 11200 -62 -8 11212 -56 2 minecraft:water", "fill 11200 -63 -8 11212 -63 2 minecraft:sand", "fill 11200 -62 -9 11212 -56 -9 minecraft:mossy_cobblestone", "tp @a 11206 -60.9 0 180 6",
+				"effect give @a minecraft:night_vision infinite 0 true", animal.formatted("catfish", 11204.8, -60, -3, 300, ""), animal.formatted("catfish", 11207.4, -60, -3.2, 60, ",Variant:1"),
+				animal.formatted("piranha", 11205.6, -60.2, -1.7, 300, ""), animal.formatted("piranha", 11206.5, -60, -1.8, 70, ""));
+		tour.shoot("river_fish", 30);
+		tour.run("effect clear @a");
+		tour.run(clear);
+		tour.run("gamemode creative @a");
+	}
+
 	private static void woods(Tour tour) {
 		String animal = "summon vailor_wilds:%s %s -60 %s {NoAI:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
 		tour.run("time set 6000", "weather clear", "gamemode spectator @a", "tp @a 9900 -60.2 0.5 180 8", "forceload add 9870 -30 9930 8");
@@ -1772,6 +2030,140 @@ public final class ScreenshotTour implements FabricClientGameTest {
 				animal.formatted("bear", 9902, -4.8, 35, ",Variant:1"), animal.formatted("bear", 9900, -3, 350, ",Variant:0,Age:-24000"));
 		tour.shoot("woods_bears", 25);
 		tour.run("kill @e[type=!player]", "gamemode creative @a");
+	}
+
+	/** What lives in a dappled forest, and in the water beside one. */
+	private static void dappled(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {NoAI:1b,OnGround:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String free = "summon vailor_wilds:%s %s %s %s {PersistenceRequired:1b%s}";
+		tour.run("time set 5000", "weather clear", "gamemode spectator @a", "tp @a 11600 -59.4 3 180 10", "forceload add 11570 -40 11630 20",
+				"fillbiome 11576 -64 -36 11624 -50 6 minecraft:dappled_forest");
+		String[] trees = {"red_poplar_leaf_litter", "orange_poplar_leaf_litter", "yellow_poplar_leaf_litter", "orange_poplar_leaf_litter", "red_poplar_leaf_litter"};
+		int[][] places = {{11590, -8}, {11594, -12}, {11607, -9}, {11611, -13}, {11600, -16}, {11586, -14}, {11604, -20}, {11596, -21}, {11613, -5}, {11587, -3}, {11609, -24}, {11591, -26}};
+		for (int i = 0; i < places.length; i++) {
+			tour.run("place feature minecraft:%s %d -60 %d".formatted(trees[i % trees.length], places[i][0], places[i][1]));
+		}
+		tour.run("place feature minecraft:fallen_poplar_tree 11602 -60 -11");
+		for (int i = 0; i < 40; i++) {
+			tour.run("setblock %d -60 %d minecraft:short_grass keep".formatted(11588 + i * 7 % 25, -3 - i * 5 % 19));
+		}
+		tour.context.waitTicks(60);
+		for (int i = 0; i < 26; i++) {
+			tour.run("setblock %d -60 %d vailor_wilds:autumn_fern keep".formatted(11589 + i * 11 % 24, -4 - i * 7 % 18));
+		}
+		tour.context.waitTicks(60);
+		tour.run("tp @a 11600 -60.4 0.2 180 8",
+				animal.formatted("deer", 11597, -60, -4.4, 320, ",Variant:2"), animal.formatted("deer", 11595.6, -60, -5.4, 300, ",Variant:3"), animal.formatted("bear", 11603.6, -60, -4.4, 35, ",Variant:6"),
+				animal.formatted("lynx", 11601.1, -60, -2.9, 20, ",Variant:0"), animal.formatted("turkey", 11599.4, -60, -3, 330, ",Variant:0"), animal.formatted("turkey", 11598.2, -60, -2.6, 320, ",Variant:1"),
+				animal.formatted("squirrel", 11600.4, -60, -1.6, 340, ",Variant:2"), "setblock 11602 -60 -3 minecraft:oak_fence", animal.formatted("owl", 11602.5, -59, -2.5, 25, ",Variant:2"));
+		tour.shoot("dappled_animals", 40);
+		tour.run("gamerule mob_drops false", "kill @e[type=!player]", "setblock 11602 -60 -3 minecraft:air");
+		tour.context.waitTicks(80);
+		tour.run("fill 11588 -62 -9 11612 -61 -3 minecraft:water", "fill 11588 -63 -9 11612 -63 -3 minecraft:gravel", "fill 11588 -60 -9 11612 -56 -3 minecraft:air", "tp @a 11600.4 -60.4 -0.6 180 16");
+		for (int i = 0; i < 18; i++) {
+			tour.run("setblock %d -60 %d vailor_wilds:%s_drifting_leaves keep".formatted(11589 + i * 7 % 23, -4 - i * 3 % 6, List.of("red", "orange", "yellow").get(i % 3)));
+		}
+		for (int i = 0; i < 9; i++) {
+			tour.run("setblock %d -60 %d vailor_wilds:cranberry[ripe=%b] keep".formatted(11592 + i * 2, -10 - i % 2, i % 3 != 0), "setblock %d -60 -10 vailor_wilds:autumn_cattail[half=lower]".formatted(11591 + i * 2),
+					"setblock %d -59 -10 vailor_wilds:autumn_cattail[half=upper]".formatted(11591 + i * 2));
+		}
+		tour.run("setblock 11597 -60 -2 vailor_wilds:cranberry[ripe=true]", "setblock 11603 -60 -2 vailor_wilds:cranberry[ripe=true]", "setblock 11604 -60 -2 vailor_wilds:cranberry[ripe=false]",
+				free.formatted("goose", 11598, -60.6, -5.2, ",Variant:0"), free.formatted("goose", 11599.6, -60.6, -5.8, ",Variant:0"), free.formatted("goose", 11598.8, -60.6, -4.6, ",Variant:0,Age:-24000"),
+				free.formatted("goose", 11601, -60.6, -5, ",Variant:1"), free.formatted("duck", 11602.4, -60.6, -4.6, ",Variant:2"), free.formatted("duck", 11603.2, -60.6, -5.2, ",Variant:2"));
+		for (int i = 0; i < 5; i++) {
+			tour.shoot("dappled_water_" + i, 60);
+		}
+		tour.run("kill @e[type=!player]");
+		tour.context.waitTicks(80);
+		// Looking down into the shallows.
+		tour.run("tp @a 11600.2 -63.2 -1.4 180 22", "effect give @a minecraft:night_vision 60 0 true", "fill 11588 -60 -9 11612 -60 -4 minecraft:air", "fill 11588 -64 -10 11612 -64 1 minecraft:clay", "fill 11588 -63 -9 11612 -61 0 minecraft:water",
+				animal.formatted("giant_salamander", 11599, -63, -4.6, 300, ",Variant:0"), animal.formatted("giant_salamander", 11601.6, -63, -6, 60, ",Variant:1"),
+				animal.formatted("crayfish", 11600.4, -63, -3.8, 340, ",Variant:0"), animal.formatted("crayfish", 11602, -63, -4.2, 20, ",Variant:1"),
+				animal.formatted("red_salmon", 11599, -62.2, -6.8, 280, ""), animal.formatted("red_salmon", 11600.4, -61.9, -7.4, 280, ""), animal.formatted("red_salmon", 11601.8, -62.3, -8.2, 285, ""));
+		tour.shoot("dappled_shallows", 60);
+		tour.run("kill @e[type=!player]");
+		tour.context.waitTicks(80);
+		// The salmon run: a step in the river with a bear beside it.
+		tour.run("fill 11588 -62 -2 11612 -61 1 minecraft:grass_block", "fill 11594 -62 -9 11606 -59 -3 minecraft:stone", "fill 11595 -62 -8 11600 -61 -4 minecraft:water", "fill 11601 -62 -8 11605 -60 -4 minecraft:water",
+				"fill 11595 -60 -8 11600 -59 -4 minecraft:air", "fill 11594 -59 -9 11606 -59 -3 minecraft:air", "fill 11594 -60 -3 11600 -60 -3 minecraft:air", "tp @a 11598.6 -59.4 -0.4 205 22", free.formatted("bear", 11604, -60, -2.4, ",Variant:6"));
+		for (int i = 0; i < 6; i++) {
+			tour.run(free.formatted("red_salmon", 11597 + i * 0.6, -61.6, -6, ""));
+		}
+		for (int i = 0; i < 30; i++) {
+			tour.shoot("dappled_run_" + i, 6);
+		}
+		tour.run("kill @e[type=!player]");
+		tour.context.waitTicks(80);
+		// A tom among his hens, and geese on the wing.
+		tour.run("fill 11588 -62 -9 11612 -61 1 minecraft:grass_block", "fill 11594 -60 -9 11606 -57 -3 minecraft:air", "fill 11595 -61 -8 11605 -56 -1 minecraft:barrier hollow", "fill 11595 -61 -8 11605 -61 -1 minecraft:grass_block", "tp @a 11600 -60.6 -2.2 180 10", "effect clear @a");
+		for (int i = 0; i < 3; i++) {
+			tour.run(free.formatted("turkey", 11598.5 + i * 1.5, -60, -4.5, ",Variant:" + (i == 1 ? 0 : 1)));
+		}
+		for (int i = 0; i < 12; i++) {
+			if (i == 1) {
+				// Somebody they can see.
+				tour.run("clear @a", "gamemode survival @a", "tp @a 11600 -60 -2 180 12");
+				tour.context.runOnClient(client -> client.gui.hud.toggle());
+			}
+			tour.shoot("dappled_turkeys_" + i, 40);
+		}
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run("kill @e[type=!player]", "fill 11595 -60 -8 11605 -56 -1 minecraft:air", "gamemode spectator @a", "tp @a 11600 -50 20 180 -14");
+		tour.context.waitTicks(80);
+		for (int i = 0; i < 7; i++) {
+			tour.run(free.formatted("goose", 11597 + i, -60, 6 + i % 2, ",Variant:0"));
+		}
+		tour.context.waitTicks(20);
+		tour.world.getServer().runOnServer(server -> server.overworld().getEntities(DappledAnimals.GOOSE, goose -> true).getFirst().startFlying());
+		for (int i = 0; i < 14; i++) {
+			tour.shoot("dappled_geese_" + i, 20);
+		}
+		tour.run("kill @e[type=!player]", "gamemode creative @a");
+	}
+
+	/** Beavers at a finished lodge and kingfishers, posed first and then left to themselves. */
+	private static void beavers(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {OnGround:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String still = ",NoAI:1b";
+		String[] clear = {"gamerule mob_drops false", "kill @e[type=!player]"};
+		tour.run("time set 9500", "weather clear", "gamemode spectator @a", "tp @a 11400.4 -60.9 -0.2 180 12", "forceload add 11370 -30 11430 8",
+				"fill 11388 -62 -16 11412 -61 -5 minecraft:water", "fill 11388 -63 -16 11412 -63 -5 minecraft:clay", "fill 11388 -61 -4 11412 -61 -4 minecraft:mud");
+		for (int x : new int[] {11391, 11392, 11408, 11410}) {
+			tour.run("fill %d -60 -4 %d %d -4 minecraft:sugar_cane".formatted(x, x, -59 + x % 2));
+		}
+		tour.run("place feature minecraft:birch 11395 -60 -18", "place feature minecraft:oak 11405 -60 -19", "place feature minecraft:birch 11411 -60 -18");
+		String lodge = "setblock %d %d %d vailor_wilds:beaver_lodge[layers=%d,waterlogged=%b]";
+		for (int x = -1; x <= 1; x++) {
+			for (int z = -1; z <= 1; z++) {
+				tour.run("setblock %d -62 %d minecraft:clay".formatted(11401 + x, -7 + z),
+						lodge.formatted(11401 + x, -61, -7 + z, x != 0 && z != 0 ? 2 : 4, true));
+				if (x == 0 || z == 0) {
+					tour.run(lodge.formatted(11401 + x, -60, -7 + z, x == 0 && z == 0 ? 3 : 1, false));
+				}
+			}
+		}
+		tour.run(animal.formatted("beaver", 11399, -60, -2.9, 325, still), animal.formatted("beaver", 11400.3, -60, -2.2, 20, still + ",Age:-24000"),
+				animal.formatted("beaver", 11401.7, -60, -3, 40, still), animal.formatted("beaver", 11398.4, -60.6, -5.6, 320, still));
+		tour.shoot("beaver_lodge", 40);
+		tour.run(clear);
+		tour.context.waitTicks(80);
+		tour.run("tp @a 11400.5 -60.4 -0.2 180 2", "setblock 11399 -60 -3 minecraft:oak_fence", "setblock 11400 -60 -3 minecraft:oak_fence", "setblock 11401 -60 -3 minecraft:oak_fence",
+				animal.formatted("kingfisher", 11399.5, -59, -2.5, 320, still + ",Variant:0"), animal.formatted("kingfisher", 11401.5, -59, -2.5, 50, still + ",Variant:1"));
+		tour.shoot("kingfishers", 30);
+		tour.run(clear);
+		tour.run("fill 11399 -60 -3 11401 -60 -3 minecraft:air", "fill 11394 -61 -11 11407 -52 1 minecraft:barrier hollow", "fill 11394 -61 -3 11407 -61 1 minecraft:grass_block",
+				"fill 11394 -61 -11 11407 -61 -4 minecraft:water", "fill 11400 -61 -8 11402 -60 -6 minecraft:air", "fill 11400 -61 -8 11402 -61 -6 minecraft:water",
+				"fill 11397 -56 -4 11399 -55 -2 minecraft:birch_leaves", "fill 11398 -60 -3 11398 -56 -3 minecraft:birch_log", "tp @a 11402.6 -60.6 -1.6 105 10", "time set 9500");
+		tour.context.waitTicks(80);
+		for (int i = 0; i < 3; i++) {
+			tour.run(animal.formatted("beaver", 11400 + i, -60, -1.5 - i * 0.5, 90, ""));
+		}
+		tour.run(animal.formatted("kingfisher", 11403.5, -60, -1.5, 90, ",Variant:0"), animal.formatted("kingfisher", 11404.5, -60, -2.5, 90, ",Variant:0"));
+		for (int i = 0; i < 24; i++) {
+			tour.shoot("beaver_live_" + i, 30);
+		}
+		tour.run(clear);
+		tour.run("gamemode creative @a");
 	}
 
 	/** Squirrels and woodpeckers going about their day on their own, so several pictures of each to choose from. */
@@ -1985,6 +2377,97 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.runAsPlayer(section(file, "# -- 9."));
 		tour.shoot("golems_eggs", 20);
 		tour.run("clear @a");
+	}
+
+	/** All that shines, by night and beside what shines in the game itself. Each picture has a place of its own, 100 blocks from the next. */
+	private static void glows(Tour tour) {
+		String color = ",\"fabric:attachments\":{\"vailor_refrain:color\":\"%s\"%s}";
+		String g = "vailor_stonewake:", d = "vailor_dread:", e = "vailor_encore:", m = "vailor_machina:";
+		String home = ",look:\"%s\",order:\"HOME\"";
+		tour.run("gamemode creative @a", "time set 18000", "weather clear", "clear @a", "effect clear @a", "gamerule spawn_mobs false");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+
+		glowing(tour, 0, 3.4, 1, new String[][] {{"minecraft:allay", ""}, {"minecraft:allay", color.formatted("pink", "")}, {"minecraft:allay", color.formatted("red", "")},
+				{"minecraft:allay", color.formatted("orange", "")}, {"minecraft:glow_squid", ""}}, 1.1);
+		tour.shoot("glows_allays_forest", 40);
+		glowing(tour, 1, 3.4, 1, new String[][] {{"minecraft:allay", ""}, {"minecraft:allay", color.formatted("yellow", "")}, {"minecraft:allay", color.formatted("green", "")},
+				{"minecraft:allay", color.formatted("gray", "")}, {"minecraft:allay", color.formatted("gray", ",\"vailor_refrain:cheer\":{up:1b,since:0L}")}}, 1.1);
+		tour.shoot("glows_allays_others", 40);
+		tour.run("time set 6000");
+		tour.shoot("glows_allays_others_day", 40);
+		glowing(tour, 0, 3.4, 1, new String[0][], 1);
+		tour.shoot("glows_allays_forest_day", 40);
+		tour.run("time set 18000");
+
+		glowing(tour, 2, 4, 0, new String[][] {{"minecraft:copper_golem", ""}, {g + "small_obsidian_golem", home.formatted("kid")}, {g + "small_obsidian_golem", home.formatted("cube")},
+				{g + "small_obsidian_golem", home.formatted("ramling")}}, 1.5);
+		tour.run("setblock 16203 -60 9604 minecraft:crying_obsidian");
+		tour.shoot("glows_golems_small", 40);
+		glowing(tour, 3, 5.5, 0, new String[][] {{g + "obsidian_golem", home.formatted("bull")}, {g + "obsidian_golem", home.formatted("stack")}, {g + "obsidian_golem", home.formatted("ram")}}, 2.4);
+		tour.shoot("glows_golems_middle", 40);
+		glowing(tour, 4, 8, 0, new String[][] {{g + "great_obsidian_golem", home.formatted("longhorn")}, {g + "great_obsidian_golem", home.formatted("yoke")}, {g + "great_obsidian_golem", home.formatted("demon")}}, 4);
+		tour.shoot("glows_golems_great", 40);
+		tour.run("time set 6000");
+		tour.shoot("glows_golems_great_day", 40);
+		tour.run("time set 18000");
+		glowing(tour, 5, 6, 0, new String[][] {{g + "amethyst_golem", ""}, {g + "swamp_golem", ",lurking:0b"}, {g + "swamp_golem", ",lurking:1b"}}, 3);
+		tour.run("setblock 16507 -60 9607 minecraft:amethyst_cluster");
+		tour.shoot("glows_golems_others", 60);
+
+		glowing(tour, 6, 5, 0, new String[][] {{"minecraft:enderman", ""}, {d + "tarrier", ""}, {d + "cortege", ""}, {d + "snuffwick", ",douse_stage:\"GROPING\""}, {"minecraft:spider", ""}}, 1.7);
+		tour.shoot("glows_dread", 40);
+		glowing(tour, 7, 7, 0, new String[][] {{d + "tall_wight", ",look:4,prowl_stage:\"HUNTING\""}, {d + "crawling_wight", ",look:8,prowl_stage:\"HUNTING\""},
+				{d + "squatting_wight", ",look:12,prowl_stage:\"HUNTING\""}, {d + "latchwight", ",look:4,visit_stage:\"LET_IN\""}, {d + "undermire", ""}, {d + "semblant", ",disguise_stage:\"HUNTING\""}}, 2);
+		tour.shoot("glows_wights", 40);
+		glowing(tour, 8, 8, 0, new String[][] {{"minecraft:blaze", ""}, {e + "wildfire", ",shields:4"}, {e + "wildfire", ",shields:0"}, {e + "moobloom", ",pollinated:1b"}}, 2.4);
+		tour.shoot("glows_encore", 80);
+		String[] kinds = {"mountain", "mesa", "cold", "swamp", "pale", "nether", "soul"};
+		glowing(tour, 9, 6, 0, IntStream.range(0, 7).mapToObj(i -> new String[] {m + "gremlin", ",kind:\"%s\",look:2".formatted(kinds[i])}).toArray(String[][]::new), 1.2);
+		tour.shoot("glows_gremlins", 40);
+		glowing(tour, 10, 4, 0, new String[][] {{"vailor_wilds:scorpion", ""}, {"vailor_wilds:scorpion", ",Variant:1"}}, 1.2);
+		tour.shoot("glows_scorpions", 40);
+
+		// Alive, in the open: they only fly while it is dark.
+		tour.runAsPlayer("tp @s 17050.5 -60 9600.5 0 0\nsummon vailor_encore:firefly 17049.5 -59 9604.5 {NoAI:1b}\nsummon vailor_encore:firefly 17052 -59 9605.5 {NoAI:1b}");
+		tour.shoot("glows_fireflies", 60);
+		// What is molten or hot, from above: a crucible, a bath, a converter, then the tops of a bloomery and of a tower.
+		tour.stand(17020, 3, 9600.4, 0, 42);
+		tour.run("setblock 17024 -60 9604 minecraft:campfire", "setblock 17024 -59 9604 %scrucible".formatted(m), "summon item 17024.5 -57.9 9604.5 {Item:{id:\"minecraft:gold_ingot\",count:4}}",
+				"setblock 17022 -60 9604 minecraft:campfire", "setblock 17022 -59 9604 %splating_bath[facing=north,stand=true]".formatted(m), "item replace block 17022 -59 9604 container.0 with minecraft:gold_ingot 9",
+				"setblock 17020 -60 9604 %sconverter[facing=north]".formatted(m), "item replace block 17020 -60 9604 container.0 with %spig_iron_ingot 12".formatted(m), "data merge block 17020 -60 9604 {blown:420d}");
+		tour.context.waitTicks(700);
+		tour.run("tick freeze", "setblock 17018 -60 9604 %sbloomery[facing=north,half=lower,lit=true]".formatted(m), "setblock 17018 -59 9604 %sbloomery[facing=north,half=upper,lit=true,layers=5]".formatted(m),
+				"setblock 17016 -60 9604 %stower_mouth[lit=true,fill=2]".formatted(m));
+		tour.shoot("glows_molten", 40);
+		tour.run("tick unfreeze");
+		// What gives light. Four in a picture, far enough from each other to see whose light it is. Time stands still, or what has no fuel would go out.
+		tour.run("tick freeze");
+		String[][] lights = {{"minecraft:lantern", d + "cortege_lantern", d + "steadfast_candle", "minecraft:crying_obsidian"},
+				{"minecraft:furnace[lit=true]", "vailor_harvest:clay_oven[facing=north,lit=true]", m + "cinderwheel[facing=north,lit=true]", m + "gristjaw[facing=north,lit=true]"},
+				{"minecraft:brown_mushroom", "vailor_wilds:foxfire", e + "firefly_bottle", "minecraft:sea_pickle[waterlogged=false]"},
+				{"minecraft:blast_furnace[lit=true]", m + "coke_oven[facing=north,half=lower,lit=true]", m + "tower_hearth[facing=north,lit=true]", "vailor_household:elf_fireplace[facing=north,lit=true]"},
+				{"minecraft:campfire", m + "bloomery[facing=north,half=lower,lit=true]", m + "converter[facing=north,lit=true]", m + "plating_bath[facing=north,lit=true]"}};
+		for (int row = 0; row < lights.length; row++) {
+			int x = 17100 + 100 * row;
+			tour.runAsPlayer("tp @s %s -59 9599.5 0 12".formatted(x + 0.5));
+			tour.run("setblock %d -61 9606 minecraft:mycelium".formatted(x + 6), "setblock %d -61 9606 minecraft:mycelium".formatted(x + 2));
+			for (int i = 0; i < 4; i++) {
+				tour.run("setblock %d -60 9606 %s".formatted(x + 6 - 4 * i, lights[row][i]));
+			}
+			tour.shoot("glows_lights_" + (row + 1), 60);
+		}
+		tour.run("tick unfreeze");
+		tour.run("time set 6000");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	/** Creatures in a row, from left to right, all turned to the camera. */
+	private static void glowing(Tour tour, int place, double off, double up, String[][] row, double apart) {
+		double x = 16000.5 + 100 * place;
+		tour.runAsPlayer("tp @s %s -60 9600.5 0 5".formatted(x));
+		for (int i = 0; i < row.length; i++) {
+			tour.runAsPlayer("summon %s %s %s %s {NoAI:1b,NoGravity:1b,OnGround:1b,PersistenceRequired:1b,Rotation:[180f,0f]%s}".formatted(row[i][0], x + ((row.length - 1) / 2.0 - i) * apart, -60 + up, 9600.5 + off, row[i][1]));
+		}
 	}
 
 	private static void allays(Tour tour) {
@@ -2276,6 +2759,529 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		tour.runAsPlayer(section(file, "# -- Moobloom"));
 		tour.shoot("encore_moobloom_1", 60);
 		tour.shoot("encore_moobloom_2", 500);
+	}
+
+	/** Every sea animal for the owner to look at: posed in clear water, on the shore, and once left to itself. */
+	private static void seaTour(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {NoAI:1b,OnGround:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String[] clear = {"gamerule mob_drops false", "kill @e[type=!player]"};
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run("time set 6000", "weather clear", "gamemode spectator @a", "tp @a 12000 -52 2 0 6", "forceload add 11968 -16 12032 47", "effect give @a minecraft:night_vision 600 0 true",
+				"effect give @a minecraft:conduit_power 600 0 true", "fillbiome 11976 -64 -8 12024 -40 40 minecraft:warm_ocean");
+		for (int y = -60; y <= -42; y += 6) {
+			tour.run("fill 11978 %d -4 12022 %d 34 minecraft:water".formatted(y, Math.min(y + 5, -42)));
+		}
+		tour.run("fill 11978 -61 -4 12022 -61 34 minecraft:sand");
+		for (int i = 0; i < 40; i++) {
+			tour.run("setblock %d -60 %d minecraft:%s".formatted(11980 + i * 17 % 41, 8 + i * 11 % 24, List.of("seagrass", "seagrass", "kelp_plant", "brain_coral_block", "fire_coral").get(i % 5)));
+		}
+		tour.context.waitTicks(80);
+		tour.run(animal.formatted("great_white_shark", 12002.4, -52, 8, 75, ""), animal.formatted("hammerhead_shark", 11997.2, -53.6, 7, 290, ""));
+		tour.shoot("sea_sharks", 60);
+		tour.run(clear);
+		tour.context.waitTicks(60);
+		tour.run(animal.formatted("orca", 12004, -52, 11, 60, ",Variant:1"), animal.formatted("orca", 11997, -53, 10, 300, ",Variant:0"), animal.formatted("orca", 12000.5, -54.6, 8, 40, ",Age:-24000"));
+		tour.shoot("sea_orcas", 60);
+		tour.run(clear);
+		tour.context.waitTicks(60);
+		tour.run("tp @a 12000 -51 -2 0 4", animal.formatted("whale", 12003, -54, 16, 70, ""), animal.formatted("whale", 11995, -56, 12, 50, ",Age:-24000"));
+		tour.shoot("sea_whale", 60);
+		tour.run(clear);
+		tour.context.waitTicks(60);
+		tour.run("tp @a 12000 -52 2 0 6", animal.formatted("great_white_shark", 12002.4, -52, 8, 75, ",Variant:1"));
+		tour.shoot("sea_tiger", 60);
+		tour.run(clear);
+		tour.context.waitTicks(60);
+		tour.run("tp @a 12000 -59.6 2 0 22", animal.formatted("stingray", 12001.8, -59.9, 5.2, 160, ""), animal.formatted("stingray", 11998.4, -59.9, 5.4, 210, ",Variant:1"), animal.formatted("stingray", 12000.2, -59.4, 7, 190, ",Variant:2"));
+		tour.shoot("sea_stingrays", 60);
+		tour.run(clear);
+		tour.context.waitTicks(60);
+		// The cold shore.
+		tour.run("tp @a 12100 -60.4 1 0 8", "effect clear @a", "forceload add 12080 -16 12120 31", "fill 12088 -61 -4 12112 -61 16 minecraft:snow_block", "fill 12106 -62 -4 12112 -61 16 minecraft:water",
+				"fill 12088 -60 14 12096 -58 18 minecraft:packed_ice");
+		tour.context.waitTicks(80);
+		tour.run(animal.formatted("walrus", 12098.2, -60, 7, 200, ",Variant:0"), animal.formatted("walrus", 12094.6, -60, 8.5, 230, ",Variant:1"), animal.formatted("walrus", 12099.6, -60, 4.4, 180, ",Age:-24000"),
+				animal.formatted("seal", 12102, -60, 5, 150, ",Variant:0"), animal.formatted("seal", 12103.6, -60, 7, 140, ",Variant:1"), animal.formatted("seal", 12105, -60, 9, 130, ",Variant:2"), animal.formatted("seal", 12101.2, -60, 3.6, 170, ",Age:-24000"));
+		tour.shoot("sea_shore", 60);
+		tour.run(clear);
+		tour.run("gamemode creative @a", "forceload remove all");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	/** The sperm whale posed and hunting, and narwhals crossing tusks between the ice. */
+	private static void whales(Tour tour) {
+		String posed = "summon vailor_wilds:%s %s %s %s {NoAI:1b,OnGround:1b,PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String free = "summon vailor_wilds:%s %s %s %s {PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run("time set 6000", "weather clear", "gamemode spectator @a", "tp @a 13000 -52 0 0 6", "forceload add 12960 -16 13040 47",
+				"effect give @a minecraft:night_vision 600 0 true", "effect give @a minecraft:conduit_power 600 0 true",
+				"gamerule mob_drops false", "fillbiome 12970 -64 -8 13030 -40 44 minecraft:deep_ocean");
+		for (int y = -60; y <= -42; y += 4) {
+			tour.run("fill 12972 %d -8 13028 %d 40 minecraft:water".formatted(y, Math.min(y + 3, -42)));
+		}
+		tour.run("fill 12972 -61 -8 13028 -61 40 minecraft:gravel");
+		tour.context.waitTicks(80);
+		tour.run(posed.formatted("sperm_whale", 13003, -54, 16, 70, ""), posed.formatted("sperm_whale", 12995, -57, 12, 50, ",Age:-24000"));
+		tour.shoot("sperm_whales", 60);
+		tour.run("kill @e[type=!player]");
+		tour.context.waitTicks(60);
+		tour.run(free.formatted("sperm_whale", 12988, -56, 18, 270, ""));
+		for (int i = 0; i < 5; i++) {
+			tour.run("summon squid %d %d %d {PersistenceRequired:1b}".formatted(13000 + 2 * i, -54 + i, 13 + 2 * i));
+		}
+		for (int i = 0; i < 10; i++) {
+			tour.shoot("sperm_whale_hunts_" + i, 15);
+		}
+		tour.run("kill @e[type=!player]", "fillbiome 12970 -64 -8 13030 -40 44 minecraft:frozen_ocean",
+				"fill 12972 -42 14 13028 -42 40 minecraft:packed_ice", "fill 12972 -42 -8 12990 -42 40 minecraft:packed_ice",
+				"fill 12984 -41 18 13010 -40 30 minecraft:packed_ice");
+		tour.context.waitTicks(60);
+		tour.run("tp @a 13000 -46 0 0 -4", posed.formatted("narwhal", 13001.4, -46, 5, 80, ",Variant:0"),
+				posed.formatted("narwhal", 12998, -46.6, 6, 300, ",Variant:1"), posed.formatted("narwhal", 12999.6, -47.6, 4, 60, ",Age:-24000"));
+		tour.shoot("narwhal_pod", 60);
+		tour.run("kill @e[type=!player]", "effect clear @a minecraft:night_vision");
+		tour.context.waitTicks(60);
+		tour.run("tp @a 13000 -40.6 2.4 0 24", free.formatted("narwhal", 12997, -44, 7, 270, ",Variant:0"),
+				free.formatted("narwhal", 13003, -44, 7, 90, ",Variant:0"), free.formatted("narwhal", 13006, -44, 10, 90, ",Variant:1"));
+		tour.context.waitTicks(10);
+		tour.world.getServer().runOnServer(server -> server.overworld().getEntities(OceanAnimals.NARWHAL, narwhal -> true)
+				.forEach(Narwhal::crossTusks));
+		for (int i = 0; i < 8; i++) {
+			tour.shoot("narwhals_cross_" + i, 15);
+		}
+		tour.run("kill @e[type=!player]", "gamemode creative @a", "effect clear @a", "forceload remove all");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	/** The manta ray, whale shark, jellyfish and octopus, all alive, each in a short series of pictures. */
+	private static void openSea(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String[] clear = {"gamerule mob_drops false", "kill @e[type=!player]"};
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run("time set 6000", "weather clear", "gamerule spawn_mobs false", "gamemode spectator @a", "tp @a 12400 -50 2 0 6", "forceload add 12368 -32 12432 47",
+				"effect give @a minecraft:night_vision 1200 0 true", "effect give @a minecraft:conduit_power 1200 0 true");
+		tour.context.waitTicks(60);
+		tour.run("fillbiome 12376 -64 -24 12424 -40 0 minecraft:warm_ocean", "fillbiome 12376 -64 0 12424 -40 24 minecraft:warm_ocean");
+		// Invisible walls, or the sea would run out.
+		tour.run("fill 12377 -61 -23 12377 -42 23 minecraft:barrier", "fill 12423 -61 -23 12423 -42 23 minecraft:barrier",
+				"fill 12377 -61 -23 12423 -42 -23 minecraft:barrier", "fill 12377 -61 23 12423 -42 23 minecraft:barrier", "fill 12378 -61 -22 12422 -61 22 minecraft:sand");
+		for (int y = -60; y <= -43; y += 6) {
+			tour.run("fill 12378 %d -22 12422 %d 22 minecraft:water".formatted(y, Math.min(y + 5, -43)));
+		}
+		String[] reef = {"fire_coral_block", "brain_coral_block", "horn_coral_block", "seagrass", "fire_coral", "brain_coral", "seagrass"};
+		for (int i = 0; i < 60; i++) {
+			tour.run("setblock %d -60 %d minecraft:%s".formatted(12380 + i * 17 % 41, -20 + i * 11 % 41, reef[i % reef.length]));
+		}
+		tour.run("fill 12404 -61 -4 12410 -61 4 minecraft:fire_coral_block", "fill 12396 -61 -4 12402 -61 4 minecraft:sand", "fill 12396 -60 -4 12410 -60 4 minecraft:water");
+		tour.context.waitTicks(60);
+
+		tour.run(animal.formatted("manta_ray", 12396, -50, -6, 270, ""), animal.formatted("manta_ray", 12394, -52, -1, 270, ",Variant:1"));
+		tour.context.waitTicks(80);
+		follow(tour, OpenSeaAnimals.MANTA_RAY, "manta_glide", 6, 9, new Vec3(3, 2, 5));
+		tour.world.getServer().runOnServer(server -> server.overworld().getEntities(OpenSeaAnimals.MANTA_RAY, manta -> true).forEach(MantaRay::loop));
+		follow(tour, OpenSeaAnimals.MANTA_RAY, "manta_loop", 9, 6, new Vec3(1, 0.5, 6.5));
+		tour.world.getServer().runOnServer(server -> server.overworld().getEntities(OpenSeaAnimals.MANTA_RAY, manta -> true).forEach(MantaRay::leap));
+		follow(tour, OpenSeaAnimals.MANTA_RAY, "manta_leap", 10, 5, new Vec3(2, 3.5, 7));
+		tour.run(clear);
+		tour.context.waitTicks(30);
+
+		tour.run(animal.formatted("whale_shark", 12394, -50, 0, 270, ""), animal.formatted("whale_shark", 12391, -50, 4, 270, ",Age:-24000"));
+		for (int i = 0; i < 8; i++) {
+			tour.run("summon minecraft:%s %d -50 %d {PersistenceRequired:1b}".formatted(i % 3 == 2 ? "cod" : "tropical_fish", 12389 + i * 2, i % 2 == 0 ? -4 : 5));
+		}
+		tour.context.waitTicks(260);
+		tour.world.getServer().runOnServer(server -> server.overworld().getEntities(OpenSeaAnimals.WHALE_SHARK, giant -> true).forEach(WhaleShark::feed));
+		follow(tour, OpenSeaAnimals.WHALE_SHARK, "whale_shark", 6, 14, new Vec3(5, 1.5, 7));
+		tour.run(clear);
+		tour.context.waitTicks(30);
+
+		for (int i = 0; i < 9; i++) {
+			tour.run(animal.formatted("jellyfish", 12397 + i % 3 * 2.3 + i / 3 * 0.6, -52 + i * 5 % 4, i / 3 * 2.2, i * 40, ",Variant:" + i / 3));
+		}
+		tour.context.waitTicks(60);
+		follow(tour, OpenSeaAnimals.JELLYFISH, "jellyfish_day", 6, 12, new Vec3(1.5, 0.6, -4));
+		tour.run("time set 18000", "effect clear @a minecraft:night_vision", "effect clear @a minecraft:conduit_power");
+		tour.context.waitTicks(60);
+		follow(tour, OpenSeaAnimals.JELLYFISH, "jellyfish_night", 6, 12, new Vec3(1.5, 0.6, -5));
+		follow(tour, OpenSeaAnimals.JELLYFISH, "jellyfish_night_close", 5, 14, new Vec3(0.8, 0.3, -1.8));
+		tour.run("time set 6000", "effect give @a minecraft:night_vision 1200 0 true", "effect give @a minecraft:conduit_power 1200 0 true");
+		tour.run(clear);
+		tour.context.waitTicks(30);
+
+		tour.run(animal.formatted("octopus", 12399.5, -60, 1, 160, ",Variant:0"), animal.formatted("octopus", 12406.5, -60, 1, 200, ",Variant:1"));
+		// Until the first of them, the one that is followed, sets off by itself.
+		for (int i = 0; i < 200; i++) {
+			// The camera is no player to them, and without one nearby they soon stop walking about.
+			tour.world.getServer().runOnServer(server -> server.overworld().getEntities(OpenSeaAnimals.OCTOPUS, one -> true).forEach(one -> one.setNoActionTime(0)));
+			boolean walks = tour.world.getServer().computeOnServer(server -> server.overworld().getEntities(OpenSeaAnimals.OCTOPUS, one -> true).stream()
+					.min(Comparator.comparingInt(OpenSeaAnimal::getId)).filter(one -> one.getDeltaMovement().horizontalDistance() > 0.01).isPresent());
+			if (walks) {
+				break;
+			}
+			tour.context.waitTicks(5);
+		}
+		follow(tour, OpenSeaAnimals.OCTOPUS, "octopus_walk", 6, 5, new Vec3(1, 1.4, -3));
+		// Somebody it can see.
+		tour.run("tp @e[type=vailor_wilds:octopus,limit=1,sort=nearest,x=12399,y=-60,z=1] 12399.5 -60 1", "tp @a 12403 -59.6 -3.5 0 15", "gamemode creative @a");
+		tour.context.waitTicks(40);
+		for (int i = 0; i < 2; i++) {
+			tour.run("tp @a %s -59.4 -3.2 %d 22".formatted(i == 0 ? 12399.5 : 12406.5, 0));
+			tour.shoot("octopus_hides_" + i, 30);
+		}
+		tour.run("tp @a 12400.6 -59.6 -4.5 0 12", "gamemode spectator @a", "tp @e[type=vailor_wilds:octopus,limit=1,sort=nearest,x=12399,y=-60,z=1] 12399.5 -60 0");
+		tour.context.waitTicks(20);
+		tour.run("damage @e[type=vailor_wilds:octopus,limit=1,sort=nearest,x=12399,y=-60,z=0] 1 minecraft:player_attack at 12397 -60 0");
+		// It flees to the east, so this is its side.
+		follow(tour, OpenSeaAnimals.OCTOPUS, "octopus_jet", 6, 4, new Vec3(0, 0.8, -3.5));
+		tour.run(clear);
+		tour.run("gamerule spawn_mobs true", "gamemode creative @a", "effect clear @a", "forceload remove all");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	/** The two great squids in deep water: alive, warning, holding somebody, off in a cloud of ink, and one with a sperm whale. */
+	private static void deepSquid(Tour tour) {
+		String animal = "summon vailor_wilds:%s %s %s %s {PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String[] clear = {"gamerule mob_drops false", "kill @e[type=!player]"};
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run("time set 6000", "weather clear", "gamerule spawn_mobs false", "gamemode spectator @a", "tp @a 14400 -50 2 0 6", "forceload add 14368 -32 14432 47",
+				"effect give @a minecraft:night_vision 1200 0 true", "effect give @a minecraft:conduit_power 1200 0 true");
+		tour.context.waitTicks(60);
+		tour.run("fillbiome 14376 -64 -24 14424 -36 0 minecraft:deep_ocean", "fillbiome 14376 -64 0 14424 -36 24 minecraft:deep_ocean");
+		// Invisible walls, or the sea would run out.
+		tour.run("fill 14377 -61 -23 14377 -36 23 minecraft:barrier", "fill 14423 -61 -23 14423 -36 23 minecraft:barrier",
+				"fill 14377 -61 -23 14423 -36 -23 minecraft:barrier", "fill 14377 -61 23 14423 -36 23 minecraft:barrier", "fill 14378 -61 -22 14422 -61 22 minecraft:gravel");
+		for (int y = -60; y <= -37; y += 6) {
+			tour.run("fill 14378 %d -22 14422 %d 22 minecraft:water".formatted(y, Math.min(y + 5, -37)));
+		}
+		tour.context.waitTicks(60);
+
+		tour.run(animal.formatted("giant_squid", 14388, -54, 0, 270, ""));
+		tour.context.waitTicks(80);
+		follow(tour, OpenSeaAnimals.GIANT_SQUID, "giant_squid_swims", 8, 8, new Vec3(1, 1.5, 7));
+		tour.run("damage @e[type=vailor_wilds:giant_squid,limit=1] 1 minecraft:player_attack at 14378 -54 0");
+		follow(tour, OpenSeaAnimals.GIANT_SQUID, "giant_squid_flees", 8, 4, new Vec3(-2, 2, 8));
+		tour.run(clear);
+		tour.context.waitTicks(30);
+
+		tour.run(animal.formatted("colossal_squid", 14390, -56, 0, 270, ""));
+		tour.context.waitTicks(80);
+		follow(tour, OpenSeaAnimals.COLOSSAL_SQUID, "colossal_squid_swims", 8, 10, new Vec3(1, 2, 9));
+		// The camera itself hits it, looks at the warning, and is held: once seen from behind, once with its own eyes.
+		for (String view : new String[] {"outside", "eyes"}) {
+			boolean outside = view.equals("outside");
+			tour.context.runOnClient(client -> client.options.setCameraType(outside ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON));
+			tour.run("tp @e[type=vailor_wilds:colossal_squid,limit=1] 14400 -57 0 180 0", "tp @a 14400.5 -56.5 -6 0 0", "gamemode survival @a");
+			tour.context.waitTicks(5);
+			tour.run("damage @e[type=vailor_wilds:colossal_squid,limit=1] 1 minecraft:player_attack by @p");
+			for (int i = 0; i < 16; i++) {
+				tour.shoot("colossal_squid_warns_" + view + "_" + i, 5);
+			}
+			tour.run("gamemode spectator @a", "kill @e[type=vailor_wilds:colossal_squid]");
+			// Nobody can be held twice within a few seconds.
+			tour.context.waitTicks(outside ? 330 : 30);
+			tour.run(animal.formatted("colossal_squid", 14400, -56, 0, 270, ""));
+			tour.context.waitTicks(40);
+		}
+
+		tour.run("time set 18000", "effect clear @a minecraft:night_vision", "effect clear @a minecraft:conduit_power");
+		tour.context.waitTicks(40);
+		follow(tour, OpenSeaAnimals.COLOSSAL_SQUID, "colossal_squid_night", 4, 10, new Vec3(3, 1, 6));
+		tour.run("time set 6000", "effect give @a minecraft:night_vision 1200 0 true", "effect give @a minecraft:conduit_power 1200 0 true");
+		tour.run(clear);
+		tour.context.waitTicks(30);
+
+		tour.run(animal.formatted("giant_squid", 14392, -54, 0, 270, ""), animal.formatted("sperm_whale", 14410, -56, 0, 90, ""));
+		boolean fights = false;
+		for (int i = 0; i < 200 && !fights; i++) {
+			// The camera is no player to them, and without one nearby they soon stop hunting.
+			tour.world.getServer().runOnServer(server -> {
+				server.overworld().getEntities(OpenSeaAnimals.GIANT_SQUID, one -> true).forEach(one -> one.setNoActionTime(0));
+				server.overworld().getEntities(OceanAnimals.SPERM_WHALE, one -> true).forEach(one -> one.setNoActionTime(0));
+			});
+			fights = tour.world.getServer().computeOnServer(server -> server.overworld().getEntities(OpenSeaAnimals.GIANT_SQUID, one -> one.act() == OpenSeaAnimal.Act.WRAPPING).size() > 0);
+			tour.context.waitTicks(3);
+		}
+		follow(tour, OpenSeaAnimals.GIANT_SQUID, "giant_squid_fights", 14, 8, new Vec3(1, 3, 10));
+		tour.run(clear);
+		tour.run("gamerule spawn_mobs true", "gamemode creative @a", "effect clear @a", "forceload remove all");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	/** Pictures of one animal at regular times, always from the same side of it. */
+	private static void follow(Tour tour, EntityType<? extends OpenSeaAnimal> type, String name, int pictures, int every, Vec3 from) {
+		for (int i = 0; i < pictures; i++) {
+			tour.world.getServer().runOnServer(server -> {
+				var player = server.getPlayerList().getPlayers().getFirst();
+				server.overworld().getEntities(type, one -> !one.isBaby()).stream().min(Comparator.comparingInt(OpenSeaAnimal::getId)).ifPresent(one -> {
+					Vec3 middle = one.getBoundingBox().getCenter();
+					Vec3 eye = middle.add(from);
+					Vec3 look = middle.subtract(eye);
+					float yaw = (float) Math.toDegrees(Math.atan2(look.z, look.x)) - 90;
+					float pitch = (float) -Math.toDegrees(Math.atan2(look.y, look.horizontalDistance()));
+					player.connection.teleport(eye.x, eye.y - player.getEyeHeight(), eye.z, yaw, pitch);
+				});
+			});
+			tour.shoot(name + "_" + i, 3);
+			tour.context.waitTicks(Math.max(0, every - 3));
+		}
+	}
+
+	/** The animals of the coast, all alive, in a bay with a beach. */
+	private static void coastLife(Tour tour) {
+		String free = "summon vailor_wilds:%s %s %s %s {PersistenceRequired:1b,Rotation:[%df,0f]%s}";
+		String clear = "kill @e[type=!player]";
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run("time set 6000", "weather clear", "gamerule spawn_mobs false", "gamerule mob_drops false", "gamemode spectator @a", "tp @a 13520 -44 4 0 10",
+				"forceload add 13488 -16 13552 63", "effect give @a minecraft:conduit_power 1200 0 true");
+		tour.context.waitTicks(40);
+		for (int y = -60; y <= -48; y += 4) {
+			tour.run("fill 13496 %d -8 13544 %d 24 minecraft:water".formatted(y, Math.min(y + 3, -48)), "fill 13496 %d 25 13544 %d 52 minecraft:sand".formatted(y, Math.min(y + 3, -48)));
+		}
+		tour.run("fill 13496 -61 -8 13544 -61 24 minecraft:gravel", "fill 13496 -51 22 13544 -49 24 minecraft:sand", "fillbiome 13496 -64 -8 13544 -40 52 minecraft:beach");
+		for (int i = 0; i < 24; i++) {
+			int x = 13500 + i * 7 % 16;
+			int z = 4 + i * 5 % 12;
+			tour.run("fill %d -60 %d %d -50 %d minecraft:kelp_plant".formatted(x, z, x, z), "setblock %d -49 %d minecraft:kelp".formatted(x, z));
+		}
+		tour.context.waitTicks(60);
+
+		// The birds on the sand, and what they do of themselves.
+		tour.run("tp @a 13520 -46 24 0 14");
+		for (int i = 0; i < 4; i++) {
+			tour.run(free.formatted("seagull", 13517 + 2 * i, -47, 29 + i % 2 * 2, 150 + 40 * i, i == 3 ? ",Age:-24000" : ""));
+		}
+		tour.run(free.formatted("pelican", 13522.5, -47, 32, 200, ",Variant:0"), free.formatted("pelican", 13516, -47, 33, 160, ",Variant:1"));
+		tour.shoot("coast_beach_0", 40);
+		tour.shoot("coast_beach_1", 60);
+		film(tour, CoastAnimals.SEAGULL, one -> true, "coast_gull_walk", 6, 5, new Vec3(1.8, 0.7, -1.8), 0);
+		// Somebody runs at them.
+		tour.run("execute as @e[type=vailor_wilds:seagull] run damage @s 0.5 minecraft:player_attack at 13520 -47 26");
+		film(tour, CoastAnimals.SEAGULL, one -> !one.isBaby(), "coast_gull_flies", 8, 3, new Vec3(2.4, 0.4, -2.4), 200);
+		film(tour, CoastAnimals.SEAGULL, one -> !one.isBaby() && !one.onGround(), "coast_gull_lands", 6, 12, new Vec3(3, 1, -3), 200);
+
+		// A pelican and its fish.
+		tour.run(clear);
+		tour.context.waitTicks(30);
+		for (int i = 0; i < 8; i++) {
+			tour.run("summon cod %d -49.5 %d {PersistenceRequired:1b}".formatted(13522 + i % 4, 12 + i / 4 * 2));
+		}
+		tour.run(free.formatted("pelican", 13524, -47, 28, 180, ",Variant:0"));
+		film(tour, CoastAnimals.PELICAN, one -> !one.onGround(), "coast_pelican_flies", 5, 4, new Vec3(4, 0.8, -2), 900);
+		film(tour, CoastAnimals.PELICAN, Pelican::isDiving, "coast_pelican_dives", 6, 2, new Vec3(5, 1.5, 0), 900);
+		film(tour, CoastAnimals.PELICAN, one -> one.isFull() && !one.isInWater(), "coast_pelican_full", 3, 8, new Vec3(3.4, 0.6, -2), 300);
+		film(tour, CoastAnimals.PELICAN, one -> one.isFull() && one.onGround(), "coast_pelican_sits", 6, 18, new Vec3(2.8, 0.5, -1.8), 600);
+
+		// Otters at the surface and below.
+		tour.run(clear);
+		tour.context.waitTicks(30);
+		tour.run(free.formatted("sea_otter", 13524, -50, 8, 90, ",Variant:0"), free.formatted("sea_otter", 13526, -50, 10, 90, ",Variant:1"), free.formatted("sea_otter", 13525, -50, 12, 90, ",Age:-24000"));
+		film(tour, CoastAnimals.SEA_OTTER, one -> !one.isBaby() && !one.isFloating(), "coast_otter_swims", 8, 3, new Vec3(1.9, 0.9, -1.2), 300);
+		film(tour, CoastAnimals.SEA_OTTER, SeaOtter::isFloating, "coast_otter_floats", 3, 15, new Vec3(1.6, 1.3, -1), 3000);
+		film(tour, CoastAnimals.SEA_OTTER, one -> one.hasShell() && !one.isFloating(), "coast_otter_rises", 5, 6, new Vec3(1.9, 0.5, -1.2), 4000);
+		film(tour, CoastAnimals.SEA_OTTER, one -> one.hasShell() && one.isFloating(), "coast_otter_knocks", 8, 4, new Vec3(1.3, 1.1, -0.9), 600);
+		tour.run("time set 14000", "effect give @a minecraft:night_vision 1200 0 true");
+		tour.context.waitTicks(700);
+		film(tour, CoastAnimals.SEA_OTTER, SeaOtter::isResting, "coast_otters_sleep", 2, 40, new Vec3(2.4, 2, -2), 600);
+		tour.run("time set 6000", clear);
+		tour.context.waitTicks(30);
+
+		// Two shoals.
+		for (int i = 0; i < 12; i++) {
+			tour.run(free.formatted("tuna", 13520 + i % 6, -54 - i / 6 * 2, i < 6 ? 2 : 14, 270, ",Variant:" + i / 6));
+		}
+		tour.context.waitTicks(80);
+		tour.run("tp @a 13520 -53 -6 0 4");
+		tour.shoot("coast_tuna_far_0", 20);
+		tour.shoot("coast_tuna_far_1", 40);
+		film(tour, CoastAnimals.TUNA, one -> true, "coast_tuna", 8, 4, new Vec3(4.5, 1.2, -4.5), 0);
+		tour.run(clear, "gamerule spawn_mobs true", "gamemode creative @a", "effect clear @a", "forceload remove all");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	/** Pictures of one animal at regular times, the first that does what it is wanted for within {@code patience} ticks. */
+	private static <T extends WildAnimal> void film(Tour tour, net.minecraft.world.entity.EntityType<T> type, java.util.function.Predicate<T> doing,
+			String name, int pictures, int every, Vec3 from, int patience) {
+		int star = -1;
+		for (int waited = 0; star < 0 && waited <= patience; waited += 2) {
+			star = tour.world.getServer().computeOnServer(server -> server.overworld().getEntities(type, doing).stream()
+					.mapToInt(WildAnimal::getId).min().orElse(-1));
+			tour.context.waitTicks(star < 0 ? 2 : 0);
+		}
+		int id = star;
+		System.out.println("coastLife: " + name + (id < 0 ? " never happened" : " with " + id));
+		for (int i = 0; i < pictures && id >= 0; i++) {
+			tour.world.getServer().runOnServer(server -> {
+				var one = server.overworld().getEntity(id);
+				if (one != null) {
+					Vec3 middle = one.getBoundingBox().getCenter();
+					server.getPlayerList().getPlayers().getFirst().connection.teleport(middle.x + from.x, middle.y + from.y - 1.62, middle.z + from.z,
+							(float) Math.toDegrees(Math.atan2(-from.z, -from.x)) - 90, (float) Math.toDegrees(Math.atan2(from.y, from.horizontalDistance())));
+				}
+			});
+			tour.shoot(name + "_" + i, Math.min(every, 2));
+			tour.context.waitTicks(Math.max(0, every - 2));
+		}
+	}
+
+	/** What grows and lies in the sea: first in a clear basin, then as the generator leaves it in a natural world. */
+	private static void seaScenery(Tour tour) {
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+		tour.run("time set 6000", "weather clear", "gamemode spectator @a", "forceload add 12500 -16 12532 31",
+				"effect give @a minecraft:night_vision 1200 0 true", "effect give @a minecraft:conduit_power 1200 0 true",
+				"fillbiome 12500 -64 -4 12532 -48 20 minecraft:warm_ocean", "fill 12502 -61 0 12530 -61 14 minecraft:sand",
+				"fill 12502 -60 -4 12530 -54 14 minecraft:water", "fill 12504 -60 11 12528 -57 11 minecraft:stone");
+		String set = "setblock %d %d %d vailor_wilds:%s";
+		String[] row = {"pink_sea_anemone", "green_sea_anemone", "orange_sea_anemone", "orange_starfish", "red_starfish", "purple_starfish",
+				"scallop_shell", "conch_shell"};
+		for (int i = 0; i < row.length; i++) {
+			tour.run(set.formatted(12520 - i, -60, 5, row[i]));
+		}
+		tour.run(set.formatted(12520, -58, 10, "orange_starfish[facing=north]"), set.formatted(12517, -58, 10, "red_starfish[facing=north]"),
+				set.formatted(12514, -58, 10, "purple_starfish[facing=north]"), set.formatted(12519, -60, 8, "giant_clam"),
+				set.formatted(12517, -60, 8, "giant_clam[open=true]"), set.formatted(12515, -60, 8, "giant_clam[open=true,pearl=true]"),
+				set.formatted(12513, -60, 8, "pearl_lamp[waterlogged=true]"), "tp @a 12517 -58.6 1.6 0 18");
+		tour.shoot("scenery_blocks", 80);
+		tour.run("tp @a 12518.6 -59.6 3 0 20");
+		tour.shoot("scenery_blocks_left", 20);
+		tour.run("tp @a 12514.4 -59.6 3 0 20");
+		tour.shoot("scenery_blocks_right", 20);
+
+		// The lamp by night, on dry land.
+		tour.run("effect clear @a", "time set 18000", "forceload add 12600 0", set.formatted(12600, -60, 4, "pearl_lamp[waterlogged=false]"),
+				set.formatted(12602, -60, 5, "scallop_shell[waterlogged=false]"), set.formatted(12598, -60, 5, "pink_sea_anemone[waterlogged=false]"),
+				"tp @a 12600.5 -60.4 1.4 0 22");
+		tour.shoot("scenery_lamp_night", 80);
+		tour.run("time set 6000", "effect give @a minecraft:night_vision 1200 0 true", "effect give @a minecraft:conduit_power 1200 0 true");
+
+		var wilds = "vailor_wilds:";
+		var clams = tour.world.getServer().computeOnServer(server -> found(server, Biomes.WARM_OCEAN, 40, 2, wilds + "giant_clam"));
+		var anemones = tour.world.getServer().computeOnServer(server -> found(server, Biomes.WARM_OCEAN, 40, 2, wilds + "pink_sea_anemone"));
+		var stars = tour.world.getServer().computeOnServer(server -> found(server, Biomes.WARM_OCEAN, 40, 2, wilds + "red_starfish"));
+		var shells = tour.world.getServer().computeOnServer(server -> found(server, Biomes.STONY_SHORE, 60, 3, wilds + "conch_shell"));
+		var beach = tour.world.getServer().computeOnServer(server -> found(server, Biomes.BEACH, 400, 3, wilds + "scallop_shell"));
+		var whales = tour.world.getServer().computeOnServer(server -> found(server, Biomes.DEEP_OCEAN, 20, 2, "minecraft:suspicious_sand"));
+		look(tour, "reef_clam", clams, 4, 2.5);
+		look(tour, "reef_anemone", anemones, 5, 2.5);
+		look(tour, "reef_starfish", stars, 4, 2);
+		look(tour, "tide_pool", shells, 6, 5);
+		look(tour, "tide_pool_beach", beach, 6, 5);
+		look(tour, "whale_fall", whales, 13, 7);
+		whales.forEach(whale -> wholeWhale(tour, whale, whales.indexOf(whale) + 1));
+		tour.run("execute in minecraft:overworld run tp @a 12600 -58 0", "gamemode creative @a", "effect clear @a", "forceload remove all");
+		tour.context.runOnClient(client -> client.gui.hud.toggle());
+	}
+
+	private static final ResourceKey<Level> PICTURES = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("vailor_pack_test", "pictures"));
+
+	/** Where the generator put such a block, near places of that biome. A whale is so rare that it is asked for. */
+	private static List<BlockPos> found(MinecraftServer server, ResourceKey<Biome> biome, int most, int wanted, String block) {
+		ServerLevel level = server.getLevel(PICTURES);
+		var generator = level.getChunkSource().getGenerator();
+		var biomes = generator.getBiomeSource().createUncachedResolver(level.getChunkSource().randomState());
+		var whale = level.registryAccess().lookupOrThrow(Registries.FEATURE).getValueOrThrow(ResourceKey.create(Registries.FEATURE,
+				Identifier.fromNamespaceAndPath("vailor_wilds", "whale_fall")));
+		List<BlockPos> found = new ArrayList<>();
+		int tried = 0;
+		for (int x = -9600; x < 9600 && tried < most && found.size() < wanted; x += 64) {
+			for (int z = -9600; z < 9600 && tried < most && found.size() < wanted; z += 64) {
+				BlockPos middle = new BlockPos(x + 8, 62, z + 8);
+				if (!biomes.getNoiseBiome(QuartPos.fromBlock(x + 8), 15, QuartPos.fromBlock(z + 8)).is(biome)
+						|| found.stream().anyMatch(other -> other.distManhattan(middle) < 200)) {
+					continue;
+				}
+				tried++;
+				level.getChunk(x >> 4, z >> 4);
+				if (block.equals("minecraft:suspicious_sand")) {
+					BlockPos floor = level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR, middle);
+					for (int cx = -1; cx <= 1; cx++) {
+						for (int cz = -1; cz <= 1; cz++) {
+							level.getChunk((x >> 4) + cx, (z >> 4) + cz);
+						}
+					}
+					if (whale.place(level, generator, level.getRandom(), floor)) {
+						found.add(floor);
+					}
+					continue;
+				}
+				for (BlockPos pos : BlockPos.betweenClosed(x, 30, z, x + 15, 75, z + 15)) {
+					if (BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString().equals(block)) {
+						found.add(pos.immutable());
+						break;
+					}
+				}
+			}
+		}
+		System.out.println("SCENERY " + block + " at " + found + " after " + tried + " places");
+		return found;
+	}
+
+	/** A whale from above, from the side and from the front, with the plants around it cleared away for the camera. */
+	private static void wholeWhale(Tour tour, BlockPos place, int number) {
+		record Views(Vec3 middle, Vec3 ahead, Vec3 aside) {
+		}
+		Views views = tour.world.getServer().computeOnServer(server -> {
+			ServerLevel level = server.getLevel(PICTURES);
+			List<BlockPos> bones = new ArrayList<>();
+			for (BlockPos pos : BlockPos.betweenClosed(place.offset(-18, -5, -18), place.offset(18, 24, 18))) {
+				var state = level.getBlockState(pos);
+				if (state.is(Blocks.BONE_BLOCK)) {
+					bones.add(pos.immutable());
+				} else if (state.is(Blocks.KELP) || state.is(Blocks.KELP_PLANT) || state.is(Blocks.SEAGRASS) || state.is(Blocks.TALL_SEAGRASS)) {
+					level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
+				}
+			}
+			AABB box = AABB.encapsulatingFullBlocks(bones.getFirst(), bones.getLast());
+			for (BlockPos bone : bones) {
+				box = box.minmax(new AABB(bone));
+			}
+			boolean alongX = box.getXsize() > box.getZsize();
+			Vec3 middle = box.getCenter();
+			// The head is the heavy end.
+			double lean = bones.stream().mapToDouble(b -> alongX ? b.getX() + 0.5 - middle.x : b.getZ() + 0.5 - middle.z).sum();
+			Vec3 ahead = alongX ? new Vec3(Math.signum(lean), 0, 0) : new Vec3(0, 0, Math.signum(lean));
+			return new Views(middle, ahead, new Vec3(-ahead.z, 0, ahead.x));
+		});
+		Vec3 middle = views.middle();
+		shootFrom(tour, "whale_above_" + number, middle.add(0, 16, 0).add(views.aside().scale(0.5)), middle);
+		shootFrom(tour, "whale_side_" + number, middle.add(views.aside().scale(14)).add(0, 4, 0), middle);
+		Vec3 head = middle.add(views.ahead().scale(7));
+		shootFrom(tour, "whale_head_" + number, head.add(views.ahead().scale(3)).add(views.aside().scale(11)).add(0, 4, 0), head);
+	}
+
+	private static void shootFrom(Tour tour, String name, Vec3 eye, Vec3 target) {
+		tour.run("execute in vailor_pack_test:pictures run tp @a %.2f %.2f %.2f facing %.2f %.2f %.2f".formatted(
+				eye.x, eye.y - 1.62, eye.z, target.x, target.y, target.z));
+		tour.context.waitTicks(20);
+		tour.world.getConnection().waitForChunksDownload();
+		tour.world.getConnection().waitForChunksRender();
+		tour.shoot(name, 40);
+	}
+
+	/** One picture of each place, from the first side that has a clear view of it. */
+	private static void look(Tour tour, String name, List<BlockPos> places, double away, double above) {
+		for (int i = 0; i < places.size(); i++) {
+			BlockPos place = places.get(i);
+			Vec3 target = Vec3.atCenterOf(place);
+			Vec3 eye = tour.world.getServer().computeOnServer(server -> {
+				ServerLevel level = server.getLevel(PICTURES);
+				for (int turn = 0; turn < 16; turn++) {
+					Vec3 spot = target.add(Math.sin(turn * Math.PI / 8) * away, above, Math.cos(turn * Math.PI / 8) * away);
+					level.getChunk(BlockPos.containing(spot));
+					var hit = level.clip(new ClipContext(spot, target, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
+					boolean open = level.getBlockState(BlockPos.containing(spot)).getCollisionShape(level, BlockPos.containing(spot)).isEmpty();
+					if (open && hit.getLocation().distanceTo(target) < 2) {
+						return spot;
+					}
+				}
+				return target.add(0, away, 0.5);
+			});
+			tour.run("execute in vailor_pack_test:pictures run tp @a %.2f %.2f %.2f facing %.2f %.2f %.2f".formatted(
+					eye.x, eye.y - 1.62, eye.z, target.x, target.y, target.z));
+			tour.context.waitTicks(20);
+			tour.world.getConnection().waitForChunksDownload();
+			tour.world.getConnection().waitForChunksRender();
+			tour.shoot(name + "_" + (i + 1), 40);
+		}
 	}
 
 	private static void oceanAnimals(Tour tour) {
@@ -2822,7 +3828,7 @@ public final class ScreenshotTour implements FabricClientGameTest {
 		}
 	}
 
-	private record Tour(ClientGameTestContext context, TestSingleplayerContext world) {
+	record Tour(ClientGameTestContext context, TestSingleplayerContext world) {
 		void run(String... commands) {
 			for (String command : commands) {
 				world.getServer().runCommand(command);

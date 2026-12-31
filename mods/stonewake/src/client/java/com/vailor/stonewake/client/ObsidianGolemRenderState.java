@@ -15,4 +15,6 @@ final class ObsidianGolemRenderState extends LivingEntityRenderState {
 	float blow;
 	/** From the moment somebody mends it to the end of its thanks. */
 	float mending;
+	/** How brightly its cracks burn while they close. */
+	float healing;
 }

@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"ripe=false": {
+			"model": "vailor_wilds:block/cranberry"
+		},
+		"ripe=true": {
+			"model": "vailor_wilds:block/cranberry_ripe"
+		}
+	}
+}

@@ -2,6 +2,7 @@ package com.vailor.wilds.infrastructure.pets;
 
 import com.vailor.wilds.domain.pets.Fetching;
 import com.vailor.wilds.infrastructure.kit.Refusals;
+import com.vailor.wilds.infrastructure.kit.WildAnimal;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.function.Predicate;
@@ -28,7 +29,9 @@ public final class FetchForOwner extends Goal {
 	private static final float SEARCHES_HARDER = 4;
 	/** Leaves an item it could not get to alone for a while. */
 	private static final int SULKS_FOR = 200;
-	private final HandyPet pet;
+	private final WildAnimal pet;
+	private final Hands hands;
+	private final Fetching.Manners manners;
 	private final Refusals refusals = new Refusals();
 	private final double speed;
 	private final Predicate<ItemEntity> where;
@@ -43,7 +46,14 @@ public final class FetchForOwner extends Goal {
 
 	/** @param where which of the lying items are its business */
 	public FetchForOwner(HandyPet pet, double speed, Predicate<ItemEntity> where) {
+		this(pet, pet.hands(), speed, where, Fetching.Manners.HELPFUL);
+	}
+
+	/** For a pet without hands. */
+	public FetchForOwner(WildAnimal pet, Hands hands, double speed, Predicate<ItemEntity> where, Fetching.Manners manners) {
 		this.pet = pet;
+		this.hands = hands;
+		this.manners = manners;
 		this.where = where;
 		this.speed = speed;
 		setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
@@ -59,14 +69,14 @@ public final class FetchForOwner extends Goal {
 	}
 
 	private boolean isWorthIt(ItemEntity lying, ServerPlayer owner) {
-		if (!lying.isAlive() || lying.hasPickUpDelay() || !pet.isWithinHome(lying.blockPosition())
+		if (!lying.isAlive() || lying.hasPickUpDelay() && manners == Fetching.Manners.HELPFUL || !pet.isWithinHome(lying.blockPosition())
 				|| !where.test(lying)) {
 			return false;
 		}
 		Player stranger = pet.level().getNearestPlayer(lying.getX(), lying.getY(), lying.getZ(), 16,
 				other -> other != owner && !other.isSpectator());
 		return Fetching.isWorthIt(new Fetching.Lying(lying.tickCount, lying.distanceTo(owner),
-				stranger == null ? Double.MAX_VALUE : lying.distanceTo(stranger), hasRoom(owner, lying.getItem())));
+				stranger == null ? Double.MAX_VALUE : lying.distanceTo(stranger), hasRoom(owner, lying.getItem())), manners);
 	}
 
 	@Override
@@ -74,8 +84,8 @@ public final class FetchForOwner extends Goal {
 		if (!pet.isTame() || pet.isBaby() || pet.isOrderedToSit() || pet.isLeashed()) {
 			return false;
 		}
-		if (pet.isCarrying()) {
-			return pet.bringsWhatItCarries() && (!pet.holdsOwnersThing() || owner() != null);
+		if (hands.isCarrying()) {
+			return hands.bringsWhatItCarries() && (!hands.holdsOwnersThing() || owner() != null);
 		}
 		if (pet.tickCount < notBefore || pet.getRandom().nextInt(reducedTickDelay(LOOK_EVERY)) != 0) {
 			return false;
@@ -92,7 +102,7 @@ public final class FetchForOwner extends Goal {
 
 	@Override
 	public boolean canContinueToUse() {
-		return !pet.isOrderedToSit() && ticks < PATIENCE && (pet.isCarrying() ? pet.bringsWhatItCarries() : item != null && item.isAlive());
+		return !pet.isOrderedToSit() && ticks < PATIENCE && (hands.isCarrying() ? hands.bringsWhatItCarries() : item != null && item.isAlive());
 	}
 
 	@Override
@@ -110,7 +120,7 @@ public final class FetchForOwner extends Goal {
 	@Override
 	public void tick() {
 		ticks++;
-		if (pet.isCarrying()) {
+		if (hands.isCarrying()) {
 			deliver();
 		} else if (item != null && item.isAlive()) {
 			pet.getLookControl().setLookAt(item);
@@ -141,7 +151,7 @@ public final class FetchForOwner extends Goal {
 		ItemStack stack = lying.getItem().copy();
 		pet.take(lying, stack.getCount());
 		lying.discard();
-		pet.carry(stack);
+		hands.carry(stack);
 		item = null;
 		ticks = 0;
 	}
@@ -153,7 +163,7 @@ public final class FetchForOwner extends Goal {
 		}
 		pet.getLookControl().setLookAt(owner);
 		if (pet.distanceToSqr(owner) < 2.5 * 2.5) {
-			ItemStack stack = pet.handOver();
+			ItemStack stack = hands.handOver();
 			owner.getInventory().add(stack);
 			if (!stack.isEmpty()) {
 				pet.spawnAtLocation((ServerLevel) pet.level(), stack);
@@ -174,8 +184,8 @@ public final class FetchForOwner extends Goal {
 
 	@Override
 	public void stop() {
-		if (pet.isCarrying() && ticks >= PATIENCE && !pet.holdsOwnersThing()) {
-			pet.putDown();
+		if (hands.isCarrying() && ticks >= PATIENCE && !hands.holdsOwnersThing()) {
+			hands.putDown();
 		}
 		if (ticks >= PATIENCE) {
 			notBefore = pet.tickCount + SULKS_FOR;

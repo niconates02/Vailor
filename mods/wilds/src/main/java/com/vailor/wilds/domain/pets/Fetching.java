@@ -18,11 +18,28 @@ public final class Fetching {
 	public record Lying(int lyingFor, double toOwner, double toStranger, boolean roomForIt) {
 	}
 
+	/**
+	 * How it goes about it.
+	 *
+	 * @param liesFor ticks an item must lie first
+	 * @param inReach what lies closer to the owner than this is left alone
+	 */
+	public record Manners(int liesFor, double inReach) {
+		/** Helps with whatever was dropped. */
+		public static final Manners HELPFUL = new Manners(LIES_FOR, IN_REACH);
+		/** Runs after a stick that was thrown for it. */
+		public static final Manners PLAYFUL = new Manners(5, 2.5);
+	}
+
 	private Fetching() {
 	}
 
 	public static boolean isWorthIt(Lying item) {
-		return item.roomForIt() && item.lyingFor() >= LIES_FOR && item.toOwner() > IN_REACH && item.toOwner() <= TOO_FAR
+		return isWorthIt(item, Manners.HELPFUL);
+	}
+
+	public static boolean isWorthIt(Lying item, Manners manners) {
+		return item.roomForIt() && item.lyingFor() >= manners.liesFor() && item.toOwner() > manners.inReach() && item.toOwner() <= TOO_FAR
 				&& item.toStranger() > SOMEONE_ELSES;
 	}
 }

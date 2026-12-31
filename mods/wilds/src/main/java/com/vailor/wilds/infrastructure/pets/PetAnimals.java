@@ -4,10 +4,19 @@ import com.vailor.wilds.domain.pets.Strays;
 import com.vailor.wilds.infrastructure.kit.AnimalType;
 import com.vailor.wilds.infrastructure.kit.ComeAlong;
 import com.vailor.wilds.infrastructure.kit.Spawning;
+import com.vailor.wilds.infrastructure.pets.birds.CageBirds;
+import com.vailor.wilds.infrastructure.pets.cats.HouseCats;
+import com.vailor.wilds.infrastructure.pets.dogs.Corgi;
+import com.vailor.wilds.infrastructure.pets.dogs.Dachshund;
+import com.vailor.wilds.infrastructure.pets.dogs.Doberman;
 import com.vailor.wilds.infrastructure.pets.dogs.Dog;
+import com.vailor.wilds.infrastructure.pets.dogs.Greyhound;
 import com.vailor.wilds.infrastructure.pets.dogs.Hound;
+import com.vailor.wilds.infrastructure.pets.dogs.Husky;
 import com.vailor.wilds.infrastructure.pets.dogs.MountainDog;
+import com.vailor.wilds.infrastructure.pets.dogs.Pomeranian;
 import com.vailor.wilds.infrastructure.pets.dogs.Sheepdog;
+import com.vailor.wilds.infrastructure.pets.dogs.Stabyhoun;
 import com.vailor.wilds.infrastructure.pets.dogs.StraySpawner;
 import com.vailor.wilds.infrastructure.pets.dogs.Terrier;
 import com.vailor.wilds.infrastructure.pets.home.HomePets;
@@ -30,6 +39,22 @@ public final class PetAnimals {
 	public static final EntityType<MountainDog> MOUNTAIN_DOG = AnimalType.of("mountain_dog", MountainDog::new, MobCategory.CREATURE)
 			.sized(0.9F, 1.1F, 0.95F).attributes(MountainDog.createAttributes()).register();
 
+	// Those that came later. Like the others they come from villages, not from biomes.
+	public static final EntityType<Doberman> DOBERMAN = AnimalType.of("doberman", Doberman::new, MobCategory.CREATURE)
+			.sized(0.6F, 0.95F, 0.85F).attributes(Doberman.createAttributes()).register();
+	public static final EntityType<Pomeranian> POMERANIAN = AnimalType.of("pomeranian", Pomeranian::new, MobCategory.CREATURE)
+			.sized(0.45F, 0.5F, 0.4F).attributes(Pomeranian.createAttributes()).register();
+	public static final EntityType<Stabyhoun> STABYHOUN = AnimalType.of("stabyhoun", Stabyhoun::new, MobCategory.CREATURE)
+			.sized(0.6F, 0.85F, 0.75F).attributes(Stabyhoun.createAttributes()).register();
+	public static final EntityType<Husky> HUSKY = AnimalType.of("husky", Husky::new, MobCategory.CREATURE)
+			.sized(0.65F, 0.9F, 0.8F).attributes(Husky.createAttributes()).register();
+	public static final EntityType<Corgi> CORGI = AnimalType.of("corgi", Corgi::new, MobCategory.CREATURE)
+			.sized(0.55F, 0.6F, 0.5F).attributes(Corgi.createAttributes()).register();
+	public static final EntityType<Dachshund> DACHSHUND = AnimalType.of("dachshund", Dachshund::new, MobCategory.CREATURE)
+			.sized(0.5F, 0.45F, 0.35F).attributes(Dachshund.createAttributes()).register();
+	public static final EntityType<Greyhound> GREYHOUND = AnimalType.of("greyhound", Greyhound::new, MobCategory.CREATURE)
+			.sized(0.6F, 1, 0.9F).attributes(Greyhound.createAttributes()).register();
+
 	public static final EntityType<Ferret> FERRET = AnimalType.of("ferret", Ferret::new, MobCategory.CREATURE)
 			.sized(0.5F, 0.4F, 0.3F).attributes(Ferret.createAttributes())
 			.placed(Spawning.ON_LAND, PetAnimals::nowAndThen).spawning(1, 1, 1).register();
@@ -45,6 +70,13 @@ public final class PetAnimals {
 			case HOUND -> HOUND;
 			case TERRIER -> TERRIER;
 			case MOUNTAIN_DOG -> MOUNTAIN_DOG;
+			case DOBERMAN -> DOBERMAN;
+			case POMERANIAN -> POMERANIAN;
+			case STABYHOUN -> STABYHOUN;
+			case HUSKY -> HUSKY;
+			case CORGI -> CORGI;
+			case DACHSHUND -> DACHSHUND;
+			case GREYHOUND -> GREYHOUND;
 		};
 	}
 
@@ -61,6 +93,8 @@ public final class PetAnimals {
 		Shoulders.allow(FERRET, owner -> { });
 		PetGoods.register();
 		HomePets.register();
+		HouseCats.register();
+		CageBirds.register();
 		StraySpawner.register();
 	}
 }

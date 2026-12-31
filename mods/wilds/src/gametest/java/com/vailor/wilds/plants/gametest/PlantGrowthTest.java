@@ -1,6 +1,8 @@
 package com.vailor.wilds.plants.gametest;
 
+import com.vailor.wilds.plants.infrastructure.BesideBiome;
 import com.vailor.wilds.plants.infrastructure.ClimberFeature;
+import com.vailor.wilds.plants.infrastructure.PickablePlantBlock;
 import com.vailor.wilds.plants.infrastructure.WildsPlants;
 import java.util.Collection;
 import java.util.List;
@@ -62,7 +64,7 @@ public final class PlantGrowthTest {
 			PlacedFeature full = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE)
 					.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, id)).value();
 			PlacedFeature here = new PlacedFeature(full.feature(),
-					full.placement().stream().filter(p -> !(p instanceof BiomeFilter)).toList());
+					full.placement().stream().filter(p -> !(p instanceof BiomeFilter || p instanceof BesideBiome)).toList());
 			int patches = 0;
 			int total = 0;
 			for (int attempt = 0; attempt < 2000 && patches < PATCHES; attempt++) {
@@ -92,13 +94,15 @@ public final class PlantGrowthTest {
 	}
 
 	private static final List<Block> WET = List.of(WildsPlants.CATTAIL, WildsPlants.WATER_LETTUCE, WildsPlants.LOTUS,
-			WildsPlants.DUCKWEED, WildsPlants.SARGASSUM, WildsPlants.SEA_LETTUCE, WildsPlants.PONDWEED);
+			WildsPlants.DUCKWEED, WildsPlants.SARGASSUM, WildsPlants.SEA_LETTUCE, WildsPlants.PONDWEED,
+			WildsPlants.AUTUMN_CATTAIL, WildsPlants.RED_DRIFTING_LEAVES, WildsPlants.ORANGE_DRIFTING_LEAVES, WildsPlants.YELLOW_DRIFTING_LEAVES);
+	private static final List<Block> BANK = List.of(WildsPlants.CRANBERRY);
 	private static final List<Block> CLIMBERS = List.of(WildsPlants.IVY, WildsPlants.HONEYSUCKLE);
 
 	@GameTest(structure = FIELD, skyAccess = true, padding = 16)
 	public void landPlantsGrow(GameTestHelper helper) {
 		layer(helper, 0, Blocks.GRASS_BLOCK);
-		grow(helper, where(p -> !WET.contains(p) && !CLIMBERS.contains(p)), Blocks.AIR.defaultBlockState());
+		grow(helper, where(p -> !WET.contains(p) && !BANK.contains(p) && !CLIMBERS.contains(p)), Blocks.AIR.defaultBlockState());
 		helper.succeed();
 	}
 
@@ -107,6 +111,34 @@ public final class PlantGrowthTest {
 		layer(helper, 0, Blocks.DIRT);
 		layer(helper, 1, Blocks.WATER);
 		grow(helper, WET, Blocks.WATER.defaultBlockState());
+		helper.succeed();
+	}
+
+	@GameTest(structure = FIELD, skyAccess = true, padding = 16)
+	public void bankPlantsGrowBesideWaterOnly(GameTestHelper helper) {
+		layer(helper, 0, Blocks.DIRT);
+		layer(helper, 1, Blocks.GRASS_BLOCK);
+		for (int x = 12; x < 16; x++) {
+			for (int z = 1; z < DEPTH - 1; z++) {
+				helper.setBlock(new BlockPos(x, 1, z), Blocks.WATER, Block.UPDATE_CLIENTS);
+			}
+		}
+		grow(helper, BANK, Blocks.AIR.defaultBlockState());
+
+		PlacedFeature feature = helper.getLevel().registryAccess().lookupOrThrow(Registries.PLACED_FEATURE)
+				.getOrThrow(ResourceKey.create(Registries.PLACED_FEATURE, BuiltInRegistries.BLOCK.getKey(WildsPlants.CRANBERRY))).value();
+		PlacedFeature here = new PlacedFeature(feature.feature(),
+				feature.placement().stream().filter(p -> !(p instanceof BiomeFilter || p instanceof BesideBiome)).toList());
+		RandomSource random = RandomSource.create(4);
+		for (int i = 0; i < 40; i++) {
+			here.place(helper.getLevel(), helper.getLevel().getChunkSource().getGenerator(), random, helper.absolutePos(ORIGIN));
+		}
+		List<BlockPos> grown = find(helper, WildsPlants.CRANBERRY);
+		check(helper, grown.size() > 20, "only " + grown.size() + " bushes");
+		for (BlockPos pos : grown) {
+			check(helper, pos.getX() >= 9 && pos.getX() < 19, "a bush grew far from the water, at " + pos);
+			check(helper, helper.getBlockState(pos).getValue(PickablePlantBlock.RIPE), "a wild bush has no berries");
+		}
 		helper.succeed();
 	}
 

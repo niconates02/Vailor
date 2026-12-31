@@ -1,0 +1,8 @@
+maine_coon pets.HouseCatModel createMaineCoon maine_coon_brown collar=maine_coon
+sphynx pets.HouseCatModel createSphynx sphynx_pink collar=sphynx
+bengal pets.HouseCatModel createBengal bengal_golden collar=bengal
+scottish_fold pets.HouseCatModel createScottishFold scottish_fold_gray collar=scottish_fold
+budgie pets.LittleParrotModel createBudgie budgie_green
+cockatiel pets.LittleParrotModel createCockatiel cockatiel_gray
+lop_rabbit pets.PetRabbitModel createLop lop_rabbit_brown collar=lop_rabbit
+angora_rabbit pets.PetRabbitModel createAngora angora_rabbit_white collar=angora_rabbit

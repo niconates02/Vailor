@@ -73,7 +73,7 @@ public class OwlModel extends PetModel {
 	public void setupAnim(AnimalRenderState state) {
 		super.setupAnim(state);
 		// The snowy owl has none to speak of.
-		tufts.visible = state.variant == 0;
+		tufts.visible = state.variant != 1;
 		look(head, state);
 		float spread = spread(state);
 		boolean flying = spread > 0.25F;

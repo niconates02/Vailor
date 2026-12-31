@@ -1,0 +1,49 @@
+{
+	"variants": {
+		"facing=north,open=false": {
+			"model": "vailor_wilds:block/giant_clam"
+		},
+		"facing=north,open=true,pearl=false": {
+			"model": "vailor_wilds:block/giant_clam_open"
+		},
+		"facing=north,open=true,pearl=true": {
+			"model": "vailor_wilds:block/giant_clam_pearl"
+		},
+		"facing=east,open=false": {
+			"model": "vailor_wilds:block/giant_clam",
+			"y": 90
+		},
+		"facing=east,open=true,pearl=false": {
+			"model": "vailor_wilds:block/giant_clam_open",
+			"y": 90
+		},
+		"facing=east,open=true,pearl=true": {
+			"model": "vailor_wilds:block/giant_clam_pearl",
+			"y": 90
+		},
+		"facing=south,open=false": {
+			"model": "vailor_wilds:block/giant_clam",
+			"y": 180
+		},
+		"facing=south,open=true,pearl=false": {
+			"model": "vailor_wilds:block/giant_clam_open",
+			"y": 180
+		},
+		"facing=south,open=true,pearl=true": {
+			"model": "vailor_wilds:block/giant_clam_pearl",
+			"y": 180
+		},
+		"facing=west,open=false": {
+			"model": "vailor_wilds:block/giant_clam",
+			"y": 270
+		},
+		"facing=west,open=true,pearl=false": {
+			"model": "vailor_wilds:block/giant_clam_open",
+			"y": 270
+		},
+		"facing=west,open=true,pearl=true": {
+			"model": "vailor_wilds:block/giant_clam_pearl",
+			"y": 270
+		}
+	}
+}

@@ -1,0 +1,470 @@
+{
+	"parent": "minecraft:block/block",
+	"elements": [
+		{
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				6,
+				6,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#flowerpot"
+				},
+				"south": {
+					"texture": "#flowerpot"
+				},
+				"east": {
+					"texture": "#flowerpot"
+				},
+				"west": {
+					"texture": "#flowerpot"
+				},
+				"up": {
+					"texture": "#flowerpot"
+				},
+				"down": {
+					"texture": "#flowerpot"
+				}
+			}
+		},
+		{
+			"from": [
+				10,
+				0,
+				5
+			],
+			"to": [
+				11,
+				6,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#flowerpot"
+				},
+				"south": {
+					"texture": "#flowerpot"
+				},
+				"east": {
+					"texture": "#flowerpot"
+				},
+				"west": {
+					"texture": "#flowerpot"
+				},
+				"up": {
+					"texture": "#flowerpot"
+				},
+				"down": {
+					"texture": "#flowerpot"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				0,
+				5
+			],
+			"to": [
+				10,
+				6,
+				6
+			],
+			"faces": {
+				"north": {
+					"texture": "#flowerpot"
+				},
+				"south": {
+					"texture": "#flowerpot"
+				},
+				"east": {
+					"texture": "#flowerpot"
+				},
+				"west": {
+					"texture": "#flowerpot"
+				},
+				"up": {
+					"texture": "#flowerpot"
+				},
+				"down": {
+					"texture": "#flowerpot"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				0,
+				10
+			],
+			"to": [
+				10,
+				6,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#flowerpot"
+				},
+				"south": {
+					"texture": "#flowerpot"
+				},
+				"east": {
+					"texture": "#flowerpot"
+				},
+				"west": {
+					"texture": "#flowerpot"
+				},
+				"up": {
+					"texture": "#flowerpot"
+				},
+				"down": {
+					"texture": "#flowerpot"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				0,
+				6
+			],
+			"to": [
+				10,
+				4,
+				10
+			],
+			"faces": {
+				"up": {
+					"texture": "#dirt"
+				},
+				"down": {
+					"texture": "#dirt"
+				}
+			}
+		},
+		{
+			"from": [
+				5.5,
+				4,
+				5.5
+			],
+			"to": [
+				10.5,
+				9,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#side",
+					"uv": [
+						3,
+						8,
+						13,
+						16
+					]
+				},
+				"south": {
+					"texture": "#side",
+					"uv": [
+						3,
+						8,
+						13,
+						16
+					]
+				},
+				"east": {
+					"texture": "#side",
+					"uv": [
+						3,
+						8,
+						13,
+						16
+					]
+				},
+				"west": {
+					"texture": "#side",
+					"uv": [
+						3,
+						8,
+						13,
+						16
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				5.5,
+				4,
+				5.5
+			],
+			"to": [
+				10.5,
+				9,
+				10.5
+			],
+			"faces": {
+				"up": {
+					"texture": "#top",
+					"uv": [
+						3,
+						3,
+						13,
+						13
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				5.8,
+				8.75,
+				6.2
+			],
+			"to": [
+				7.6,
+				10.25,
+				8.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"south": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"east": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"west": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"up": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						0,
+						5,
+						5
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				8.6,
+				8.75,
+				5.9
+			],
+			"to": [
+				10.4,
+				10.25,
+				7.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"south": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"east": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"west": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"up": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						0,
+						5,
+						5
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				8.2,
+				8.75,
+				8.5
+			],
+			"to": [
+				10.0,
+				10.25,
+				10.3
+			],
+			"faces": {
+				"north": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"south": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"east": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"west": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"up": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						0,
+						5,
+						5
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				8.75,
+				8.6
+			],
+			"to": [
+				7.8,
+				10.25,
+				10.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"south": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"east": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"west": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						5,
+						5,
+						8
+					]
+				},
+				"up": {
+					"texture": "#bloom",
+					"uv": [
+						0,
+						0,
+						5,
+						5
+					]
+				}
+			}
+		}
+	],
+	"textures": {
+		"particle": "minecraft:block/flower_pot",
+		"flowerpot": "minecraft:block/flower_pot",
+		"dirt": "minecraft:block/dirt",
+		"side": "vailor_wilds:block/barrel_cactus_side",
+		"top": "vailor_wilds:block/pink_barrel_cactus_top",
+		"bloom": "vailor_wilds:block/pink_barrel_cactus_bloom"
+	}
+}

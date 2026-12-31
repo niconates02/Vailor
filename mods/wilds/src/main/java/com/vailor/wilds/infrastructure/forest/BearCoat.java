@@ -17,7 +17,8 @@ public enum BearCoat {
 	CINNAMON(0.92),
 	SPIRIT(0.92),
 	SUN(0.72),
-	MOON(0.82);
+	MOON(0.82),
+	RUST(0.88);
 
 	private final double size;
 	private final TagKey<Biome> biomes = TagKey.create(Registries.BIOME, AnimalType.id("bears/" + name().toLowerCase(Locale.ROOT)));

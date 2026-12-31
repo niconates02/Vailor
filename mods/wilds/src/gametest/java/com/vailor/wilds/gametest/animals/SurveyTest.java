@@ -422,6 +422,9 @@ public class SurveyTest {
 			Biomes.WINDSWEPT_HILLS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
 	private static final List<ResourceKey<Biome>> WOODS = List.of(Biomes.MANGROVE_SWAMP, Biomes.OLD_GROWTH_PINE_TAIGA,
 			Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SNOWY_TAIGA, Biomes.WINDSWEPT_FOREST, Biomes.DAPPLED_FOREST, Biomes.CHERRY_GROVE);
+	private static final List<ResourceKey<Biome>> SEAS = List.of(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN,
+			Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN,
+			Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN);
 
 	@GameTest(maxTicks = LIVED_FOR + 200, environment = Animals.DAY)
 	public void lifeInRealLandscapes(GameTestHelper helper) {
@@ -436,6 +439,11 @@ public class SurveyTest {
 	@GameTest(maxTicks = LIVED_FOR + 200, environment = Animals.DAY)
 	public void livesInWoods(GameTestHelper helper) {
 		life(helper, WOODS, 8);
+	}
+
+	@GameTest(maxTicks = LIVED_FOR + 200, environment = Animals.DAY)
+	public void livesInTheSea(GameTestHelper helper) {
+		life(helper, SEAS, 6);
 	}
 
 	private static void life(GameTestHelper helper, List<ResourceKey<Biome>> lands, int wanted) {

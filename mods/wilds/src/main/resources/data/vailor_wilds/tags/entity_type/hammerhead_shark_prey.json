@@ -1,8 +1,10 @@
 {
 	"values": [
 		"minecraft:squid",
+		"vailor_wilds:octopus",
 		"minecraft:glow_squid",
 		"minecraft:cod",
+		"vailor_wilds:tuna",
 		"minecraft:salmon",
 		"minecraft:tropical_fish",
 		"vailor_wilds:stingray"

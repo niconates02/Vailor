@@ -141,7 +141,8 @@ public final class GoldenCheeseGameTest {
 		List<Item> all = shown(helper, tab, here);
 		helper.assertValueEqual(all, Registration.items(), "everything there is");
 		helper.assertTrue(all.contains(ours("golden_cheese")) && !without.contains(ours("golden_cheese")), "the cheese is not shown with its milk alone");
-		helper.assertValueEqual(without.size(), all.size() - 1, "shown without golden milk");
+		// The cheese, and five things made of cranberries.
+		helper.assertValueEqual(without.size(), all.size() - 6, "shown without golden milk and cranberries");
 		helper.succeed();
 	}
 

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.vailor.stonewake.StonewakeMod;
 import com.vailor.stonewake.domain.obsidian.Bulk;
 import com.vailor.stonewake.domain.obsidian.Look;
+import com.vailor.stonewake.domain.obsidian.Regrowth;
 import com.vailor.stonewake.infrastructure.obsidian.ObsidianGolem;
 import java.util.EnumMap;
 import java.util.Map;
@@ -11,6 +12,7 @@ import java.util.WeakHashMap;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -23,7 +25,12 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 	private static final float BRACES = 4;
 	private static final float THANKS = 24;
 	private static final float SPEEDS_UP = 8;
-	/** In blocks a tick. It walks at less, and keeps up with somebody who sprints at more. */
+	private static final float LIGHTS_UP = 30;
+	/** While it heals its cracks brighten and dim again, once in so many ticks. */
+	private static final float PULSE = 50;
+	/** As much light of its own as the crying obsidian in it gives. */
+	private static final int SHINE = 10;
+	/** In blocks a tick. Only a small one in a hurry does more. The others are too heavy to run. */
 	private static final double RUNS_FROM = 0.255;
 	/** On average so many ticks from one tear to the next. */
 	private static final int TEAR_EVERY = 200;
@@ -32,6 +39,7 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 	private final Easing resting = new Easing();
 	private final Easing running = new Easing();
 	private final Easing covering = new Easing();
+	private final Easing healing = new Easing();
 	private final Map<ObsidianGolem, Memory> memories = new WeakHashMap<>();
 
 	/** What it takes to see that something has just begun. */
@@ -46,6 +54,7 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 		super(context, model(context, Look.of(bulk).getFirst()), shadow, "obsidian_golem/" + Look.of(bulk).getFirst().id());
 		Look.of(bulk).forEach(look -> models.put(look, model(context, look)));
 		addLayer(new Glow<>(this, state -> texture(state.look, "_glow")));
+		addLayer(new Glow<>(this, state -> texture(state.look, "_heal"), state -> state.healing));
 	}
 
 	static EntityRendererProvider<ObsidianGolem> of(Bulk bulk, float shadow) {
@@ -84,6 +93,7 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 		state.resting = resting.towards(golem, golem.isResting(), SETTLES, age);
 		state.covering = covering.towards(golem, golem.isCovering(), BRACES, age);
 		state.running = running.towards(golem, Math.hypot(golem.getX() - golem.xo, golem.getZ() - golem.zo) > RUNS_FROM, SPEEDS_UP, age);
+		state.healing = healing.towards(golem, golem.isHealing(), LIGHTS_UP, age) * (0.7F + 0.3F * Mth.sin(age * Mth.TWO_PI / PULSE));
 
 		Memory memory = memories.computeIfAbsent(golem, one -> {
 			Memory fresh = new Memory();
@@ -94,7 +104,7 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 		if (golem.isSwinging()) {
 			memory.struck = age - (SWING_TICKS - golem.swingTicks() + partialTicks);
 		}
-		if (golem.getHealth() > memory.health) {
+		if (Regrowth.isMore(golem.getHealth() - memory.health, golem.getMaxHealth())) {
 			memory.mended = age;
 		}
 		memory.health = golem.getHealth();
@@ -108,6 +118,11 @@ final class ObsidianGolemRenderer extends GolemRenderer<ObsidianGolem, ObsidianG
 				weep(golem, state);
 			}
 		}
+	}
+
+	@Override
+	protected int getBlockLightLevel(ObsidianGolem golem, BlockPos pos) {
+		return Math.max(SHINE, super.getBlockLightLevel(golem, pos));
 	}
 
 	/** From 0 to 1 while it lasts, and 0 again after it. */

@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
  * Creeps up on prey, each hunter from its own side, and sprints the last stretch. A player is warned
  * first: it stops, shows its teeth and growls, and whoever backs away in time is let go.
  */
-final class StalkGoal extends Goal {
+public final class StalkGoal extends Goal {
 	private static final int WARNS_FOR = 35;
 	private static final double LETS_GO_BEYOND = 9;
 	private static final int BITES_EVERY = 25;
@@ -33,7 +33,7 @@ final class StalkGoal extends Goal {
 	private boolean warned;
 	private double side;
 
-	StalkGoal(WildAnimal animal, double creeping, double sprinting, double pounceWithin, SoundEvent warning) {
+	public StalkGoal(WildAnimal animal, double creeping, double sprinting, double pounceWithin, SoundEvent warning) {
 		this.animal = animal;
 		this.creeping = creeping;
 		this.sprinting = sprinting;

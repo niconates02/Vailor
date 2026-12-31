@@ -3,6 +3,7 @@ package com.vailor.wilds.infrastructure.pets.dogs;
 import com.vailor.wilds.domain.pets.Strays;
 import com.vailor.wilds.infrastructure.pets.PetAnimals;
 import java.util.List;
+import java.util.Optional;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -40,13 +41,16 @@ public final class StraySpawner {
 
 	/** One attempt at one place. Most fail, which is what keeps strays rare. */
 	public static void trySpawnNear(ServerLevel level, BlockPos near) {
+		placeNear(level, near).ifPresent(pos -> spawnAt(level, pos));
+	}
+
+	/** Somewhere on the ground around a player, if that is loaded. */
+	public static Optional<BlockPos> placeNear(ServerLevel level, BlockPos near) {
 		RandomSource random = level.getRandom();
 		int x = random.nextIntBetweenInclusive(NEAREST, FURTHEST) * (random.nextBoolean() ? 1 : -1);
 		int z = random.nextIntBetweenInclusive(NEAREST, FURTHEST) * (random.nextBoolean() ? 1 : -1);
 		BlockPos column = near.offset(x, 0, z);
-		if (level.hasChunkAt(column)) {
-			spawnAt(level, level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column));
-		}
+		return level.hasChunkAt(column) ? Optional.of(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column)) : Optional.empty();
 	}
 
 	/** Whether a stray came. */

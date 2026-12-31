@@ -1,6 +1,7 @@
 package com.vailor.wilds.client;
 
 import com.vailor.wilds.client.plants.WildsPlantsClient;
+import com.vailor.wilds.client.sandstorm.SandstormView;
 import com.vailor.wilds.infrastructure.WildsEntities;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
@@ -15,5 +16,6 @@ public final class WildsClient implements ClientModInitializer {
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, WildsEntities.THRUMHORN, ThrumhornRenderer::new);
 		WildAnimalsClient.register();
 		WildsPlantsClient.register();
+		SandstormView.register();
 	}
 }

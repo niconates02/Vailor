@@ -19,3 +19,10 @@ chameleon pets.ChameleonModel createLayer chameleon
 gecko pets.GeckoModel createLayer gecko_green
 guinea_pig pets.GuineaPigModel createLayer guinea_pig_tricolour collar=guinea_pig
 hamster pets.HamsterModel createLayer hamster_golden collar=hamster
+doberman pets.DogModel createDoberman doberman_black collar=doberman
+pomeranian pets.DogModel createPomeranian pomeranian_orange collar=pomeranian
+stabyhoun pets.DogModel createStabyhoun stabyhoun_black collar=stabyhoun
+husky pets.DogModel createHusky husky_grey collar=husky
+corgi pets.DogModel createCorgi corgi_red collar=corgi
+dachshund pets.DogModel createDachshund dachshund_red collar=dachshund
+greyhound pets.DogModel createGreyhound greyhound_fawn collar=greyhound

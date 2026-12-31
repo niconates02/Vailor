@@ -1,0 +1,6 @@
+{
+	"values": [
+		"minecraft:chicken",
+		{"id": "vailor_wilds:turkey", "required": false}
+	]
+}

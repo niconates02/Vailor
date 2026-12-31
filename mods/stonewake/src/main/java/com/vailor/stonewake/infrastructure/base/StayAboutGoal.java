@@ -10,8 +10,9 @@ import net.minecraft.world.phys.Vec3;
 
 /** With nothing to do it goes home, and takes a few steps there now and then. */
 public final class StayAboutGoal extends Goal {
-	private static final int STEPS_EVERY = 160;
 	private static final int TRIES_AGAIN_AFTER = 40;
+	/** Near the edge of its ground many a spot lies beyond it. */
+	private static final int SPOTS = 5;
 
 	private final Golem golem;
 	private int nextTry;
@@ -26,7 +27,7 @@ public final class StayAboutGoal extends Goal {
 		if (golem.order() != Order.HOME || !golem.isFree() || golem.tickCount < nextTry) {
 			return false;
 		}
-		return isAway() || golem.getRandom().nextInt(reducedTickDelay(STEPS_EVERY)) == 0;
+		return isAway() || golem.getRandom().nextInt(reducedTickDelay(golem.strollsEvery())) == 0;
 	}
 
 	private boolean isAway() {
@@ -46,9 +47,11 @@ public final class StayAboutGoal extends Goal {
 			golem.getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 1);
 			return;
 		}
-		Vec3 spot = LandRandomPos.getPos(golem, 4, 2);
-		if (spot != null && home.closerToCenterThan(spot, golem.staysWithin())) {
-			golem.stroll(spot);
+		for (int i = 0; i < SPOTS && golem.getNavigation().isDone(); i++) {
+			Vec3 spot = LandRandomPos.getPos(golem, golem.strollsAsFarAs(), 2);
+			if (spot != null && home.closerToCenterThan(spot, golem.staysWithin())) {
+				golem.stroll(spot);
+			}
 		}
 	}
 

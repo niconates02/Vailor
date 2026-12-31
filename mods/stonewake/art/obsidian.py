@@ -1,6 +1,6 @@
 """The nine horned obsidian golems, three looks for each size: python obsidian.py
 
-One table says where every box is and how it is painted. From it come the textures (entity/obsidian_golem/<look>.png and its glow)
+One table says where every box is and how it is painted. From it come the textures (entity/obsidian_golem/<look>.png, its glow, and the brighter one while it heals)
 and client/ObsidianGolemShapes.java, so that both always agree. Change them here, never there.
 Heights count up from the ground, z runs from the face backwards, x of a pair is the inner edge of the left one.
 """
@@ -17,7 +17,10 @@ HORN = [(52, 43, 71), (72, 61, 94), (94, 81, 119), (119, 104, 146), (147, 131, 1
 # Crying obsidian: the same glass with light deep inside it.
 WEEPING = [(14, 7, 25), (22, 11, 40), (32, 16, 58), (44, 22, 80), (58, 29, 106), (74, 38, 134), (92, 48, 162), (112, 62, 190), (134, 78, 214)]
 SOCKET, EYE, TEAR, SEAM, HALO = (8, 5, 13), (214, 186, 252), (156, 90, 228), (106, 52, 170), (54, 32, 88)
-SHINES = (EYE, TEAR, SEAM)
+# What shines in the dark, in the clear purple of the block, and what of that falls on the glass beside it.
+SHINES = {EYE: (238, 184, 255, 255), TEAR: (192, 98, 255, 255), SEAM: (140, 52, 232, 255), HALO: (86, 34, 156, 150)}
+# The same places while it heals, and the glass around them lights up too.
+HEALS = {EYE: (255, 246, 255, 255), TEAR: (226, 178, 255, 255), SEAM: (184, 112, 255, 255), HALO: (126, 74, 196, 170)}
 INKS = {"o": SOCKET, "E": EYE, "t": TEAR, "s": SEAM, "b": GLASS[7], "l": GLASS[6], "d": GLASS[1], "k": GLASS[0], "w": GLASS[8]}
 
 
@@ -141,27 +144,12 @@ def nose(key, w, h, d):
     return shade
 
 
-def fist(middle=3.4):
-    """Dark lines between the fingers, light on the knuckles."""
-    def material(key, w, h, d):
-        under = rock(middle)(key, w, h, d)
-
-        def shade(face, x, y, wide, tall):
-            if face in ("right", "left", "front", "back") and y >= tall // 2:
-                if x % 2 == 1 and x < wide - 1:
-                    return GLASS[0]
-                if y == tall // 2:
-                    return GLASS[7]
-            return under(face, x, y, wide, tall)
-        return shade
-    return material
-
-
 def rows(wide, *lines):
     """A drawing, each line in the middle of its row."""
     return " ".join(line.center(wide, ".") for line in lines)
 
 
+# Arms end plainly, without a fist, as those of the other golems do.
 # Each box: the limb it moves with, x, up, z, width, height, depth, material. "pair" boxes are there twice, mirrored.
 def both(limb, *rest):
     return (limb, True, *rest)
@@ -179,7 +167,7 @@ def kid():
     return [both("leg", .5, 0, -2, 3, 4, 4, rock(2.8)), one("body", -4, 4, -3, 8, 5, 6, drawn(rock(), front=belly, back=back)),
             one("head", -5, 9, -5, 10, 6, 9, drawn(rock(4), front=face)), one("head", -1, 9, -7, 2, 4, 2, nose), one("head", -1, 7, -5.5, 2, 2, 1, rock(5)),
             both("head", 5, 11, -1, 2, 2, 1, rock(3.2)), both("head", 2, 15, -2, 2, 2, 2, horn(0, .7)), both("head", 2.5, 17, -1.5, 1, 1, 1, horn(.9, 1)),
-            both("arm", 4, 4, -2, 3, 5, 4, rock(3)), both("arm", 4, 1.5, -2.5, 3, 3, 5, fist())]
+            both("arm", 4, 2, -2, 3, 7, 4, rock(3))]
 
 
 def cube():
@@ -190,7 +178,7 @@ def cube():
     return [both("leg", 1, 0, -2, 3, 3, 4, rock(2.8)), one("body", -6, 3, -5, 12, 10, 10, drawn(rock(3.8, 3.8), front=face, back=back, right=side)), one("body", -1.5, 5.5, -7, 3, 4, 2, nose),
             one("body", -5, 13, 0, 4, 1, 4, rock(4.4)), one("body", 1, 13, -3, 3, 1, 3, rock(4.6)),
             both("body", 6, 10, -2, 2, 2, 2, horn(0, .35, "out")), both("body", 7, 12, -2, 2, 2, 2, horn(.35, .8)), both("body", 7.5, 14, -1.5, 1, 1, 1, horn(.9, 1)),
-            both("arm", 6, 4, -1.5, 2, 4, 3, rock(3)), both("arm", 6, 2, -2, 3, 3, 4, fist())]
+            both("arm", 6, 2, -1.5, 2, 6, 3, rock(3))]
 
 
 def ramling():
@@ -200,7 +188,7 @@ def ramling():
     return [both("leg", .5, 0, -1.5, 3, 5, 3, rock(2.8)), one("body", -3.5, 5, -2.5, 7, 6, 5, drawn(rock(), front=chest)), one("body", -1, 7, 2.5, 2, 3, 1, rock(4.6)),
             one("head", -4, 11, -4, 8, 6, 7, drawn(rock(4), front=face)), one("head", -1, 11, -6, 2, 4, 2, nose),
             both("head", 3, 16, -1, 2, 2, 3, horn(0, .3)), both("head", 4, 13.5, 1, 2, 3, 2, horn(.3, .6, "down")), both("head", 4.2, 12.5, -2, 2, 2, 3, horn(.6, .9, "fore")), both("head", 4.7, 13, -4, 1, 1, 2, horn(.9, 1, "fore")),
-            both("arm", 3.5, 4, -1.5, 2, 7, 3, rock(3)), both("arm", 3.5, 1, -2, 3, 3, 4, fist())]
+            both("arm", 3.5, 1, -1.5, 2, 10, 3, rock(3))]
 
 
 def bull():
@@ -213,7 +201,7 @@ def bull():
     return [both("leg", 1, 0, -2, 4, 7, 5, rock(2.6)), one("body", -7, 7, -4, 14, 13, 9, drawn(rock(3.4, 4), front=chest, back=back)), one("body", -4, 20, 3, 8, 3, 3, rock(4.4)),
             one("body", -2, 15, 5, 4, 4, 2, rock(4.4)), one("head", -5.5, 19.5, -7, 11, 10, 10, drawn(rock(3.8, 3.8), front=face)), one("head", -1.5, 18.5, -9, 3, 6, 2, nose),
             both("head", 5.5, 25, -4, 3, 3, 3, horn(0, .3, "out")), both("head", 8.5, 25.5, -4, 3, 4, 3, horn(.3, .55)), both("head", 9, 29.5, -3.5, 2, 3, 2, horn(.55, .85)), both("head", 9, 32.5, -3, 1, 2, 1, horn(.9, 1)),
-            both("arm", 7, 8, -3.5, 4, 11, 6, rock(3)), both("arm", 7, 15.5, -4, 5, 4, 7, rock(4)), both("arm", 7, 2, -4, 5, 6, 7, fist())]
+            both("arm", 7, 2, -3.5, 4, 17, 6, rock(3)), both("arm", 7, 15.5, -4, 5, 4, 7, rock(4))]
 
 
 def stack():
@@ -225,7 +213,7 @@ def stack():
     return [both("leg", 1, 0, -3.5, 5, 2, 7, rock(2.4)), one("body", -7, 2, -6, 14, 9, 12, drawn(rock(3, 4), front=skirt, back=back)), one("body", -6, 11, -5, 12, 8, 10, drawn(rock(3.6, 4), front=chest)),
             one("head", -5.5, 19, -5.5, 11, 9, 10, drawn(rock(3.9, 3.8), front=face)), one("head", -1.5, 19, -7.5, 3, 6, 2, nose), one("head", -2, 28, -3, 4, 1, 6, rock(4.8)),
             both("head", 5, 25, -3, 3, 3, 3, horn(0, .25)), both("head", 5.5, 26.5, 0, 3, 3, 4, horn(.25, .55, "back")), both("head", 6, 28.5, 3, 2, 2, 4, horn(.55, .8, "back")), both("head", 6.5, 30, 6, 1, 2, 2, horn(.85, 1)),
-            both("arm", 6, 10, -2, 3, 8, 4, rock(3.2)), both("arm", 6, 6, -2.5, 4, 5, 5, fist())]
+            both("arm", 6, 6, -2, 3, 12, 4, rock(3.2))]
 
 
 def ram():
@@ -238,7 +226,7 @@ def ram():
             one("body", -3, 21, 1, 6, 2, 4, rock(4.4)), one("head", -4.5, 20, -6, 9, 8, 8, drawn(rock(3.9), front=face)), one("head", -1.5, 19.5, -8, 3, 5, 2, nose),
             both("head", 3.5, 26, -4, 3, 3, 4, horn(0, .2)), both("head", 5, 25, 0, 3, 3, 3, horn(.2, .4, "back")), both("head", 5.5, 22, 1, 3, 3, 3, horn(.4, .55, "down")),
             both("head", 6, 20.5, -3, 2, 2, 5, horn(.55, .8, "fore")), both("head", 6, 21, -6, 2, 2, 3, horn(.8, .9, "fore")), both("head", 6.5, 23, -6, 1, 2, 1, horn(.95, 1)),
-            both("arm", 7, 13, -3.5, 5, 8, 7, drawn(rock(3.9), right=plate)), both("arm", 7, 7, -2.5, 4, 6, 5, rock(2.8)), both("arm", 7, 2, -3, 5, 5, 6, fist())]
+            both("arm", 7, 13, -3.5, 5, 8, 7, drawn(rock(3.9), right=plate)), both("arm", 7, 2, -2.5, 4, 11, 5, rock(2.8))]
 
 
 def longhorn():
@@ -260,7 +248,7 @@ def longhorn():
             one("head", -5, 33, -7, 10, 11, 9, drawn(rock(3.8, 4), front=face)), one("head", -5.5, 41, -7.5, 11, 2, 3, rock(5)), one("head", -1.5, 33, -9, 3, 6, 2, nose),
             both("head", 4.5, 38.5, -4, 5, 4, 4, horn(0, .25, "out")), both("head", 9.5, 39, -4, 4, 4, 4, horn(.25, .45, "out")), both("head", 12.5, 41, -3.5, 3, 4, 3, horn(.45, .65)), both("head", 13.5, 45, -3, 2, 4, 2, horn(.65, .9)),
             both("head", 13.5, 49, -2.5, 1, 2, 1, horn(.95, 1)),
-            both("arm", 9, 12, -3.5, 5, 21, 7, rock(3.1, 4)), both("arm", 9, 27, -4.5, 6, 7, 9, rock(4)), both("arm", 9, 4, -4, 6, 9, 8, fist())]
+            both("arm", 9, 4, -3.5, 5, 29, 7, rock(3.1, 4)), both("arm", 9, 27, -4.5, 6, 7, 9, rock(4))]
 
 
 def yoke():
@@ -279,7 +267,7 @@ def yoke():
             one("head", -6, 26, -14, 12, 10, 10, drawn(rock(3.8, 4), front=face)), one("head", -1.5, 25, -16, 3, 6, 2, nose),
             both("head", 4, 34, -11, 5, 4, 5, horn(0, .2)), both("head", 6.5, 32, -7, 5, 5, 4, horn(.2, .35, "back")), both("head", 7, 27, -7, 5, 5, 4, horn(.35, .5, "down")), both("head", 7.5, 24, -11, 4, 4, 6, horn(.5, .7, "fore")),
             both("head", 7.5, 24.5, -15, 3, 3, 4, horn(.7, .9, "fore")), both("head", 8, 27.5, -15, 2, 3, 2, horn(.9, 1)),
-            both("arm", 9, 17, -6, 11, 13, 12, drawn(rock(3.7, 4.2), right=slab)), both("arm", 10, 9, -4.5, 7, 8, 9, rock(2.8)), both("arm", 9.5, 2, -5, 8, 8, 10, fist())]
+            both("arm", 9, 17, -6, 11, 13, 12, drawn(rock(3.7, 4.2), right=slab)), both("arm", 10, 2, -4.5, 7, 15, 9, rock(2.8))]
 
 
 def demon():
@@ -294,7 +282,7 @@ def demon():
             one("body", -1, 28, 5, 2, 4, 3, rock(4.6)), one("body", -1, 23, 5, 2, 3, 2, rock(4.4)),
             one("head", -5, 32, -7, 10, 10, 9, drawn(rock(3.8, 4), front=face)), one("head", -1.5, 33, -9, 3, 5, 2, nose), one("head", -3, 30, -7, 6, 2, 5, rock(3.4)),
             both("head", 2.5, 41, -5, 4, 5, 4, horn(0, .25)), both("head", 5, 45, -4.5, 4, 5, 4, horn(.25, .5)), both("head", 6.5, 49.5, -3.5, 3, 5, 3, horn(.5, .7)), both("head", 6, 54, -2.5, 2, 4, 2, horn(.7, .9)), both("head", 5.5, 57.5, -2, 1, 2, 1, horn(.95, 1)),
-            both("arm", 9, 25, -5, 7, 10, 10, rock(3.9, 4)), both("arm", 11, 35, -1, 3, 4, 3, horn(.1, .6)), both("arm", 12, 39, 0, 1, 2, 1, horn(.8, 1)), both("arm", 10, 12, -3, 5, 13, 6, rock(2.9)), both("arm", 9.5, 3, -4, 6, 9, 8, fist())]
+            both("arm", 9, 25, -5, 7, 10, 10, rock(3.9, 4)), both("arm", 11, 35, -1, 3, 4, 3, horn(.1, .6)), both("arm", 12, 39, 0, 1, 2, 1, horn(.8, 1)), both("arm", 10, 3, -3, 5, 22, 6, rock(2.9))]
 
 
 # Where its limbs hang: hips and shoulders up from the ground, the neck up and back; how far it raises an arm past its horns;
@@ -368,16 +356,19 @@ def textures():
     for look in LOOKS:
         parts = look()
         spots, size = packed(look.__name__, parts)
-        img, glow = Image.new("RGBA", size), Image.new("RGBA", size)
+        img, glow, heal = (Image.new("RGBA", size) for _ in range(3))
         for part, (u, v), paint in zip(parts, spots, painted(look.__name__, parts)):
             box(img, u, v, *part[5:8], paint)
         for y in range(size[1]):
             for x in range(size[0]):
                 colour = img.getpixel((x, y))
                 if colour[3] and colour[:3] in SHINES:
-                    glow.putpixel((x, y), (*colour[:3], 190))
+                    glow.putpixel((x, y), SHINES[colour[:3]])
+                if colour[3] and colour[:3] in HEALS:
+                    heal.putpixel((x, y), HEALS[colour[:3]])
         save(img, f"entity/obsidian_golem/{look.__name__}.png")
         save(glow, f"entity/obsidian_golem/{look.__name__}_glow.png")
+        save(heal, f"entity/obsidian_golem/{look.__name__}_heal.png")
 
 
 if __name__ == "__main__":

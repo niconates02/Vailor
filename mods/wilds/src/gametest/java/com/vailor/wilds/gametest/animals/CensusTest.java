@@ -87,6 +87,43 @@ public class CensusTest {
 		});
 	}
 
+	/** Who lives along the coasts and in the open sea. Ask for {@code census_test_seas*}. */
+	@GameTest(maxTicks = WATCHED_FOR + 200, environment = Animals.DAY)
+	public void seasAndShores(GameTestHelper helper) {
+		if (!isAskedFor()) {
+			helper.succeed();
+			return;
+		}
+		ServerLevel real = real(helper);
+		List<Place> places = new ArrayList<>();
+		for (var key : List.of(Biomes.BEACH, Biomes.STONY_SHORE, Biomes.OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_OCEAN, Biomes.LUKEWARM_OCEAN)) {
+			places.addAll(places(real, key.identifier().getPath(), biome -> biome.is(key), 2));
+		}
+		List<TestPlayer> players = places.stream().map(place -> visit(helper, real, place.pos)).toList();
+		for (int minute : new int[] {1, 3, 5}) {
+			helper.runAfterDelay(minute * 1200L, () -> count(real, places, players, minute));
+		}
+		helper.runAfterDelay(WATCHED_FOR + 40, () -> {
+			players.forEach(TestPlayer::leave);
+			helper.succeed();
+		});
+	}
+
+	private static List<Place> places(ServerLevel level, String name, Predicate<Holder<Biome>> wantedLand, int wanted) {
+		NoiseBiomeResolver biomes = resolver(level);
+		List<Place> found = new ArrayList<>();
+		for (int x = -6000; x < 6000 && found.size() < wanted; x += 48) {
+			for (int z = -6000; z < 6000 && found.size() < wanted; z += 48) {
+				BlockPos pos = new BlockPos(x, level.getSeaLevel(), z);
+				if (far(found, pos) && wantedLand.test(biomes.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(63), QuartPos.fromBlock(z)))
+						&& wantedLand.test(biomes.getNoiseBiome(QuartPos.fromBlock(x + 8), QuartPos.fromBlock(63), QuartPos.fromBlock(z)))) {
+					found.add(new Place(name, pos));
+				}
+			}
+		}
+		return found;
+	}
+
 	private static ServerLevel real(GameTestHelper helper) {
 		var server = helper.getLevel().getServer();
 		server.getPlayerList().setViewDistance(VIEW);

@@ -9,6 +9,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
 
 /** Where the larger and colder of the sea's animals may appear. */
 final class OceanSpawning {
@@ -16,6 +17,7 @@ final class OceanSpawning {
 	static final SpawnPlacementType ON_SHORE = (level, pos, type) -> Waters.isDryGround(level, pos.below());
 	private static final int WHALE_DEPTH = 14;
 	private static final int SHALLOW = 12;
+	private static final double FAMILIES_APART = 80;
 
 	private OceanSpawning() {
 	}
@@ -26,8 +28,18 @@ final class OceanSpawning {
 		if (EntitySpawnReason.isSpawner(reason)) {
 			return Spawning.inOpenSea(type, level, reason, pos, random);
 		}
-		return random.nextInt(3) == 0 && Waters.isWater(level, pos.below(WHALE_DEPTH)) && Waters.isWater(level, pos.above(3))
-				&& Spawning.inOpenSea(type, level, reason, pos, random);
+		return random.nextInt(3) == 0 && isDeep(level, pos) && Spawning.inOpenSea(type, level, reason, pos, random);
+	}
+
+	private static boolean isDeep(ServerLevelAccessor level, BlockPos pos) {
+		return Waters.isWater(level, pos.below(WHALE_DEPTH)) && Waters.isWater(level, pos.above(3));
+	}
+
+	/** As deep, but every try counts: counted in real seas, one in three left it unseen. Never two families together. */
+	static boolean overSquid(EntityType<? extends Animal> type, ServerLevelAccessor level, EntitySpawnReason reason,
+			BlockPos pos, RandomSource random) {
+		return Spawning.inOpenSea(type, level, reason, pos, random) && (EntitySpawnReason.isSpawner(reason) || isDeep(level, pos)
+				&& level.getEntitiesOfClass(SpermWhale.class, new AABB(pos).inflate(FAMILIES_APART), whale -> whale.tickCount > 2).isEmpty());
 	}
 
 	/** In open sea, but two tries in three fail: the lowest weight is still a lot where few others live. */

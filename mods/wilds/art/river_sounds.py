@@ -45,6 +45,23 @@ if __name__ == "__main__":
     save("snapping_turtle", "hurt", noise(0.35, 6, 0.01, 0.22, 0.4, 34), 0.5)
     save("snapping_turtle", "death", add(noise(1.2, 7, 0.02, 0.9, 0.3, 14), 0.3 * ms.voice(1.0, [130, 90, 50], DEEP, 0.03, 0.7)), 0.5)
 
+    def mumble(pitch, count):
+        return add(*[after(0.17 * n, ms.voice(0.2, [pitch, pitch * 1.25, pitch * 0.9], CLEAR, 0.03, 0.1, 0.06, 0.35, 32)) for n in range(count)])
+    save("beaver", "mumble1", mumble(300, 3), 0.4)
+    save("beaver", "mumble2", mumble(260, 4), 0.4)
+    for i in range(2):
+        save("beaver", f"gnaw{i + 1}", add(*[after(0.085 * n, add(0.8 * snap(0.006, 0.07, 0.2), 0.35 * noise(0.06, 5, 0.004, 0.04))) for n in range(7 + i)]), 0.45)
+    save("beaver", "slap", add(snap(0.03, 0.4, 1.2), 0.6 * noise(0.5, 6, 0.005, 0.3, 0.2, 20)), 0.85)
+    save("beaver", "hurt", ms.voice(0.35, [480, 640, 380], CLEAR, 0.01, 0.18, 0.12, 0.45, 44), 0.55)
+    save("beaver", "death", ms.voice(1.0, [460, 340, 220, 140], CLEAR, 0.02, 0.6, 0.12, 0.4, 28), 0.55)
+
+    def whistle(count, gap):
+        return add(*[after(gap * n, ms.voice(0.13, [2700, 3100, 2500], CLEAR, 0.006, 0.07, 0.03, 0.15, 60)) for n in range(count)])
+    save("kingfisher", "call1", whistle(2, 0.2), 0.35)
+    save("kingfisher", "call2", whistle(5, 0.12), 0.35)
+    save("kingfisher", "hurt", ms.voice(0.22, [2500, 2900, 1900], CLEAR, 0.005, 0.13, 0.12, 0.3, 60), 0.45)
+    save("kingfisher", "death", ms.voice(0.7, [2500, 1800, 1100, 700], CLEAR, 0.01, 0.45, 0.1, 0.3, 36), 0.45)
+
     for fish, weight in (("catfish", 1.0), ("piranha", 0.5)):
         save(fish, "hurt", add(noise(0.25, 10, 0.01, 0.18), weight * 0.5 * snap(0.01, 0.2)), 0.5)
         save(fish, "death", add(noise(0.6, 14, 0.01, 0.45, 0.3, 12), weight * 0.5 * snap(0.02, 0.3)), 0.5)

@@ -1,0 +1,7 @@
+# output name, model class, layer method, texture
+coyote dryland.WildDogModel createCoyote coyote young=0.5
+coyote_red dryland.WildDogModel createCoyote coyote_red young=0.5
+jackal dryland.WildDogModel createJackal jackal young=0.5
+jackal_black dryland.WildDogModel createJackal jackal_black young=0.5
+bighorn dryland.BighornModel createLayer bighorn young=0.5:bighorn_lamb
+bighorn_ewe dryland.BighornModel createLayer bighorn_ewe young=0.5:bighorn_lamb variant=1

@@ -53,6 +53,9 @@ import org.jspecify.annotations.Nullable;
 public class Deer extends WildAnimal implements HerdAnimal, Gestures.Owner {
 	public static final int STAG = 0;
 	public static final int DOE = 1;
+	/** Those of the autumn woods. Their stags carry the largest antlers. */
+	public static final int AUTUMN_STAG = 2;
+	public static final int AUTUMN_DOE = 3;
 	private static final double BOLDNESS = 0.15;
 	private static final Habits HABITS = Habits.active(DailyRhythm.DAWN_AND_DUSK);
 	private static final TagKey<Item> FOOD = AnimalType.itemTag("deer_food");
@@ -110,7 +113,7 @@ public class Deer extends WildAnimal implements HerdAnimal, Gestures.Owner {
 	}
 
 	public boolean isStag() {
-		return variant() == STAG;
+		return variant() == STAG || variant() == AUTUMN_STAG;
 	}
 
 	/** Whom it is locking antlers with. Server only. */
@@ -120,7 +123,11 @@ public class Deer extends WildAnimal implements HerdAnimal, Gestures.Owner {
 
 	@Override
 	protected int chooseVariant(ServerLevelAccessor level, RandomSource random) {
-		return random.nextInt(3) == 0 ? STAG : DOE;
+		boolean stag = random.nextInt(3) == 0;
+		if (Autumn.isAt(level, blockPosition())) {
+			return stag ? AUTUMN_STAG : AUTUMN_DOE;
+		}
+		return stag ? STAG : DOE;
 	}
 
 	@Override

@@ -16,14 +16,20 @@ public final class Looks {
 	public static final RenderStateDataKey<Float> CHEER = RenderStateDataKey.create(() -> "vailor_refrain:cheer");
 	private static final Identifier WIDE_AWAKE = RefrainMod.id("textures/entity/allay/gray_awake.png");
 	private static final Map<Color, Identifier> TEXTURES = new EnumMap<>(Color.class);
+	private static final Map<Color, Identifier> GLOWS = new EnumMap<>(Color.class);
 
 	static {
 		for (Color color : Color.values()) {
 			TEXTURES.put(color, RefrainMod.id("textures/entity/allay/" + color.id() + ".png"));
+			GLOWS.put(color, RefrainMod.id("textures/entity/allay/" + color.id() + "_glow.png"));
 		}
 	}
 
 	private Looks() {
+	}
+
+	public static Identifier glow(Color color) {
+		return GLOWS.get(color);
 	}
 
 	public static Identifier texture(Color color, @Nullable Float cheer) {

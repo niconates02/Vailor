@@ -8,10 +8,15 @@ import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -80,11 +85,12 @@ public final class PlantBehaviourTest {
 				new Home(Blocks.GRASS_BLOCK, Blocks.SAND, WildsPlants.LAVENDER, WildsPlants.BLUEBELL, WildsPlants.HEATHER,
 						WildsPlants.MOTH_ORCHID, WildsPlants.TIGER_ORCHID, WildsPlants.GHOST_PIPE, WildsPlants.FOXGLOVE,
 						WildsPlants.FIREWEED, WildsPlants.RED_HOT_POKER, WildsPlants.BIRD_OF_PARADISE, WildsPlants.CLOVER,
-						WildsPlants.BRACKEN, WildsPlants.GORSE, WildsPlants.DOG_ROSE, WildsPlants.HYDRANGEA,
+						WildsPlants.BRACKEN, WildsPlants.AUTUMN_FERN, WildsPlants.GORSE, WildsPlants.DOG_ROSE, WildsPlants.HYDRANGEA,
 						WildsPlants.FLY_AGARIC, WildsPlants.INK_CAP),
 				new Home(Blocks.SAND, Blocks.STONE, WildsPlants.DESERT_MARIGOLD, WildsPlants.ALOE, WildsPlants.PRICKLY_PEAR,
 						WildsPlants.TUMBLEWEED),
 				new Home(Blocks.STONE, Blocks.SAND, WildsPlants.EDELWEISS, WildsPlants.MOSS_CAMPION, WildsPlants.FOXFIRE),
+				new Home(Blocks.MUD, Blocks.STONE, WildsPlants.CRANBERRY),
 				new Home(Blocks.SNOW_BLOCK, Blocks.STONE, WildsPlants.SNOWDROP))) {
 			for (Block plant : home.plants()) {
 				String name = BuiltInRegistries.BLOCK.getKey(plant).getPath();
@@ -109,14 +115,18 @@ public final class PlantBehaviourTest {
 		ServerLevel level = helper.getLevel();
 		BlockPos pos = helper.absolutePos(SPOT);
 		floor(helper, Blocks.DIRT);
-		for (Block floating : List.of(WildsPlants.WATER_LETTUCE, WildsPlants.LOTUS, WildsPlants.DUCKWEED, WildsPlants.SARGASSUM)) {
+		for (Block floating : List.of(WildsPlants.WATER_LETTUCE, WildsPlants.LOTUS, WildsPlants.DUCKWEED, WildsPlants.SARGASSUM,
+				WildsPlants.RED_DRIFTING_LEAVES, WildsPlants.ORANGE_DRIFTING_LEAVES, WildsPlants.YELLOW_DRIFTING_LEAVES)) {
 			check(helper, !survives(helper, floating, Blocks.DIRT), floating + " floats on dirt");
 			check(helper, survives(helper, floating, Blocks.WATER), floating + " sinks");
 		}
 		helper.setBlock(SPOT.below(), Blocks.DIRT);
-		check(helper, !WildsPlants.CATTAIL.defaultBlockState().canSurvive(level, pos), "cattail grew on dry land");
-		helper.setBlock(SPOT.below().north(), Blocks.WATER);
-		check(helper, WildsPlants.CATTAIL.defaultBlockState().canSurvive(level, pos), "cattail died on the bank");
+		for (Block cattail : List.of(WildsPlants.CATTAIL, WildsPlants.AUTUMN_CATTAIL)) {
+			helper.setBlock(SPOT.below().north(), Blocks.DIRT);
+			check(helper, !cattail.defaultBlockState().canSurvive(level, pos), cattail + " grew on dry land");
+			helper.setBlock(SPOT.below().north(), Blocks.WATER);
+			check(helper, cattail.defaultBlockState().canSurvive(level, pos), cattail + " died on the bank");
+		}
 
 		helper.setBlock(SPOT, WildsPlants.PONDWEED);
 		check(helper, level.getFluidState(pos).isFull(), "pondweed is not under water");
@@ -138,11 +148,13 @@ public final class PlantBehaviourTest {
 	@GameTest(structure = FIELD)
 	public void plantsDropWhatTheyShould(GameTestHelper helper) {
 		for (Block plant : List.of(WildsPlants.LAVENDER, WildsPlants.GORSE, WildsPlants.MOSS_CAMPION, WildsPlants.LOTUS,
-				WildsPlants.INK_CAP, WildsPlants.FOXGLOVE, WildsPlants.CATTAIL, WildsPlants.ALOE)) {
+				WildsPlants.INK_CAP, WildsPlants.FOXGLOVE, WildsPlants.CATTAIL, WildsPlants.ALOE,
+				WildsPlants.AUTUMN_CATTAIL, WildsPlants.CRANBERRY, WildsPlants.RED_DRIFTING_LEAVES, WildsPlants.ORANGE_DRIFTING_LEAVES,
+				WildsPlants.YELLOW_DRIFTING_LEAVES)) {
 			check(helper, count(drops(helper, plant.defaultBlockState(), Items.AIR), plant.asItem()) == 1, "no drop from " + plant);
 		}
 		for (Block plant : List.of(WildsPlants.BRACKEN, WildsPlants.IVY, WildsPlants.HONEYSUCKLE, WildsPlants.SEA_LETTUCE,
-				WildsPlants.PONDWEED, WildsPlants.TUMBLEWEED)) {
+				WildsPlants.PONDWEED, WildsPlants.TUMBLEWEED, WildsPlants.AUTUMN_FERN)) {
 			check(helper, count(drops(helper, plant.defaultBlockState(), Items.AIR), plant.asItem()) == 0, plant + " needs no shears");
 			check(helper, count(drops(helper, plant.defaultBlockState(), Items.SHEARS), plant.asItem()) == 1, "shears failed on " + plant);
 		}
@@ -178,7 +190,7 @@ public final class PlantBehaviourTest {
 	@GameTest(structure = FIELD)
 	public void boneMealSpreadsPlants(GameTestHelper helper) {
 		floor(helper, Blocks.GRASS_BLOCK);
-		for (Block plant : List.of(WildsPlants.CLOVER, WildsPlants.HYDRANGEA, WildsPlants.INK_CAP)) {
+		for (Block plant : List.of(WildsPlants.CLOVER, WildsPlants.HYDRANGEA, WildsPlants.INK_CAP, WildsPlants.AUTUMN_FERN)) {
 			helper.setBlock(SPOT, plant);
 			check(helper, boneMeal(helper, SPOT), "bone meal ignored " + plant);
 			long grown = BlockPos.betweenClosedStream(SPOT.offset(-3, 0, -3), SPOT.offset(3, 0, 3))
@@ -194,16 +206,81 @@ public final class PlantBehaviourTest {
 
 	@GameTest(structure = FIELD)
 	public void ripePlantsArePickedAndRipenAgain(GameTestHelper helper) {
-		floor(helper, Blocks.SAND);
-		helper.setBlock(SPOT, WildsPlants.ALOE);
+		picksAndRipens(helper, WildsPlants.ALOE, WildsPlants.ALOE_LEAF, Blocks.SAND);
+	}
+
+	@GameTest(structure = FIELD)
+	public void cranberriesArePickedLikeSweetBerriesButDoNotPrick(GameTestHelper helper) {
+		helper.setBlock(12, 0, 4, Blocks.GRASS_BLOCK);
+		helper.setBlock(12, 1, 4, WildsPlants.CRANBERRY.defaultBlockState().setValue(PickablePlantBlock.RIPE, true));
+		Mob walker = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(12, 1, 4));
+		helper.onEachTick(() -> {
+			walker.setDeltaMovement(helper.getTick() % 2 == 0 ? 0.05 : -0.05, 0, 0);
+			check(helper, walker.getHealth() == walker.getMaxHealth(), "the bush pricks");
+		});
+		ItemStack berries = new ItemStack(WildsPlants.CRANBERRIES);
+		check(helper, berries.has(DataComponents.FOOD) && berries.has(DataComponents.COMPOSTABLE), "not edible, or no compost");
+		check(helper, berries.is(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "foods/berry"))), "not listed as a berry");
+		picksAndRipens(helper, WildsPlants.CRANBERRY, WildsPlants.CRANBERRIES, Blocks.GRASS_BLOCK);
+	}
+
+	/** Swimmers and boats go through leaves on the water, and the leaves stay. */
+	@GameTest(structure = FIELD, maxTicks = 200)
+	public void aBoatGlidesOverDriftingLeaves(GameTestHelper helper) {
+		for (int x = 0; x < 20; x++) {
+			for (int z = 2; z < 9; z++) {
+				boolean edge = x == 0 || x == 19 || z == 2 || z == 8;
+				helper.setBlock(x, 0, z, Blocks.STONE);
+				helper.setBlock(x, 1, z, edge ? Blocks.STONE : Blocks.WATER);
+			}
+		}
+		for (int z = 3; z < 8; z++) {
+			helper.setBlock(8, 2, z, WildsPlants.RED_DRIFTING_LEAVES);
+			helper.setBlock(9, 2, z, WildsPlants.YELLOW_DRIFTING_LEAVES);
+		}
+		check(helper, helper.getBlockState(new BlockPos(8, 2, 5)).getCollisionShape(helper.getLevel(), helper.absolutePos(new BlockPos(8, 2, 5))).isEmpty(),
+				"the leaves are solid");
+		check(helper, !boneMeal(helper, new BlockPos(8, 2, 5)), "dead leaves grew");
+		var boat = helper.spawn(EntityTypes.OAK_BOAT, new BlockPos(4, 2, 5));
+		int beyond = helper.absolutePos(new BlockPos(13, 2, 5)).getX();
+		helper.onEachTick(() -> boat.setDeltaMovement(0.2, boat.getDeltaMovement().y, 0));
+		helper.succeedWhen(() -> {
+			check(helper, boat.getX() > beyond, "the boat is stuck at " + boat.position());
+			for (int z = 3; z < 8; z++) {
+				helper.assertBlockPresent(WildsPlants.RED_DRIFTING_LEAVES, new BlockPos(8, 2, z));
+				helper.assertBlockPresent(WildsPlants.YELLOW_DRIFTING_LEAVES, new BlockPos(9, 2, z));
+			}
+		});
+	}
+
+	@GameTest(structure = FIELD)
+	public void anAutumnFernFollowsTheFern(GameTestHelper helper) {
+		BlockState fern = WildsPlants.AUTUMN_FERN.defaultBlockState();
+		check(helper, fern.canBeReplaced() == Blocks.FERN.defaultBlockState().canBeReplaced(), "cannot be built over");
+		for (var tag : List.of(BlockTags.EDIBLE_FOR_SHEEP, BlockTags.REPLACEABLE, BlockTags.REPLACEABLE_BY_TREES,
+				BlockTags.REPLACEABLE_BY_MUSHROOMS, BlockTags.WASHED_AWAY_BY_FLUIDS)) {
+			check(helper, fern.is(tag) && Blocks.FERN.defaultBlockState().is(tag), "differs from the fern in " + tag);
+		}
+		int seeds = 0;
+		for (int i = 0; i < 1000; i++) {
+			seeds += count(drops(helper, fern, Items.AIR), Items.WHEAT_SEEDS);
+		}
+		// One in eight: 125 expected.
+		check(helper, seeds > 70 && seeds < 190, seeds + " seeds from 1000 ferns");
+		helper.succeed();
+	}
+
+	private static void picksAndRipens(GameTestHelper helper, Block plant, Item crop, Block ground) {
+		floor(helper, ground);
+		helper.setBlock(SPOT, plant);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		helper.useBlock(SPOT, player);
-		helper.assertItemEntityNotPresent(WildsPlants.ALOE_LEAF, SPOT, 2);
-		check(helper, boneMeal(helper, SPOT), "bone meal does not ripen aloe");
+		helper.assertItemEntityNotPresent(crop, SPOT, 2);
+		check(helper, boneMeal(helper, SPOT), "bone meal does not ripen " + plant);
 		helper.assertBlockProperty(SPOT, PickablePlantBlock.RIPE, true);
-		check(helper, !boneMeal(helper, SPOT), "bone meal is wasted on ripe aloe");
+		check(helper, !boneMeal(helper, SPOT), "bone meal is wasted on ripe " + plant);
 		helper.useBlock(SPOT, player);
-		helper.assertItemEntityPresent(WildsPlants.ALOE_LEAF, SPOT, 2);
+		helper.assertItemEntityPresent(crop, SPOT, 2);
 		helper.assertBlockProperty(SPOT, PickablePlantBlock.RIPE, false);
 		helper.setBlock(SPOT.above(2), Blocks.GLOWSTONE);
 		helper.startSequence().thenIdle(5).thenExecute(() -> {
@@ -349,7 +426,7 @@ public final class PlantBehaviourTest {
 	@GameTest(structure = FIELD)
 	public void flowersGoInPots(GameTestHelper helper) {
 		helper.setBlock(SPOT.below(), Blocks.STONE);
-		for (Block plant : List.of(WildsPlants.LAVENDER, WildsPlants.ALOE, WildsPlants.FLY_AGARIC, WildsPlants.HYDRANGEA)) {
+		for (Block plant : List.of(WildsPlants.LAVENDER, WildsPlants.ALOE, WildsPlants.FLY_AGARIC, WildsPlants.HYDRANGEA, WildsPlants.AUTUMN_FERN)) {
 			helper.setBlock(SPOT, Blocks.FLOWER_POT);
 			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(plant));

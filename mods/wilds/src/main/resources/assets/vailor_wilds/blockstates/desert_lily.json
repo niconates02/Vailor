@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"bloom=0": {
+			"model": "vailor_wilds:block/desert_lily_shut"
+		},
+		"bloom=1": {
+			"model": "vailor_wilds:block/desert_lily"
+		},
+		"bloom=2": {
+			"model": "vailor_wilds:block/desert_lily"
+		},
+		"bloom=3": {
+			"model": "vailor_wilds:block/desert_lily"
+		},
+		"bloom=4": {
+			"model": "vailor_wilds:block/desert_lily"
+		}
+	}
+}

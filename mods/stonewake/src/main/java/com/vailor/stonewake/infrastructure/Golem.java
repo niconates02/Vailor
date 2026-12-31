@@ -185,6 +185,16 @@ public abstract class Golem extends AbstractGolem implements OwnableEntity, Cont
 		return 6;
 	}
 
+	/** How far it walks at once with nothing to do. */
+	public int strollsAsFarAs() {
+		return 4;
+	}
+
+	/** Ticks it stands between two strolls, more or less. */
+	public int strollsEvery() {
+		return 160;
+	}
+
 	/** A few steps for no reason. */
 	public void stroll(Vec3 to) {
 		getNavigation().moveTo(to.x, to.y, to.z, 0.7);

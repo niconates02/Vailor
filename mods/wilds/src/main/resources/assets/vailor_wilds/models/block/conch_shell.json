@@ -1,0 +1,204 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_wilds:block/conch_shell",
+		"skin": "vailor_wilds:block/conch_shell"
+	},
+	"elements": [
+		{
+			"from": [
+				4,
+				0,
+				5
+			],
+			"to": [
+				9,
+				4.5,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#skin"
+				},
+				"south": {
+					"texture": "#skin"
+				},
+				"east": {
+					"texture": "#skin"
+				},
+				"west": {
+					"texture": "#skin"
+				},
+				"up": {
+					"texture": "#skin"
+				},
+				"down": {
+					"texture": "#skin"
+				}
+			}
+		},
+		{
+			"from": [
+				2.5,
+				0,
+				6
+			],
+			"to": [
+				4,
+				3,
+				10
+			],
+			"faces": {
+				"north": {
+					"texture": "#skin"
+				},
+				"south": {
+					"texture": "#skin"
+				},
+				"east": {
+					"texture": "#skin"
+				},
+				"west": {
+					"texture": "#skin"
+				},
+				"up": {
+					"texture": "#skin"
+				},
+				"down": {
+					"texture": "#skin"
+				}
+			}
+		},
+		{
+			"from": [
+				9,
+				0.5,
+				5.75
+			],
+			"to": [
+				11,
+				4,
+				10.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#skin"
+				},
+				"south": {
+					"texture": "#skin"
+				},
+				"east": {
+					"texture": "#skin"
+				},
+				"west": {
+					"texture": "#skin"
+				},
+				"up": {
+					"texture": "#skin"
+				},
+				"down": {
+					"texture": "#skin"
+				}
+			}
+		},
+		{
+			"from": [
+				11,
+				1,
+				6.5
+			],
+			"to": [
+				12.5,
+				3.25,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#skin"
+				},
+				"south": {
+					"texture": "#skin"
+				},
+				"east": {
+					"texture": "#skin"
+				},
+				"west": {
+					"texture": "#skin"
+				},
+				"up": {
+					"texture": "#skin"
+				},
+				"down": {
+					"texture": "#skin"
+				}
+			}
+		},
+		{
+			"from": [
+				12.5,
+				1.5,
+				7.25
+			],
+			"to": [
+				13.75,
+				2.5,
+				8.75
+			],
+			"faces": {
+				"north": {
+					"texture": "#skin"
+				},
+				"south": {
+					"texture": "#skin"
+				},
+				"east": {
+					"texture": "#skin"
+				},
+				"west": {
+					"texture": "#skin"
+				},
+				"up": {
+					"texture": "#skin"
+				},
+				"down": {
+					"texture": "#skin"
+				}
+			}
+		},
+		{
+			"from": [
+				3.5,
+				0,
+				4
+			],
+			"to": [
+				8,
+				2.5,
+				5
+			],
+			"faces": {
+				"north": {
+					"texture": "#skin",
+					"uv": [
+						0,
+						12,
+						6,
+						16
+					]
+				},
+				"east": {
+					"texture": "#skin"
+				},
+				"west": {
+					"texture": "#skin"
+				},
+				"up": {
+					"texture": "#skin"
+				},
+				"down": {
+					"texture": "#skin"
+				}
+			}
+		}
+	]
+}

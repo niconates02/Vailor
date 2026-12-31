@@ -64,7 +64,7 @@ public final class RiverAnimals {
 			.register();
 	public static final EntityType<SnappingTurtle> SNAPPING_TURTLE =
 			AnimalType.of("snapping_turtle", SnappingTurtle::new, MobCategory.CREATURE)
-					.sized(0.9F, 0.45F, 0.3F)
+					.sized(1.2F, 0.5F, 0.3F)
 					.attributes(SnappingTurtle.createAttributes())
 					.placed(Spawning.ON_LAND_OR_IN_WATER, RiverSpawning.onTheBanksOf("snapping_turtle", 2))
 					.spawning(2, 1, 1)
@@ -82,6 +82,20 @@ public final class RiverAnimals {
 			.attributes(Piranha.createAttributes())
 			.placed(Spawning.IN_WATER, RiverSpawning.inTheWatersOf("piranha", Piranha.MOST_TOGETHER))
 			.spawning(3, 2, 3)
+			.register();
+
+	public static final EntityType<Beaver> BEAVER = AnimalType.of("beaver", Beaver::new, MobCategory.CREATURE)
+			.sized(0.75F, 0.65F, 0.5F)
+			.attributes(Beaver.createAttributes())
+			.placed(Spawning.ON_LAND_OR_IN_WATER, RiverSpawning.onTheBanksOf("beaver", 4))
+			.spawning(3, 2, 4)
+			.register();
+	public static final BeaverLodgeBlock BEAVER_LODGE = lodge();
+	public static final EntityType<Kingfisher> KINGFISHER = AnimalType.of("kingfisher", Kingfisher::new, MobCategory.CREATURE)
+			.sized(0.4F, 0.5F, 0.4F)
+			.attributes(Kingfisher.createAttributes())
+			.placed(Spawning.ON_LAND_OR_IN_WATER, RiverSpawning.onTheBanksOf("kingfisher", 2))
+			.spawning(3, 1, 2)
 			.register();
 
 	private RiverAnimals() {
@@ -103,6 +117,20 @@ public final class RiverAnimals {
 		return block;
 	}
 
+	private static BeaverLodgeBlock lodge() {
+		Identifier id = AnimalType.id("beaver_lodge");
+		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+		BeaverLodgeBlock block = Registry.register(BuiltInRegistries.BLOCK, key, new BeaverLodgeBlock(
+				BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(0.8F).sound(BlockSoundSets.MANGROVE_ROOTS)
+						.noOcclusion().pushReaction(PushReaction.POPPED).setId(key)));
+		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+		Item item = Registry.register(BuiltInRegistries.ITEM, itemKey,
+				new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
+		CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
+				Identifier.withDefaultNamespace("natural_blocks"))).register(output -> output.accept(item));
+		return block;
+	}
+
 	/** Loads this class, which registers its animals. */
 	public static void register() {
 		RiverFood.register();
@@ -112,7 +140,7 @@ public final class RiverAnimals {
 		ExtraSpawns.add(CAPYBARA, 1, 2, 4, Biomes.MANGROVE_SWAMP);
 		ExtraSpawns.add(HERON, 1, 1, 1, Biomes.MANGROVE_SWAMP);
 		// No weight can be less than one, and so many kinds of one each still halve the frogs. So there are more frogs, too.
-		ExtraSpawns.add(EntityTypes.FROG, 10, 2, 5, Biomes.MANGROVE_SWAMP);
+		ExtraSpawns.add(EntityTypes.FROG, 13, 2, 5, Biomes.MANGROVE_SWAMP);
 		// Few, but not nobody: catfish lie under the ice all winter, and otters stay on top of it.
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.FROZEN_RIVER), MobCategory.CREATURE, OTTER, 1, 1, 2);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.FROZEN_RIVER), MobCategory.WATER_AMBIENT, CATFISH, 1, 1, 1);

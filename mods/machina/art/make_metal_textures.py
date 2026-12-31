@@ -3,7 +3,6 @@
 Run from anywhere: python make_metal_textures.py. Sprites are letters: 0 to A are the shades of the metal from dark to
 light in half steps, a, g, b and c are those of a stick, d to f those of leather.
 """
-import colorsys
 import csv
 import json
 import math
@@ -11,6 +10,8 @@ import random
 from pathlib import Path
 
 from PIL import Image
+
+import metal_gear
 
 RES = Path(__file__).resolve().parent.parent / "src/main/resources"
 OUT = RES / "assets/vailor_machina/textures"
@@ -172,197 +173,6 @@ SPRITES = {
 }
 
 
-# Gear in few, clear tones, as the game draws it: 1 is the edge that faces the light, 0 the one away from it, 2 to 6 the metal from dark to light.
-GEAR = {
-    "sword": """
-.............111
-............1660
-...........15460
-..........16450.
-.........15450..
-........16450...
-..11...15450....
-..121.15450.....
-...1234540......
-...1322450......
-....13230.......
-...gc01210......
-..gba.0010......
-11ba....00......
-120.............
-000.............""",
-    "pickaxe": """
-................
-................
-......11111.....
-.....15444431b..
-......100043ca..
-..........g340..
-.........gca430.
-........gca.040.
-.......gba..040.
-......gca...040.
-.....gba....050.
-....gca......0..
-...gba..........
-..gca...........
-..aa............
-................""",
-    "axe": """
-................
-.........11.....
-........1541....
-.......15441....
-......154432gb..
-......054433ca..
-.......0034430..
-........gca440..
-.......gba.00...
-......gca.......
-.....gba........
-....gca.........
-...gba..........
-..gca...........
-..aa............
-................""",
-    "shovel": """
-................
-................
-...........110..
-..........15540.
-.........154340.
-........1543450.
-.........34450..
-........gc540...
-.......gba.0....
-......gca.......
-.....gba........
-....gca.........
-..ggba..........
-..gca...........
-...aa...........
-................""",
-    "hoe": """
-................
-.......111......
-......15441.....
-.......00441gb..
-.........044ca..
-..........g340..
-.........gba00..
-........gca.....
-.......gba......
-......gca.......
-.....gba........
-....gca.........
-...gba..........
-..gca...........
-..aa............
-................""",
-    "spear": """
-.............111
-...........11560
-.........1145650
-.......11446540.
-.......14564430.
-........165320..
-........g53220..
-.......gca020...
-......gba..00...
-.....gca........
-....gba.........
-...gca..........
-..gba...........
-.dea............
-dfe.............
-dd..............""",
-    "helmet": """
-................
-................
-................
-.....111111.....
-....15444440....
-...1456444330...
-...1455444330...
-...1443333320...
-...1410000120...
-...1400000030...
-...1300000020...
-....00....00....""",
-    "chestplate": """
-................
-................
-.11111....11111.
-.16541....15440.
-.154431..135440.
-.14435411444430.
-.02346544444320.
-.00055444443000.
-...1544444430...
-...1444444430...
-...1444444330...
-...1344443320...
-...0233333320...
-....02333320....
-.....000000.....""",
-    "leggings": """
-................
-................
-...1111111110...
-...1565544430...
-...1554444330...
-...1544333430...
-...1541001430...
-...1440..1430...
-...1430..1430...
-...1430..1330...
-...1430..1330...
-...1330..1320...
-...0230..0220...
-...0000..0000...""",
-    "boots": """
-................
-................
-................
-....111..111....
-...1650..1650...
-...1540..1540...
-...1440..1440...
-...1440..1440...
-...1430..1430...
-..14430..13440..
-.144330..034430.
-.133220..023330.
-.00000....00000.""",
-}
-
-
-def richer(c, by=1.18):
-    """Middle tones are full of color in the game, never chalky. Gray stays gray."""
-    h, l, sat = colorsys.rgb_to_hls(*(v / 255 for v in c))
-    return tuple(round(v * 255) for v in colorsys.hls_to_rgb(h, l, min(1, sat * by)))
-
-
-def shine(c, part):
-    """Between the two lightest shades. Gold on black has nothing in between: that would be mud."""
-    return c[5] if c[5][0] - c[5][2] > 130 and max(c[4]) < 110 else mix(c[4], c[5], part)
-
-
-def metal(c):
-    """The seven tones of GEAR."""
-    return [c[0], c[1], richer(mix(c[2], c[3], 0.3)), richer(mix(c[3], c[4], 0.25)), richer(mix(c[3], c[4], 0.85)), shine(c, 0.55), mix(c[5], (255, 255, 255), 0.4)]
-
-
-def gear(kind, c, stick):
-    im = Image.new("RGBA", (16, 16))
-    tones = metal(c)
-    for y, row in enumerate(GEAR[kind].strip("\n").split("\n")):
-        for x, letter in enumerate(row):
-            if letter != ".":
-                im.putpixel((x, y), (stick[letter] if letter in stick else tones[int(letter)]) + (255,))
-    return im
-
-
 def tone(colors, half):
     """A shade counted in half steps, 0 to 10."""
     return mix(colors[half // 2], colors[min(5, half // 2 + 1)], half % 2 / 2)
@@ -375,27 +185,6 @@ def sprite(rows, colors, stick=STICK):
         for x, letter in enumerate(row):
             if letter != ".":
                 im.putpixel((x, y), (stick[letter] if letter in stick else tone(colors, int(letter, 11))) + (255,))
-    return im
-
-
-def spear_in_hand(colors, stick):
-    """Held, the game shows the long picture: the tip in the upper left corner."""
-    im = Image.new("RGBA", (32, 32))
-
-    def put(x, y, color):
-        if 0 <= x < 32 and 0 <= y < 32:
-            im.putpixel((x, y), color + (255,))
-    for i in range(6, 32):
-        dark, middle, light = "abc" if i < 26 else "def"
-        put(i, i, stick[middle])
-        put(i + 1, i, stick[light])
-        put(i, i + 1, stick[dark])
-    head = ["111", "15610", "1564410", "14654431", ".1445443.0".replace(".0", "0"), ".04435432", "..0443220", "...032200", "....0000"]
-    tones = metal(colors)
-    for y, row in enumerate(head):
-        for x, letter in enumerate(row):
-            if letter != ".":
-                put(x, y, tones[int(letter)])
     return im
 
 
@@ -960,109 +749,6 @@ def melt(frame, frames=16):
     return im
 
 
-# The parts of a worn armor: where the unfolded box starts in the picture, then its width, height and depth.
-GROWN = {"head": (0, 0, 8, 8, 8), "body": (16, 16, 8, 12, 4), "arm": (40, 16, 4, 12, 4), "leg": (0, 16, 4, 12, 4)}
-BABY = {"head": (0, 0, 9, 8, 8), "body": (0, 17, 6, 5, 3), "waist": (0, 36, 6, 2, 3), "arm": (30, 25, 2, 5, 3), "arm2": (30, 17, 2, 5, 3),
-        "leg": (18, 24, 3, 4, 3), "leg2": (18, 17, 3, 4, 3), "foot": (0, 25, 3, 1, 3), "foot2": (0, 29, 3, 1, 3)}
-
-
-def wrap(im, colors, box, paint, tops=True):
-    """Paints a box. paint(face, x, y, width, height) gives one of the colors, or None to leave the pixel out."""
-    u, v, w, h, d = box
-    sides = {"right": (u, v + d, d, h), "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
-    if tops:
-        sides["top"] = (u + d, v, w, d)
-    for face, (x0, y0, fw, fh) in sides.items():
-        for y in range(fh):
-            for x in range(fw):
-                level = paint(face, x, y, fw, fh)
-                if level is not None:
-                    im.putpixel((x0 + x, y0 + y), colors[level] + (255,))
-
-
-# What each side of worn armor shows: 1 the soft rim, then lighter to 6, the glint. As on the game's own, light sits in the upper left
-# corner, comes back at the lower right, and the metal between is dappled, not striped.
-SIDES = {
-    "helmet": {
-        "top": "11222211 12655321 16554331 15543332 25433442 23333452 12334521 11222211",
-        "front": "21122112 26543432 15433321 14.64.21 1..32..1",
-        "right": "11222221 16554432 15443332 12333321 11221..1 11......",
-        "left": "12222211 26544321 25433331 13333321 1..12221 ......11",
-        "back": "11222211 16655321 15543331 15433341 13333451 12334521 .112211."},
-    "chest": {
-        "front": "21....12 164..651 16544551 25555442 25444432 24434332 12455321 13344331 12333321 11233211 .112211.",
-        "back": "211..112 16544551 16554431 25444332 24433322 13344331 12455421 13433331 12333221 11222211",
-        "right": "1221 1651 1541 2432 1332 1321 1231 1321 1221 1111",
-        "left": "1221 1561 1441 2342 1331 1321 1321 1231 1221 1111"},
-    "shoulder": {
-        "top": "1221 2642 2431 1211",
-        "right": "1221 1651 2542 1431 1121", "front": "1221 2641 2431 1331 1211",
-        "left": "1211 1431 1321 1221 1111", "back": "1221 1561 1441 1331 1121"},
-    "boot": {
-        "front": ".... .... .... .... .... .... 2222 1651 1441 1231 2651 1321", "right": ".... .... .... .... .... .... 1222 1651 1431 1321 1541 1211",
-        "left": ".... .... .... .... .... .... 2221 1541 1441 1231 1451 1121", "back": ".... .... .... .... .... .... 1221 1561 1341 1321 1431 1111"},
-    "legs": {
-        "front": "2112 1441 1551 1541 1431 2542 1451 1321 1211", "right": "1221 1431 1541 1441 1331 1451 1331 1221 1111",
-        "left": "1211 1341 1441 1431 1341 1331 1241 1121 1111", "back": "1221 1341 1451 1341 1331 1441 1331 1211 1111"},
-    "belt": {
-        "front": "........ ........ ........ ........ ........ ........ ........ 11222211 16554421 15443331 12333321 11211211",
-        "back": "........ ........ ........ ........ ........ ........ ........ 11222211 15544321 14433441 12333321 11122111",
-        "right": ".... .... .... .... .... .... .... 1221 1641 1431 1331 1111", "left": ".... .... .... .... .... .... .... 1221 1541 1341 1231 1111"},
-}
-
-
-def drawn(part):
-    """Paints a grown one's box from SIDES."""
-    def paint(face, x, y, w, h):
-        rows = SIDES[part].get(face, "").split()
-        letter = rows[y][x] if y < len(rows) else "."
-        return None if letter == "." else int(letter)
-    return paint
-
-
-def soft(face, x, y, w, h):
-    """The same light on the small sides of what babies wear."""
-    if x in (0, w - 1) or y in (0, h - 1):
-        return 2 if y == 0 and 0 < x < w - 1 else 1
-    if x == 1 and y == 1:
-        return 6
-    return max(2, 5 - (x + y - 2)) if x + y < w - 1 or w < 5 else 4 if x == w - 2 and y == h - 2 else 3
-
-
-def helmet(face, x, y, w, h):
-    if face == "top":
-        return soft(face, x, y, w, h)
-    end = 6 if face == "back" else 5
-    if face == "front":
-        end = 5 if x in (0, w - 1) else 4 if x == w // 2 else 3
-    return soft(face, x, y, w, end) if y < end else None
-
-
-def chest(face, x, y, w, h):
-    if face == "top" or y == 0 and face in ("front", "back") and w // 4 < x < w - 1 - w // 4:
-        return None
-    return soft(face, x, y, w, h)
-
-
-def shoulder(face, x, y, w, h):
-    return None if face != "top" and y >= 3 else soft(face, x, y, w, 3 if face != "top" else h) if w > 2 else 5 - x - y if x + y < 4 else 1
-
-
-def legs(face, x, y, w, h):
-    return None if face == "top" or y >= 3 else soft(face, x, y, w, 3)
-
-
-def belt(face, x, y, w, h):
-    return None if face == "top" else (2 if y else 4) + (1 if x == 1 else 0) - (1 if x in (0, w - 1) else 0)
-
-
-def worn(colors, size, parts):
-    im = Image.new("RGBA", size)
-    for box, paint in parts:
-        wrap(im, colors, box, paint)
-    return im
-
-
 def main():
     metals = shades()
     for row in table("substances"):
@@ -1093,18 +779,10 @@ def main():
     for id in [r["id"] for r in table("gear")]:
         c = metals[id]
         stick = DARK_STICK if "netherite" in id else STICK
-        for kind in ("sword", "spear", "pickaxe", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots"):
-            save(gear(kind, c, stick), f"item/{id}_{kind}")
-        save(spear_in_hand(c, stick), f"item/{id}_spear_in_hand")
-        light = lambda part: richer(mix(c[3], c[4], part))
-        worn_c = [c[2], light(0.1), light(0.4), light(0.7), light(1), shine(c, 0.45), mix(c[5], (255, 255, 255), 0.25)]
-        save(worn(worn_c, (64, 32), [(GROWN["head"], drawn("helmet")), (GROWN["body"], drawn("chest")), (GROWN["arm"], drawn("shoulder")), (GROWN["leg"], drawn("boot"))]),
-             f"entity/equipment/humanoid/{id}")
-        save(worn(worn_c, (64, 32), [(GROWN["body"], drawn("belt")), (GROWN["leg"], drawn("legs"))]), f"entity/equipment/humanoid_leggings/{id}")
-        whole = lambda face, x, y, w, h: 5 if face == "top" and x + y < 3 else 3 if face == "top" or 0 < x < w - 1 else 1
-        save(worn(worn_c, (64, 64), [(BABY["head"], helmet), (BABY["body"], chest), (BABY["waist"], belt), (BABY["arm"], shoulder),
-                                     (BABY["arm2"], shoulder), (BABY["leg"], legs), (BABY["leg2"], legs), (BABY["foot"], whole), (BABY["foot2"], whole)]),
-             f"entity/equipment/humanoid_baby/{id}")
+        for kind in ("sword", "spear", "spear_in_hand", "pickaxe", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots"):
+            save(metal_gear.item(kind, id, c, stick), f"item/{id}_{kind}")
+        for name, picture in zip(("humanoid", "humanoid_leggings", "humanoid_baby"), metal_gear.worn(id, c, stick)):
+            save(picture, f"entity/equipment/{name}/{id}")
 
     # What a trim of the metal is painted with, from light to dark. The darker one is for armor of the same metal.
     for row in table("gear"):

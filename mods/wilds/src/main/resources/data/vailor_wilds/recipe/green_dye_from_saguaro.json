@@ -1,0 +1,9 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 1.0,
+	"ingredient": "vailor_wilds:saguaro",
+	"result": {
+		"id": "minecraft:green_dye"
+	}
+}

@@ -5,8 +5,14 @@
 		"minecraft:sweet_berries",
 		"minecraft:glow_berries",
 		"minecraft:honeycomb",
-		{"id": "vailor_harvest:corn", "required": false},
+		{
+			"id": "vailor_harvest:corn",
+			"required": false
+		},
 		"vailor_wilds:catfish",
-		"vailor_wilds:piranha"
+		"vailor_wilds:raw_tuna",
+		"vailor_wilds:piranha",
+		"vailor_wilds:crayfish",
+		"vailor_wilds:cranberries"
 	]
 }

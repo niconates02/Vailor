@@ -19,6 +19,9 @@ public final class RiverAnimalsClient {
 		GestureRenderer.register(RiverAnimals.HERON, HeronModel::new, HeronModel::createLayer, 0.5F, 0.35F, "heron", "heron_white");
 		GestureRenderer.register(RiverAnimals.SNAPPING_TURTLE, SnappingTurtleModel::new, SnappingTurtleModel::createLayer, 0.35F,
 				0.55F, "snapping_turtle");
+		GestureRenderer.register(RiverAnimals.BEAVER, BeaverModel::new, BeaverModel::createLayer, 0.5F, 0.45F, "beaver");
+		GestureRenderer.register(RiverAnimals.KINGFISHER, KingfisherModel::new, KingfisherModel::createLayer, 0.5F, 0.2F,
+				"kingfisher", "kingfisher_belted");
 		AnimalRenderer.register(RiverAnimals.CATFISH, CatfishModel::new, CatfishModel::createLayer, 0.5F, 0.3F,
 				"catfish", "catfish_old");
 		AnimalRenderer.register(RiverAnimals.PIRANHA, PiranhaModel::new, PiranhaModel::createLayer, 0.5F, 0.15F, "piranha");

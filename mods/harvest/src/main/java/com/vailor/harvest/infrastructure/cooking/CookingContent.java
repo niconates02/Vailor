@@ -9,6 +9,7 @@ import com.vailor.harvest.HarvestMod;
 import com.vailor.harvest.domain.cooking.Dish;
 import com.vailor.harvest.domain.cooking.Menu;
 import java.util.List;
+import java.util.Map;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
@@ -73,6 +74,11 @@ public final class CookingContent {
 	public static final Item BURNT_FOOD = item("burnt_food", Item::new, described(food(1, 0.1F), "burnt_food"));
 
 	private static final TagKey<Item> GOLDEN_MILK = TagKey.create(Registries.ITEM, HarvestMod.id("golden_milk"));
+	private static final TagKey<Item> CRANBERRY = TagKey.create(Registries.ITEM, HarvestMod.id("ingredients/cranberry"));
+	/** What only an ingredient from another mod makes possible. Their tags are empty without it. */
+	private static final Map<String, TagKey<Item>> BORROWED = Map.of("golden_cheese", GOLDEN_MILK, "cranberry_sauce", CRANBERRY,
+			"raw_cranberry_glazed_bird", CRANBERRY, "cranberry_glazed_bird", CRANBERRY,
+			"unbaked_cranberry_pie", CRANBERRY, "cranberry_pie", CRANBERRY);
 
 	/** Kitchen goods that are only steps on the way to a dish. */
 	private static final List<String> INGREDIENTS = List.of("salt", "flour", "cornmeal", "dough", "corn_dough", "pie_crust", "batter");
@@ -81,11 +87,11 @@ public final class CookingContent {
 			"pumpkin_slice", "bread_slice", "raw_bacon", "minced_meat", "fish_fillet", "butter", "cheese");
 	/** Dishes put together but not yet cooked. */
 	private static final List<String> UNCOOKED = List.of("unbaked_onion_loaf", "unbaked_cheese_rolls", "unbaked_seed_loaf",
-			"unbaked_apple_pie", "unbaked_berry_pie", "unbaked_meat_pie", "unbaked_chicken_pie", "unbaked_cheese_and_onion_pie",
+			"unbaked_apple_pie", "unbaked_berry_pie", "unbaked_cranberry_pie", "unbaked_meat_pie", "unbaked_chicken_pie", "unbaked_cheese_and_onion_pie",
 			"unbaked_fishermans_pie", "raw_honey_ham", "raw_mutton_joint", "raw_mushroom_rabbit", "raw_chilli_chicken",
 			"raw_stuffed_cabbage", "raw_stuffed_potato", "raw_vegetable_tray", "omelette_mix", "fritter_mix", "raw_fish_cakes",
 			"unbaked_honey_biscuits", "unbaked_carrot_cake", "salted_meat", "salted_fish", "unbaked_hardtack",
-			"raw_savanna_skewers", "scramble_mix", "unbaked_eggs", "raw_melon_roast", "raw_leaf_wrapped_fish", "raw_fish_skewers",
+			"raw_savanna_skewers", "scramble_mix", "unbaked_eggs", "raw_melon_roast", "raw_cranberry_glazed_bird", "raw_leaf_wrapped_fish", "raw_fish_skewers",
 			"raw_kelp_crusted_fish");
 
 	static {
@@ -106,10 +112,20 @@ public final class CookingContent {
 		serializer("baking", BakingRecipe.SERIALIZER);
 	}
 
-	/** The client has no recipes to ask, as {@link PossibleDishes} does, but it has the tag that the one such dish waits for. */
+	/** The client has no recipes to ask, as {@link PossibleDishes} does, but it has the tags that such dishes wait for. */
 	public static boolean isPossible(Item item, HolderLookup.Provider holders) {
-		return item != BuiltInRegistries.ITEM.getValue(HarvestMod.id("golden_cheese"))
-				|| holders.lookup(Registries.ITEM).flatMap(items -> items.get(GOLDEN_MILK)).filter(milk -> milk.size() > 0).isPresent();
+		TagKey<Item> borrowed = BORROWED.get(BuiltInRegistries.ITEM.getKey(item).getPath());
+		return borrowed == null
+				|| holders.lookup(Registries.ITEM).flatMap(items -> items.get(borrowed)).filter(found -> found.size() > 0).isPresent();
+	}
+
+	static boolean isBorrowed(Dish dish) {
+		return BORROWED.containsKey(dish.id());
+	}
+
+	/** Whether any item in the game is what this dish borrows. */
+	static boolean canBorrowFor(Dish dish) {
+		return BuiltInRegistries.ITEM.get(BORROWED.get(dish.id())).filter(found -> found.size() > 0).isPresent();
 	}
 
 	static Item itemOf(Dish dish) {

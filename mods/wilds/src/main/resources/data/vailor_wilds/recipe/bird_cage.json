@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"I": "minecraft:iron_ingot",
+		"B": "minecraft:iron_bars",
+		"S": "minecraft:stick",
+		"P": "#minecraft:wooden_slabs"
+	},
+	"pattern": [
+		" I ",
+		"BSB",
+		"PPP"
+	],
+	"result": {
+		"count": 1,
+		"id": "vailor_wilds:bird_cage"
+	}
+}

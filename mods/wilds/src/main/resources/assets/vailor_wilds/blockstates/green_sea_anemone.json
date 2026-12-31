@@ -1,0 +1,55 @@
+{
+	"variants": {
+		"open=true,waterlogged=true": [
+			{
+				"model": "vailor_wilds:block/green_sea_anemone"
+			},
+			{
+				"model": "vailor_wilds:block/green_sea_anemone",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/green_sea_anemone",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/green_sea_anemone",
+				"y": 270
+			}
+		],
+		"open=false": [
+			{
+				"model": "vailor_wilds:block/green_sea_anemone_shut"
+			},
+			{
+				"model": "vailor_wilds:block/green_sea_anemone_shut",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/green_sea_anemone_shut",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/green_sea_anemone_shut",
+				"y": 270
+			}
+		],
+		"open=true,waterlogged=false": [
+			{
+				"model": "vailor_wilds:block/green_sea_anemone_shut"
+			},
+			{
+				"model": "vailor_wilds:block/green_sea_anemone_shut",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/green_sea_anemone_shut",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/green_sea_anemone_shut",
+				"y": 270
+			}
+		]
+	}
+}

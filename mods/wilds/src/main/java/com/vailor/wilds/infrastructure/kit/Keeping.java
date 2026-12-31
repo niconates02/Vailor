@@ -2,6 +2,7 @@ package com.vailor.wilds.infrastructure.kit;
 
 import com.vailor.wilds.domain.pets.Mood;
 import com.vailor.wilds.domain.pets.Order;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -9,10 +10,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -122,14 +125,51 @@ public final class Keeping {
 	}
 
 	private boolean isFree(BlockPos pos) {
-		int room = pet.sharesBed() ? SHARE_A_BED : 1;
+		int room = pet.level().getBlockState(pos).getBlock() instanceof PetHome house ? house.room() : pet.sharesBed() ? SHARE_A_BED : 1;
 		return ownersOf(pos, OTHER_PETS) < room;
 	}
 
 	/** Other pets that call it their bed, as far as they are near. */
 	private int ownersOf(BlockPos pos, double within) {
-		return pet.level().getEntitiesOfClass(WildAnimal.class, new AABB(pos).inflate(within),
-				other -> other != pet && other.isPet() && pos.equals(other.keeping().bed)).size();
+		return sleepersOf(pet.level(), pos, within, pet).size();
+	}
+
+	private static List<WildAnimal> sleepersOf(Level level, BlockPos pos, double within, @Nullable WildAnimal except) {
+		return level.getEntitiesOfClass(WildAnimal.class, new AABB(pos).inflate(within),
+				other -> other != except && other.isPet() && pos.equals(other.keeping().bed));
+	}
+
+	/** The pets whose bed this is and that are in it now. */
+	public static List<WildAnimal> inside(Level level, BlockPos pos) {
+		return sleepersOf(level, pos, 0, null).stream().filter(pet -> pet.blockPosition().equals(pos)).toList();
+	}
+
+	/** Whether the pets that live in this bed leave room for another. */
+	public static boolean hasRoom(Level level, BlockPos pos, PetHome house) {
+		return sleepersOf(level, pos, OTHER_PETS, null).size() < house.room();
+	}
+
+	/** Its own place in a {@link PetHome}, or null in any other bed. */
+	@Nullable Vec3 place() {
+		if (bed == null || !(pet.level().getBlockState(bed).getBlock() instanceof PetHome house)) {
+			return null;
+		}
+		List<WildAnimal> others = sleepersOf(pet.level(), bed, 1, pet);
+		int index = (int) others.stream().filter(other -> other.getUUID().compareTo(pet.getUUID()) < 0).count();
+		return house.place(pet.level().getBlockState(bed), bed, index, others.size() + 1);
+	}
+
+	/** Whether it is behind the shut door of its own home. Server only. */
+	public boolean isShutIn() {
+		return bed != null && pet.isTame() && bed.equals(pet.blockPosition()) && bed() != null
+				&& pet.level().getBlockState(bed).getBlock() instanceof PetHome house && house.isShut(pet.level().getBlockState(bed));
+	}
+
+	/** Its owner put it into this bed: it lives here from now on. */
+	public void settleIn(BlockPos bed) {
+		this.bed = bed.immutable();
+		order(Order.STAY_HOME);
+		sentToBed = false;
 	}
 
 	/** Whether another one lies in its bed too, or is about to. */

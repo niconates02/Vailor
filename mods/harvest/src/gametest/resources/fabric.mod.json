@@ -9,7 +9,8 @@
 		"com.vailor.harvest.gametest.CropGameTest",
 		"com.vailor.harvest.gametest.KitchenGameTest",
 		"com.vailor.harvest.gametest.MenuGameTest",
-		"com.vailor.harvest.gametest.GoldenCheeseGameTest"
+		"com.vailor.harvest.gametest.GoldenCheeseGameTest",
+		"com.vailor.harvest.gametest.CranberryGameTest"
 	] },
 	"depends": { "vailor_harvest": "*" }
 }

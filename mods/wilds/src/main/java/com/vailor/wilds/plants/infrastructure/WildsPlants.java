@@ -66,8 +66,14 @@ public final class WildsPlants {
 	public static final Block CATTAIL = natural(landItem("cattail", block("cattail", ReedBlock::new,
 			plant(MapColor.PLANT, BlockSoundSets.WET_GRASS))));
 
+	public static final Block AUTUMN_CATTAIL = natural(landItem("autumn_cattail", block("autumn_cattail", ReedBlock::new,
+			plant(MapColor.COLOR_YELLOW, BlockSoundSets.WET_GRASS))));
+
 	public static final Block CLOVER = potted(undergrowth("clover", Ground.SOIL, 14, 12, true));
 	public static final Block BRACKEN = potted(undergrowth("bracken", Ground.SOIL, 14, 14, true));
+	public static final Block AUTUMN_FERN = potted(natural(landItem("autumn_fern", block("autumn_fern",
+			p -> new GroundPlantBlock(Ground.SOIL, 12, 13, p), plant(MapColor.COLOR_ORANGE, BlockSoundSets.GRASS)
+					.replaceable().offsetType(BlockBehaviour.OffsetType.XYZ)))));
 	public static final Block MOSS_CAMPION = undergrowth("moss_campion", Ground.ALPINE, 12, 4, false);
 
 	public static final Block GORSE = potted(natural(landItem("gorse", block("gorse",
@@ -81,6 +87,9 @@ public final class WildsPlants {
 	public static final Block LOTUS = floating("lotus", false);
 	public static final Block DUCKWEED = floating("duckweed", true);
 	public static final Block SARGASSUM = floating("sargassum", true);
+	public static final Block RED_DRIFTING_LEAVES = drifting("red_drifting_leaves", MapColor.COLOR_RED);
+	public static final Block ORANGE_DRIFTING_LEAVES = drifting("orange_drifting_leaves", MapColor.COLOR_ORANGE);
+	public static final Block YELLOW_DRIFTING_LEAVES = drifting("yellow_drifting_leaves", MapColor.COLOR_YELLOW);
 	public static final Block SEA_LETTUCE = submerged("sea_lettuce");
 	public static final Block PONDWEED = submerged("pondweed");
 
@@ -95,6 +104,12 @@ public final class WildsPlants {
 	public static final Block PRICKLY_PEAR = natural(landItem("prickly_pear", block("prickly_pear",
 			p -> new PickablePlantBlock(Ground.DRY, true, 12, 16, () -> PRICKLY_PEAR_FRUIT, p),
 			plant(MapColor.COLOR_GREEN, BlockSoundSets.CACTUS_FLOWER).offsetType(BlockBehaviour.OffsetType.NONE).randomTicks())));
+	public static final Item CRANBERRIES = item("cranberries", Item::new, new Item.Properties()
+			.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build())
+			.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block CRANBERRY = natural(landItem("cranberry", block("cranberry",
+			p -> new PickablePlantBlock(Ground.MARSH, false, 14, 9, () -> CRANBERRIES, p),
+			shrub(MapColor.COLOR_RED).randomTicks())));
 	public static final Block TUMBLEWEED = natural(landItem("tumbleweed", block("tumbleweed", TumbleweedBlock::new,
 			plant(MapColor.WOOD, BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.NONE).randomTicks())));
 
@@ -118,6 +133,7 @@ public final class WildsPlants {
 
 	public static void register() {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, id("climber"), ClimberFeature.CODEC);
+		Registry.register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, id("beside_biome"), BesideBiome.CODEC);
 		WildsTrees.register();
 		for (Block plant : NATURAL) {
 			String name = BuiltInRegistries.BLOCK.getKey(plant).getPath();
@@ -165,6 +181,12 @@ public final class WildsPlants {
 		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak()
 				.sound(BlockSoundSets.LILY_PAD).noOcclusion().pushReaction(PushReaction.POPPED);
 		return natural(blockItem(name, block(name, FloatingPlantBlock::new, passable ? properties.noCollision() : properties),
+				PlaceOnFluidBlockItem::new));
+	}
+
+	private static Block drifting(String name, MapColor color) {
+		return natural(blockItem(name, block(name, DriftingLeavesBlock::new, BlockBehaviour.Properties.of().mapColor(color)
+				.noCollision().instabreak().sound(BlockSoundSets.LEAF_LITTER).noOcclusion().pushReaction(PushReaction.POPPED)),
 				PlaceOnFluidBlockItem::new));
 	}
 

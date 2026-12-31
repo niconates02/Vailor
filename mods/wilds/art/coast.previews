@@ -1,0 +1,9 @@
+# output name, model class, layer method, texture
+sea_otter coast.SeaOtterModel createLayer sea_otter young=0.5:sea_otter_pup
+sea_otter_dark coast.SeaOtterModel createLayer sea_otter_dark young=0.5:sea_otter_pup
+seagull coast.SeagullModel createLayer seagull young=0.5:seagull_young
+seagull_young coast.SeagullModel createLayer seagull_young young=0.5
+pelican coast.PelicanModel createLayer pelican young=0.5
+pelican_brown coast.PelicanModel createLayer pelican_brown young=0.5
+tuna coast.TunaModel createLayer tuna young=0.5
+tuna_yellowfin coast.TunaModel createLayer tuna_yellowfin young=0.5 variant=1

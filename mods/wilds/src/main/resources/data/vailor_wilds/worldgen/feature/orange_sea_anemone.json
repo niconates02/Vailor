@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:simple_block",
+	"to_place": {
+		"id": "vailor_wilds:orange_sea_anemone",
+		"properties": {
+			"open": "true",
+			"waterlogged": "true"
+		}
+	}
+}

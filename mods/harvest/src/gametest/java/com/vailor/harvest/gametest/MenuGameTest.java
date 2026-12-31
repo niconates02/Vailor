@@ -81,8 +81,9 @@ public final class MenuGameTest {
 			// Silk touch or shears only ever give the block itself.
 			have.add(block.asItem());
 		}
-		// The one thing another mod has to bring.
+		// The two things other mods have to bring.
 		have.add(TestFoods.GOLDEN_MILK);
+		have.add(TestFoods.CRANBERRIES);
 		makeEverythingPossible(helper, have, true);
 		Set<String> missing = new TreeSet<>();
 		Registration.items().stream().filter(item -> !have.contains(item)).forEach(item -> missing.add(item.toString()));

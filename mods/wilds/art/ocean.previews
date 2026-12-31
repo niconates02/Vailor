@@ -6,3 +6,9 @@ whale ocean.WhaleModel createLayer whale young=0.45
 seal ocean.SealModel createLayer seal young=0.5:seal_pup
 stingray ocean.StingrayModel createLayer stingray young=0.5
 walrus ocean.WalrusModel createLayer walrus young=0.5:walrus_calf
+
+tiger_shark ocean.SharkModel createGreatWhite tiger_shark
+sperm_whale ocean.WhaleModel createSpermWhale sperm_whale young=0.45
+narwhal ocean.WhaleModel createNarwhal narwhal young=0.5
+stingray_grey ocean.StingrayModel createLayer stingray_grey
+stingray_eagle ocean.StingrayModel createLayer stingray_eagle

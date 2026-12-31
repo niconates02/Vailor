@@ -2,6 +2,7 @@ package com.vailor.wilds.infrastructure.pets;
 
 import com.vailor.wilds.infrastructure.kit.FairGame;
 import com.vailor.wilds.infrastructure.kit.WildAnimal;
+import java.util.function.BooleanSupplier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,7 +13,12 @@ public final class HuntVermin extends NearestAttackableTargetGoal<LivingEntity> 
 	private static final int LOOKS_EVERY = 20;
 
 	public HuntVermin(WildAnimal pet, TagKey<EntityType<?>> vermin) {
-		super(pet, LivingEntity.class, LOOKS_EVERY, true, false, (target, level) -> target.is(vermin) && pet.isTame()
+		this(pet, vermin, () -> true);
+	}
+
+	/** @param eager whether it is in the mood for it now */
+	public HuntVermin(WildAnimal pet, TagKey<EntityType<?>> vermin, BooleanSupplier eager) {
+		super(pet, LivingEntity.class, LOOKS_EVERY, true, false, (target, level) -> target.is(vermin) && eager.getAsBoolean() && pet.isTame()
 				&& !pet.isBaby() && !pet.isOrderedToSit() && !pet.isResting() && !pet.isLeashed()
 				&& pet.isWithinHome(target.blockPosition()) && !FairGame.isKept(target));
 	}

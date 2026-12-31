@@ -504,7 +504,7 @@ public final class PreviewModels {
 						continue;
 					}
 					float z = wa * a.z + wb * b.z + wc * c.z;
-					if (z <= depth[y * cell + x]) {
+					if (z <= depth[y * cell + x] + 0.001F) {
 						continue;
 					}
 					int colour = plain;

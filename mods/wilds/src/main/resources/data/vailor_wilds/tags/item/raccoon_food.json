@@ -5,9 +5,18 @@
 		"minecraft:cod",
 		"minecraft:salmon",
 		"minecraft:egg",
-		{"id": "vailor_harvest:corn", "required": false},
+		{
+			"id": "vailor_harvest:corn",
+			"required": false
+		},
 		"vailor_wilds:catfish",
+		"vailor_wilds:raw_tuna",
 		"vailor_wilds:piranha",
-		{"id": "vailor_encore:crab_meat", "required": false}
+		{
+			"id": "vailor_encore:crab_meat",
+			"required": false
+		},
+		"vailor_wilds:crayfish",
+		"vailor_wilds:cranberries"
 	]
 }

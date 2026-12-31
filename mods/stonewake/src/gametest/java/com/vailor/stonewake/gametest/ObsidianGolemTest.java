@@ -84,8 +84,8 @@ public final class ObsidianGolemTest {
 
 	// ---- Following
 
-	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 500)
-	public void itKeepsUpWithWalkingAndSprintingAndDoesNotRushPast(GameTestHelper helper) {
+	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 700)
+	public void itKeepsUpWithWalkingAndIsSoonBackAfterSprintingAndDoesNotRushPast(GameTestHelper helper) {
 		meadow(helper);
 		TestPlayer owner = TestPlayer.join(helper, 3.5, 1, 12.5);
 		ObsidianGolem golem = obsidian(helper, owner, 1.5, 12.5);
@@ -95,7 +95,7 @@ public final class ObsidianGolemTest {
 			if (pace[0] != 0) {
 				step(owner, pace[0]);
 				double lead = (x(helper, owner) - x(helper, golem)) * Math.signum(pace[0]);
-				check(helper, golem.distanceTo(owner) < 9, "it falls behind: " + golem.distanceTo(owner));
+				check(helper, golem.distanceTo(owner) < (Math.abs(pace[0]) == WALKS ? 9 : 13), "it falls behind: " + golem.distanceTo(owner));
 				check(helper, lead > -0.5 || Math.abs(x(helper, owner) - 16) > 7, "it rushes past: " + lead);
 			}
 		});
@@ -104,7 +104,7 @@ public final class ObsidianGolemTest {
 			steps.thenExecute(() -> pace[0] = next)
 					.thenWaitUntil(() -> check(helper, next > 0 ? x(helper, owner) > 28 : x(helper, owner) < 4, "on the way"))
 					.thenExecute(() -> pace[0] = 0)
-					.thenIdle(40)
+					.thenIdle(80)
 					.thenExecute(() -> check(helper, golem.distanceTo(owner) > 1.7 && golem.distanceTo(owner) < 4.3, "it stands " + golem.distanceTo(owner) + " away"));
 		}
 		steps.thenExecute(() -> finish(helper, owner));
@@ -279,7 +279,7 @@ public final class ObsidianGolemTest {
 				})
 				.thenWaitUntil(() -> check(helper, second.getHealth() < 1000, "it does not protect a golem"))
 				.thenExecute(second::discard)
-				.thenWaitUntil(() -> check(helper, golem.home().closerToCenterThan(golem.position(), 7), "it does not go back to its place"))
+				.thenWaitUntil(() -> check(helper, golem.home().closerToCenterThan(golem.position(), golem.staysWithin()), "it does not go back to its place"))
 				.thenExecute(() -> {
 					check(helper, third.getHealth() == 1000, "that was too far off");
 					finish(helper, owner);

@@ -36,13 +36,19 @@ public final class WatchGoal extends Goal {
 		return golem.order() != Order.REST && golem.isFree();
 	}
 
+	/** On its rounds it keeps an eye on the other end of its ground as well. */
+	private AABB around() {
+		AABB here = golem.getBoundingBox();
+		return (golem.order() == Order.HOME ? here.minmax(new AABB(golem.home())) : here).inflate(SEES, UP_AND_DOWN, SEES);
+	}
+
 	@Override
 	public boolean canUse() {
 		if (!isOnGuard() || golem.tickCount < nextLook) {
 			return false;
 		}
 		nextLook = golem.tickCount + LOOKS_EVERY;
-		AABB around = golem.getBoundingBox().inflate(SEES, UP_AND_DOWN, SEES);
+		AABB around = around();
 		Set<LivingEntity> attackers = golem.level().getEntitiesOfClass(LivingEntity.class, around, one -> one.isAlive() && golem.isGuarded(one)).stream()
 				.map(WatchGoal::hasJustHitThem).filter(Objects::nonNull).collect(Collectors.toSet());
 		threat = golem.level().getEntitiesOfClass(Mob.class, around, one -> golem.goesAsFarAs(one) && isThreat(one, attackers)).stream()

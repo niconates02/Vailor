@@ -49,13 +49,15 @@ public class OrcaModel extends AnimalModel {
 				.texOffs(0, 29).addBox(-5.5F, -5.6F, -9, 11, 10, 10), PartPose.offset(0, 0, -12));
 		// The forehead rounds down to a blunt snout.
 		head.addOrReplaceChild("melon", CubeListBuilder.create()
-				.texOffs(42, 29).addBox(-4.5F, 0, -6, 9, 8, 6), PartPose.offsetAndRotation(0, -5.3F, -8.2F, 0.2F, 0, 0));
+				.texOffs(42, 29).addBox(-4.5F, 0, -4, 9, 8, 5), PartPose.offsetAndRotation(0, -5.2F, -8.6F, 0.34F, 0, 0));
 		head.addOrReplaceChild("jaw", CubeListBuilder.create()
-				.texOffs(72, 29).addBox(-4.5F, 0, -10.9F, 9, 2, 12), PartPose.offset(0, 4, -2));
+				.texOffs(72, 29).addBox(-4.5F, 0, -8.6F, 9, 2, 12), PartPose.offset(0, 4, -2));
 		body.addOrReplaceChild("cow_fin", CubeListBuilder.create()
-				.texOffs(42, 43).addBox(-1, -9, 0, 2, 9, 8), PartPose.offsetAndRotation(0, -6.5F, -2, -0.3F, 0, 0));
+				.texOffs(42, 43).addBox(-1, -4, 0, 2, 5, 8)
+				.texOffs(64, 44).addBox(-1, -8, 0, 2, 4, 5), PartPose.offsetAndRotation(0, -6.5F, -2, -0.45F, 0, 0));
 		body.addOrReplaceChild("bull_fin", CubeListBuilder.create()
-				.texOffs(102, 0).addBox(-1, -18, 0, 2, 18, 8), PartPose.offsetAndRotation(0, -6.5F, -3, -0.12F, 0, 0));
+				.texOffs(102, 0).addBox(-1, -8, 0, 2, 9, 8)
+				.texOffs(80, 44).addBox(-1, -17, 0, 2, 9, 5), PartPose.offsetAndRotation(0, -6.5F, -3, -0.18F, 0, 0));
 		body.addOrReplaceChild("left_flipper", CubeListBuilder.create()
 				.texOffs(44, 82).addBox(0, 0, 0, 12, 2, 8), PartPose.offsetAndRotation(6, 4, -9, 0, -0.5F, 0.6F));
 		body.addOrReplaceChild("right_flipper", CubeListBuilder.create().mirror()

@@ -112,11 +112,24 @@ public class Whale extends SeaAnimal {
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
 		if (!isBaby() && --untilSong <= 0) {
-			untilSong = SINGS_EVERY + random.nextInt(SINGS_EVERY);
+			untilSong = singsEvery() + random.nextInt(singsEvery());
 			if (isInWater()) {
-				playSound(SONG, SONG_CARRIES, 0.9F + random.nextFloat() * 0.2F);
+				sing();
 			}
 		}
+	}
+
+	protected int singsEvery() {
+		return SINGS_EVERY;
+	}
+
+	protected void sing() {
+		playSound(SONG, SONG_CARRIES, 0.9F + random.nextFloat() * 0.2F);
+	}
+
+	/** Blocks under the surface at which it likes to travel. */
+	protected double cruisesBelow() {
+		return 7;
 	}
 
 	/** Breathes out: a tall plume from the top of its head. */
@@ -136,7 +149,7 @@ public class Whale extends SeaAnimal {
 	@Override
 	public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
 		boolean hurt = super.hurtServer(level, source, damage);
-		if (hurt && isAlive() && source.getEntity() instanceof LivingEntity && level.getGameTime() >= slappedAt + SLAP_EVERY) {
+		if (hurt && isAlive() && source.getEntity() instanceof LivingEntity attacker && slapsAt(attacker) && level.getGameTime() >= slappedAt + SLAP_EVERY) {
 			slappedAt = level.getGameTime();
 			if (isInWater()) {
 				Waters.splash(level, this, SLAP_REACH, 0.9);
@@ -146,6 +159,10 @@ public class Whale extends SeaAnimal {
 			}
 		}
 		return hurt;
+	}
+
+	protected boolean slapsAt(Entity attacker) {
+		return true;
 	}
 
 	/** An island while it sleeps. At any other time it only pushes. */

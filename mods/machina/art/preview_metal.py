@@ -75,6 +75,7 @@ def worn(id):
                 part(40, 16, 4, 12, 4, x, 8)
                 part(40, 16, 4, 12, 4, x + 12, 8, True)
                 part(0, 0, 8, 8, 8, x + 4, 0)
+                part(32, 0, 8, 8, 8, x + 4, 0)
     return both
 
 

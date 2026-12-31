@@ -2,6 +2,7 @@ package com.vailor.wilds.infrastructure.ocean;
 
 import com.vailor.wilds.domain.animal.DailyRhythm;
 import com.vailor.wilds.domain.animal.Habits;
+import com.vailor.wilds.infrastructure.kit.AnimalGroup;
 import com.vailor.wilds.infrastructure.kit.AnimalType;
 import com.vailor.wilds.infrastructure.kit.Locomotion;
 import java.util.EnumSet;
@@ -10,6 +11,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -24,12 +26,16 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import org.jspecify.annotations.Nullable;
 
 /** Glides over the shallows and lies in the sand with only its eyes showing. It stings whoever treads on it. */
 public class Stingray extends SeaAnimal {
 	private static final Habits HABITS = Habits.active(DailyRhythm.ALWAYS);
 	private static final TagKey<Item> FOOD = AnimalType.itemTag("stingray_food");
+	public static final int BLUE_SPOTTED = 0;
+	public static final int GREY = 1;
+	public static final int EAGLE = 2;
 	private static final int POISONED_FOR = 100;
 	private static final int STINGS_EVERY = 200;
 	private static final SoundEvent STING = AnimalType.sound("entity.stingray.sting");
@@ -44,6 +50,15 @@ public class Stingray extends SeaAnimal {
 	public static AttributeSupplier.Builder createAttributes() {
 		return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 10).add(Attributes.MOVEMENT_SPEED, 0.9)
 				.add(Attributes.ATTACK_DAMAGE, 2);
+	}
+
+	/** Grey in cooler seas. In warm ones mostly blue-spotted, and now and then an eagle ray. */
+	@Override
+	protected int chooseVariant(ServerLevelAccessor level, RandomSource random, AnimalGroup group) {
+		if (group.place() > 0) {
+			return group.firstVariant();
+		}
+		return !level.getBiome(blockPosition()).is(Waters.WARM) ? GREY : random.nextInt(3) == 0 ? EAGLE : BLUE_SPOTTED;
 	}
 
 	@Override

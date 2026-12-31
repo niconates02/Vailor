@@ -51,7 +51,7 @@ page("healing", "How it heals", """Stand still beside it. After a few hearts it 
 It stays away from fights and heals nobody close to a monster. *Step back first*, then let it come.
 It never heals monsters.
 In the rain, or standing on moss, it mends itself.""")
-page("obsidian_golem", "Obsidian golem", """Your bodyguard, as tall as you. Build it from two blocks of obsidian. It follows you at once and steps between you and danger. Fire, lava and explosions do nothing to it.""", creature=G+"obsidian_golem{look:\"bull\"}")
+page("obsidian_golem", "Obsidian golem", """Your bodyguard, as tall as you. Build it from two blocks of obsidian. It follows you at once and steps between you and danger. Fire, lava and explosions do nothing to it. It glows while it heals.""", creature=G+"obsidian_golem{look:\"bull\"}")
 page("obsidian_sizes", "Three sizes", """More obsidian, bigger golem, bigger horns. Chance picks one of three faces.
 *One block:* small and quick.
 *Two blocks:* as tall as you. Fits through doors.
@@ -60,7 +60,7 @@ page("great_golem", "The great golem", "", plan={"key": {"o": "minecraft:obsidia
   "steps": [[["", "", "", "ggg"], ["", "oco", " o", "ggg"], ["", "", "", "ggg"]], [["", "", "", ""], [" p", "", "", ""]]]},
   steps=["Three blocks of obsidian. *Crying obsidian* goes in the middle.", "Set the carved pumpkin on the crying one. Always place it last."])
 page("bodyguard", "How it protects you", """*Following*, it hits monsters that are after you, and what you hit.
-*At work* it guards you, villagers and golems within 12 blocks.
+*At work* it patrols 12 blocks for you, villagers and golems.
 *Resting*, it guards nobody.
 It never hits people, villagers or pets.
 *Obsidian* mends it.""", items=["minecraft:obsidian"])

@@ -16,7 +16,6 @@ def alligator(name, back, side, belly, mark, eye, seed, weed=None):
     flecks = Random(seed * 7)
     blotch = [[flecks.random() for _ in range(12)] for _ in range(12)]
     leaves = {(flecks.randrange(20), flecks.randrange(24)) for _ in range(34)} if weed else set()
-    claw = mix(mark, (200, 190, 160), 0.45)
 
     def scales(x, y, colour):
         """Rows of plates: every other pixel sits lower and darker."""
@@ -67,7 +66,8 @@ def alligator(name, back, side, belly, mark, eye, seed, weed=None):
     def teeth(face, x, y, fw, fh):
         if face in ("up", "down"):
             return None
-        return tooth if (x + (face == "front")) % 2 == 0 else None
+        # In front only the two at the corners. A row of them looks like toes.
+        return tooth if (x in (0, fw - 1) if face == "front" else x % 2 == 0) else None
 
     def jaw(face, x, y, fw, fh):
         if face == "up":
@@ -78,9 +78,7 @@ def alligator(name, back, side, belly, mark, eye, seed, weed=None):
         return belly if face == "down" else scales(x, y, mix(back, side, 0.5))
 
     def foot(face, x, y, fw, fh):
-        if (face == "front" or face == "up" and y == fh - 1) and x % 2 == 0:
-            return claw
-        return mix(side, mark, 0.3)
+        return mix(side, mark, 0.3 if (x + y) % 3 else 0.42)
 
     s = Sheet(seed)
     s.box(0, 0, 12, 7, 20, hide)
@@ -141,19 +139,20 @@ def hippo(name, shades, pink, seed):
             return mix(steps[3], pink, 0.2 if y < 4 else 0.45)
         if y == fh - 1:
             return mix(pink, dark, 0.3)
-        if y == 3 and (x % 4 == 2 if face == "front" else ahead(face, x, fw) in (1, 4)):
-            return mix(rosy, dark, 0.5)
-        return mix(steps[2], pink, 0.35 + 0.12 * y)
+        # Mottled, in patches two wide, and pinker towards the lips.
+        spot = chance(x // 2, y // 2, seed, len(face))
+        return mix(mix(steps[2], pink, 0.3 + 0.1 * y), steps[1] if spot < 0.3 else steps[4], 0.35 if spot < 0.3 or spot > 0.75 else 0)
 
     def nostril(face, x, y, fw, fh):
-        if face == "front" and y == 0 and x == 1 or face == "up" and y == fh - 1 and x == 1:
-            return (48, 34, 38)
-        return mix(steps[3], pink, 0.5)
+        # Open upwards. Dark in front, they look like eyes.
+        return mix(dark, (48, 34, 38), 0.6) if face == "up" and y == fh - 2 and x == 1 else mix(steps[3], pink, 0.5 if y else 0.3)
 
     def eye(face, x, y, fw, fh):
         # The outer side is the left face on both, for one is the mirror of the other.
         if face == "left" and y == 0 and x < 2:
             return PUPIL if x == 0 else EYE_LIGHT
+        if face == "front" and y == 0 and x == fw - 1:
+            return PUPIL
         return mix(steps[2], pink, 0.5) if y else steps[1]
 
     def upper_teeth(face, x, y, fw, fh):
@@ -174,7 +173,7 @@ def hippo(name, shades, pink, seed):
 
     def leg(face, x, y, fw, fh):
         if face == "down" or y == fh - 1 and face != "up":
-            return (218, 186, 172) if face == "front" and x % 2 == 0 else dark
+            return dark
         return hide(8, 18)(face, x, y, fw, fh)
 
     s = Sheet(seed, even=True)
@@ -276,12 +275,12 @@ def capybara(name, shades, belly, snout, seed):
         a = ahead(face, x, fw)
         mouth = mix(snout, (20, 12, 10), 0.55)
         if face == "front":
-            # Close together: far apart they look like a second pair of eyes.
-            if y == 1 and x in (2, fw - 3):
-                return mouth
-            if y == 4 and 1 < x < fw - 2 or y in (2, 3) and x == fw // 2:
-                return mouth
-            return mix(snout, steps[2], 0.45 if y > 4 else 0.1)
+            # A dark pad with the nostrils at its corners, and only a hint of a mouth. More lines make a second face of it.
+            if y < 2 and 1 < x < fw - 2:
+                return mouth if y and x != fw // 2 else mix(snout, mouth, 0.45)
+            if y == 4 and 0 < x < fw - 1:
+                return mix(snout, mouth, 0.55)
+            return mix(snout, steps[2], 0.45 if y > 4 else 0.3 if x in (0, fw - 1) else 0.1)
         if face in ("left", "right"):
             return mouth if y == 4 and a < 2 else mix(snout, steps[2], 0.2 + 0.25 * a)
         return mix(snout, steps[2], 0.7 if y == 0 else 0.35) if face == "up" else mix(snout, belly, 0.5)
@@ -363,73 +362,91 @@ def heron(name, back, front, black, bill, leg, seed):
 
 
 def snapping_turtle(name, shell_shades, skin_shades, belly, algae, seed):
+    """Laid out as the game's own turtle: many-sided plates that lighten to their middle, a pale belly, mottled skin."""
     shell, skin = tones(*shell_shades), tones(*skin_shades)
-    dark = mix(shell_shades[0], (24, 20, 16), 0.5)
-    hide_fur = coat(skin, seed, 0.5, -0.8, tufts=0.6, belly=belly)
+    seam = mix(shell_shades[0], (22, 26, 22), 0.45)
+    # A row of large plates down the middle, one of smaller ones on each side, set half a plate further.
+    plates = [(9, 2.2 + 5.5 * n) for n in range(4)] + [(side, 5.5 * n - 0.5) for side in (1.5, 16.5) for n in range(5)]
+
+    def scute(x, y):
+        near = sorted((((x - px) ** 2 * 0.62 + (y - py) ** 2) ** 0.5, n) for n, (px, py) in enumerate(plates))
+        if near[1][0] - near[0][0] < 0.75:
+            return seam
+        away, plate = near[0]
+        colour = shell[4] if away < 1.2 else shell[3] if away < 2.2 else shell[2] if away < 3.4 else shell[1]
+        if plate > 3 and away >= 1.2:
+            colour = mix(colour, shell[0], 0.35)
+        # Weed on a few whole plates only, so that the plates stay clear.
+        return mix(colour, algae, 0.45) if plate in (1, 6, 11) else colour
 
     def dome(face, x, y, fw, fh):
-        # Scutes three wide and four long, light in the middle, with weed grown over some of them.
-        if face == "down":
-            return belly
-        if face != "up":
-            return shell[1] if x % 4 == 0 else shell[2] if y == 0 else shell[1]
-        cell, row = x // 3, y // 4
-        if y % 4 == 3 or x % 3 == 2 and fw > 9:
-            return shell[0]
-        weed = chance(cell, row, seed) > 0.62
-        return mix(shell[3] if y % 4 == 1 else shell[2], algae, 0.55 if weed else 0)
-
-    def rim(face, x, y, fw, fh):
-        # A skirt of plates, paler at the edge and toothed in colour towards the tail.
-        if face == "down":
-            return belly
         if face == "up":
+            return scute(x, y)
+        if face == "down":
             out = min(x, fw - 1 - x, y, fh - 1 - y)
-            return (shell[0] if (x if y in (0, fh - 1) else y) % 3 == 0 else shell[3]) if out == 0 else shell[1]
-        return shell[0] if x % 3 == 0 else shell[2] if y == 0 else shell[1]
+            return mix(belly, shell[0], 0.55 if out > 3 else 0.35 if (x + y) % 4 == 0 else 0.2)
+        if y == fh - 1:
+            return mix(belly, shell[1], 0.45)
+        # The plates run on over the edge, and the rim below them is toothed.
+        if y == fh - 2:
+            return shell[0]
+        return seam if y == 0 or x % 6 == 5 else shell[2] if y == 1 and x % 6 in (1, 2, 3) else shell[1]
 
-    def keel(face, x, y, fw, fh):
-        along = ahead(face, x, fw) if face in ("left", "right") else fh - 1 - y if face == "up" else 0
-        if along % 3 == 2 and (face == "up" or y == 0):
-            return None  # a gap between two knobs
-        return mix(shell[4], algae, 0.4 if along // 3 == 1 else 0) if along % 3 == 1 else shell[1] if along % 3 == 2 else shell[3]
+    def plastron(face, x, y, fw, fh):
+        if face != "down":
+            return mix(belly, skin[0], 0.35)
+        middle = x == fw // 2
+        return mix(belly, skin[0], 0.45) if middle or y % 4 == 3 else belly if 0 < x < fw - 1 else mix(belly, skin[0], 0.25)
+
+    def knob(face, x, y, fw, fh):
+        if face == "up":
+            return shell[4] if x == 1 and 0 < y < fh - 1 else shell[3] if 0 < x < fw - 1 else shell[2]
+        return shell[2] if y == 0 else shell[0]
+
+    def hide(face, x, y, fw, fh):
+        if face == "down":
+            return belly
+        spot = chance(x, y, seed, len(face))
+        return skin[1] if spot < 0.22 else skin[3] if spot > 0.72 else skin[2]
 
     def head(face, x, y, fw, fh):
-        a = ahead(face, x, fw)
+        out = min(x, fw - 1 - x)
         if face == "down":
             return (206, 132, 126)
-        if face in ("left", "right") and y == 0 and a in (1, 2):
-            return PUPIL if a == 1 else (226, 182, 70)
+        # As on the game's turtle the eyes sit at the corners: the dark on the front, the light on the side.
+        if y == 1 and face == "front" and out == 0:
+            return PUPIL
+        if y == 1 and face in ("left", "right") and ahead(face, x, fw) == 0:
+            return EYE_LIGHT
+        if y == 0 and (face == "front" and out < 2 or face in ("left", "right") and ahead(face, x, fw) < 3):
+            return skin[0]
         if y == fh - 1 and face != "up":
             return belly
-        # Stripes run back from the eye.
-        return skin[1] if face in ("left", "right") and y == 1 and a > 1 or face == "up" and x == fw // 2 else skin[3] if y == 0 else skin[2]
+        if face == "up":
+            return skin[4] if out > 1 and chance(x, y, seed) > 0.35 else skin[2] if out else skin[1]
+        return hide(face, x, y, fw, fh)
 
     def beak(face, x, y, fw, fh):
-        return skin[0] if y == fh - 1 and face != "up" else mix(skin[2], (112, 92, 56), 0.5)
+        horn = mix(belly, (92, 74, 48), 0.5)
+        if face == "front" and y == 0 and x in (0, 3):
+            return skin[0]
+        return mix(horn, (44, 34, 26), 0.45) if y == fh - 1 and face != "up" else horn
 
-    def jaw(face, x, y, fw, fh):
-        return (214, 138, 132) if face == "up" else mix(belly, skin[2], 0.25)
-
-    def foot(face, x, y, fw, fh):
-        return dark if (face == "front" or face == "up" and y == fh - 1) and x % 2 == 0 else skin[1]
-
-    s = Sheet(seed, 96, even=True)
-    s.img = s.img.crop((0, 0, 96, 48))
-    s.box(0, 0, 12, 3, 14, rim)
-    s.box(0, 17, 9, 2, 11, dome)
-    s.box(0, 30, 10, 1, 12, lambda face, x, y, fw, fh: mix(belly, skin[1], 0.4 if x % 4 == 0 else 0))
-    s.box(52, 0, 2, 2, 9, keel)
-    s.box(40, 17, 3, 3, 4, hide_fur)
-    s.box(54, 17, 5, 3, 5, head)
-    s.box(74, 17, 2, 3, 2, beak)
-    s.box(54, 25, 4, 1, 5, jaw)
-    s.box(82, 17, 1, 1, 2, lambda face, x, y, fw, fh: (240, 112, 124))
-    s.box(44, 32, 3, 2, 6, hide_fur)
-    s.box(62, 33, 1, 1, 6, lambda f, x, y, w, h: skin[0] if (y if f == "up" else x) % 2 else skin[1])
-    s.box(76, 32, 2, 1, 6, hide_fur)
-    s.box(76, 0, 3, 3, 3, hide_fur)
-    s.box(76, 6, 3, 1, 4, foot)
+    s = Sheet(seed, 128, even=True)
+    s.img = s.img.crop((0, 0, 128, 64))
+    s.box(0, 0, 19, 6, 20, dome)
+    s.box(0, 27, 11, 3, 18, plastron)
+    s.box(80, 0, 8, 5, 7, head)
+    s.box(110, 0, 4, 3, 2, beak)
+    s.box(110, 6, 3, 2, 4, knob)
+    s.box(80, 13, 6, 1, 6, lambda face, x, y, fw, fh: (214, 138, 132) if face == "up" else mix(belly, skin[2], 0.25))
+    s.box(105, 13, 1, 1, 2, lambda face, x, y, fw, fh: (240, 112, 124))
+    s.box(60, 27, 4, 4, 5, hide)
+    s.box(86, 27, 4, 3, 8, hide)
+    s.box(111, 14, 1, 2, 7, lambda f, x, y, w, h: None if y == 0 and f != "up" and x % 3 == 2 or f == "up" and y % 3 == 2 else shell[1] if y else shell[3])
+    s.box(86, 39, 2, 2, 6, hide)
+    s.box(60, 37, 7, 2, 5, hide)
+    s.box(60, 45, 5, 2, 6, hide)
     s.save(name)
 
 
@@ -602,6 +619,161 @@ def nest():
     item_icons.nest((226, 220, 194), ((136, 118, 66), (100, 86, 48), (68, 58, 34))).save(TEXTURES / "item/alligator_nest.png")
 
 
+def beaver(name, shades, cream, seed):
+    steps = tones(*shades)
+    fur = coat(steps, seed, 0.6, -0.9, tufts=0.7, belly=mix(cream, shades[1], 0.45))
+    leather = tones((44, 38, 38), (66, 58, 56), (88, 78, 72))
+
+    def head(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face in ("left", "right") and y == 1 and a in (1, 2):
+            return PUPIL if a == 1 else EYE_LIGHT
+        if face == "down":
+            return mix(cream, shades[1], 0.4)
+        return fur(face, x, y, fw, fh)
+
+    def muzzle(face, x, y, fw, fh):
+        if face == "front" and y == 0 and x in (1, 2) or face == "up" and y == fh - 1 and x in (1, 2):
+            return (42, 30, 28)
+        if y == fh - 1 and face not in ("up", "down"):
+            return mix(cream, shades[1], 0.55)
+        return steps[2] if face == "up" else mix(cream, shades[1], 0.3)
+
+    def teeth(face, x, y, fw, fh):
+        return (232, 142, 52) if y == 0 or face != "front" else (206, 116, 36)
+
+    def tail(face, x, y, fw, fh):
+        # Scales, in rows set off like bricks.
+        if face not in ("up", "down"):
+            return leather[1]
+        if (y == 0 or y == fh - 1) and x in (0, fw - 1) and face == "up" and y == 0:
+            return leather[1]
+        return leather[3] if (x + y % 2 * 1) % 2 == 0 and y % 2 == 0 else leather[1] if y % 2 else leather[2]
+
+    def limb(face, x, y, fw, fh):
+        return steps[1] if y < fh - 1 and face != "down" else steps[0]
+
+    def stick(face, x, y, fw, fh):
+        if face in ("left", "right"):
+            return (188, 152, 98)
+        return (104, 78, 47) if chance(x // 2, seed, 3) < 0.35 else (137, 103, 60)
+
+    s = Sheet(seed, 64, even=True)
+    s.img = s.img.crop((0, 0, 64, 32))
+    s.box(0, 0, 8, 7, 11, fur)
+    s.box(38, 0, 6, 5, 6, head)
+    s.box(38, 11, 4, 3, 2, muzzle)
+    s.box(50, 11, 2, 2, 1, teeth)
+    s.box(56, 11, 2, 2, 1, lambda face, x, y, fw, fh: steps[0] if face == "front" and y else steps[1])
+    s.box(0, 18, 6, 1, 9, tail)
+    s.box(30, 18, 2, 3, 2, limb)
+    s.box(38, 18, 3, 3, 4, limb)
+    s.box(0, 28, 12, 1, 1, stick)
+    s.save(name)
+
+
+def kingfisher(name, back, breast, throat, bill, feet, seed, belted=False):
+    steps = tones(*back)
+    sides = ("left", "right")
+
+    def body(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face == "up":
+            return steps[4] if x in (1, 2) and not belted else steps[2]
+        if face == "back" or face in sides and y == 0:
+            return steps[2]
+        if belted and (face == "down" and y > fh - 3 or face == "front" and y == 1 or face in sides and a == 1):
+            return steps[1]
+        return breast
+
+    def head(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face == "down":
+            return throat
+        if face in sides:
+            if y == 1 and a in (1, 2):
+                return PUPIL if a == 1 else EYE_LIGHT
+            if y == 3:
+                return throat
+            if y == 2 or y == 1 and a == 0:
+                return throat if belted and a > 1 or a == fw - 1 else steps[2] if belted else breast
+        if face == "front" and y == 3:
+            return throat
+        if face == "front" and y == 2 and x in (0, fw - 1) and not belted:
+            return breast
+        if belted and face == "back" and y == 3:
+            return throat
+        speck = not belted and (x + y * 2) % 4 == 0
+        return steps[4] if speck and face in ("up", "back") else steps[2] if y or face in ("up", "back") else steps[1]
+
+    def folded(face, x, y, fw, fh):
+        a = ahead(face, x, fw)
+        if face in sides:
+            return steps[4] if y == 1 and a in (1, 3) else steps[1] if y == 2 else steps[2]
+        return steps[2]
+
+    def wing(face, x, y, fw, fh):
+        if face not in ("up", "down"):
+            return steps[1]
+        out = fh - 1 - y if face == "up" else y
+        return steps[0] if out == fh - 1 and x % 2 else steps[1] if out > 1 else steps[2]
+
+    def fish(face, x, y, fw, fh):
+        if face in ("front", "back"):
+            side = x if face == "front" else fw - 1 - x
+            if side == 0:
+                return (98, 112, 122)
+            return PUPIL if side == 4 and y == 0 else (196, 206, 208) if y else (134, 150, 160)
+        return (134, 150, 160)
+
+    s = Sheet(seed, 64, even=True)
+    s.img = s.img.crop((0, 0, 64, 32))
+    s.box(0, 0, 4, 4, 6, body)
+    s.box(20, 0, 5, 4, 5, head)
+    s.box(40, 0, 1, 1, 5, lambda face, x, y, fw, fh: mix(bill, (255, 255, 255), 0.12) if face == "up" else bill)
+    s.box(40, 6, 3, 2, 1, lambda face, x, y, fw, fh: steps[2] if y == 0 or x == 1 else steps[1])
+    s.box(50, 6, 3, 1, 2, lambda face, x, y, fw, fh: steps[1])
+    s.box(0, 10, 1, 3, 5, folded)
+    s.box(12, 10, 6, 1, 4, wing)
+    s.box(34, 10, 5, 2, 1, fish)
+    s.box(48, 10, 1, 2, 1, lambda face, x, y, fw, fh: feet)
+    s.save(name)
+
+
+def lodge():
+    """Sticks laid crosswise with mud between them: the side, the top, and one stick for those that stand out."""
+    mud = [(74, 58, 44), (62, 48, 37), (86, 68, 51)]
+    bark = [((150, 116, 72), (118, 88, 54), (88, 65, 42)), ((128, 98, 62), (100, 75, 47), (76, 56, 37)), ((166, 134, 88), (134, 103, 64), (98, 74, 47))]
+    cut, ring = (196, 164, 112), (160, 126, 80)
+
+    def paint(name, seed, sticks):
+        img = Image.new("RGBA", (16, 16))
+        for y in range(16):
+            for x in range(16):
+                img.putpixel((x, y), mud[int(chance(x // 2, y, seed) * 3)] + (255,))
+        for n, (x, y, length, upright) in enumerate(sticks):
+            light, base, dark = bark[int(chance(n, seed, 5) * 3)]
+            for along in range(length):
+                for across in range(2):
+                    at = ((x + across) % 16, (y + along) % 16) if upright else ((x + along) % 16, (y + across) % 16)
+                    colour = (light if chance(along // 2, n, seed) < 0.55 else base) if across == 0 else base if chance(along, n, seed + 1) < 0.5 else dark
+                    if along == length - 1:
+                        colour = cut if across == 0 else ring
+                    img.putpixel(at, colour + (255,))
+        img.save(TEXTURES / f"block/{name}.png")
+
+    paint("beaver_lodge_side", 3, [(0, 0, 11, False), (12, 1, 9, False), (4, 3, 9, False), (13, 4, 8, False), (6, 6, 12, False), (2, 7, 5, False), (3, 9, 8, False), (12, 9, 7, False),
+                                   (7, 11, 10, False), (1, 12, 6, False), (2, 14, 9, False), (12, 14, 6, False)])
+    paint("beaver_lodge_top", 4, [(0, 1, 12, False), (13, 0, 9, True), (2, 4, 9, False), (1, 6, 8, True), (4, 7, 11, False), (10, 9, 7, True), (4, 10, 6, False), (3, 13, 11, False), (14, 10, 6, True), (7, 12, 6, False)])
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            light, base, dark = bark[0]
+            colour = (cut if (x + y) % 2 == 0 else ring) if x >= 14 and y >= 14 else (light if chance(x // 2, y // 2, 8) < 0.6 else base) if y % 2 == 0 else (base if chance(x, y // 2, 9) < 0.6 else dark)
+            img.putpixel((x, y), colour + (255,))
+    img.save(TEXTURES / "block/beaver_lodge_stick.png")
+
+
 if __name__ == "__main__":
     alligator("alligator", (62, 70, 42), (76, 80, 50), (122, 116, 80), (34, 40, 26), (150, 128, 52), 3, (92, 122, 48))
     alligator("alligator_mud", (74, 60, 46), (88, 72, 54), (126, 108, 82), (42, 34, 28), (146, 116, 58), 5)
@@ -614,8 +786,12 @@ if __name__ == "__main__":
     capybara("capybara", ((112, 76, 48), (162, 116, 72), (194, 148, 98)), (190, 152, 106), (104, 74, 54), 31)
     heron("heron", (138, 150, 166), (232, 234, 232), (42, 46, 60), (222, 170, 70), (148, 128, 84), 41)
     heron("heron_white", (240, 240, 236), (250, 250, 246), (206, 208, 206), (232, 182, 58), (44, 42, 44), 42)
-    snapping_turtle("snapping_turtle", ((62, 49, 38), (102, 82, 58), (136, 112, 78)), ((98, 88, 62), (144, 130, 92), (172, 158, 116)), (206, 188, 142), (88, 112, 60), 51)
+    snapping_turtle("snapping_turtle", ((44, 60, 40), (86, 100, 54), (146, 146, 82)), ((58, 84, 48), (98, 126, 68), (142, 162, 96)), (204, 190, 146), (72, 122, 62), 51)
     turtle_nest()
+    beaver("beaver", ((74, 48, 32), (112, 74, 46), (146, 102, 66)), (190, 150, 108), 81)
+    lodge()
+    kingfisher("kingfisher", ((22, 84, 138), (36, 128, 188), (98, 206, 236)), (226, 124, 48), (242, 236, 222), (44, 42, 50), (206, 78, 48), 82)
+    kingfisher("kingfisher_belted", ((62, 80, 104), (94, 118, 146), (134, 156, 178)), (236, 238, 238), (244, 244, 240), (48, 48, 56), (84, 80, 84), 83, True)
     catfish("catfish", (104, 100, 74), (206, 196, 162), (52, 50, 40), 61)
     catfish("catfish_old", (78, 82, 76), (176, 172, 150), (34, 36, 34), 62, True)
     piranha("piranha", ((70, 82, 96), (128, 144, 154), (184, 198, 200)), (214, 78, 48), 71)

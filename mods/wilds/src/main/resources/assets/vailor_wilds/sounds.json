@@ -1,4 +1,138 @@
 {
+	"entity.house_cat.meow": {
+		"subtitle": "subtitles.vailor_wilds.entity.house_cat.meow",
+		"sounds": [
+			{
+				"name": "minecraft:entity.cat.ambient",
+				"type": "event"
+			}
+		]
+	},
+	"entity.house_cat.stray": {
+		"subtitle": "subtitles.vailor_wilds.entity.house_cat.stray",
+		"sounds": [
+			{
+				"name": "minecraft:entity.cat.stray_ambient",
+				"type": "event"
+			}
+		]
+	},
+	"entity.house_cat.purr": {
+		"subtitle": "subtitles.vailor_wilds.entity.house_cat.purr",
+		"sounds": [
+			{
+				"name": "minecraft:entity.cat.purr",
+				"type": "event"
+			}
+		]
+	},
+	"entity.house_cat.hiss": {
+		"subtitle": "subtitles.vailor_wilds.entity.house_cat.hiss",
+		"sounds": [
+			{
+				"name": "minecraft:entity.cat.hiss",
+				"type": "event"
+			}
+		]
+	},
+	"entity.house_cat.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.house_cat.hurt",
+		"sounds": [
+			{
+				"name": "minecraft:entity.cat.hurt",
+				"type": "event"
+			}
+		]
+	},
+	"entity.house_cat.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.house_cat.death",
+		"sounds": [
+			{
+				"name": "minecraft:entity.cat.death",
+				"type": "event"
+			}
+		]
+	},
+	"entity.budgie.chirp": {
+		"subtitle": "subtitles.vailor_wilds.entity.budgie.chirp",
+		"sounds": [
+			"vailor_wilds:entity/budgie/chirp1",
+			"vailor_wilds:entity/budgie/chirp2",
+			"vailor_wilds:entity/budgie/chirp3"
+		]
+	},
+	"entity.cockatiel.chirp": {
+		"subtitle": "subtitles.vailor_wilds.entity.cockatiel.chirp",
+		"sounds": [
+			"vailor_wilds:entity/cockatiel/chirp1",
+			"vailor_wilds:entity/cockatiel/chirp2"
+		]
+	},
+	"entity.cockatiel.whistle": {
+		"subtitle": "subtitles.vailor_wilds.entity.cockatiel.whistle",
+		"sounds": [
+			"vailor_wilds:entity/cockatiel/whistle"
+		]
+	},
+	"entity.budgie.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.budgie.hurt",
+		"sounds": [
+			"vailor_wilds:entity/budgie/hurt"
+		]
+	},
+	"entity.budgie.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.budgie.death",
+		"sounds": [
+			"vailor_wilds:entity/budgie/death"
+		]
+	},
+	"entity.cockatiel.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.cockatiel.hurt",
+		"sounds": [
+			"vailor_wilds:entity/cockatiel/hurt"
+		]
+	},
+	"entity.cockatiel.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.cockatiel.death",
+		"sounds": [
+			"vailor_wilds:entity/cockatiel/death"
+		]
+	},
+	"entity.pet_rabbit.squeak": {
+		"subtitle": "subtitles.vailor_wilds.entity.pet_rabbit.squeak",
+		"sounds": [
+			{
+				"name": "minecraft:entity.rabbit.ambient",
+				"type": "event",
+				"pitch": 0.9
+			}
+		]
+	},
+	"entity.pet_rabbit.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.pet_rabbit.hurt",
+		"sounds": [
+			{
+				"name": "minecraft:entity.rabbit.hurt",
+				"type": "event"
+			}
+		]
+	},
+	"entity.pet_rabbit.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.pet_rabbit.death",
+		"sounds": [
+			{
+				"name": "minecraft:entity.rabbit.death",
+				"type": "event"
+			}
+		]
+	},
+	"entity.pet_rabbit.thump": {
+		"subtitle": "subtitles.vailor_wilds.entity.pet_rabbit.thump",
+		"sounds": [
+			"vailor_wilds:entity/pet_rabbit/thump1",
+			"vailor_wilds:entity/pet_rabbit/thump2"
+		]
+	},
 	"entity.hamster.squeak": {
 		"subtitle": "subtitles.vailor_wilds.entity.hamster.squeak",
 		"sounds": [
@@ -219,6 +353,132 @@
 		"subtitle": "subtitles.vailor_wilds.entity.mountain_dog.death",
 		"sounds": [
 			"vailor_wilds:entity/mountain_dog/death"
+		]
+	},
+	"entity.doberman.bark": {
+		"subtitle": "subtitles.vailor_wilds.entity.doberman.bark",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_big.ambient", "type": "event", "pitch": 0.95 }
+		]
+	},
+	"entity.doberman.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.doberman.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_big.hurt", "type": "event", "pitch": 0.95 }
+		]
+	},
+	"entity.doberman.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.doberman.death",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_big.death", "type": "event", "pitch": 0.95 }
+		]
+	},
+	"entity.pomeranian.bark": {
+		"subtitle": "subtitles.vailor_wilds.entity.pomeranian.bark",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_cute.ambient", "type": "event", "pitch": 1.35 }
+		]
+	},
+	"entity.pomeranian.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.pomeranian.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_cute.hurt", "type": "event", "pitch": 1.35 }
+		]
+	},
+	"entity.pomeranian.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.pomeranian.death",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_cute.death", "type": "event", "pitch": 1.35 }
+		]
+	},
+	"entity.stabyhoun.bark": {
+		"subtitle": "subtitles.vailor_wilds.entity.stabyhoun.bark",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf.ambient", "type": "event", "pitch": 1.0 }
+		]
+	},
+	"entity.stabyhoun.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.stabyhoun.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf.hurt", "type": "event", "pitch": 1.0 }
+		]
+	},
+	"entity.stabyhoun.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.stabyhoun.death",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf.death", "type": "event", "pitch": 1.0 }
+		]
+	},
+	"entity.husky.bark": {
+		"subtitle": "subtitles.vailor_wilds.entity.husky.bark",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_sad.ambient", "type": "event", "pitch": 0.95 }
+		]
+	},
+	"entity.husky.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.husky.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_sad.hurt", "type": "event", "pitch": 0.95 }
+		]
+	},
+	"entity.husky.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.husky.death",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_sad.death", "type": "event", "pitch": 0.95 }
+		]
+	},
+	"entity.corgi.bark": {
+		"subtitle": "subtitles.vailor_wilds.entity.corgi.bark",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_cute.ambient", "type": "event", "pitch": 1.05 }
+		]
+	},
+	"entity.corgi.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.corgi.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_cute.hurt", "type": "event", "pitch": 1.05 }
+		]
+	},
+	"entity.corgi.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.corgi.death",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_cute.death", "type": "event", "pitch": 1.05 }
+		]
+	},
+	"entity.dachshund.bark": {
+		"subtitle": "subtitles.vailor_wilds.entity.dachshund.bark",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_grumpy.ambient", "type": "event", "pitch": 1.2 }
+		]
+	},
+	"entity.dachshund.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.dachshund.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_grumpy.hurt", "type": "event", "pitch": 1.2 }
+		]
+	},
+	"entity.dachshund.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.dachshund.death",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf_grumpy.death", "type": "event", "pitch": 1.2 }
+		]
+	},
+	"entity.greyhound.bark": {
+		"subtitle": "subtitles.vailor_wilds.entity.greyhound.bark",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf.ambient", "type": "event", "pitch": 1.12 }
+		]
+	},
+	"entity.greyhound.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.greyhound.hurt",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf.hurt", "type": "event", "pitch": 1.12 }
+		]
+	},
+	"entity.greyhound.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.greyhound.death",
+		"sounds": [
+			{ "name": "minecraft:entity.wolf.death", "type": "event", "pitch": 1.12 }
 		]
 	},
 	"entity.terrier.bark": {
@@ -982,6 +1242,57 @@
 			"vailor_wilds:entity/heron/death"
 		]
 	},
+	"entity.beaver.mumble": {
+		"subtitle": "subtitles.vailor_wilds.entity.beaver.mumble",
+		"sounds": [
+			"vailor_wilds:entity/beaver/mumble1",
+			"vailor_wilds:entity/beaver/mumble2"
+		]
+	},
+	"entity.beaver.gnaw": {
+		"subtitle": "subtitles.vailor_wilds.entity.beaver.gnaw",
+		"sounds": [
+			"vailor_wilds:entity/beaver/gnaw1",
+			"vailor_wilds:entity/beaver/gnaw2"
+		]
+	},
+	"entity.beaver.slap": {
+		"subtitle": "subtitles.vailor_wilds.entity.beaver.slap",
+		"sounds": [
+			"vailor_wilds:entity/beaver/slap"
+		]
+	},
+	"entity.beaver.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.beaver.hurt",
+		"sounds": [
+			"vailor_wilds:entity/beaver/hurt"
+		]
+	},
+	"entity.beaver.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.beaver.death",
+		"sounds": [
+			"vailor_wilds:entity/beaver/death"
+		]
+	},
+	"entity.kingfisher.call": {
+		"subtitle": "subtitles.vailor_wilds.entity.kingfisher.call",
+		"sounds": [
+			"vailor_wilds:entity/kingfisher/call1",
+			"vailor_wilds:entity/kingfisher/call2"
+		]
+	},
+	"entity.kingfisher.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.kingfisher.hurt",
+		"sounds": [
+			"vailor_wilds:entity/kingfisher/hurt"
+		]
+	},
+	"entity.kingfisher.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.kingfisher.death",
+		"sounds": [
+			"vailor_wilds:entity/kingfisher/death"
+		]
+	},
 	"entity.snapping_turtle.hiss": {
 		"subtitle": "subtitles.vailor_wilds.entity.snapping_turtle.hiss",
 		"sounds": [
@@ -1004,6 +1315,140 @@
 		"subtitle": "subtitles.vailor_wilds.entity.snapping_turtle.death",
 		"sounds": [
 			"vailor_wilds:entity/snapping_turtle/death"
+		]
+	},
+	"entity.lynx.call": {
+		"subtitle": "subtitles.vailor_wilds.entity.lynx.call",
+		"sounds": [
+			"vailor_wilds:entity/lynx/call1",
+			"vailor_wilds:entity/lynx/call2"
+		]
+	},
+	"entity.lynx.hiss": {
+		"subtitle": "subtitles.vailor_wilds.entity.lynx.hiss",
+		"sounds": [
+			"vailor_wilds:entity/lynx/hiss"
+		]
+	},
+	"entity.lynx.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.lynx.hurt",
+		"sounds": [
+			"vailor_wilds:entity/lynx/hurt"
+		]
+	},
+	"entity.lynx.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.lynx.death",
+		"sounds": [
+			"vailor_wilds:entity/lynx/death"
+		]
+	},
+	"entity.turkey.cluck": {
+		"subtitle": "subtitles.vailor_wilds.entity.turkey.cluck",
+		"sounds": [
+			"vailor_wilds:entity/turkey/cluck1",
+			"vailor_wilds:entity/turkey/cluck2",
+			"vailor_wilds:entity/turkey/cluck3"
+		]
+	},
+	"entity.turkey.gobble": {
+		"subtitle": "subtitles.vailor_wilds.entity.turkey.gobble",
+		"sounds": [
+			"vailor_wilds:entity/turkey/gobble1",
+			"vailor_wilds:entity/turkey/gobble2"
+		]
+	},
+	"entity.turkey.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.turkey.hurt",
+		"sounds": [
+			"vailor_wilds:entity/turkey/hurt"
+		]
+	},
+	"entity.turkey.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.turkey.death",
+		"sounds": [
+			"vailor_wilds:entity/turkey/death"
+		]
+	},
+	"entity.goose.honk": {
+		"subtitle": "subtitles.vailor_wilds.entity.goose.honk",
+		"sounds": [
+			"vailor_wilds:entity/goose/honk1",
+			"vailor_wilds:entity/goose/honk2",
+			"vailor_wilds:entity/goose/honk3"
+		]
+	},
+	"entity.goose.hiss": {
+		"subtitle": "subtitles.vailor_wilds.entity.goose.hiss",
+		"sounds": [
+			"vailor_wilds:entity/goose/hiss"
+		]
+	},
+	"entity.goose.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.goose.hurt",
+		"sounds": [
+			"vailor_wilds:entity/goose/hurt"
+		]
+	},
+	"entity.goose.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.goose.death",
+		"sounds": [
+			"vailor_wilds:entity/goose/death"
+		]
+	},
+	"entity.giant_salamander.grunt": {
+		"subtitle": "subtitles.vailor_wilds.entity.giant_salamander.grunt",
+		"sounds": [
+			"vailor_wilds:entity/giant_salamander/grunt1",
+			"vailor_wilds:entity/giant_salamander/grunt2"
+		]
+	},
+	"entity.giant_salamander.gulp": {
+		"subtitle": "subtitles.vailor_wilds.entity.giant_salamander.gulp",
+		"sounds": [
+			"vailor_wilds:entity/giant_salamander/gulp"
+		]
+	},
+	"entity.giant_salamander.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.giant_salamander.hurt",
+		"sounds": [
+			"vailor_wilds:entity/giant_salamander/hurt"
+		]
+	},
+	"entity.giant_salamander.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.giant_salamander.death",
+		"sounds": [
+			"vailor_wilds:entity/giant_salamander/death"
+		]
+	},
+	"entity.crayfish.click": {
+		"subtitle": "subtitles.vailor_wilds.entity.crayfish.click",
+		"sounds": [
+			"vailor_wilds:entity/crayfish/click"
+		]
+	},
+	"entity.crayfish.pinch": {
+		"subtitle": "subtitles.vailor_wilds.entity.crayfish.pinch",
+		"sounds": [
+			"vailor_wilds:entity/crayfish/pinch"
+		]
+	},
+	"entity.crayfish.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.crayfish.hurt",
+		"sounds": [
+			"vailor_wilds:entity/crayfish/hurt"
+		]
+	},
+	"entity.crayfish.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.crayfish.death",
+		"sounds": [
+			"vailor_wilds:entity/crayfish/death"
+		]
+	},
+	"entity.red_salmon.leap": {
+		"subtitle": "subtitles.vailor_wilds.entity.red_salmon.leap",
+		"sounds": [
+			"vailor_wilds:entity/red_salmon/leap1",
+			"vailor_wilds:entity/red_salmon/leap2"
 		]
 	},
 	"entity.catfish.gulp": {
@@ -1199,6 +1644,46 @@
 			"vailor_wilds:entity/whale/death"
 		]
 	},
+	"entity.sperm_whale.click": {
+		"subtitle": "subtitles.vailor_wilds.entity.sperm_whale.click",
+		"sounds": [
+			"vailor_wilds:entity/sperm_whale/click1",
+			"vailor_wilds:entity/sperm_whale/click2",
+			"vailor_wilds:entity/sperm_whale/click3"
+		]
+	},
+	"entity.sperm_whale.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.sperm_whale.hurt",
+		"sounds": [
+			"vailor_wilds:entity/sperm_whale/hurt"
+		]
+	},
+	"entity.sperm_whale.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.sperm_whale.death",
+		"sounds": [
+			"vailor_wilds:entity/sperm_whale/death"
+		]
+	},
+	"entity.narwhal.chirp": {
+		"subtitle": "subtitles.vailor_wilds.entity.narwhal.chirp",
+		"sounds": [
+			"vailor_wilds:entity/narwhal/chirp1",
+			"vailor_wilds:entity/narwhal/chirp2",
+			"vailor_wilds:entity/narwhal/chirp3"
+		]
+	},
+	"entity.narwhal.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.narwhal.hurt",
+		"sounds": [
+			"vailor_wilds:entity/narwhal/hurt"
+		]
+	},
+	"entity.narwhal.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.narwhal.death",
+		"sounds": [
+			"vailor_wilds:entity/narwhal/death"
+		]
+	},
 	"entity.seal.bark": {
 		"subtitle": "subtitles.vailor_wilds.entity.seal.bark",
 		"sounds": [
@@ -1223,6 +1708,140 @@
 		"subtitle": "subtitles.vailor_wilds.entity.stingray.sting",
 		"sounds": [
 			"vailor_wilds:entity/stingray/sting"
+		]
+	},
+	"entity.manta_ray.splash": {
+		"subtitle": "subtitles.vailor_wilds.entity.manta_ray.splash",
+		"sounds": [
+			"vailor_wilds:entity/manta_ray/splash1",
+			"vailor_wilds:entity/manta_ray/splash2"
+		]
+	},
+	"entity.manta_ray.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.manta_ray.hurt",
+		"sounds": [
+			"vailor_wilds:entity/manta_ray/hurt"
+		]
+	},
+	"entity.manta_ray.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.manta_ray.death",
+		"sounds": [
+			"vailor_wilds:entity/manta_ray/death"
+		]
+	},
+	"entity.whale_shark.feed": {
+		"subtitle": "subtitles.vailor_wilds.entity.whale_shark.feed",
+		"sounds": [
+			"vailor_wilds:entity/whale_shark/feed1",
+			"vailor_wilds:entity/whale_shark/feed2"
+		]
+	},
+	"entity.whale_shark.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.whale_shark.hurt",
+		"sounds": [
+			"vailor_wilds:entity/whale_shark/hurt"
+		]
+	},
+	"entity.whale_shark.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.whale_shark.death",
+		"sounds": [
+			"vailor_wilds:entity/whale_shark/death"
+		]
+	},
+	"entity.jellyfish.sting": {
+		"subtitle": "subtitles.vailor_wilds.entity.jellyfish.sting",
+		"sounds": [
+			"vailor_wilds:entity/jellyfish/sting"
+		]
+	},
+	"entity.jellyfish.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.jellyfish.hurt",
+		"sounds": [
+			"vailor_wilds:entity/jellyfish/hurt1",
+			"vailor_wilds:entity/jellyfish/hurt2"
+		]
+	},
+	"entity.jellyfish.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.jellyfish.death",
+		"sounds": [
+			"vailor_wilds:entity/jellyfish/death"
+		]
+	},
+	"entity.octopus.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.octopus.hurt",
+		"sounds": [
+			"vailor_wilds:entity/octopus/hurt1",
+			"vailor_wilds:entity/octopus/hurt2"
+		]
+	},
+	"entity.octopus.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.octopus.death",
+		"sounds": [
+			"vailor_wilds:entity/octopus/death"
+		]
+	},
+	"entity.octopus.squirt": {
+		"subtitle": "subtitles.vailor_wilds.entity.octopus.squirt",
+		"sounds": [
+			{ "name": "minecraft:entity.squid.squirt", "type": "event" }
+		]
+	},
+	"entity.giant_squid.wrap": {
+		"subtitle": "subtitles.vailor_wilds.entity.giant_squid.wrap",
+		"sounds": [
+			"vailor_wilds:entity/giant_squid/wrap1",
+			"vailor_wilds:entity/giant_squid/wrap2"
+		]
+	},
+	"entity.giant_squid.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.giant_squid.hurt",
+		"sounds": [
+			"vailor_wilds:entity/giant_squid/hurt1",
+			"vailor_wilds:entity/giant_squid/hurt2"
+		]
+	},
+	"entity.giant_squid.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.giant_squid.death",
+		"sounds": [
+			"vailor_wilds:entity/giant_squid/death"
+		]
+	},
+	"entity.giant_squid.squirt": {
+		"subtitle": "subtitles.vailor_wilds.entity.giant_squid.squirt",
+		"sounds": [
+			{ "name": "minecraft:entity.squid.squirt", "type": "event" }
+		]
+	},
+	"entity.colossal_squid.warn": {
+		"subtitle": "subtitles.vailor_wilds.entity.colossal_squid.warn",
+		"sounds": [
+			"vailor_wilds:entity/colossal_squid/warn1",
+			"vailor_wilds:entity/colossal_squid/warn2"
+		]
+	},
+	"entity.colossal_squid.grab": {
+		"subtitle": "subtitles.vailor_wilds.entity.colossal_squid.grab",
+		"sounds": [
+			"vailor_wilds:entity/colossal_squid/grab"
+		]
+	},
+	"entity.colossal_squid.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.colossal_squid.hurt",
+		"sounds": [
+			"vailor_wilds:entity/colossal_squid/hurt1",
+			"vailor_wilds:entity/colossal_squid/hurt2"
+		]
+	},
+	"entity.colossal_squid.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.colossal_squid.death",
+		"sounds": [
+			"vailor_wilds:entity/colossal_squid/death"
+		]
+	},
+	"entity.colossal_squid.squirt": {
+		"subtitle": "subtitles.vailor_wilds.entity.colossal_squid.squirt",
+		"sounds": [
+			{ "name": "minecraft:entity.squid.squirt", "type": "event" }
 		]
 	},
 	"entity.walrus.grunt": {
@@ -1367,6 +1986,166 @@
 		"subtitle": "subtitles.vailor_wilds.entity.beetle.death",
 		"sounds": [
 			"vailor_wilds:entity/beetle/death"
+		]
+	},
+	"entity.sea_otter.squeak": {
+		"subtitle": "subtitles.vailor_wilds.entity.sea_otter.squeak",
+		"sounds": [
+			"vailor_wilds:entity/sea_otter/squeak1",
+			"vailor_wilds:entity/sea_otter/squeak2",
+			"vailor_wilds:entity/sea_otter/squeak3"
+		]
+	},
+	"entity.sea_otter.knock": {
+		"subtitle": "subtitles.vailor_wilds.entity.sea_otter.knock",
+		"sounds": [
+			"vailor_wilds:entity/sea_otter/knock1",
+			"vailor_wilds:entity/sea_otter/knock2",
+			"vailor_wilds:entity/sea_otter/knock3"
+		]
+	},
+	"entity.sea_otter.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.sea_otter.hurt",
+		"sounds": [
+			"vailor_wilds:entity/sea_otter/hurt"
+		]
+	},
+	"entity.sea_otter.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.sea_otter.death",
+		"sounds": [
+			"vailor_wilds:entity/sea_otter/death"
+		]
+	},
+	"entity.seagull.call": {
+		"subtitle": "subtitles.vailor_wilds.entity.seagull.call",
+		"sounds": [
+			"vailor_wilds:entity/seagull/call1",
+			"vailor_wilds:entity/seagull/call2",
+			"vailor_wilds:entity/seagull/call3"
+		]
+	},
+	"entity.seagull.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.seagull.hurt",
+		"sounds": [
+			"vailor_wilds:entity/seagull/hurt"
+		]
+	},
+	"entity.seagull.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.seagull.death",
+		"sounds": [
+			"vailor_wilds:entity/seagull/death"
+		]
+	},
+	"entity.pelican.grunt": {
+		"subtitle": "subtitles.vailor_wilds.entity.pelican.grunt",
+		"sounds": [
+			"vailor_wilds:entity/pelican/grunt1",
+			"vailor_wilds:entity/pelican/grunt2"
+		]
+	},
+	"entity.pelican.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.pelican.hurt",
+		"sounds": [
+			"vailor_wilds:entity/pelican/hurt"
+		]
+	},
+	"entity.pelican.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.pelican.death",
+		"sounds": [
+			"vailor_wilds:entity/pelican/death"
+		]
+	},
+	"entity.coyote.howl": {
+		"subtitle": "subtitles.vailor_wilds.entity.coyote.howl",
+		"sounds": [
+			"vailor_wilds:entity/coyote/howl1",
+			"vailor_wilds:entity/coyote/howl2",
+			"vailor_wilds:entity/coyote/howl3"
+		]
+	},
+	"entity.coyote.snarl": {
+		"subtitle": "subtitles.vailor_wilds.entity.coyote.snarl",
+		"sounds": [
+			"vailor_wilds:entity/coyote/snarl1",
+			"vailor_wilds:entity/coyote/snarl2"
+		]
+	},
+	"entity.coyote.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.coyote.hurt",
+		"sounds": [
+			"vailor_wilds:entity/coyote/hurt"
+		]
+	},
+	"entity.coyote.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.coyote.death",
+		"sounds": [
+			"vailor_wilds:entity/coyote/death"
+		]
+	},
+	"entity.jackal.yip": {
+		"subtitle": "subtitles.vailor_wilds.entity.jackal.yip",
+		"sounds": [
+			"vailor_wilds:entity/jackal/yip1",
+			"vailor_wilds:entity/jackal/yip2",
+			"vailor_wilds:entity/jackal/yip3"
+		]
+	},
+	"entity.jackal.snarl": {
+		"subtitle": "subtitles.vailor_wilds.entity.jackal.snarl",
+		"sounds": [
+			"vailor_wilds:entity/jackal/snarl1",
+			"vailor_wilds:entity/jackal/snarl2"
+		]
+	},
+	"entity.jackal.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.jackal.hurt",
+		"sounds": [
+			"vailor_wilds:entity/jackal/hurt"
+		]
+	},
+	"entity.jackal.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.jackal.death",
+		"sounds": [
+			"vailor_wilds:entity/jackal/death"
+		]
+	},
+	"entity.bighorn.bleat": {
+		"subtitle": "subtitles.vailor_wilds.entity.bighorn.bleat",
+		"sounds": [
+			"vailor_wilds:entity/bighorn/bleat1",
+			"vailor_wilds:entity/bighorn/bleat2",
+			"vailor_wilds:entity/bighorn/bleat3"
+		]
+	},
+	"entity.bighorn.snort": {
+		"subtitle": "subtitles.vailor_wilds.entity.bighorn.snort",
+		"sounds": [
+			"vailor_wilds:entity/bighorn/snort"
+		]
+	},
+	"entity.bighorn.clash": {
+		"subtitle": "subtitles.vailor_wilds.entity.bighorn.clash",
+		"sounds": [
+			"vailor_wilds:entity/bighorn/clash1",
+			"vailor_wilds:entity/bighorn/clash2"
+		]
+	},
+	"entity.bighorn.hurt": {
+		"subtitle": "subtitles.vailor_wilds.entity.bighorn.hurt",
+		"sounds": [
+			"vailor_wilds:entity/bighorn/hurt"
+		]
+	},
+	"entity.bighorn.death": {
+		"subtitle": "subtitles.vailor_wilds.entity.bighorn.death",
+		"sounds": [
+			"vailor_wilds:entity/bighorn/death"
+		]
+	},
+	"weather.sandstorm": {
+		"subtitle": "subtitles.vailor_wilds.weather.sandstorm",
+		"sounds": [
+			{ "name": "vailor_wilds:weather/sandstorm", "stream": true }
 		]
 	}
 }

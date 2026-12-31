@@ -5,6 +5,7 @@ import com.vailor.stonewake.domain.Order;
 import com.vailor.stonewake.domain.Footwork.Spot;
 import com.vailor.stonewake.domain.obsidian.Bulk;
 import com.vailor.stonewake.domain.obsidian.Look;
+import com.vailor.stonewake.domain.obsidian.Regrowth;
 import com.vailor.stonewake.infrastructure.StonewakeContent;
 import com.vailor.stonewake.infrastructure.StonewakeSounds;
 import com.vailor.stonewake.infrastructure.base.FollowOwnerGoal;
@@ -43,6 +44,7 @@ import org.jspecify.annotations.Nullable;
 /** Always near its owner, and between them and whatever wants to harm them. There are three, by how much obsidian went into them. */
 public final class ObsidianGolem extends GuardGolem {
 	private static final EntityDataAccessor<Boolean> DATA_COVERING = SynchedEntityData.defineId(ObsidianGolem.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> DATA_HEALING = SynchedEntityData.defineId(ObsidianGolem.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Integer> DATA_LOOK = SynchedEntityData.defineId(ObsidianGolem.class, EntityDataSerializers.INT);
 	private static final double GOES = 16;
 	/** Added to its fall in water or lava, each tick. */
@@ -52,6 +54,8 @@ public final class ObsidianGolem extends GuardGolem {
 
 	private @Nullable Vec3 ownerWas;
 	private Spot ownersStep = new Spot(0, 0);
+	private float healthWas;
+	private int healsFrom;
 
 	public ObsidianGolem(EntityType<? extends ObsidianGolem> type, Level level) {
 		super(type, level);
@@ -83,6 +87,7 @@ public final class ObsidianGolem extends GuardGolem {
 	protected void defineSynchedData(SynchedEntityData.Builder data) {
 		super.defineSynchedData(data);
 		data.define(DATA_COVERING, false);
+		data.define(DATA_HEALING, false);
 		data.define(DATA_LOOK, 0);
 	}
 
@@ -124,6 +129,25 @@ public final class ObsidianGolem extends GuardGolem {
 		ownersStep = step.horizontalDistance() > LONGEST_STEP ? new Spot(0, 0) : new Spot(step.x, step.z);
 		ownerWas = is;
 		super.customServerAiStep(level);
+		healSlowly();
+	}
+
+	/** Not while it fights, nor right after a blow. */
+	private void healSlowly() {
+		if (getHealth() < healthWas || getTarget() != null) {
+			healsFrom = tickCount + Regrowth.CALM_FOR;
+		}
+		boolean heals = getHealth() < getMaxHealth() && tickCount >= healsFrom;
+		if (heals && (tickCount - healsFrom) % Regrowth.EVERY == 0) {
+			setHealth(Regrowth.after(getHealth(), getMaxHealth()));
+		}
+		healthWas = getHealth();
+		entityData.set(DATA_HEALING, heals);
+	}
+
+	/** Whether its cracks are closing by themselves, for whoever draws it. */
+	public boolean isHealing() {
+		return entityData.get(DATA_HEALING);
 	}
 
 	/** How its owner moved in the last tick. */
@@ -151,9 +175,10 @@ public final class ObsidianGolem extends GuardGolem {
 		return Order.FOLLOW;
 	}
 
+	/** Hurrying, the middle one just keeps up with somebody who walks. Whoever sprints leaves it behind for a while. */
 	@Override
 	public FollowOwnerGoal.Pace pace() {
-		return new FollowOwnerGoal.Pace(bulk().followsFrom(), bulk().comesWithin(), bulk().followsFrom() + 0.5, 1.3, 1.75);
+		return new FollowOwnerGoal.Pace(bulk().followsFrom(), bulk().comesWithin(), bulk().followsFrom() + 0.5, 1.2, 1.55);
 	}
 
 	// ---- Whom it protects

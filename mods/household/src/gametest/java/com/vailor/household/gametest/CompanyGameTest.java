@@ -40,6 +40,14 @@ public final class CompanyGameTest {
 		return lights;
 	}
 
+	/** Wherever it is in the dark there is light, at home too. Behind it there must be none. */
+	private static void leavesNoLightBehind(TestHouse t, Elf elf) {
+		for (BlockPos pos : BlockPos.betweenClosed(0, 1, 0, TestHouse.SIZE - 1, 4, TestHouse.SIZE - 1)) {
+			t.helper.assertTrue(!t.helper.getBlockState(pos).is(HouseholdContent.GLOW) || t.helper.absoluteVec(Vec3.atCenterOf(pos)).distanceTo(elf.position()) < 4,
+					"a light left behind at " + pos.toShortString() + ", " + t.about(elf));
+		}
+	}
+
 	@GameTest(structure = TestHouse.YARD, environment = TestHouse.NIGHT, padding = TestHouse.APART, skyAccess = true, maxTicks = 1200)
 	public void itFollowsWithALightAndGoesHomeWhenTold(GameTestHelper helper) {
 		TestHouse t = new TestHouse(helper);
@@ -54,12 +62,14 @@ public final class CompanyGameTest {
 			helper.assertTrue(elf.lantern().is(Items.LANTERN) && lights(t) > 0, "no light in the dark");
 		}, () -> {
 			goes(t, new Vec3(4.5, 1, 26.5));
-			t.until(300, () -> helper.assertTrue(elf.distanceTo(t.owner) < 3.5, "it lost its way, " + t.about(elf)), () -> {
-				helper.assertTrue(lights(t) <= 4, lights(t) + " lights left behind");
+			t.until(300, () -> {
+				helper.assertTrue(elf.distanceTo(t.owner) < 3.5, "it lost its way, " + t.about(elf));
+				leavesNoLightBehind(t, elf);
+			}, () -> {
 				Listening.hear(t.owner, "elves, go home");
 				t.until(500, () -> {
 					helper.assertTrue(elf.position().distanceTo(t.nook().inside()) < 6, "it is not at home, " + t.about(elf));
-					helper.assertValueEqual(lights(t), 0, "lights");
+					leavesNoLightBehind(t, elf);
 				}, t::finish);
 			});
 		});

@@ -35,6 +35,12 @@ public final class HomePets {
 	public static final EntityType<Hamster> HAMSTER = AnimalType.of("hamster", Hamster::new, MobCategory.CREATURE)
 			.sized(0.35F, 0.3F, 0.18F).attributes(Hamster.createAttributes()).placed(Spawning.ON_LAND, HomePets::onOpenGround)
 			.spawning(1, 1, 2).register();
+	public static final EntityType<LopRabbit> LOP_RABBIT = AnimalType.of("lop_rabbit", LopRabbit::new, MobCategory.CREATURE)
+			.sized(0.6F, 0.75F, 0.55F).grown(0.85F).attributes(LopRabbit.createAttributes()).placed(Spawning.ON_LAND, HomePets::onOpenGround)
+			.spawning(3, 2, 3).register();
+	public static final EntityType<AngoraRabbit> ANGORA_RABBIT = AnimalType.of("angora_rabbit", AngoraRabbit::new, MobCategory.CREATURE)
+			.sized(0.65F, 0.8F, 0.55F).grown(0.85F).attributes(AngoraRabbit.createAttributes()).placed(Spawning.ON_LAND, HomePets::onOpenGround)
+			.spawning(1, 1, 2).register();
 
 	private HomePets() {
 	}

@@ -50,6 +50,11 @@ def patch(biomes, one_in, tries, spread=6):
     return {"biomes": biomes, "one_in": one_in, "tries": tries, "spread": spread, "where": "land"}
 
 
+def beside(where):
+    """Also in the water next to that biome: the river there is the same biome as every other river."""
+    return where | {"biomes": where["biomes"] + ["minecraft:river"], "beside": where["biomes"]}
+
+
 def water(biomes, one_in, tries, spread=5):
     return patch(biomes, one_in, tries, spread) | {"where": "surface"}
 
@@ -65,7 +70,7 @@ PLANTS = {
     "heather": ("flower", {"dye": "magenta", "stew": ("jump_boost", 100)}, patch([WINDSWEPT, TAIGA], 5, 30, 7)),
     "snowdrop": ("flower", {"dye": "white", "stew": ("speed", 100)}, patch(["minecraft:snowy_plains", "minecraft:ice_spikes", "minecraft:snowy_taiga", GROVE, SLOPES], 7, 16, 5)),
     "edelweiss": ("flower", {"dye": "white", "stew": ("resistance", 80)}, patch([MEADOW, STONY, SLOPES, WINDSWEPT], 8, 10, 5)),
-    "desert_marigold": ("flower", {"dye": "yellow", "stew": ("saturation", 7)}, patch([DESERT, BADLANDS], 6, 14)),
+    "desert_marigold": ("flower", {"dye": "yellow", "stew": ("saturation", 7)}, patch([DESERT, BADLANDS], 15, 14)),
     "moth_orchid": ("flower", {"dye": "pink", "stew": ("slow_falling", 120)}, patch([JUNGLE], 4, 10, 5)),
     "tiger_orchid": ("flower", {"dye": "orange", "stew": ("strength", 80)}, patch([JUNGLE, "minecraft:mangrove_swamp"], 5, 10, 5)),
     "ghost_pipe": ("flower", {"dye": "light_gray", "stew": ("invisibility", 120)}, patch([DARK, PALE], 5, 9, 4)),
@@ -76,8 +81,11 @@ PLANTS = {
     "bird_of_paradise": ("tall", {"dye": "orange"}, patch([JUNGLE], 5, 10, 5)),
     "cattail": ("reed", {"dye": "brown"}, patch([RIVER, SWAMP], 2, 36, 7) | {"where": "shore"}),
 
+    "autumn_cattail": ("reed", {"dye": "brown"}, beside(patch([DAPPLED], 1, 40, 7) | {"where": "shore"})),
+
     "clover": ("clover", {}, patch([PLAINS, MEADOW, FOREST, FLOWERS, CHERRY], 6, 30, 6)),
     "bracken": ("undergrowth", {}, patch([FOREST, BIRCH, TAIGA, DAPPLED], 3, 22, 7)),
+    "autumn_fern": ("undergrowth", {"seeds": True}, patch([DAPPLED], 2, 22, 7)),
     "moss_campion": ("cushion", {"dye": "pink"}, patch([STONY, SLOPES, "minecraft:jagged_peaks", "minecraft:frozen_peaks", "minecraft:windswept_gravelly_hills"], 3, 12)),
 
     "gorse": ("shrub", {"dye": "yellow"}, patch([WINDSWEPT, PLAINS, "minecraft:stony_shore"], 9, 12, 5)),
@@ -88,11 +96,15 @@ PLANTS = {
     "lotus": ("floating", {"dye": "pink"}, water([SWAMP, JUNGLE, CHERRY], 5, 9)),
     "duckweed": ("floating", {"dye": "lime"}, water([SWAMP, RIVER, FOREST], 3, 32)),
     "sargassum": ("floating", {}, water(["minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean", "minecraft:ocean", "minecraft:deep_ocean"], 20, 40, 7)),
+    "red_drifting_leaves": ("floating", {}, beside(water([DAPPLED], 3, 12, 6) | {"under_trees": True})),
+    "orange_drifting_leaves": ("floating", {}, beside(water([DAPPLED], 3, 12, 6) | {"under_trees": True})),
+    "yellow_drifting_leaves": ("floating", {}, beside(water([DAPPLED], 3, 12, 6) | {"under_trees": True})),
     "sea_lettuce": ("submerged", {}, bed([OCEAN], 3, 20)),
     "pondweed": ("submerged", {}, bed([RIVER, SWAMP], 2, 24)),
 
     "aloe": ("pickable", {"crop": "aloe_leaf"}, patch([DESERT, SAVANNA, BADLANDS], 12, 6, 4)),
-    "prickly_pear": ("pickable", {"crop": "prickly_pear_fruit"}, patch([DESERT, BADLANDS], 7, 7, 5)),
+    "prickly_pear": ("pickable", {"crop": "prickly_pear_fruit"}, patch([DESERT, BADLANDS], 16, 7, 5)),
+    "cranberry": ("pickable", {"crop": "cranberries"}, beside(patch([DAPPLED], 1, 110, 7) | {"bank": 3})),
     "tumbleweed": ("tumbleweed", {}, patch([DESERT, BADLANDS], 5, 4, 7)),
 
     "ivy": ("climber", {}, {"biomes": [FOREST, BIRCH, DARK, FLOWERS], "one_in": 2, "trunks": 3, "height": 6}),
@@ -104,6 +116,7 @@ PLANTS = {
 }
 
 UNPOTTED = {"tall", "reed", "cushion", "floating", "submerged", "tumbleweed", "climber"}
+UNPOTTED_NAMES = {"prickly_pear", "cranberry"}
 SOIL = "#minecraft:supports_vegetation"
 GROUNDS = {
     "soil": [SOIL],
@@ -254,6 +267,11 @@ def drops(name, kind, facts):
         lucky = drop(own("four_leaf_clover"), condition={
             "type": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": [0.01, 0.015, 0.02, 0.03]})
         loot(name, pool({"type": "minecraft:alternatives", "children": [lucky, me]}, condition=INTACT))
+    elif "seeds" in facts:  # as the vanilla fern
+        seeds = drop("minecraft:wheat_seeds", condition={"type": "minecraft:random_chance", "chance": 0.125}, modifier=[
+            {"type": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:uniform_bonus_count",
+             "parameters": {"bonusMultiplier": 2}}, {"type": "minecraft:explosion_decay"}])
+        loot(name, pool({"type": "minecraft:alternatives", "children": [me | {"condition": "minecraft:tool/can_shear"}, seeds]}))
     elif kind in ("undergrowth", "submerged", "climber"):
         loot(name, pool(me, condition=CAREFUL))
     elif kind == "tumbleweed":
@@ -338,10 +356,19 @@ def grows(name, kind, where):
     else:
         # The height is looked up after spreading out, so patches follow the ground on slopes.
         heightmap = {"surface": "MOTION_BLOCKING", "land": "MOTION_BLOCKING_NO_LEAVES"}.get(where["where"], "OCEAN_FLOOR")
+        if "under_trees" in where:
+            heightmap = "MOTION_BLOCKING_NO_LEAVES"
+        near = [{"type": "minecraft:heightmap", "heightmap": heightmap},
+                {"type": own("beside_biome"), "biomes": where["beside"], "reach": 32}] if "beside" in where else []
         placement = [
-            {"type": "minecraft:rarity_filter", "chance": where["one_in"]}, {"type": "minecraft:in_square"}, tries,
+            {"type": "minecraft:rarity_filter", "chance": where["one_in"]}, {"type": "minecraft:in_square"}, *near, tries,
             {"type": "minecraft:offset", "x": spread(where["spread"]), "y": 0, "z": spread(where["spread"])},
             {"type": "minecraft:heightmap", "heightmap": heightmap}, {"type": "minecraft:biome"}]
+    if "bank" in where:
+        reach = range(-where["bank"], where["bank"] + 1)
+        free = {"type": "minecraft:all_of", "predicates": [free, {"type": "minecraft:any_of", "predicates": [
+            {"type": "minecraft:matching_fluids", "fluids": "minecraft:water", "offset": [x, -1, z]}
+            for x in reach for z in reach if 0 < abs(x) + abs(z) <= where["bank"]]}]}
     placement.append({"type": "minecraft:block_predicate_filter", "predicate": free})
     write(DATA / f"worldgen/placed_feature/{name}.json", {"feature": own(name), "placement": placement})
 
@@ -366,11 +393,18 @@ def joins(name, kind):
         tag(("minecraft", "block/mineable/axe"), me)
     else:
         tag(("minecraft", "block/sword_efficient"), me)
+    if name == "autumn_fern":
+        for rule in ("edible_for_sheep", "replaceable_by_mushrooms"):
+            tag(("minecraft", "block/" + rule), me)
+    if name in ("autumn_fern", "cranberry") or name.endswith("_drifting_leaves"):
+        tag(("minecraft", "block/washed_away_by_fluids"), me)
     if name == "ink_cap":
         tag(("minecraft", "item/mushrooms"), me)
 
 
 def title(name):
+    if name == "cranberry":
+        return "Cranberry Bush"  # the berries are an item of their own
     return " ".join(w if w in ("of",) else w.capitalize() for w in name.split("_"))
 
 
@@ -401,12 +435,12 @@ def plants():
         grows(name, kind, where)
         joins(name, kind)
         lang[f"block.{NS}.{name}"] = title(name)
-        if kind not in UNPOTTED and name != "prickly_pear":
+        if kind not in UNPOTTED and name not in UNPOTTED_NAMES:
             potted(name, kind)
             lang[f"block.{NS}.potted_{name}"] = "Potted " + title(name)
     for name, values in GROUNDS.items():
         tag((NS, "block/plant_ground/" + name), *values)
-    for name in ("aloe_leaf", "prickly_pear_fruit", "four_leaf_clover"):
+    for name in ("aloe_leaf", "prickly_pear_fruit", "cranberries", "four_leaf_clover"):
         item_model(name, "item/" + name)
         lang[f"item.{NS}.{name}"] = {"four_leaf_clover": "Four-Leaf Clover"}.get(name, title(name))
     lang[f"entity.{NS}.tumbleweed"] = "Tumbleweed"

@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "vailor_wilds:block/yellow_drifting_leaves"
+			},
+			{
+				"model": "vailor_wilds:block/yellow_drifting_leaves",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/yellow_drifting_leaves",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/yellow_drifting_leaves",
+				"y": 270
+			}
+		]
+	}
+}

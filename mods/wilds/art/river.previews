@@ -12,3 +12,6 @@ piranha river.PiranhaModel createLayer piranha
 alligator_pale river.AlligatorModel createLayer alligator_pale
 alligator_mud river.AlligatorModel createLayer alligator_mud
 alligator_river river.AlligatorModel createLayer alligator_river
+beaver river.BeaverModel createLayer beaver
+kingfisher river.KingfisherModel createLayer kingfisher
+kingfisher_belted river.KingfisherModel createLayer kingfisher_belted

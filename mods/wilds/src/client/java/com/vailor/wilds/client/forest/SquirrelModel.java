@@ -3,6 +3,7 @@ package com.vailor.wilds.client.forest;
 import com.vailor.wilds.client.behaviour.GestureModel;
 import com.vailor.wilds.client.kit.AnimalRenderState;
 import com.vailor.wilds.infrastructure.behaviour.Gestures;
+import com.vailor.wilds.infrastructure.forest.Squirrel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -19,6 +20,8 @@ public class SquirrelModel extends GestureModel {
 	private final ModelPart head;
 	private final ModelPart tail;
 	private final ModelPart plume;
+	private final ModelPart plain;
+	private final ModelPart bushy;
 	private final ModelPart nut;
 	private final ModelPart leftFront;
 	private final ModelPart rightFront;
@@ -32,6 +35,8 @@ public class SquirrelModel extends GestureModel {
 		head = body.getChild("head");
 		tail = body.getChild("tail");
 		plume = tail.getChild("plume");
+		plain = plume.getChild("plain");
+		bushy = plume.getChild("bushy");
 		nut = body.getChild("nut");
 		leftFront = body.getChild("left_front_leg");
 		rightFront = body.getChild("right_front_leg");
@@ -53,8 +58,9 @@ public class SquirrelModel extends GestureModel {
 				.texOffs(38, 4).mirror().addBox(1, -4, -2, 1, 1, 1), PartPose.offset(0, -3, -5));
 		PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(0, 11).addBox(-1.5F, -1.5F, 0, 3, 3, 4), PartPose.offsetAndRotation(0, -2.4F, 0.4F, 0.7F, 0, 0));
-		tail.addOrReplaceChild("plume", CubeListBuilder.create()
-				.texOffs(14, 11).addBox(-2, -2, 0, 4, 4, 7), PartPose.offsetAndRotation(0, 0, 3, 0.75F, 0, 0));
+		PartDefinition plume = tail.addOrReplaceChild("plume", CubeListBuilder.create(), PartPose.offsetAndRotation(0, 0, 3, 0.75F, 0, 0));
+		plume.addOrReplaceChild("plain", CubeListBuilder.create().texOffs(14, 11).addBox(-2, -2, 0, 4, 4, 7), PartPose.ZERO);
+		plume.addOrReplaceChild("bushy", CubeListBuilder.create().texOffs(36, 16).addBox(-3, -2.5F, -0.5F, 6, 5, 8), PartPose.ZERO);
 		body.addOrReplaceChild("nut", CubeListBuilder.create()
 				.texOffs(36, 11).addBox(-1, -1, -1, 2, 2, 2), PartPose.offset(0, 1.6F, -5.6F));
 		CubeListBuilder front = CubeListBuilder.create().texOffs(44, 0).addBox(-0.5F, -0.5F, -0.5F, 1, 3, 1);
@@ -69,6 +75,8 @@ public class SquirrelModel extends GestureModel {
 	@Override
 	public void setupAnim(AnimalRenderState state) {
 		super.setupAnim(state);
+		bushy.visible = state.variant == Squirrel.AUTUMN;
+		plain.visible = !bushy.visible;
 		Gestures.Shown shown = shown(state);
 		float down = Math.min(shown.low(), shown.airborne());
 		float hold = Math.min(1, shown.high() + down);

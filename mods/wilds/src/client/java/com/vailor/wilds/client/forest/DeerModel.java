@@ -3,6 +3,9 @@ package com.vailor.wilds.client.forest;
 import com.vailor.wilds.client.behaviour.GestureModel;
 import com.vailor.wilds.client.kit.AnimalRenderState;
 import com.vailor.wilds.infrastructure.behaviour.Gestures;
+import com.vailor.wilds.infrastructure.forest.Deer;
+import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -17,6 +20,8 @@ public class DeerModel extends GestureModel {
 	private final ModelPart neck;
 	private final ModelPart head;
 	private final ModelPart antlers;
+	/** What only the stags of the autumn woods have on their antlers. */
+	private final List<ModelPart> more;
 	private final ModelPart tail;
 	private final ModelPart leftEar;
 	private final ModelPart rightEar;
@@ -31,6 +36,8 @@ public class DeerModel extends GestureModel {
 		neck = body.getChild("neck");
 		head = neck.getChild("head");
 		antlers = head.getChild("antlers");
+		more = Stream.of("left", "right").map(antlers::getChild)
+				.flatMap(beam -> Stream.of(beam.getChild("branch"), beam.getChild("top").getChild("crown"))).toList();
 		leftEar = head.getChild("left_ear");
 		rightEar = head.getChild("right_ear");
 		tail = body.getChild("tail");
@@ -46,7 +53,7 @@ public class DeerModel extends GestureModel {
 		PartDefinition root = mesh.getRoot();
 		// Deep in the chest, light behind.
 		PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
-				.texOffs(0, 0).addBox(-3.5F, -4, -8, 7, 9, 8)
+				.texOffs(0, 0).addBox(-3.5F, -4, -8, 7, 8, 8)
 				.texOffs(30, 0).addBox(-3, -4, 0, 6, 7, 9), PartPose.offset(0, 8, 0));
 		PartDefinition neck = body.addOrReplaceChild("neck", CubeListBuilder.create()
 				.texOffs(60, 0).addBox(-2, -9, -2.5F, 4, 11, 5), PartPose.offsetAndRotation(0, -1, -6.5F, 0.45F, 0, 0));
@@ -65,29 +72,38 @@ public class DeerModel extends GestureModel {
 		antler(antlers, "right", -1);
 		body.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(108, 7).addBox(-1.5F, 0, -0.5F, 3, 5, 1), PartPose.offsetAndRotation(0, -3.5F, 9, 0.25F, 0, 0));
-		CubeListBuilder front = CubeListBuilder.create().texOffs(0, 17).addBox(-1, -1, -1, 2, 13, 2);
-		CubeListBuilder hind = CubeListBuilder.create().texOffs(8, 17).addBox(-1.5F, -5, -2, 3, 9, 4)
-				.texOffs(22, 17).addBox(-1, 3, 0, 2, 9, 2);
-		legs(root, front, hind, 12, 12, 2.2F, -6, 6.5F);
+		// Each leg narrows from a shoulder or a thigh to a thin shin.
+		CubeListBuilder front = CubeListBuilder.create().texOffs(82, 13).addBox(-1.5F, -2, -1.5F, 3, 5, 3)
+				.texOffs(0, 17).addBox(-1, 3, -1, 2, 9, 2);
+		CubeListBuilder hind = CubeListBuilder.create().texOffs(96, 13).addBox(-1.5F, -4.5F, -3, 3, 7, 5)
+				.texOffs(82, 22).addBox(-1, 2, -1.2F, 2, 4, 3)
+				.texOffs(22, 17).addBox(-1, 5, 0.3F, 2, 7, 2);
+		legs(root, front, hind, 12, 12, 1.9F, -5.8F, 6.4F);
 		return LayerDefinition.create(mesh, 128, 32);
 	}
 
-	/** A beam leaning out and back, with three points on its front. */
+	/** A beam leaning out and back, with three points on its front. Stags of the autumn woods have a crown and a branch more. */
 	private static void antler(PartDefinition antlers, String name, int side) {
 		PartDefinition beam = antlers.addOrReplaceChild(name, CubeListBuilder.create()
 				.texOffs(30, 17).addBox(-0.5F, -6, -0.5F, 1, 6, 1)
 				.texOffs(34, 17).addBox(-0.5F, -3, -4, 1, 1, 4), PartPose.offsetAndRotation(side * 1.3F, 0.3F, 0, -0.45F, 0, side * 0.65F));
-		beam.addOrReplaceChild("top", CubeListBuilder.create()
+		PartDefinition top = beam.addOrReplaceChild("top", CubeListBuilder.create()
 				.texOffs(30, 17).addBox(-0.5F, -6, -0.5F, 1, 6, 1)
 				.texOffs(44, 17).addBox(-0.5F, -3, -3, 1, 1, 3)
 				.texOffs(44, 17).addBox(-0.5F, -5.5F, -3, 1, 1, 3), PartPose.offsetAndRotation(0, -5.5F, 0, 0.75F, 0, -side * 0.75F));
+		top.addOrReplaceChild("crown", CubeListBuilder.create()
+				.texOffs(30, 17).addBox(-0.5F, -6, -0.5F, 1, 6, 1)
+				.texOffs(44, 17).addBox(-0.5F, -4, -3, 1, 1, 3), PartPose.offsetAndRotation(0, -5.5F, 0, 0.35F, 0, -side * 0.45F));
+		beam.addOrReplaceChild("branch", CubeListBuilder.create()
+				.texOffs(30, 17).addBox(-0.5F, -6, -0.5F, 1, 6, 1), PartPose.offsetAndRotation(0, -4, 0, 0.5F, 0, side * 0.7F));
 	}
 
 	@Override
 	public void setupAnim(AnimalRenderState state) {
 		super.setupAnim(state);
 		Gestures.Shown shown = shown(state);
-		antlers.visible = state.variant == 0 && !state.isBaby;
+		antlers.visible = !state.isBaby && (state.variant == Deer.STAG || state.variant == Deer.AUTUMN_STAG);
+		more.forEach(part -> part.visible = state.variant == Deer.AUTUMN_STAG);
 		head.xRot += state.xRot * Mth.DEG_TO_RAD * 0.6F;
 		neck.yRot += Math.clamp(state.yRot, -50, 50) * Mth.DEG_TO_RAD * 0.8F;
 		walk(state, 1.1F, leftFront, rightFront, leftHind, rightHind);

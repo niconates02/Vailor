@@ -50,8 +50,8 @@ public class WalrusModel extends AnimalModel {
 				.texOffs(66, 0).addBox(-7.5F, 0, 0, 15, 13, 9), PartPose.offsetAndRotation(0, -7.4F, 3, -0.24F, 0, 0));
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(0, 31).addBox(-5, -5.5F, -8, 10, 9, 9)
-				.texOffs(38, 31).addBox(-4.5F, -1.5F, -11.5F, 9, 6, 4), PartPose.offset(0, -4, -12));
-		CubeListBuilder tusk = CubeListBuilder.create().texOffs(64, 31).addBox(-1, 0, -1, 2, 9, 2);
+				.texOffs(38, 31).addBox(-4.5F, -1.5F, -11.5F, 9, 6, 4), PartPose.offset(0, -5, -12));
+		CubeListBuilder tusk = CubeListBuilder.create().texOffs(64, 31).addBox(-1, 0, -1, 2, 10, 2);
 		head.addOrReplaceChild("left_tusk", tusk, PartPose.offsetAndRotation(2.4F, 3, -10, -0.12F, 0, -0.06F));
 		head.addOrReplaceChild("right_tusk", tusk, PartPose.offsetAndRotation(-2.4F, 3, -10, -0.12F, 0, 0.06F));
 		PartDefinition hips = body.addOrReplaceChild("hips", CubeListBuilder.create()
@@ -80,7 +80,7 @@ public class WalrusModel extends AnimalModel {
 			leftFlipper.yRot += 0.4F * heave;
 			rightFlipper.yRot -= 0.4F * heave;
 		}
-		head.y += 4 * state.rest;
+		head.y += 5 * state.rest;
 		// Chin up, so the tusks lie along the ground instead of in it.
 		head.xRot -= (0.75F + 0.02F * Mth.sin(state.ageInTicks * 0.06F)) * state.rest;
 		body.zRot += 0.1F * state.rest;

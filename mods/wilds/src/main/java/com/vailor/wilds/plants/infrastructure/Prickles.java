@@ -10,13 +10,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /** Hurts whoever pushes through a thorny plant. */
-final class Prickles {
+public final class Prickles {
 	private static final float DAMAGE = 1;
 
 	private Prickles() {
 	}
 
-	static void touch(Level level, Entity entity) {
+	public static void touch(Level level, Entity entity) {
 		if (!(level instanceof ServerLevel server) || !(entity instanceof LivingEntity living)) {
 			return;
 		}

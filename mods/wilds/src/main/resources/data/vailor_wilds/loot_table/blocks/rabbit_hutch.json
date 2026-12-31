@@ -1,0 +1,25 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "vailor_wilds:rabbit_hutch",
+						"state": {
+							"right": "false"
+						}
+					},
+					"name": "vailor_wilds:rabbit_hutch"
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "vailor_wilds:blocks/rabbit_hutch"
+}

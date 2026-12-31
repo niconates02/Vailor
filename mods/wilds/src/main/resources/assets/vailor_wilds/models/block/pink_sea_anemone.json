@@ -1,0 +1,153 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_wilds:block/pink_sea_anemone",
+		"arms": "vailor_wilds:block/pink_sea_anemone",
+		"foot": "vailor_wilds:block/pink_sea_anemone_foot"
+	},
+	"elements": [
+		{
+			"from": [
+				5.5,
+				0,
+				5.5
+			],
+			"to": [
+				10.5,
+				5,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#foot",
+					"uv": [
+						2,
+						11,
+						7,
+						16
+					]
+				},
+				"south": {
+					"texture": "#foot",
+					"uv": [
+						2,
+						11,
+						7,
+						16
+					]
+				},
+				"east": {
+					"texture": "#foot",
+					"uv": [
+						2,
+						11,
+						7,
+						16
+					]
+				},
+				"west": {
+					"texture": "#foot",
+					"uv": [
+						2,
+						11,
+						7,
+						16
+					]
+				},
+				"up": {
+					"texture": "#foot",
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				16,
+				8
+			],
+			"shade_direction_override": "up",
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#arms"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#arms"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				16,
+				8
+			],
+			"shade_direction_override": "up",
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#arms"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#arms"
+				}
+			}
+		}
+	]
+}

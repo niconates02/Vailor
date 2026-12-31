@@ -1,0 +1,26 @@
+{
+	"type": "minecraft:gift",
+	"pools": [
+		{
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:cod",
+					"weight": 60
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:salmon",
+					"weight": 35
+				},
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:tropical_fish",
+					"weight": 5
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "vailor_wilds:gameplay/bengal_fishing"
+}

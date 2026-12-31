@@ -1,3 +1,4 @@
-{"values": ["minecraft:cod", "minecraft:salmon", "minecraft:tropical_fish", "vailor_wilds:catfish", "vailor_wilds:piranha",
-		{"id": "vailor_encore:crab_meat", "required": false}
+{"values": ["minecraft:cod", "minecraft:salmon", "minecraft:tropical_fish", "vailor_wilds:catfish", "vailor_wilds:raw_tuna", "vailor_wilds:piranha",
+		{"id": "vailor_encore:crab_meat", "required": false},
+		"vailor_wilds:crayfish"
 	]}

@@ -16,6 +16,8 @@ import net.minecraft.world.item.component.Consumables;
 public final class TestFoods implements ModInitializer {
 	static final Item MEAT = food("strange_meat");
 	static final Item FISH = food("strange_fish");
+	/** Stands in for those of Wilds. */
+	static final Item CRANBERRIES = food("cranberries");
 	static final Item EGG = register("strange_egg", new Item.Properties());
 	/** Stands in for Encore's. It names its bucket only for being drunk, the harder of the two ways. */
 	static final Item GOLDEN_MILK = register("golden_milk", new Item.Properties().stacksTo(1)

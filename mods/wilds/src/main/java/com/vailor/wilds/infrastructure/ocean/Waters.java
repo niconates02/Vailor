@@ -1,23 +1,30 @@
 package com.vailor.wilds.infrastructure.ocean;
 
 import com.vailor.wilds.domain.ocean.SwimDepth;
+import com.vailor.wilds.infrastructure.kit.AnimalType;
 import com.vailor.wilds.infrastructure.kit.Spawning;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
 
 /** Reading the water around an animal, and disturbing it. */
 final class Waters {
+	/** Warm and lukewarm oceans. */
+	static final TagKey<Biome> WARM = TagKey.create(Registries.BIOME, AnimalType.id("warm_seas"));
+
 	private static final int FAR = 40;
 
 	private Waters() {

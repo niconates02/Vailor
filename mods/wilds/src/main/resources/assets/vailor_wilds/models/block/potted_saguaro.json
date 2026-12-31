@@ -1,0 +1,262 @@
+{
+	"parent": "minecraft:block/block",
+	"elements": [
+		{
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				6,
+				6,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#flowerpot"
+				},
+				"south": {
+					"texture": "#flowerpot"
+				},
+				"east": {
+					"texture": "#flowerpot"
+				},
+				"west": {
+					"texture": "#flowerpot"
+				},
+				"up": {
+					"texture": "#flowerpot"
+				},
+				"down": {
+					"texture": "#flowerpot"
+				}
+			}
+		},
+		{
+			"from": [
+				10,
+				0,
+				5
+			],
+			"to": [
+				11,
+				6,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#flowerpot"
+				},
+				"south": {
+					"texture": "#flowerpot"
+				},
+				"east": {
+					"texture": "#flowerpot"
+				},
+				"west": {
+					"texture": "#flowerpot"
+				},
+				"up": {
+					"texture": "#flowerpot"
+				},
+				"down": {
+					"texture": "#flowerpot"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				0,
+				5
+			],
+			"to": [
+				10,
+				6,
+				6
+			],
+			"faces": {
+				"north": {
+					"texture": "#flowerpot"
+				},
+				"south": {
+					"texture": "#flowerpot"
+				},
+				"east": {
+					"texture": "#flowerpot"
+				},
+				"west": {
+					"texture": "#flowerpot"
+				},
+				"up": {
+					"texture": "#flowerpot"
+				},
+				"down": {
+					"texture": "#flowerpot"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				0,
+				10
+			],
+			"to": [
+				10,
+				6,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#flowerpot"
+				},
+				"south": {
+					"texture": "#flowerpot"
+				},
+				"east": {
+					"texture": "#flowerpot"
+				},
+				"west": {
+					"texture": "#flowerpot"
+				},
+				"up": {
+					"texture": "#flowerpot"
+				},
+				"down": {
+					"texture": "#flowerpot"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				0,
+				6
+			],
+			"to": [
+				10,
+				4,
+				10
+			],
+			"faces": {
+				"up": {
+					"texture": "#dirt"
+				},
+				"down": {
+					"texture": "#dirt"
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				4,
+				6
+			],
+			"to": [
+				10,
+				15,
+				10
+			],
+			"faces": {
+				"north": {
+					"texture": "#side",
+					"uv": [
+						4,
+						1,
+						12,
+						16
+					]
+				},
+				"south": {
+					"texture": "#side",
+					"uv": [
+						4,
+						1,
+						12,
+						16
+					]
+				},
+				"east": {
+					"texture": "#side",
+					"uv": [
+						4,
+						1,
+						12,
+						16
+					]
+				},
+				"west": {
+					"texture": "#side",
+					"uv": [
+						4,
+						1,
+						12,
+						16
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				4,
+				6
+			],
+			"to": [
+				10,
+				15,
+				10
+			],
+			"faces": {
+				"up": {
+					"texture": "#top",
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				6.75,
+				15,
+				6.75
+			],
+			"to": [
+				9.25,
+				16,
+				9.25
+			],
+			"faces": {
+				"north": {
+					"texture": "#top"
+				},
+				"south": {
+					"texture": "#top"
+				},
+				"east": {
+					"texture": "#top"
+				},
+				"west": {
+					"texture": "#top"
+				},
+				"up": {
+					"texture": "#top"
+				}
+			}
+		}
+	],
+	"textures": {
+		"particle": "minecraft:block/flower_pot",
+		"flowerpot": "minecraft:block/flower_pot",
+		"dirt": "minecraft:block/dirt",
+		"side": "vailor_wilds:block/saguaro_arm",
+		"top": "vailor_wilds:block/saguaro_top"
+	}
+}

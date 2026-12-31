@@ -1,0 +1,21 @@
+{
+	"values": [
+		"minecraft:wheat_seeds",
+		"minecraft:melon_seeds",
+		"minecraft:pumpkin_seeds",
+		"minecraft:beetroot_seeds",
+		"minecraft:bread",
+		{
+			"id": "vailor_harvest:corn_kernels",
+			"required": false
+		},
+		{
+			"id": "vailor_harvest:rice",
+			"required": false
+		},
+		{
+			"id": "vailor_harvest:cabbage_seeds",
+			"required": false
+		}
+	]
+}

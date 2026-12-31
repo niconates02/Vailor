@@ -146,7 +146,17 @@ final class SpreadCocoa extends Goal {
 
 	private void plant() {
 		BlockState state = sprout(pod);
-		if (state != null && refusals.mayChange(toucan, pod)) {
+		if (state == null) {
+			return;
+		}
+		if (!refusals.mayChange(toucan, pod)) {
+			// One refusal is for the whole tree. Spot by spot it would have forgotten the first before the last.
+			for (BlockPos near : BlockPos.betweenClosed(pod.offset(-2, -5, -2), pod.offset(2, 5, 2))) {
+				if (sprout(near) != null) {
+					refusals.remember(toucan, near);
+				}
+			}
+		} else {
 			toucan.level().setBlockAndUpdate(pod, state);
 			toucan.playSound(SoundEvents.CROP_PLANTED, 0.7F, 1);
 			toucan.setCarriesSeed(false);

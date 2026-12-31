@@ -34,6 +34,24 @@ public abstract class GuardGolem extends Golem {
 		goalSelector.addGoal(LAST_WORK, new StandAsideGoal(this));
 	}
 
+	// ---- Its rounds
+
+	/** It walks about all of the ground it guards. */
+	@Override
+	public int staysWithin() {
+		return (int) WARDS_WITHIN;
+	}
+
+	@Override
+	public int strollsAsFarAs() {
+		return 9;
+	}
+
+	@Override
+	public int strollsEvery() {
+		return 80;
+	}
+
 	// ---- Whom it protects, and from whom
 
 	/** Whether an attack on this one is its business. */

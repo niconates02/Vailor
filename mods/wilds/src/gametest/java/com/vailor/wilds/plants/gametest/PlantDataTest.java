@@ -104,7 +104,7 @@ public final class PlantDataTest {
 		for (Item item : BuiltInRegistries.ITEM) {
 			Identifier id = BuiltInRegistries.ITEM.getKey(item);
 			boolean plantItem = item == WildsPlants.ALOE_LEAF || item == WildsPlants.PRICKLY_PEAR_FRUIT
-					|| item == WildsPlants.FOUR_LEAF_CLOVER || WildsPlants.natural().contains(Block.byItem(item))
+					|| item == WildsPlants.CRANBERRIES || item == WildsPlants.FOUR_LEAF_CLOVER || WildsPlants.natural().contains(Block.byItem(item))
 					|| WildsTrees.ALL.stream().anyMatch(wood -> wood.blocks().contains(Block.byItem(item)));
 			if (plantItem) {
 				checkReferences(helper, asset(helper, "items/" + id.getPath() + ".json"), id.getPath());
@@ -164,6 +164,7 @@ public final class PlantDataTest {
 				new Dye(WildsPlants.GHOST_PIPE, Items.DYE.lightGray(), 1), new Dye(WildsPlants.FOXGLOVE, Items.DYE.magenta(), 2),
 				new Dye(WildsPlants.FIREWEED, Items.DYE.pink(), 2), new Dye(WildsPlants.RED_HOT_POKER, Items.DYE.red(), 2),
 				new Dye(WildsPlants.BIRD_OF_PARADISE, Items.DYE.orange(), 2), new Dye(WildsPlants.CATTAIL, Items.DYE.brown(), 1),
+				new Dye(WildsPlants.AUTUMN_CATTAIL, Items.DYE.brown(), 1),
 				new Dye(WildsPlants.MOSS_CAMPION, Items.DYE.pink(), 1), new Dye(WildsPlants.GORSE, Items.DYE.yellow(), 2),
 				new Dye(WildsPlants.DOG_ROSE, Items.DYE.pink(), 2), new Dye(WildsPlants.HYDRANGEA, Items.DYE.lightBlue(), 2),
 				new Dye(WildsPlants.LOTUS, Items.DYE.pink(), 1), new Dye(WildsPlants.DUCKWEED, Items.DYE.lime(), 1),

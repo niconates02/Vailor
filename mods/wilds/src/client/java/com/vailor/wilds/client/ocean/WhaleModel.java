@@ -13,6 +13,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A humpback, known by its long white-edged flippers and its grooved throat. Drawn at twice the
@@ -26,6 +27,8 @@ public class WhaleModel extends AnimalModel {
 	private final ModelPart tailEnd;
 	private final ModelPart leftFlipper;
 	private final ModelPart rightFlipper;
+	/** Of a narwhal bull. */
+	private final @Nullable ModelPart tusk;
 
 	public WhaleModel(ModelPart root) {
 		super(root);
@@ -35,6 +38,8 @@ public class WhaleModel extends AnimalModel {
 		tailEnd = tail.getChild("tail_end");
 		leftFlipper = body.getChild("left_flipper");
 		rightFlipper = body.getChild("right_flipper");
+		ModelPart head = body.getChild("head");
+		tusk = head.hasChild("tusk") ? head.getChild("tusk") : null;
 	}
 
 	/** Texture positions match art/ocean.py. */
@@ -62,13 +67,72 @@ public class WhaleModel extends AnimalModel {
 				.texOffs(104, 84).addBox(-24, 0, 0, 24, 2, 7), PartPose.offsetAndRotation(-9, 4, -11, 0, 0.65F, -0.5F));
 		PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(0, 74).addBox(-6.5F, -6.5F, 0, 13, 12, 16), PartPose.offset(0, -1.2F, 14));
+		flukes(tail);
+		return LayerDefinition.create(mesh, 256, 256);
+	}
+
+	private static void flukes(PartDefinition tail) {
 		PartDefinition end = tail.addOrReplaceChild("tail_end", CubeListBuilder.create()
-				.texOffs(60, 74).addBox(-3.5F, -3, 0, 7, 6, 14), PartPose.offset(0, -1, 16));
+				.texOffs(60, 74).addBox(-3.5F, -3, 0, 7, 6, 14), PartPose.offset(0, -1, 14));
 		end.addOrReplaceChild("left_fluke", CubeListBuilder.create()
 				.texOffs(104, 74).addBox(0, -0.5F, -2, 17, 1, 9), PartPose.offsetAndRotation(0, 0, 12, 0, -0.4F, 0));
 		end.addOrReplaceChild("right_fluke", CubeListBuilder.create().mirror()
 				.texOffs(104, 74).addBox(-17, -0.5F, -2, 17, 1, 9), PartPose.offsetAndRotation(0, 0, 12, 0, 0.4F, 0));
+	}
+
+	/** All forehead, with a narrow jaw below and a low hump instead of a fin. */
+	public static LayerDefinition createSpermWhale() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition whole = mesh.getRoot().addOrReplaceChild("whole", CubeListBuilder.create(),
+				PartPose.offset(0, 24 - 24 * SCALE, 0).withScale(SCALE));
+		PartDefinition body = whole.addOrReplaceChild("body", CubeListBuilder.create()
+				.texOffs(0, 0).addBox(-9, -9, -14, 18, 17, 18)
+				.texOffs(76, 0).addBox(-7.5F, -8.2F, 4, 15, 14, 11), PartPose.offset(0, 13, 0));
+		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
+				.texOffs(0, 150).addBox(-7.5F, -9.6F, -24, 15, 14, 24, new CubeDeformation(0.05F)), PartPose.offset(0, 0, -14));
+		head.addOrReplaceChild("jaw", CubeListBuilder.create()
+				.texOffs(82, 45).addBox(-2.5F, 0, -19, 5, 3, 20)
+				.texOffs(136, 45).addBox(-2, -1, -18.5F, 4, 1, 16), PartPose.offset(0, 4.6F, 0));
+		body.addOrReplaceChild("fin", CubeListBuilder.create()
+				.texOffs(136, 0).addBox(-1.5F, -2, 0, 3, 3, 7), PartPose.offset(0, -8.2F, 6));
+		body.addOrReplaceChild("left_flipper", CubeListBuilder.create()
+				.texOffs(104, 84).addBox(0, 0, 0, 11, 2, 7), PartPose.offsetAndRotation(8.5F, 5, -11, 0, -0.5F, 0.5F));
+		body.addOrReplaceChild("right_flipper", CubeListBuilder.create().mirror()
+				.texOffs(104, 84).addBox(-11, 0, 0, 11, 2, 7), PartPose.offsetAndRotation(-8.5F, 5, -11, 0, 0.5F, -0.5F));
+		PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create()
+				.texOffs(0, 86).addBox(-5.5F, -6, 0, 11, 11, 16), PartPose.offset(0, -1.6F, 14));
+		flukes(tail);
 		return LayerDefinition.create(mesh, 256, 256);
+	}
+
+	/** Small and round-headed. The male carries one long twisted tusk. */
+	public static LayerDefinition createNarwhal() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition whole = mesh.getRoot().addOrReplaceChild("whole", CubeListBuilder.create(), PartPose.ZERO);
+		PartDefinition body = whole.addOrReplaceChild("body", CubeListBuilder.create()
+				.texOffs(0, 0).addBox(-5.5F, -5, -9, 11, 10, 13)
+				.texOffs(50, 0).addBox(-4.5F, -4.4F, 4, 9, 8, 8), PartPose.offset(0, 17, 0));
+		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
+				.texOffs(0, 24).addBox(-4, -4.2F, -7, 8, 6, 7), PartPose.offset(0, 0, -9));
+		head.addOrReplaceChild("tusk", CubeListBuilder.create()
+				.texOffs(32, 24).addBox(-0.5F, 0, -21, 1, 1, 14), PartPose.ZERO);
+		head.addOrReplaceChild("jaw", CubeListBuilder.create()
+				.texOffs(64, 24).addBox(-3.5F, 0, -6.5F, 7, 2, 7), PartPose.offset(0, 1.8F, 0));
+		body.addOrReplaceChild("fin", CubeListBuilder.create()
+				.texOffs(94, 24).addBox(-0.5F, -0.6F, 0, 1, 1, 8), PartPose.offset(0, -4.6F, 0));
+		body.addOrReplaceChild("left_flipper", CubeListBuilder.create()
+				.texOffs(84, 0).addBox(0, 0, 0, 6, 1, 4), PartPose.offsetAndRotation(5, 3, -7, 0, -0.5F, 0.4F));
+		body.addOrReplaceChild("right_flipper", CubeListBuilder.create().mirror()
+				.texOffs(84, 0).addBox(-6, 0, 0, 6, 1, 4), PartPose.offsetAndRotation(-5, 3, -7, 0, 0.5F, -0.4F));
+		PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create()
+				.texOffs(0, 42).addBox(-3, -3, 0, 6, 6, 9), PartPose.offset(0, -0.8F, 11.4F));
+		PartDefinition end = tail.addOrReplaceChild("tail_end", CubeListBuilder.create()
+				.texOffs(32, 42).addBox(-1.5F, -1.5F, 0, 3, 3, 6), PartPose.offset(0, -0.4F, 8.4F));
+		end.addOrReplaceChild("left_fluke", CubeListBuilder.create()
+				.texOffs(64, 42).addBox(0, -0.5F, -1, 7, 1, 5), PartPose.offsetAndRotation(0, 0, 4, 0, -0.35F, 0));
+		end.addOrReplaceChild("right_fluke", CubeListBuilder.create().mirror()
+				.texOffs(64, 42).addBox(-7, -0.5F, -1, 7, 1, 5), PartPose.offsetAndRotation(0, 0, 4, 0, 0.35F, 0));
+		return LayerDefinition.create(mesh, 128, 128);
 	}
 
 	@Override
@@ -87,12 +151,20 @@ public class WhaleModel extends AnimalModel {
 		rightFlipper.zRot += 1.1F * leap;
 		leftFlipper.yRot += 0.4F * leap;
 		rightFlipper.yRot -= 0.4F * leap;
-		jaw.xRot += 0.02F;
+		jaw.xRot += 0.02F + 0.45F * state.bite;
+		if (tusk != null) {
+			tusk.visible = state.variant == 0 && !state.isBaby;
+			// Nose out of the water, swaying against the other's tusk.
+			float crossing = OceanRenderState.in(state, Stance.WARNING);
+			body.xRot -= 0.45F * crossing;
+			body.zRot += (0.25F + 0.15F * Mth.sin(state.ageInTicks * 0.12F)) * crossing;
+		}
 	}
 
 	public static Map<String, AnimalRenderState> previewPoses() {
 		Map<String, AnimalRenderState> poses = new LinkedHashMap<>();
 		poses.put("leaping", OceanRenderState.posing(Stance.LEAPING));
+		poses.put("crossing", OceanRenderState.posing(Stance.WARNING));
 		return poses;
 	}
 }

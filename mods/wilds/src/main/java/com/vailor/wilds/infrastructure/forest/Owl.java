@@ -38,6 +38,7 @@ import org.jspecify.annotations.Nullable;
  * silverfish and the like, and no phantom dares to dive on somebody with an owl.
  */
 public class Owl extends FlyingPet {
+	public static final int AUTUMN = 2;
 	private static final Habits HABITS = Habits.active(DailyRhythm.BY_NIGHT).eating(Diet.hunter(6000, 600, 0))
 			.livingWithin(40).wonBy(new Trust.Rules(4, 2));
 	private static final TagKey<Item> FOOD = AnimalType.itemTag("owl_food");
@@ -72,9 +73,12 @@ public class Owl extends FlyingPet {
 		return PESTS;
 	}
 
-	/** Brown or snowy. */
+	/** Brown, snowy, or rusty in the autumn woods. */
 	@Override
 	protected int chooseVariant(ServerLevelAccessor level, RandomSource random) {
+		if (Autumn.isAt(level, blockPosition())) {
+			return AUTUMN;
+		}
 		return level.getBiome(blockPosition()).value().coldEnoughToSnow(blockPosition(), level.getSeaLevel()) ? 1 : 0;
 	}
 

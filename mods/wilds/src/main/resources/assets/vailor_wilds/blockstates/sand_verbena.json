@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"bloom=0": {
+			"model": "vailor_wilds:block/sand_verbena_shut"
+		},
+		"bloom=1": {
+			"model": "vailor_wilds:block/sand_verbena"
+		},
+		"bloom=2": {
+			"model": "vailor_wilds:block/sand_verbena"
+		},
+		"bloom=3": {
+			"model": "vailor_wilds:block/sand_verbena"
+		},
+		"bloom=4": {
+			"model": "vailor_wilds:block/sand_verbena"
+		}
+	}
+}

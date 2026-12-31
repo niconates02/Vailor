@@ -38,21 +38,22 @@ public class StingrayModel extends AnimalModel {
 	public static LayerDefinition createLayer() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition body = mesh.getRoot().addOrReplaceChild("body", CubeListBuilder.create()
-				.texOffs(0, 0).addBox(-4, -2, -8, 8, 3, 15)
-				.texOffs(0, 18).addBox(-3, -3, -5, 2, 1, 2)
-				.texOffs(0, 18).mirror().addBox(1, -3, -5, 2, 1, 2), PartPose.offset(0, 22, 0));
+				.texOffs(0, 0).addBox(-4, -1, -8, 8, 2, 15)
+				.texOffs(0, 18).addBox(-3, -2, -5, 2, 1, 2)
+				.texOffs(0, 18).mirror().addBox(1, -2, -5, 2, 1, 2), PartPose.offset(0, 23, 0));
+		// Every step outwards is shorter, which makes it round.
 		for (int side = -1; side <= 1; side += 2) {
 			boolean left = side > 0;
 			PartDefinition wing = body.addOrReplaceChild(left ? "left_wing" : "right_wing", CubeListBuilder.create().mirror(!left)
-					.texOffs(46, 0).addBox(left ? 0 : -5, -1, -6, 5, 2, 12), PartPose.offset(side * 4, 0, 0));
+					.texOffs(46, 0).addBox(left ? 0 : -4, -0.5F, -7, 4, 1, 13), PartPose.offset(side * 4, 0, 0));
 			wing.addOrReplaceChild("tip", CubeListBuilder.create().mirror(!left)
-					.texOffs(46, 14).addBox(left ? 0 : -5, -0.5F, -3, 5, 1, 7), PartPose.offset(side * 5, 0, 0));
+					.texOffs(46, 14).addBox(left ? 0 : -3, -0.5F, -5, 3, 1, 10)
+					.texOffs(80, 0).addBox(left ? 3 : -5, -0.5F, -3, 2, 1, 6), PartPose.offset(side * 4, 0, 0));
 		}
 		PartDefinition tail = body.addOrReplaceChild("tail", CubeListBuilder.create()
 				.texOffs(0, 24).addBox(-1, -1, 0, 2, 2, 8), PartPose.offset(0, 0, 7));
 		tail.addOrReplaceChild("whip", CubeListBuilder.create()
-				.texOffs(20, 24).addBox(-0.5F, -0.5F, 0, 1, 1, 10)
-				.texOffs(20, 24).addBox(-0.5F, -1.5F, 1, 1, 1, 3), PartPose.offset(0, 0, 8));
+				.texOffs(20, 25).addBox(-0.5F, -0.5F, 0, 1, 1, 10), PartPose.offset(0, 0, 8));
 		return LayerDefinition.create(mesh, 128, 128);
 	}
 
@@ -71,7 +72,7 @@ public class StingrayModel extends AnimalModel {
 		// Stings over its own back.
 		tail.xRot += 1.6F * state.bite;
 		whip.xRot += 0.9F * state.bite;
-		body.y += 2.4F * buried;
+		body.y += buried;
 	}
 
 	public static Map<String, AnimalRenderState> previewPoses() {

@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"vailor_harvest:cranberry_sauce",
+		"#vailor_harvest:ingredients/bird",
+		"#vailor_harvest:ingredients/butter"
+	],
+	"result": {
+		"id": "vailor_harvest:raw_cranberry_glazed_bird"
+	}
+}

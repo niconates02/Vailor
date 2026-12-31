@@ -170,6 +170,21 @@ public final class BandsGameTest {
 		}, t::finish);
 	}
 
+	/** Who sits on the place of another, as when a straggler came late, gets up and goes to its own. */
+	@GameTest(structure = TestHouse.YARD, environment = "vailor_household_test:evening", padding = TestHouse.APART, skyAccess = true, maxTicks = 1600)
+	public void nobodyStaysOnThePlaceOfAnother(GameTestHelper helper) {
+		TestHouse t = meadow(helper);
+		List<Elf> band = band(t, 4, journey(t, 3));
+		t.until(900, () -> helper.assertTrue(band.stream().allMatch(Elf::isSitting), "sitting: " + band.stream().filter(Elf::isSitting).count()), () -> {
+			Vec3 taken = band.get(1).position();
+			band.get(2).snapTo(taken.x + 0.2, taken.y, taken.z);
+			t.until(500, () -> {
+				helper.assertTrue(band.stream().allMatch(Elf::isSitting), "somebody does not sit down again");
+				helper.assertTrue(band.get(1).distanceTo(band.get(2)) > 1.2, "two in one seat");
+			}, t::finish);
+		});
+	}
+
 	/** In a narrow place some seats are in the wall. Nobody may step up onto it. */
 	@GameTest(structure = TestHouse.YARD, environment = "vailor_household_test:evening", padding = TestHouse.APART, skyAccess = true, maxTicks = 1000)
 	public void whereThereIsLittleRoomTheyStayDown(GameTestHelper helper) {

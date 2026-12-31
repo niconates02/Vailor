@@ -10,35 +10,42 @@ import static com.vailor.wilds.gametest.animals.Animals.fill;
 import static com.vailor.wilds.gametest.animals.Animals.riverbank;
 import static com.vailor.wilds.gametest.animals.Animals.spawn;
 
-import com.vailor.wilds.domain.animal.Appetite;
 import com.vailor.wilds.domain.HerdMood;
+import com.vailor.wilds.domain.animal.Appetite;
 import com.vailor.wilds.infrastructure.forest.Bear;
-import com.vailor.wilds.infrastructure.forest.Boar;
-import com.vailor.wilds.infrastructure.forest.Deer;
-import com.vailor.wilds.infrastructure.forest.ForestAnimals;
-import com.vailor.wilds.infrastructure.kit.WildAnimal;
-import java.util.List;
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import com.vailor.wilds.infrastructure.forest.BearArmor;
 import com.vailor.wilds.infrastructure.forest.BearCoat;
+import com.vailor.wilds.infrastructure.forest.Boar;
+import com.vailor.wilds.infrastructure.forest.Deer;
+import com.vailor.wilds.infrastructure.forest.Duck;
+import com.vailor.wilds.infrastructure.forest.ForestAnimals;
+import com.vailor.wilds.infrastructure.forest.Owl;
+import com.vailor.wilds.infrastructure.forest.Squirrel;
 import com.vailor.wilds.infrastructure.kit.AnimalType;
+import com.vailor.wilds.infrastructure.kit.WildAnimal;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.commands.FillBiomeCommand;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.core.BlockPos;
-import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmlandBlock;
@@ -129,7 +136,8 @@ public final class ForestTest {
 				.thenWaitUntil(() -> check(helper, bear.getTarget() == player, "does not mind"))
 				.thenExecuteFor(20, () -> check(helper, player.getHealth() == player.getMaxHealth(), "no warning"))
 				.thenExecute(() -> player.teleportTo(far.x, far.y, far.z))
-				.thenIdle(10)
+				// It roars for 40 ticks and only then decides.
+				.thenIdle(30)
 				.thenExecuteFor(60, () -> check(helper, bear.getTarget() == null, "hunts someone who backed away"))
 				.thenExecute(player::leave)
 				.thenSucceed();
@@ -174,7 +182,7 @@ public final class ForestTest {
 		field(helper);
 		Map<ResourceKey<Biome>, BearCoat> homes = Map.of(Biomes.TAIGA, BearCoat.BROWN, Biomes.FOREST, BearCoat.BLACK,
 				Biomes.WINDSWEPT_FOREST, BearCoat.CINNAMON, Biomes.SNOWY_TAIGA, BearCoat.SPIRIT, Biomes.JUNGLE, BearCoat.SUN,
-				Biomes.CHERRY_GROVE, BearCoat.MOON);
+				Biomes.CHERRY_GROVE, BearCoat.MOON, Biomes.DAPPLED_FOREST, BearCoat.RUST);
 		homes.forEach((biome, coat) -> {
 			FillBiomeCommand.fill(helper.getLevel(), helper.absolutePos(new BlockPos(8, 0, 8)), helper.absolutePos(new BlockPos(14, 6, 14)),
 					helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(biome));
@@ -190,6 +198,32 @@ public final class ForestTest {
 			check(helper, old.getItemBySlot(EquipmentSlot.SADDLE).isEmpty(), "still saddled");
 			helper.assertItemEntityPresent(Items.SADDLE);
 		});
+	}
+
+	/** Red and gold there, and nowhere else. */
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY)
+	public void inTheAutumnWoodsTheyWearAutumn(GameTestHelper helper) {
+		field(helper);
+		Map<EntityType<? extends WildAnimal>, Set<Integer>> autumn = Map.of(ForestAnimals.DEER, Set.of(Deer.AUTUMN_STAG, Deer.AUTUMN_DOE),
+				ForestAnimals.OWL, Set.of(Owl.AUTUMN), ForestAnimals.SQUIRREL, Set.of(Squirrel.AUTUMN), ForestAnimals.DUCK, Set.of(Duck.WOOD));
+		for (ResourceKey<Biome> biome : List.of(Biomes.DAPPLED_FOREST, Biomes.FOREST)) {
+			FillBiomeCommand.fill(helper.getLevel(), helper.absolutePos(new BlockPos(8, 0, 8)), helper.absolutePos(new BlockPos(14, 6, 14)),
+					helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(biome));
+			autumn.forEach((type, looks) -> {
+				Set<Integer> seen = new HashSet<>();
+				for (int i = 0; i < 40; i++) {
+					WildAnimal animal = helper.spawn(type, new BlockPos(11, 1, 11), EntitySpawnReason.NATURAL);
+					seen.add(animal.variant());
+					if (animal instanceof Deer deer) {
+						check(helper, deer.isStag() == (deer.variant() == Deer.STAG || deer.variant() == Deer.AUTUMN_STAG), "a stag is no stag");
+					}
+					animal.discard();
+				}
+				check(helper, biome == Biomes.DAPPLED_FOREST ? seen.equals(looks) : Collections.disjoint(seen, looks),
+						type.getDescriptionId() + " in " + biome.identifier() + " looks like " + seen);
+			});
+		}
+		helper.succeed();
 	}
 
 	// ---- Deer ----

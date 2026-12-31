@@ -74,7 +74,7 @@ final class DragAndRollGoal extends Goal {
 			// A broad one has come to the edge and still lies across it. Straight on, until it slides in.
 			Vec3 edge = Vec3.atBottomCenterOf(water);
 			Vec3 on = edge.subtract(animal.position()).horizontal().normalize().scale(animal.getBbWidth());
-			animal.getMoveControl().setWantedPosition(edge.x + on.x, edge.y, edge.z + on.z, 1.3);
+			animal.shuffleTo(edge.add(on), 1.3);
 		}
 	}
 

@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"group": "magenta_dye",
+	"ingredients": [
+		"vailor_wilds:sand_verbena"
+	],
+	"result": {
+		"id": "minecraft:magenta_dye"
+	}
+}

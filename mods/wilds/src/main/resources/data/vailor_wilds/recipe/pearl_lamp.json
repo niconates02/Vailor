@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "vailor_wilds:pearl",
+		"S": "vailor_wilds:scallop_shell"
+	},
+	"pattern": [
+		"P",
+		"S"
+	],
+	"result": {
+		"id": "vailor_wilds:pearl_lamp"
+	}
+}

@@ -183,7 +183,7 @@ def lion(name, shades, belly, hair_shades, seed):
 
     def ear(face, x, y, fw, fh):
         if y == 0 and (face == "up" and x in (0, fw - 1) or face not in ("up", "down") and (fw == 1 or x in (0, fw - 1))):
-            return None
+            return steps[1]
         return (58, 42, 34) if face == "back" else mix(belly, dark, 0.4) if face == "front" and x == 1 and y else steps[2]
 
     def hair(top, low, start=0, span=None):
@@ -571,7 +571,7 @@ def gazelle(name, shades, band):
     def ear(face, x, y, fw, fh):
         if face in ("front", "back"):
             if y == 0 and x == (1 if face == "front" else 0):
-                return None
+                return steps[1]
             return steps[0] if y == 0 else (226, 196, 172) if face == "front" and x == 1 else steps[2]
         return steps[1]
 
@@ -640,7 +640,7 @@ def warthog(name, shades, hair, seed, piglet=False):
 
     def ear(face, x, y, fw, fh):
         if face in ("front", "back") and y == 0 and x == (1 if face == "front" else 0):
-            return None
+            return steps[1]
         return mix(base, (170, 118, 104), 0.6) if face == "front" and y else steps[1]
 
     leg_skin = coat(steps, seed + 2, 0, -1.4, tufts=0.4)
@@ -704,7 +704,7 @@ def hyena():
 
     def ear(face, x, y, fw, fh):
         if y == 0 and (face == "up" and x in (0, fw - 1) or face not in ("up", "down") and (fw == 1 or x in (0, fw - 1))):
-            return None
+            return steps[1]
         return (196, 152, 130) if face == "front" and x == 1 and y else mix(steps[0], dark, 0.35)
 
     def ridge(face, x, y, fw, fh):

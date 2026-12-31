@@ -14,16 +14,19 @@ public final class PossibleDishes {
 	private PossibleDishes() {
 	}
 
-	/** A dish drops out when it has pot recipes and each asks for something no item in the game can be. */
+	/** Such a dish drops out when nothing in the game is its ingredient, or no loaded recipe can make it. */
 	public static List<Dish> from(Collection<RecipeHolder<?>> recipes) {
-		Set<Item> possible = new HashSet<>();
-		Set<Item> impossible = new HashSet<>();
+		Set<Item> made = new HashSet<>();
 		for (RecipeHolder<?> holder : recipes) {
-			if (holder.value() instanceof PotRecipe recipe) {
-				(recipe.placementInfo().isImpossibleToPlace() ? impossible : possible).add(recipe.result().create().getItem());
+			if (!holder.value().placementInfo().isImpossibleToPlace()) {
+				if (holder.value() instanceof PotRecipe recipe) {
+					made.add(recipe.result().create().getItem());
+				} else if (holder.value() instanceof BakingRecipe recipe) {
+					made.add(recipe.result().create().getItem());
+				}
 			}
 		}
-		impossible.removeAll(possible);
-		return Menu.DISHES.stream().filter(dish -> !impossible.contains(CookingContent.itemOf(dish))).toList();
+		return Menu.DISHES.stream().filter(dish -> !CookingContent.isBorrowed(dish)
+				|| CookingContent.canBorrowFor(dish) && made.contains(CookingContent.itemOf(dish))).toList();
 	}
 }

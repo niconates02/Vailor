@@ -394,11 +394,12 @@ c.rows(3, 4, [".233.", "23332", ".b3b."], BROWN, b=CREAM[3]).rows(8, 5, [".34.",
 bowl(ramp("e08222")).flat({(6, 8), (7, 7), (8, 7), (9, 8), (8, 9), (7, 9)}, CREAM[4]).dots(GREEN[2], (4, 8), (11, 8)).item("pumpkin_soup")
 
 # --- pies: each has its own lid ----------------------------------------------------------------------
-for name, (filling, lid) in {"apple_pie": ("a8642a", "lattice"), "berry_pie": ("7d2246", "berries"), "meat_pie": ("b9722c", "slits"),
+for name, (filling, lid) in {"apple_pie": ("a8642a", "lattice"), "berry_pie": ("7d2246", "berries"), "cranberry_pie": ("a81c20", "star"),
+                             "meat_pie": ("b9722c", "slits"),
                              "chicken_pie": ("d9a552", "leaf"), "cheese_and_onion_pie": ("ecc048", "open"), "fishermans_pie": ("e8d090", "ridges")}.items():
     for raw in (False, True):
         crust = DOUGH if raw else CRUST
-        inner = ramp(filling) if lid in ("lattice", "berries", "open") else DOUGH if raw else ramp(filling)
+        inner = ramp(filling) if lid in ("lattice", "berries", "star", "open") else DOUGH if raw else ramp(filling)
         if raw and lid == "berries":
             inner = ramp("b03350")
         c = pie(crust, inner)
@@ -408,6 +409,9 @@ for name, (filling, lid) in {"apple_pie": ("a8642a", "lattice"), "berry_pie": ("
                 c.on({(x, y) for y in range(5, 10) for x in range(3, 13) if x + y == k + 13}, crust[3])
         elif lid == "berries":
             c.bits(ramp("a8325c") if not raw else ramp("d84a60"), (4, 6), (7, 5), (10, 6), (6, 8), (9, 8)).dots(PURPLE[1], (6, 7), (9, 7), (8, 9), (12, 8))
+        elif lid == "star":
+            c.dots(ramp("e2483c")[4], (4, 7), (6, 5), (10, 5), (12, 7), (5, 9), (10, 9)).dots(ramp("8c1418")[1], (4, 6), (11, 6), (5, 8), (11, 8))
+            c.rows(5, 5, ["...4...", ".44333.", "..332..", ".32.22."], crust)
         elif lid == "slits":
             for x in (5, 8, 11):
                 c.dots(ramp("6a3416")[1], (x, 6), (x - 1, 7), (x - 1, 8)).dots(crust[4], (x - 1, 6), (x - 2, 7))
@@ -464,6 +468,15 @@ def chicken(raw):
     return c.rows(7, 5, ["33", ".32"], RED).rows(10, 7, [".3", "32"], RED).dots(RED[3], (5, 9), (6, 11)).dots(GREEN[3], (9, 9), (11, 4))
 
 
+def glazed_bird(raw):
+    """Seen from the side on a dish, legs up to the right, the sauce running down from the back."""
+    skin, sauce = ramp("eab49e", 0.9) if raw else ramp("b9682a"), ramp("b81c26")
+    c = Icon().rows(0, 10, [".33..........32.", "1344444444444321", ".01222222222100.", "...0000000000..."], CHINA)
+    c.rows(1, 2, ["...........bb.", "...dddd...1bbn", ".ddrrrrdd.131n", ".drlrrrrrd431.", "drlrrrrrrd330.", "1rrrdrrrd4320.", "14rd4rrd43320.", "144d44d433220.",
+                  ".1444433332200", "..11333322200.", "....000000...."], skin, d=sauce[1], r=sauce[3], l=sauce[5], b=BONE[4], n=BONE[2])
+    return c.bits(sauce, (1, 10), (13, 10)).dots(LEAF[3], (3, 11), (12, 11))
+
+
 def cabbage_parcel(raw):
     c = Icon().blob(tilt(7.5, 8.5, 7, 4.8, -22), LEAF if raw else ramp("7c8636"), glint=False)
     c.on(line((2, 9), (6, 6), (10, 5)), CREAM[3 if raw else 2]).on(line((9, 12), (12, 9)), (GREEN if raw else ramp("5c6a26"))[2])
@@ -494,6 +507,7 @@ roast("honey_glazed_ham", "raw_honey_ham", ham)
 roast("roast_mutton", "raw_mutton_joint", mutton)
 roast("mushroom_rabbit", "raw_mushroom_rabbit", rabbit)
 roast("chilli_chicken", "raw_chilli_chicken", chicken)
+roast("cranberry_glazed_bird", "raw_cranberry_glazed_bird", glazed_bird)
 roast("stuffed_cabbage", "raw_stuffed_cabbage", cabbage_parcel)
 roast("stuffed_potato", "raw_stuffed_potato", potato)
 roast("roast_vegetables", "raw_vegetable_tray", vegetables)
@@ -595,6 +609,11 @@ for a in (((5, 5), (8, 6)), ((8, 4), (10, 5)), ((5, 9), (8, 8)), ((8, 10), (10, 
 c.item("sauerkraut")
 c = jar(ramp("9a1d3e"), RED)
 c.dots(WHITE[4], (5, 1), (8, 1), (6, 2), (9, 2), (10, 1)).rows(6, 6, ["444", "4a3", "333"], CREAM, a=RED[3]).item("berry_jam")
+# Whole berries in their own thick juice.
+c = bowl(ramp("9e1522"), CHINA)
+for x, y in ((3, 6), (6, 5), (9, 6), (7, 7)):
+    c.rows(x, y, [".33.", "3542", "1221"], ramp("cf2a2e"))
+c.item("cranberry_sauce")
 c = Icon()
 for x, y in ((1, 5), (5, 6), (9, 7)):
     c.blob(line((x, y + 6), (x + 2, y + 2), (x + 4, y - 4), width=3), ramp("74301e"), glint=False, patch=0.05).on({(x + 2, y + 1), (x + 3, y - 1), (x + 1, y + 4)}, ramp("ab5c3a")[4])

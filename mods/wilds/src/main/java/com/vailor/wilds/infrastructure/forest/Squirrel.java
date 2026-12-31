@@ -29,6 +29,8 @@ import org.jspecify.annotations.Nullable;
 public class Squirrel extends WildAnimal implements Gestures.Owner {
 	public static final int RED = 0;
 	public static final int GREY = 1;
+	/** Of the autumn woods, with the bushiest tail. */
+	public static final int AUTUMN = 2;
 	private static final Habits HABITS = Habits.active(DailyRhythm.BY_DAY).livingWithin(32);
 	private static final TagKey<Item> FOOD = AnimalType.itemTag("squirrel_food");
 	private static final SoundEvent CHATTER = AnimalType.sound("entity.squirrel.chatter");
@@ -59,11 +61,14 @@ public class Squirrel extends WildAnimal implements Gestures.Owner {
 		return gestures;
 	}
 
-	/** Red ones in the north. Elsewhere one family in three is grey. */
+	/** Red ones in the north. Elsewhere one family in three is grey, but not in the autumn woods. */
 	@Override
 	protected int chooseVariant(ServerLevelAccessor level, RandomSource random, AnimalGroup group) {
 		if (group.place() > 0) {
 			return group.firstVariant();
+		}
+		if (Autumn.isAt(level, blockPosition())) {
+			return AUTUMN;
 		}
 		return level.getBiome(blockPosition()).is(BiomeTags.IS_TAIGA) || random.nextInt(3) != 0 ? RED : GREY;
 	}

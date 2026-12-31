@@ -16,7 +16,7 @@ final class CoverGoal extends Goal {
 	private static final double SEES = 16;
 	/** A creeper farther than this from everybody harms nobody. */
 	private static final double HARMS_WITHIN = 7;
-	private static final double HURRIES = 1.8;
+	private static final double HURRIES = 1.6;
 
 	private final ObsidianGolem golem;
 	private @Nullable Creeper creeper;

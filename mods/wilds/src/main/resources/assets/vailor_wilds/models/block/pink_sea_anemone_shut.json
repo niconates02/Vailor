@@ -1,0 +1,127 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "vailor_wilds:block/pink_sea_anemone_foot",
+		"foot": "vailor_wilds:block/pink_sea_anemone_foot"
+	},
+	"elements": [
+		{
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				11,
+				3,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#foot",
+					"uv": [
+						1,
+						13,
+						7,
+						16
+					]
+				},
+				"south": {
+					"texture": "#foot",
+					"uv": [
+						1,
+						13,
+						7,
+						16
+					]
+				},
+				"east": {
+					"texture": "#foot",
+					"uv": [
+						1,
+						13,
+						7,
+						16
+					]
+				},
+				"west": {
+					"texture": "#foot",
+					"uv": [
+						1,
+						13,
+						7,
+						16
+					]
+				},
+				"up": {
+					"texture": "#foot",
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				6,
+				3,
+				6
+			],
+			"to": [
+				10,
+				4.5,
+				10
+			],
+			"faces": {
+				"north": {
+					"texture": "#foot",
+					"uv": [
+						2,
+						9,
+						6,
+						10.5
+					]
+				},
+				"south": {
+					"texture": "#foot",
+					"uv": [
+						2,
+						9,
+						6,
+						10.5
+					]
+				},
+				"east": {
+					"texture": "#foot",
+					"uv": [
+						2,
+						9,
+						6,
+						10.5
+					]
+				},
+				"west": {
+					"texture": "#foot",
+					"uv": [
+						2,
+						9,
+						6,
+						10.5
+					]
+				},
+				"up": {
+					"texture": "#foot",
+					"uv": [
+						8,
+						0,
+						12,
+						4
+					]
+				}
+			}
+		}
+	]
+}

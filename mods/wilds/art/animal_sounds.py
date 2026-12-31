@@ -83,3 +83,16 @@ if __name__ == "__main__":
         save("walrus", f"bellow{i + 1}", ms.voice(1.5, pitch, gruff, 0.08, 0.6, 0.18, 0.7, 27), 0.75)
     save("walrus", "hurt", ms.voice(0.5, [170, 110], gruff, 0.01, 0.25, 0.15, 0.6, 30), 0.6)
     save("walrus", "death", ms.voice(1.6, [160, 110, 60], gruff, 0.04, 1.0, 0.15, 0.6, 18), 0.6)
+
+    # The sperm whale only clicks, ever faster. Narwhals chirp in short slides over a purr.
+    for i, (count, first, last) in enumerate(((9, 0.34, 0.14), (7, 0.42, 0.22), (14, 0.2, 0.06))):
+        gaps = np.linspace(first, last, count)
+        save("sperm_whale", f"click{i + 1}", np.concatenate(
+            [np.pad(snap(0.0, 0.03, 0.7), (0, int(RATE * gap))) for gap in gaps]), 0.6)
+    save("sperm_whale", "hurt", ms.voice(1.0, [130, 96, 80], moan, 0.03, 0.5, 0.06, 0.4, 24), 0.7)
+    save("sperm_whale", "death", ms.voice(2.8, [120, 84, 52, 36], moan, 0.1, 1.7, 0.05, 0.3, 9), 0.7)
+    for i, pitch in enumerate(([900, 1350, 1100], [1250, 820, 980], [760, 1120, 1480])):
+        save("narwhal", f"chirp{i + 1}", add(ms.voice(0.5 + 0.1 * i, pitch, reed, 0.03, 0.2, 0.02, 0.2, 52),
+                                             0.25 * noise(0.45, 2, 0.02, 0.2, 1.0, 38)), 0.4)
+    save("narwhal", "hurt", ms.voice(0.4, [1300, 860], reed, 0.01, 0.2, 0.05, 0.4, 55), 0.5)
+    save("narwhal", "death", ms.voice(1.2, [980, 640, 380], reed, 0.03, 0.7, 0.05, 0.3, 28), 0.5)

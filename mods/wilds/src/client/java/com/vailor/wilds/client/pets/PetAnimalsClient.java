@@ -1,6 +1,8 @@
 package com.vailor.wilds.client.pets;
 
 import com.vailor.wilds.infrastructure.pets.PetAnimals;
+import com.vailor.wilds.infrastructure.pets.birds.CageBirds;
+import com.vailor.wilds.infrastructure.pets.cats.HouseCats;
 import com.vailor.wilds.infrastructure.pets.home.HomePets;
 
 /** Models of the animals in {@code PetAnimals}, and pets on shoulders. */
@@ -17,6 +19,20 @@ public final class PetAnimalsClient {
 				"terrier_patched", "terrier_wheaten", "terrier_grizzle");
 		PetRenderer.register(PetAnimals.MOUNTAIN_DOG, DogModel::new, DogModel::createMountainDog, 0.5F, 0.6F,
 				"mountain_dog_tricolour", "mountain_dog_white", "mountain_dog_golden");
+		PetRenderer.register(PetAnimals.DOBERMAN, DogModel::new, DogModel::createDoberman, 0.5F, 0.4F,
+				"doberman_black", "doberman_brown", "doberman_blue");
+		PetRenderer.register(PetAnimals.POMERANIAN, DogModel::new, DogModel::createPomeranian, 0.5F, 0.3F,
+				"pomeranian_orange", "pomeranian_cream", "pomeranian_black", "pomeranian_white");
+		PetRenderer.register(PetAnimals.STABYHOUN, DogModel::new, DogModel::createStabyhoun, 0.5F, 0.4F,
+				"stabyhoun_black", "stabyhoun_brown", "stabyhoun_orange");
+		PetRenderer.register(PetAnimals.HUSKY, DogModel::new, DogModel::createHusky, 0.5F, 0.45F,
+				"husky_grey", "husky_black", "husky_red", "husky_white");
+		PetRenderer.register(PetAnimals.CORGI, DogModel::new, DogModel::createCorgi, 0.5F, 0.35F,
+				"corgi_red", "corgi_sable", "corgi_tricolour");
+		PetRenderer.register(PetAnimals.DACHSHUND, DogModel::new, DogModel::createDachshund, 0.5F, 0.3F,
+				"dachshund_red", "dachshund_black_tan", "dachshund_chocolate", "dachshund_cream");
+		PetRenderer.register(PetAnimals.GREYHOUND, DogModel::new, DogModel::createGreyhound, 0.5F, 0.4F,
+				"greyhound_fawn", "greyhound_brindle", "greyhound_blue", "greyhound_patched");
 		PetRenderer.register(PetAnimals.FERRET, FerretModel::new, FerretModel::createLayer, 0.5F, 0.25F,
 				"ferret_sable", "ferret_albino", "ferret_cinnamon", "ferret_silver");
 		PetRenderer.register(PetAnimals.HEDGEHOG, HedgehogModel::new, HedgehogModel::createLayer, 0.5F, 0.25F,
@@ -34,6 +50,22 @@ public final class PetAnimalsClient {
 				"guinea_pig_tricolour", "guinea_pig_golden", "guinea_pig_black", "guinea_pig_grey");
 		PetRenderer.register(HomePets.HAMSTER, HamsterModel::new, HamsterModel::createLayer, 0.5F, 0.2F,
 				"hamster_golden", "hamster_grey", "hamster_cream");
+		PetRenderer.register(HouseCats.MAINE_COON, HouseCatModel::new, HouseCatModel::createMaineCoon, 0.5F, 0.4F,
+				"maine_coon_brown", "maine_coon_silver", "maine_coon_red");
+		PetRenderer.register(HouseCats.SPHYNX, HouseCatModel::new, HouseCatModel::createSphynx, 0.5F, 0.4F,
+				"sphynx_pink", "sphynx_gray", "sphynx_patched");
+		PetRenderer.register(HouseCats.BENGAL, HouseCatModel::new, HouseCatModel::createBengal, 0.5F, 0.4F,
+				"bengal_golden", "bengal_snow", "bengal_silver");
+		PetRenderer.register(HouseCats.SCOTTISH_FOLD, HouseCatModel::new, HouseCatModel::createScottishFold, 0.5F, 0.4F,
+				"scottish_fold_gray", "scottish_fold_tabby", "scottish_fold_cream");
+		PetRenderer.register(CageBirds.BUDGIE, LittleParrotModel::new, LittleParrotModel::createBudgie, 0.5F, 0.2F,
+				"budgie_green", "budgie_blue", "budgie_yellow");
+		PetRenderer.register(CageBirds.COCKATIEL, LittleParrotModel::new, LittleParrotModel::createCockatiel, 0.5F, 0.2F,
+				"cockatiel_gray", "cockatiel_lutino");
+		PetRenderer.register(HomePets.LOP_RABBIT, PetRabbitModel::new, PetRabbitModel::createLop, 0.5F, 0.3F,
+				"lop_rabbit_brown", "lop_rabbit_gray", "lop_rabbit_cream");
+		PetRenderer.register(HomePets.ANGORA_RABBIT, PetRabbitModel::new, PetRabbitModel::createAngora, 0.5F, 0.35F,
+				"angora_rabbit_white", "angora_rabbit_gray", "angora_rabbit_fawn");
 		ShoulderPetLayer.register();
 		PetCollars.register();
 	}

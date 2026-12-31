@@ -13,16 +13,16 @@ import net.minecraft.world.item.Item;
 
 /** Fish of the river, raw and cooked. */
 public final class RiverFood {
-	public static final Item CATFISH = fish("catfish", 2, 0.1F);
-	public static final Item COOKED_CATFISH = fish("cooked_catfish", 6, 0.6F);
+	public static final Item CATFISH = food("catfish", 2, 0.1F);
+	public static final Item COOKED_CATFISH = food("cooked_catfish", 6, 0.6F);
 	/** Mostly teeth and bones. */
-	public static final Item PIRANHA = fish("piranha", 1, 0.1F);
-	public static final Item COOKED_PIRANHA = fish("cooked_piranha", 3, 0.6F);
+	public static final Item PIRANHA = food("piranha", 1, 0.1F);
+	public static final Item COOKED_PIRANHA = food("cooked_piranha", 3, 0.6F);
 
 	private RiverFood() {
 	}
 
-	private static Item fish(String name, int nutrition, float saturation) {
+	public static Item food(String name, int nutrition, float saturation) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, AnimalType.id(name));
 		Item item = Registry.register(BuiltInRegistries.ITEM, key, new Item(new Item.Properties()
 				.food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()).setId(key)));

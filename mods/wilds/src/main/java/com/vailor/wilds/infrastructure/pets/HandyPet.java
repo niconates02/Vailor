@@ -29,6 +29,41 @@ public abstract class HandyPet extends ShoulderPet implements Posing {
 
 	// ---- Hands ----
 
+	/** The same, for goals that also serve pets without hands. */
+	final Hands hands() {
+		return new Hands() {
+			@Override
+			public boolean isCarrying() {
+				return HandyPet.this.isCarrying();
+			}
+
+			@Override
+			public void carry(ItemStack stack) {
+				HandyPet.this.carry(stack);
+			}
+
+			@Override
+			public ItemStack handOver() {
+				return HandyPet.this.handOver();
+			}
+
+			@Override
+			public void putDown() {
+				HandyPet.this.putDown();
+			}
+
+			@Override
+			public boolean bringsWhatItCarries() {
+				return HandyPet.this.bringsWhatItCarries();
+			}
+
+			@Override
+			public boolean holdsOwnersThing() {
+				return HandyPet.this.holdsOwnersThing();
+			}
+		};
+	}
+
 	public ItemStack carried() {
 		return getMainHandItem();
 	}

@@ -1,0 +1,10 @@
+{
+	"type": "vailor_wilds:clinging",
+	"blocks": [
+		"vailor_wilds:orange_starfish",
+		"vailor_wilds:red_starfish",
+		"vailor_wilds:purple_starfish"
+	],
+	"on": "#vailor_wilds:starfish_cling_to",
+	"tries": 10
+}

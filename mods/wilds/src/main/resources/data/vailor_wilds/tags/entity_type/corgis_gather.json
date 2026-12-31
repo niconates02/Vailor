@@ -1,0 +1,8 @@
+{
+	"values": [
+		"minecraft:cow",
+		"minecraft:mooshroom",
+		{"id": "vailor_encore:moobloom", "required": false},
+		"vailor_wilds:bison"
+	]
+}

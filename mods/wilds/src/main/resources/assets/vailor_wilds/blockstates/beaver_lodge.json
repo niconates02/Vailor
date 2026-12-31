@@ -1,0 +1,72 @@
+{
+	"variants": {
+		"layers=1": [
+			{
+				"model": "vailor_wilds:block/beaver_lodge_1"
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_1",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_1",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_1",
+				"y": 270
+			}
+		],
+		"layers=2": [
+			{
+				"model": "vailor_wilds:block/beaver_lodge_2"
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_2",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_2",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_2",
+				"y": 270
+			}
+		],
+		"layers=3": [
+			{
+				"model": "vailor_wilds:block/beaver_lodge_3"
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_3",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_3",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_3",
+				"y": 270
+			}
+		],
+		"layers=4": [
+			{
+				"model": "vailor_wilds:block/beaver_lodge_4"
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_4",
+				"y": 90
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_4",
+				"y": 180
+			},
+			{
+				"model": "vailor_wilds:block/beaver_lodge_4",
+				"y": 270
+			}
+		]
+	}
+}

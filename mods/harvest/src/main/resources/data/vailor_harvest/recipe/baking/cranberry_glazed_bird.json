@@ -1,0 +1,8 @@
+{
+	"type": "vailor_harvest:baking",
+	"ingredient": "vailor_harvest:raw_cranberry_glazed_bird",
+	"result": {
+		"id": "vailor_harvest:cranberry_glazed_bird"
+	},
+	"cooking_time": 200
+}

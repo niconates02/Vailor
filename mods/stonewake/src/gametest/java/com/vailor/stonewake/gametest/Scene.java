@@ -1,5 +1,6 @@
 package com.vailor.stonewake.gametest;
 
+import com.vailor.stonewake.domain.Order;
 import com.vailor.stonewake.infrastructure.Golem;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -115,6 +116,28 @@ final class Scene {
 
 	static List<Golem> golems(GameTestHelper helper) {
 		return helper.getLevel().getEntitiesOfClass(Golem.class, helper.getBounds().inflate(2));
+	}
+
+	/** A minute on guard: it gets about, never leaves its ground, and one told to rest does not move. */
+	static void goesItsRounds(GameTestHelper helper, EntityType<? extends Golem> type) {
+		meadow(helper);
+		Golem golem = spawn(helper, type, 16.5, 1, 12.5), rests = spawn(helper, type, 2.5, 1, 2.5);
+		golem.setOrder(Order.HOME);
+		rests.setOrder(Order.REST);
+		Vec3 home = golem.position(), bed = rests.position();
+		Vec3[] was = {home};
+		double[] walked = {0}, farthest = {0};
+		helper.onEachTick(() -> {
+			walked[0] += golem.position().subtract(was[0]).horizontalDistance();
+			was[0] = golem.position();
+			farthest[0] = Math.max(farthest[0], was[0].subtract(home).horizontalDistance());
+			check(helper, farthest[0] < golem.staysWithin() + 1, "it leaves its ground: " + farthest[0]);
+		});
+		helper.runAfterDelay(1200, () -> {
+			check(helper, walked[0] > 12 && farthest[0] > 4, "it walked " + walked[0] + " blocks and no farther than " + farthest[0] + ", " + golem.doing());
+			check(helper, rests.position().closerThan(bed, 0.5), "one at rest walks about");
+			helper.succeed();
+		});
 	}
 
 	/** Its owner stands still and looks at it as it comes. Five seconds after it has come it has found its place, and there it stays. */

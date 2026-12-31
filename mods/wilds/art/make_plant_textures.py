@@ -513,6 +513,91 @@ def cattail(c):
         c.stamp(head, x - 1, top + 1, BROWN)
 
 
+RUST = ramp("6e2f16", "974419", "c0641f", "dd8d3a")
+STRAW = ramp("6b4c22", "8f6a2e", "b58e42", "d6b566")
+
+
+@block()
+def autumn_fern(c):
+    """A fern gone over: rust with straw tips, a green heart left at the foot."""
+    fronds = (((7, 15), (4, 9), (1, 7)), ((8, 15), (11, 9), (14, 7)), ((7, 15), (6, 7), (4, 2)), ((8, 15), (9, 6), (11, 1)), ((8, 15), (13, 13), (15, 12)), ((7, 15), (2, 13), (0, 12)))
+    for n, frond in enumerate(fronds):
+        cells = []
+        for (x0, y0), (x1, y1) in zip(frond, frond[1:]):
+            k = max(abs(x1 - x0), abs(y1 - y0))
+            cells += [(round(x0 + (x1 - x0) * i / k), round(y0 + (y1 - y0) * i / k)) for i in range(k + 1)]
+        for i, (x, y) in enumerate(cells):
+            if i > 2 and i % 2 == 0:
+                c.dot(x - 1, y, RUST[2] if i < len(cells) - 4 else STRAW[2])
+                c.dot(x + 1, y, RUST[1] if i < len(cells) - 4 else STRAW[2])
+                c.dot(x, y - 1, RUST[3])
+            c.dot(x, y, OLIVE[1] if i < 3 else RUST[0] if i < len(cells) - 2 else STRAW[3])
+
+
+@block(32)
+def autumn_cattail(c):
+    for base, tip in (((5, 31), (1, 11)), ((6, 31), (4, 8)), ((9, 31), (12, 7)), ((10, 31), (15, 14)), ((8, 31), (8, 16))):
+        c.blade(base, tip, 2, STRAW)
+    for x, top in ((6, 3), (11, 7)):
+        c.line([(x + (1 if x < 8 else -1), 31), (x, top)], STRAW)
+        c.dot(x, top - 1, STRAW[3])
+        c.stamp(".1./132/132/132/132/132/132/031", x - 1, top + 1, BROWN)
+    # One head has burst into down.
+    c.stamp("33/32", 11, 8, WHITE)
+    c.stamp("3", 13, 10, WHITE)
+
+
+def cranberries_on(c, ripe):
+    leaf = (ramp("43181c", "612023", "7f2d2a", "9c4433"), GREEN)
+    c.line([(8, 15), (7, 11)], BROWN)
+    for x, y in ((1, 12), (3, 10), (6, 9), (9, 10), (12, 9), (13, 12), (4, 13), (7, 12), (10, 13), (2, 14), (12, 14), (8, 8), (5, 7), (11, 7)):
+        c.stamp("32/21", x, y, leaf[1 if (x + y) % 5 == 0 else 0])
+    if ripe:
+        for x, y in ((2, 11), (5, 11), (8, 11), (11, 11), (13, 13), (6, 14), (10, 9), (3, 13)):
+            c.stamp("22/21", x, y, RED)
+            c.dot(x, y, PINK[3])
+
+
+@block()
+def cranberry(c):
+    cranberries_on(c, False)
+
+
+@block()
+def cranberry_ripe(c):
+    cranberries_on(c, True)
+
+
+@item
+def cranberries(c):
+    for x, y in ((2, 6), (8, 4), (5, 9), (10, 9)):
+        c.stamp(".122./12332/12332/11222/.011.", x, y, [RED[0], RED[0], RED[1], RED[3]])
+        c.dot(x + 3, y + 1, WHITE[3])
+    c.stamp("..11/.132/132./22..", 5, 1, GREEN)
+
+
+def drifting(c, tones):
+    """Leaves lying flat on the water, a few alone and a few together."""
+    shapes = (".3./332/221/.1.", ".33/332/22.", "33./233/.21", "32/21")
+    for x, y in ((1, 1), (6, 3), (11, 1), (3, 7), (9, 7), (13, 6), (1, 12), (6, 11), (11, 12)):
+        c.stamp(shapes[c.rnd.randrange(4)], x, y, tones)
+
+
+@block()
+def red_drifting_leaves(c):
+    drifting(c, ramp("7a1f1a", "a32f22", "c8462c", "e06a3e"))
+
+
+@block()
+def orange_drifting_leaves(c):
+    drifting(c, ramp("94441a", "bd611d", "de8429", "f2a548"))
+
+
+@block()
+def yellow_drifting_leaves(c):
+    drifting(c, ramp("94701c", "be9424", "dfb835", "f2d566"))
+
+
 @item
 def aloe_leaf(c):
     for i in range(12):

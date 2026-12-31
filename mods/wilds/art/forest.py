@@ -57,9 +57,10 @@ def bear(name, shades, muzzle, seed, ears=None, crest=None, legs=None, brow=None
         return mix(muzzle, base, 0.35) if face == "up" else muzzle
 
     def ear(face, x, y, fw, fh):
-        if face in ("front", "back") and y == 0 and x in (0, fw - 1):
-            return None
-        return (ears or steps[1]) if face == "front" and x == 1 and y else steps[2]
+        # Whole on every side: a corner left open shows the inside of the box.
+        if face == "front" and x == 1 and y:
+            return ears or steps[1]
+        return steps[1] if y == fh - 1 or face in SIDES else steps[3] if face == "up" or y == 0 else steps[2]
 
     def chest(face, x, y, fw, fh):
         if crest and face == "front":
@@ -137,10 +138,15 @@ def deer(name, shades, belly, seed, spotted=False):
         fur = coat(steps, seed, 0.6, -0.6, span=9, belly=belly, back=mix(dark, base, 0.35))
 
         def paint(face, x, y, fw, fh):
-            if (face in SIDES or face == "front") and y == fh - 1:
-                return mix(belly, base, 0.35)
+            # The flank pales towards the belly in two ragged steps.
+            if face in SIDES or face == "front":
+                rise = y + (chance(ahead(face, x, fw) + start, seed, 9) > 0.55)
+                if rise >= fh - 1:
+                    return mix(belly, base, 0.25 if y == fh - 1 else 0.5)
+                if rise == fh - 2:
+                    return mix(base, belly, 0.28)
             if face == "back":
-                return white if 1 <= x < fw - 1 and y else steps[2]
+                return white if 1 <= x < fw - 1 and y else steps[1]
             if spotted and face in SIDES and y in (1, 3, 5) and (ahead(face, x, fw) + start + y) % 3 == 0 and y < fh - 2:
                 return white
             if spotted and face == "up" and x in (1, fw - 2) and (fh - 1 - y + start) % 3 == 1:
@@ -182,8 +188,6 @@ def deer(name, shades, belly, seed, spotted=False):
 
     def ear(face, x, y, fw, fh):
         if face in ("front", "back"):
-            if y == 0 and x != 1 or y == fh - 1 and x == (0 if face == "front" else fw - 1):
-                return None
             return steps[0] if y == 0 else mix(belly, (206, 158, 144), 0.45) if face == "front" and x == 1 else steps[2]
         return steps[1]
 
@@ -191,23 +195,60 @@ def deer(name, shades, belly, seed, spotted=False):
         # White beneath: it shows when the tail goes up.
         return white if face == "front" or face in SIDES or y == fh - 1 else steps[1] if x == 1 else steps[2]
 
+    hoof = (46, 38, 37)
+    shin = mix(dark, base, 0.35)
+
     def leg(top):
+        """From the knee down: dark in front, pale behind, a light band above the hoof. top is how far down it starts."""
         def paint(face, x, y, fw, fh):
             if face == "down" or y >= fh - 2 and face != "up":
-                return (52, 44, 42)
-            return mix(steps[2], belly, 0.35 if face == "back" else 0.1) if y > top else steps[2]
+                return mix(hoof, base, 0.2) if y == fh - 2 and face != "down" else hoof
+            if y == fh - 3 and face != "up":
+                return mix(belly, base, 0.35)
+            if face == "back":
+                return mix(base, belly, 0.55)
+            if face == "front":
+                return shin if y else steps[1]
+            front = ahead(face, x, fw) == 0
+            if y == 0:
+                return steps[2]
+            return mix(steps[1], shin, 0.6) if front else mix(base, belly, 0.18 if (y + top) % 3 else 0.05)
         return paint
 
-    thigh_fur = coat(steps, seed + 2, 0.5, -0.2)
+    def upper(rows):
+        """Shoulder or thigh: lit on the round of the muscle, darker along its edges and where the leg narrows."""
+        def paint(face, x, y, fw, fh):
+            if face == "down":
+                return mix(belly, base, 0.4)
+            if face == "back":
+                return mix(base, belly, 0.6) if 0 < x < fw - 1 else mix(base, belly, 0.3)
+            if face == "front":
+                return steps[1] if y == fh - 1 else steps[2]
+            if face == "up":
+                return steps[2]
+            a = ahead(face, x, fw)
+            if y >= fh - 1:
+                return steps[1] if a < fw - 1 else mix(base, belly, 0.3)
+            round_ = abs(a - (fw - 1) / 2) / fw + abs(y - rows) / fh
+            tone = 3 if round_ < 0.3 else 2
+            if a == 0 and y > 1:
+                tone = 1
+            return steps[tone]
+        return paint
 
-    def thigh(face, x, y, fw, fh):
-        return mix(steps[2], belly, 0.6) if face == "back" else thigh_fur(face, x, y, fw, fh)
+    def shank(face, x, y, fw, fh):
+        if face == "back":
+            return mix(base, belly, 0.55)
+        if face in SIDES:
+            a = ahead(face, x, fw)
+            return steps[1] if a == 0 else mix(base, belly, 0.3) if a == fw - 1 else steps[2]
+        return steps[1]
 
     def antler(face, x, y, fw, fh):
         return mix(HORN, (122, 96, 68), 0.75 * y / max(1, fh - 1) if fh > 1 else 0.2)
 
     s = Sheet(seed, even=True)
-    s.box(0, 0, 7, 9, 8, body(0))
+    s.box(0, 0, 7, 8, 8, body(0))
     s.box(30, 0, 6, 7, 9, body(8))
     s.box(60, 0, 4, 11, 5, neck)
     s.box(60, 16, 5, 6, 5, neck_fur)
@@ -215,9 +256,11 @@ def deer(name, shades, belly, seed, spotted=False):
     s.box(100, 0, 3, 3, 4, muzzle)
     s.box(100, 7, 3, 4, 1, ear)
     s.box(108, 7, 3, 5, 1, tail)
-    s.box(0, 17, 2, 13, 2, leg(4))
-    s.box(8, 17, 3, 9, 4, thigh)
-    s.box(22, 17, 2, 9, 2, leg(1))
+    s.box(82, 13, 3, 5, 3, upper(1))
+    s.box(0, 17, 2, 9, 2, leg(0))
+    s.box(96, 13, 3, 7, 5, upper(2))
+    s.box(82, 22, 2, 4, 3, shank)
+    s.box(22, 17, 2, 7, 2, leg(1))
     s.box(30, 17, 1, 6, 1, antler)
     s.box(34, 17, 1, 1, 4, antler)
     s.box(44, 17, 1, 1, 3, antler)
@@ -257,7 +300,7 @@ def boar(name, shades, pale, seed, striped=False):
 
     def ear(face, x, y, fw, fh):
         if face in ("front", "back") and y == 0 and x == (1 if face == "front" else 0):
-            return None
+            return steps[1]
         return mix(base, (164, 112, 100), 0.6) if face == "front" and y == 2 else steps[1]
 
     def mane(face, x, y, fw, fh):
@@ -315,7 +358,7 @@ def moose(name, shades, pale, seed):
     def ear(face, x, y, fw, fh):
         tip = x if face == "front" else fw - 1 - x
         if face in ("front", "back") and tip == 0 and y != 1:
-            return None
+            return steps[1]
         return mix(pale, base, 0.3) if face == "front" and y == 1 and tip else steps[2]
 
     def leg(face, x, y, fw, fh):
@@ -627,7 +670,7 @@ def snake(name, back, side, belly, mark, zigzag, iris, seed):
     save(s, name, 32)
 
 
-def squirrel(name, shades, belly, tail_tip, seed):
+def squirrel(name, shades, belly, tail_tip, seed, bushy=False):
     steps = tones(*shades)
     fur = coat(steps, seed, 0.5, -0.5, belly=belly)
 
@@ -653,7 +696,7 @@ def squirrel(name, shades, belly, tail_tip, seed):
     def snout(face, x, y, fw, fh):
         return (142, 88, 78) if face == "front" and y == 0 else steps[2] if face == "up" else belly
 
-    def tail(tip):
+    def tail(tip, fw_long=7):
         def paint(face, x, y, fw, fh):
             along = ahead(face, x, fw) if face in SIDES else fh - 1 - y if face != "down" else y
             if face == "back":
@@ -662,7 +705,6 @@ def squirrel(name, shades, belly, tail_tip, seed):
             if tip and along >= fw_long - 1 - (x + y) % 2:
                 return tail_tip
             return tail_tip if tip and edge and along % 3 == 1 else steps[3] if edge else steps[1 + (chance(along, x + y, seed) > 0.5)]
-        fw_long = 7
         return paint
 
     s = Sheet(seed, 64, even=True)
@@ -674,6 +716,8 @@ def squirrel(name, shades, belly, tail_tip, seed):
     s.box(48, 0, 1, 3, 2, lambda f, x, y, w, h: steps[2] if y < 1 else steps[1] if y < 2 else steps[0])
     s.box(0, 11, 3, 3, 4, tail(False))
     s.box(14, 11, 4, 4, 7, tail(True))
+    if bushy:
+        s.box(36, 16, 6, 5, 8, tail(True, 8))
     s.box(36, 11, 2, 2, 2, lambda f, x, y, w, h: (112, 78, 46) if f == "up" or y == 0 else (176, 122, 66))
     save(s, name, 32)
 

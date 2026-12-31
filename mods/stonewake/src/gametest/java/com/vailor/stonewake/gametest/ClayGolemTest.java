@@ -439,6 +439,11 @@ public final class ClayGolemTest {
 
 	// ---- On guard
 
+	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 1300)
+	public void onGuardItGoesItsRounds(GameTestHelper helper) {
+		Scene.goesItsRounds(helper, StonewakeContent.CLAY_GOLEM);
+	}
+
 	@GameTest(structure = FIELD, padding = APART, environment = NIGHT, maxTicks = 900)
 	public void itStandsUpForVillagersAndHayGolems(GameTestHelper helper) {
 		meadow(helper);

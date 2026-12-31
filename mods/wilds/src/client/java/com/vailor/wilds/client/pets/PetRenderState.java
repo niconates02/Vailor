@@ -18,6 +18,8 @@ public class PetRenderState extends AnimalRenderState {
 	public boolean lying;
 	/** Dogs only. */
 	public Dog.Act act = Dog.Act.NONE;
+	/** For how long it has shown that, in ticks. */
+	public float actTicks;
 	/** Mountain dogs only. */
 	public boolean pack;
 	/** Tortoises only: asleep in the ground. */
@@ -25,6 +27,10 @@ public class PetRenderState extends AnimalRenderState {
 	/** Hamsters only: cheeks full, and running in a wheel. */
 	public boolean stuffed;
 	public boolean inWheel;
+	/** Birds with a crest: 0 lies flat, 1 stands up. */
+	public float crest;
+	/** Woolly rabbits: their wool has yet to grow back. */
+	public boolean brushed;
 	/** What the texture is multiplied with. */
 	public int tint = -1;
 	/** Geckos only: how it lies against what it clings to, and where that touches it, seen from its position. */

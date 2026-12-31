@@ -1,0 +1,105 @@
+{
+	"type": "minecraft:simple_block",
+	"schedule_tick": true,
+	"to_place": {
+		"type": "minecraft:weighted",
+		"entries": [
+			{
+				"data": {
+					"id": "vailor_wilds:giant_clam",
+					"properties": {
+						"facing": "north",
+						"open": "false",
+						"pearl": "false",
+						"waterlogged": "true"
+					}
+				},
+				"weight": 4
+			},
+			{
+				"data": {
+					"id": "vailor_wilds:giant_clam",
+					"properties": {
+						"facing": "north",
+						"open": "false",
+						"pearl": "true",
+						"waterlogged": "true"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "vailor_wilds:giant_clam",
+					"properties": {
+						"facing": "east",
+						"open": "false",
+						"pearl": "false",
+						"waterlogged": "true"
+					}
+				},
+				"weight": 4
+			},
+			{
+				"data": {
+					"id": "vailor_wilds:giant_clam",
+					"properties": {
+						"facing": "east",
+						"open": "false",
+						"pearl": "true",
+						"waterlogged": "true"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "vailor_wilds:giant_clam",
+					"properties": {
+						"facing": "south",
+						"open": "false",
+						"pearl": "false",
+						"waterlogged": "true"
+					}
+				},
+				"weight": 4
+			},
+			{
+				"data": {
+					"id": "vailor_wilds:giant_clam",
+					"properties": {
+						"facing": "south",
+						"open": "false",
+						"pearl": "true",
+						"waterlogged": "true"
+					}
+				},
+				"weight": 1
+			},
+			{
+				"data": {
+					"id": "vailor_wilds:giant_clam",
+					"properties": {
+						"facing": "west",
+						"open": "false",
+						"pearl": "false",
+						"waterlogged": "true"
+					}
+				},
+				"weight": 4
+			},
+			{
+				"data": {
+					"id": "vailor_wilds:giant_clam",
+					"properties": {
+						"facing": "west",
+						"open": "false",
+						"pearl": "true",
+						"waterlogged": "true"
+					}
+				},
+				"weight": 1
+			}
+		]
+	}
+}

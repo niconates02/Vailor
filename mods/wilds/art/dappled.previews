@@ -1,0 +1,17 @@
+lynx dappled.LynxModel createLayer lynx young=0.5
+lynx_grey dappled.LynxModel createLayer lynx_grey young=0.5
+turkey dappled.TurkeyModel createLayer turkey young=0.5:turkey_hen
+turkey_hen dappled.TurkeyModel createLayer turkey_hen young=0.5
+goose dappled.GooseModel createLayer goose young=0.5:gosling
+goose_grey dappled.GooseModel createLayer goose_grey young=0.5:gosling
+giant_salamander dappled.GiantSalamanderModel createLayer giant_salamander young=0.5
+giant_salamander_rust dappled.GiantSalamanderModel createLayer giant_salamander_rust young=0.5
+crayfish dappled.CrayfishModel createLayer crayfish
+crayfish_blue dappled.CrayfishModel createLayer crayfish_blue
+red_salmon dappled.RedSalmonModel createLayer red_salmon
+duck_wood forest.DuckModel createLayer duck_wood
+deer_autumn forest.DeerModel createLayer deer_autumn variant=2
+deer_autumn_doe forest.DeerModel createLayer deer_autumn_doe variant=3
+bear_rust forest.BearModel createLayer bear_rust
+squirrel_autumn forest.SquirrelModel createLayer squirrel_autumn variant=2
+owl_autumn forest.OwlModel createLayer owl_autumn

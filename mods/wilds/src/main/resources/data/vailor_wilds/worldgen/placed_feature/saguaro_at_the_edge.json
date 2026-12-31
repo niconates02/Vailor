@@ -1,0 +1,38 @@
+{
+	"feature": "vailor_wilds:saguaro",
+	"placement": [
+		{
+			"type": "minecraft:rarity_filter",
+			"chance": 3
+		},
+		{
+			"type": "vailor_wilds:beside_biome",
+			"reach": 48,
+			"biomes": [
+				"minecraft:badlands",
+				"minecraft:eroded_badlands",
+				"minecraft:wooded_badlands",
+				"minecraft:savanna",
+				"minecraft:savanna_plateau",
+				"minecraft:windswept_savanna",
+				"minecraft:plains",
+				"minecraft:sunflower_plains",
+				"minecraft:forest"
+			]
+		},
+		{
+			"type": "minecraft:count",
+			"count": 2
+		},
+		{
+			"type": "minecraft:in_square"
+		},
+		{
+			"type": "minecraft:heightmap",
+			"heightmap": "MOTION_BLOCKING_NO_LEAVES"
+		},
+		{
+			"type": "minecraft:biome"
+		}
+	]
+}

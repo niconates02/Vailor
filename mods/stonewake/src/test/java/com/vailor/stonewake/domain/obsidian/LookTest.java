@@ -32,10 +32,10 @@ class LookTest {
 	}
 
 	@Test
-	void theBiggerTheStrongerAndTheSlowerToStrike() {
+	void theBiggerTheStrongerAndTheSlower() {
 		for (int i = 1; i < Bulk.values().length; i++) {
 			Bulk small = Bulk.values()[i - 1], big = Bulk.values()[i];
-			assertTrue(big.health() > small.health() && big.blow() > small.blow() && big.steadiness() > small.steadiness() && big.blowEvery() > small.blowEvery());
+			assertTrue(big.health() > small.health() && big.blow() > small.blow() && big.steadiness() > small.steadiness() && big.blowEvery() > small.blowEvery() && big.speed() < small.speed());
 		}
 	}
 }

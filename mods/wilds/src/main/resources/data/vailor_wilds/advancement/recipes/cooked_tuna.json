@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_fish": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "vailor_wilds:raw_tuna"
+					}
+				]
+			}
+		},
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "vailor_wilds:cooked_tuna"
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_fish"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"vailor_wilds:cooked_tuna"
+		]
+	}
+}

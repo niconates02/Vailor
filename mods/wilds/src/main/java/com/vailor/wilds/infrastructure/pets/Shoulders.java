@@ -2,8 +2,10 @@ package com.vailor.wilds.infrastructure.pets;
 
 import com.vailor.wilds.infrastructure.kit.AnimalType;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -14,8 +16,14 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntitySpawnRequest;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /** Looks after pets that ride on shoulders: tells every screen who is up there, and lets the pet act. */
@@ -88,6 +96,40 @@ public final class Shoulders {
 
 	static boolean hasRoom(ServerPlayer player) {
 		return player.getShoulderEntityLeft().isEmpty() || player.getShoulderEntityRight().isEmpty();
+	}
+
+	private static @Nullable CompoundTag find(ServerPlayer player, Predicate<EntityType<?>> kind) {
+		for (CompoundTag saved : List.of(player.getShoulderEntityLeft(), player.getShoulderEntityRight())) {
+			Rider rider = read(saved);
+			if (rider != null && kind.test(rider.type())) {
+				return saved;
+			}
+		}
+		return null;
+	}
+
+	static boolean carries(ServerPlayer player, Predicate<EntityType<?>> kind) {
+		return find(player, kind) != null;
+	}
+
+	/** Moves a pet of this kind from the shoulder to a place in the world. It only leaves the shoulder once it is there. */
+	static Optional<ShoulderPet> takeDown(ServerPlayer player, Predicate<EntityType<?>> kind, Vec3 to) {
+		CompoundTag saved = find(player, kind);
+		if (saved == null) {
+			return Optional.empty();
+		}
+		Optional<Entity> pet = EntityType.create(TagValueInput.create(ProblemReporter.DISCARDING, player.registryAccess(), saved), player.level(),
+				new EntitySpawnRequest(EntitySpawnReason.LOAD, false));
+		if (pet.isEmpty() || !(pet.get() instanceof ShoulderPet down)) {
+			return Optional.empty();
+		}
+		down.setPos(to);
+		if (!player.level().addWithUUID(down)) {
+			return Optional.empty();
+		}
+		// An empty tag is a free shoulder. The game's own way to set another one is closed to us.
+		List.copyOf(saved.keySet()).forEach(saved::remove);
+		return Optional.of(down);
 	}
 
 	/**

@@ -39,14 +39,15 @@ public class SharkModel extends AnimalModel {
 				.texOffs(0, 0).addBox(-5, -6, -7, 10, 11, 14)
 				.texOffs(48, 0).addBox(-4.5F, -5.4F, -15, 9, 10, 8), PartPose.offset(0, 14, 0));
 		body.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
-				.texOffs(84, 0).addBox(-0.5F, -8.5F, -3, 1, 11, 7), PartPose.offsetAndRotation(0, -6, -1, -0.3F, 0, 0));
+				.texOffs(84, 0).addBox(-0.5F, -4, -3, 1, 6, 7)
+				.texOffs(102, 0).addBox(-0.5F, -8, -3, 1, 4, 4), PartPose.offsetAndRotation(0, -6, -1, -0.38F, 0, 0));
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(0, 26).addBox(-4, -4.8F, -6, 8, 6, 6)
-				.texOffs(84, 26).addBox(-3.5F, 1.2F, -6, 7, 1, 6), PartPose.offset(0, 0, -15));
+				.texOffs(84, 26).addBox(-3.5F, 1.2F, -6, 7, 2, 6, new CubeDeformation(0.06F)), PartPose.offset(0, 0, -15));
 		// The brow runs down to the point of the snout.
 		head.addOrReplaceChild("snout", CubeListBuilder.create()
-				.texOffs(28, 26).addBox(-3, 0, -5, 6, 4, 6)
-				.texOffs(52, 26).addBox(-2, 0.7F, -8, 4, 3, 3), PartPose.offsetAndRotation(0, -4.6F, -5.6F, 0.15F, 0, 0));
+				.texOffs(28, 26).addBox(-3, 0, -3, 6, 5, 5)
+				.texOffs(52, 26).addBox(-2, 0.5F, -6, 4, 4, 3), PartPose.offsetAndRotation(0, -4.6F, -5.6F, 0.2F, 0, 0));
 		head.addOrReplaceChild("jaw", CubeListBuilder.create()
 				.texOffs(0, 40).addBox(-3.5F, 0, -7, 7, 2, 7)
 				.texOffs(28, 40).addBox(-3, -1, -6.5F, 6, 1, 6), PartPose.offset(0, 2.4F, 1));
@@ -56,9 +57,11 @@ public class SharkModel extends AnimalModel {
 		PartDefinition end = tail.addOrReplaceChild("tail_end", CubeListBuilder.create()
 				.texOffs(34, 54).addBox(-1.5F, 0, 0, 3, 4, 8), PartPose.offset(0, 1.4F, 10));
 		end.addOrReplaceChild("upper_lobe", CubeListBuilder.create()
-				.texOffs(56, 50).addBox(-0.5F, -12, -1, 1, 14, 6), PartPose.offsetAndRotation(0, 2, 6, -0.55F, 0, 0));
+				.texOffs(56, 50).addBox(-0.5F, -5, -1, 1, 7, 6)
+				.texOffs(88, 50).addBox(-0.5F, -12, -1, 1, 7, 4), PartPose.offsetAndRotation(0, 2, 6, -0.55F, 0, 0));
 		end.addOrReplaceChild("lower_lobe", CubeListBuilder.create()
-				.texOffs(70, 50).addBox(-0.5F, -1, -1, 1, 11, 5), PartPose.offsetAndRotation(0, 2.4F, 6, 0.55F, 0, 0));
+				.texOffs(70, 50).addBox(-0.5F, -1, -1, 1, 5, 5)
+				.texOffs(100, 50).addBox(-0.5F, 4, -1, 1, 5, 3), PartPose.offsetAndRotation(0, 2.4F, 6, 0.55F, 0, 0));
 		return LayerDefinition.create(mesh, 128, 128);
 	}
 
@@ -69,7 +72,8 @@ public class SharkModel extends AnimalModel {
 				.texOffs(0, 0).addBox(-4, -4.5F, -7, 8, 9, 14)
 				.texOffs(44, 0).addBox(-3.5F, -4, -14, 7, 8, 7), PartPose.offset(0, 16, 0));
 		body.addOrReplaceChild("dorsal_fin", CubeListBuilder.create()
-				.texOffs(94, 0).addBox(-0.5F, -12, -3, 1, 14, 6), PartPose.offsetAndRotation(0, -4.5F, -2, -0.35F, 0, 0));
+				.texOffs(94, 0).addBox(-0.5F, -5, -3, 1, 7, 6)
+				.texOffs(94, 40).addBox(-0.5F, -12, -3, 1, 7, 4), PartPose.offsetAndRotation(0, -4.5F, -2, -0.45F, 0, 0));
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create()
 				.texOffs(0, 23).addBox(-4, -2, -9, 8, 3, 5), PartPose.offset(0, 0, -14));
 		// The forehead slopes down to the hammer.
@@ -92,9 +96,10 @@ public class SharkModel extends AnimalModel {
 		PartDefinition end = tail.addOrReplaceChild("tail_end", CubeListBuilder.create()
 				.texOffs(30, 37).addBox(-1, 0, 0, 2, 4, 8), PartPose.offset(0, 1, 10));
 		end.addOrReplaceChild("upper_lobe", CubeListBuilder.create()
-				.texOffs(50, 37).addBox(-0.5F, -13, -1, 1, 15, 5), PartPose.offsetAndRotation(0, 2, 6, -0.85F, 0, 0));
+				.texOffs(50, 37).addBox(-0.5F, -5, -1, 1, 7, 5)
+				.texOffs(76, 40).addBox(-0.5F, -13, -1, 1, 8, 3), PartPose.offsetAndRotation(0, 2, 6, -0.85F, 0, 0));
 		end.addOrReplaceChild("lower_lobe", CubeListBuilder.create()
-				.texOffs(62, 37).addBox(-0.5F, -1, -1, 1, 7, 4), PartPose.offsetAndRotation(0, 2.5F, 6, 0.5F, 0, 0));
+				.texOffs(62, 37).addBox(-0.5F, -1, -1, 1, 6, 3), PartPose.offsetAndRotation(0, 2.5F, 6, 0.5F, 0, 0));
 		return LayerDefinition.create(mesh, 128, 128);
 	}
 

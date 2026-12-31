@@ -1,0 +1,64 @@
+{
+	"variants": {
+		"facing=north,hanging=false,open=false": {
+			"model": "vailor_wilds:block/bird_cage"
+		},
+		"facing=east,hanging=false,open=false": {
+			"model": "vailor_wilds:block/bird_cage",
+			"y": 90
+		},
+		"facing=south,hanging=false,open=false": {
+			"model": "vailor_wilds:block/bird_cage",
+			"y": 180
+		},
+		"facing=west,hanging=false,open=false": {
+			"model": "vailor_wilds:block/bird_cage",
+			"y": 270
+		},
+		"facing=north,hanging=false,open=true": {
+			"model": "vailor_wilds:block/bird_cage_open"
+		},
+		"facing=east,hanging=false,open=true": {
+			"model": "vailor_wilds:block/bird_cage_open",
+			"y": 90
+		},
+		"facing=south,hanging=false,open=true": {
+			"model": "vailor_wilds:block/bird_cage_open",
+			"y": 180
+		},
+		"facing=west,hanging=false,open=true": {
+			"model": "vailor_wilds:block/bird_cage_open",
+			"y": 270
+		},
+		"facing=north,hanging=true,open=false": {
+			"model": "vailor_wilds:block/bird_cage_hanging"
+		},
+		"facing=east,hanging=true,open=false": {
+			"model": "vailor_wilds:block/bird_cage_hanging",
+			"y": 90
+		},
+		"facing=south,hanging=true,open=false": {
+			"model": "vailor_wilds:block/bird_cage_hanging",
+			"y": 180
+		},
+		"facing=west,hanging=true,open=false": {
+			"model": "vailor_wilds:block/bird_cage_hanging",
+			"y": 270
+		},
+		"facing=north,hanging=true,open=true": {
+			"model": "vailor_wilds:block/bird_cage_hanging_open"
+		},
+		"facing=east,hanging=true,open=true": {
+			"model": "vailor_wilds:block/bird_cage_hanging_open",
+			"y": 90
+		},
+		"facing=south,hanging=true,open=true": {
+			"model": "vailor_wilds:block/bird_cage_hanging_open",
+			"y": 180
+		},
+		"facing=west,hanging=true,open=true": {
+			"model": "vailor_wilds:block/bird_cage_hanging_open",
+			"y": 270
+		}
+	}
+}

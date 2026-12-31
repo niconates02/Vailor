@@ -31,6 +31,16 @@
 		"vailor_wilds:tumbleweed",
 		"vailor_wilds:fly_agaric",
 		"vailor_wilds:ink_cap",
-		"vailor_wilds:foxfire"
+		"vailor_wilds:foxfire",
+		"vailor_wilds:autumn_cattail",
+		"vailor_wilds:autumn_fern",
+		"vailor_wilds:red_drifting_leaves",
+		"vailor_wilds:orange_drifting_leaves",
+		"vailor_wilds:yellow_drifting_leaves",
+		"vailor_wilds:cranberry",
+		"vailor_wilds:desert_lily",
+		"vailor_wilds:sand_verbena",
+		"vailor_wilds:yellow_barrel_cactus",
+		"vailor_wilds:pink_barrel_cactus"
 	]
 }

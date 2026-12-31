@@ -43,6 +43,23 @@ public final class OceanAnimals {
 					.spawning(1, 1, 2)
 					.register();
 
+	public static final EntityType<SpermWhale> SPERM_WHALE =
+			AnimalType.of("sperm_whale", SpermWhale::new, MobCategory.WATER_CREATURE)
+					.sized(4.5F, 3.2F, 1.8F)
+					.with(builder -> builder.clientTrackingRange(16))
+					.attributes(SpermWhale.createAttributes())
+					.placed(Spawning.IN_WATER, OceanSpawning::overSquid)
+					.spawning(1, 1, 2)
+					.register();
+
+	public static final EntityType<Narwhal> NARWHAL =
+			AnimalType.of("narwhal", Narwhal::new, MobCategory.WATER_CREATURE)
+					.sized(1.1F, 0.8F, 0.5F)
+					.attributes(Narwhal.createAttributes())
+					.placed(Spawning.IN_WATER, OceanSpawning::nowAndThen)
+					.spawning(1, 2, 4)
+					.register();
+
 	public static final EntityType<Seal> SEAL = AnimalType.of("seal", Seal::new, MobCategory.CREATURE)
 			.sized(0.95F, 0.7F, 0.45F)
 			.attributes(Seal.createAttributes())

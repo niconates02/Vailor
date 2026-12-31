@@ -2,7 +2,6 @@ package com.vailor.wilds.infrastructure.pets.dogs;
 
 import com.vailor.wilds.domain.Spot;
 import com.vailor.wilds.domain.pets.Herding;
-import com.vailor.wilds.infrastructure.kit.AnimalType;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -22,21 +21,23 @@ import org.jspecify.annotations.Nullable;
  * one that a fence or a lead holds back is left where it is.
  */
 final class GatherFlock extends Goal {
-	private static final TagKey<EntityType<?>> FLOCK = AnimalType.animalTag("sheepdogs_gather");
 	private static final double RANGE = 28;
 	private static final int MOST = 12;
 	private static final int LONGEST = 1800;
 	/** Ticks for one animal before it tries the next. */
 	private static final int PATIENCE = 300;
 	private final Dog dog;
+	private final TagKey<EntityType<?>> kinds;
 	private final List<Animal> flock = new ArrayList<>();
 	private @Nullable Animal driven;
 	private int brought;
 	private int ticks;
 	private int onThisOne;
 
-	GatherFlock(Dog dog) {
+	/** @param kinds the animals it knows how to drive */
+	GatherFlock(Dog dog, TagKey<EntityType<?>> kinds) {
 		this.dog = dog;
+		this.kinds = kinds;
 		setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
 	}
 
@@ -70,7 +71,7 @@ final class GatherFlock extends Goal {
 			return;
 		}
 		List<Animal> around = dog.level().getEntitiesOfClass(Animal.class, owner.getBoundingBox().inflate(RANGE, 8, RANGE),
-				animal -> animal.is(FLOCK) && canWalk(animal));
+				animal -> animal.is(kinds) && canWalk(animal));
 		List<Animal> eaters = around.stream().filter(animal -> animal.isFood(shown)).toList();
 		(eaters.isEmpty() ? around : eaters).stream().filter(animal -> !Herding.isBrought(spot(animal), spot(owner)))
 				.sorted(Comparator.comparingDouble(owner::distanceToSqr)).limit(MOST).forEach(flock::add);

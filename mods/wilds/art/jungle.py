@@ -225,7 +225,7 @@ def tiger(name, shades, white, stripe, eye, nose, seed):
 
     def ear(face, x, y, fw, fh):
         if y == 0 and (face == "up" and x in (0, fw - 1) or face not in ("up", "down") and (fw == 1 or x in (0, fw - 1))):
-            return None
+            return stripe
         if face == "back":
             return white if x == 1 and y == 1 else stripe
         return mix(white, nose, 0.4) if face == "front" and x == 1 and y else orange

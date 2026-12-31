@@ -1,0 +1,177 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"part": "trunk",
+				"tip": "false"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro"
+			}
+		},
+		{
+			"when": {
+				"part": "trunk",
+				"tip": "true"
+			},
+			"apply": [
+				{
+					"model": "vailor_wilds:block/saguaro_tip",
+					"weight": 3
+				},
+				{
+					"model": "vailor_wilds:block/saguaro_tip_bloom"
+				}
+			]
+		},
+		{
+			"when": {
+				"part": "arm",
+				"tip": "false"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_arm"
+			}
+		},
+		{
+			"when": {
+				"part": "arm",
+				"tip": "true"
+			},
+			"apply": [
+				{
+					"model": "vailor_wilds:block/saguaro_arm_tip",
+					"weight": 3
+				},
+				{
+					"model": "vailor_wilds:block/saguaro_arm_tip_bloom"
+				}
+			]
+		},
+		{
+			"when": {
+				"part": "trunk",
+				"side": "north"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_stub"
+			}
+		},
+		{
+			"when": {
+				"part": "elbow",
+				"side": "north",
+				"tip": "true"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_bend_tip"
+			}
+		},
+		{
+			"when": {
+				"part": "elbow",
+				"side": "north",
+				"tip": "false"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_bend"
+			}
+		},
+		{
+			"when": {
+				"part": "trunk",
+				"side": "east"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_stub",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"part": "elbow",
+				"side": "east",
+				"tip": "true"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_bend_tip",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"part": "elbow",
+				"side": "east",
+				"tip": "false"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_bend",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"part": "trunk",
+				"side": "south"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_stub",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"part": "elbow",
+				"side": "south",
+				"tip": "true"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_bend_tip",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"part": "elbow",
+				"side": "south",
+				"tip": "false"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_bend",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"part": "trunk",
+				"side": "west"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_stub",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"part": "elbow",
+				"side": "west",
+				"tip": "true"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_bend_tip",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"part": "elbow",
+				"side": "west",
+				"tip": "false"
+			},
+			"apply": {
+				"model": "vailor_wilds:block/saguaro_bend",
+				"y": 270
+			}
+		}
+	]
+}

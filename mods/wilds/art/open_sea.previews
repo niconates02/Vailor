@@ -1,0 +1,12 @@
+# output name, model class, layer method, texture
+manta_ray ocean.MantaRayModel createLayer manta_ray young=0.5
+manta_ray_black ocean.MantaRayModel createLayer manta_ray_black young=0.5
+whale_shark ocean.WhaleSharkModel createLayer whale_shark young=0.4
+jellyfish_pink ocean.JellyfishModel createLayer jellyfish_pink young=0.5
+jellyfish_blue ocean.JellyfishModel createLayer jellyfish_blue young=0.5
+jellyfish_orange ocean.JellyfishModel createLayer jellyfish_orange young=0.5
+octopus_red ocean.OctopusModel createLayer octopus_red young=0.5
+octopus_sand ocean.OctopusModel createLayer octopus_sand young=0.5
+octopus_coral ocean.OctopusModel createLayer octopus_coral young=0.5
+giant_squid ocean.DeepSquidModel createGiant giant_squid young=0.4
+colossal_squid ocean.DeepSquidModel createColossal colossal_squid young=0.4

@@ -47,6 +47,8 @@ import org.jspecify.annotations.Nullable;
 public class Duck extends WildAnimal implements Gestures.Owner {
 	public static final int DRAKE = 0;
 	public static final int HEN = 1;
+	/** The painted duck of the autumn woods. */
+	public static final int WOOD = 2;
 	private static final Habits HABITS = Habits.active(DailyRhythm.BY_DAY).livingWithin(40);
 	private static final TagKey<Item> FOOD = AnimalType.itemTag("duck_food");
 	private static final TagKey<EntityType<?>> SCARES = AnimalType.animalTag("startles_ducks");
@@ -95,7 +97,7 @@ public class Duck extends WildAnimal implements Gestures.Owner {
 
 	@Override
 	protected int chooseVariant(ServerLevelAccessor level, RandomSource random) {
-		return random.nextInt(2);
+		return Autumn.isAt(level, blockPosition()) ? WOOD : random.nextInt(2);
 	}
 
 	@Override

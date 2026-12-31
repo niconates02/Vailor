@@ -19,13 +19,18 @@ COLOURS = {
             "a": (104, 22, 36), "b": (240, 162, 88), "c": (160, 44, 44), "w": (255, 255, 255)},
     "orange": {"0": (148, 64, 20), "1": (188, 88, 26), "2": (220, 116, 34), "3": (238, 144, 52), "4": (250, 180, 92),
                "a": (128, 62, 28), "b": (252, 212, 96), "c": (178, 72, 28), "w": (255, 255, 255)},
-    "pink": {"0": (178, 96, 138), "1": (212, 130, 166), "2": (236, 164, 192), "3": (248, 194, 214), "4": (255, 224, 234),
-             "a": (228, 112, 156), "b": (255, 240, 244), "c": (244, 208, 116), "w": (255, 255, 255)},
+    "pink": {"0": (164, 40, 104), "1": (206, 64, 136), "2": (238, 96, 164), "3": (252, 132, 188), "4": (255, 172, 210),
+             "a": (212, 44, 120), "b": (255, 190, 220), "c": (250, 206, 100), "w": (255, 255, 255)},
     "yellow": {"0": (196, 146, 42), "1": (226, 182, 58), "2": (246, 214, 84), "3": (254, 234, 124), "4": (255, 248, 184),
                "a": (150, 98, 26), "b": (232, 160, 30), "c": (255, 252, 220), "w": (255, 255, 255)},
     "gray": {"0": (98, 102, 115), "1": (126, 131, 144), "2": (156, 162, 175), "3": (182, 188, 199), "4": (208, 213, 222),
              "a": (100, 108, 132), "b": (126, 136, 162), "c": (178, 188, 208), "e": (214, 219, 229), "w": (255, 255, 255)},
 }
+# The light of each, drawn over it unshaded: its own hue, clear and full. What is dark on the allay stays darker in its light too.
+LIGHTS = {"green": (120, 240, 84), "red": (255, 58, 44), "orange": (255, 146, 34), "pink": (255, 78, 166), "yellow": (255, 216, 58), "gray": (186, 208, 246)}
+# How much of the light covers the skin, up to 255. That of the gray one, which only shows when it is cheered, is the faintest.
+GLOWS = {"gray": 90}
+GLOW = 150
 # How solid the wings are, from the root to the tip.
 WING = (235, 225, 215, 205, 195, 185, 175, 165)
 
@@ -209,12 +214,30 @@ def draw(name):
     return sheet
 
 
+def glow(name):
+    """The same allay as light only. Its eyes stay white."""
+    sheet, light = draw("gray_awake" if name == "gray" else name), LIGHTS[name]
+    for y in range(sheet.height):
+        for x in range(sheet.width):
+            *colour, solid = sheet.getpixel((x, y))
+            if not solid:
+                continue
+            if tuple(colour) != COLOURS[name]["w"]:
+                tone = sum(part * weight for part, weight in zip(colour, (.3, .59, .11))) / 255
+                bright = max(colour) / 255
+                pale = max(0, tone - .75) * .8
+                colour = [round(min(255, part * (.35 + .65 * bright)) * (1 - pale) + 255 * pale) for part in light]
+            sheet.putpixel((x, y), (*colour, GLOWS.get(name, GLOW) * solid // 255))
+    return sheet
+
+
 if __name__ == "__main__":
     folder = TEXTURES / "entity/allay"
     folder.mkdir(parents=True, exist_ok=True)
     (TEXTURES / "item").mkdir(exist_ok=True)
     for name in COLOURS:
         draw(name).save(folder / f"{name}.png")
+        glow(name).save(folder / f"{name}_glow.png")
         egg(name).save(TEXTURES / f"item/{name}_allay_spawn_egg.png")
     for name in AWAKE:
         draw(name).save(folder / f"{name}.png")

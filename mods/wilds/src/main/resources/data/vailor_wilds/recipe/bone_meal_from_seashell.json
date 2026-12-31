@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"group": "bonemeal",
+	"ingredients": [
+		"#vailor_wilds:seashells"
+	],
+	"result": {
+		"id": "minecraft:bone_meal"
+	}
+}

@@ -16,7 +16,6 @@ import org.jspecify.annotations.Nullable;
 final class CruiseGoal extends Goal {
 	private static final int FEEL_EVERY = 10;
 	private static final double FEEL_AHEAD = 6;
-	private static final double DEEP = 7;
 	private static final float TURN = 1.6F;
 	private static final double CLIMB = 0.08;
 	private final Whale whale;
@@ -84,7 +83,7 @@ final class CruiseGoal extends Goal {
 				untilBreath = 1600 + whale.getRandom().nextInt(800);
 			}
 		} else {
-			height = depth.cruising(hurried > 0 ? 40 : DEEP);
+			height = depth.cruising(hurried > 0 ? 40 : whale.cruisesBelow());
 		}
 
 		boolean was = blocked;
@@ -118,7 +117,7 @@ final class CruiseGoal extends Goal {
 
 	private @Nullable Whale nearestAdult() {
 		Whale nearest = null;
-		for (Whale other : whale.level().getEntitiesOfClass(Whale.class, whale.getBoundingBox().inflate(32), e -> !e.isBaby())) {
+		for (Whale other : whale.level().getEntitiesOfClass(Whale.class, whale.getBoundingBox().inflate(32), e -> !e.isBaby() && e.getType() == whale.getType())) {
 			if (nearest == null || whale.distanceToSqr(other) < whale.distanceToSqr(nearest)) {
 				nearest = other;
 			}

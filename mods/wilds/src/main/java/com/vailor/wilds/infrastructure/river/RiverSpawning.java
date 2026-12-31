@@ -51,14 +51,14 @@ public final class RiverSpawning {
 	}
 
 	/** At the water's edge. The land is a biome tag named {@code rivers_of_<name>}; other biomes need no such tag. */
-	static <T extends WildAnimal> SpawnPredicate<T> onTheBanksOf(String name, int mostOfKind) {
+	public static <T extends WildAnimal> SpawnPredicate<T> onTheBanksOf(String name, int mostOfKind) {
 		TagKey<Biome> land = land(name);
 		return (type, level, reason, pos, random) -> Spawning.atTheWatersEdge(type, level, reason, pos, random) && !isUnderIce(level, pos)
 				&& (EntitySpawnReason.isSpawner(reason) || runsThrough(level, pos, land) && hasRoom(type, level, pos, mostOfKind));
 	}
 
 	/** Under the surface and above the caves. Most tries fail, like those of the vanilla fish. */
-	static <T extends WildAnimal> SpawnPredicate<T> inTheWatersOf(String name, int mostOfKind) {
+	public static <T extends WildAnimal> SpawnPredicate<T> inTheWatersOf(String name, int mostOfKind) {
 		TagKey<Biome> land = land(name);
 		return (type, level, reason, pos, random) -> level.getFluidState(pos).is(FluidTags.WATER)
 				&& level.getFluidState(pos.above()).is(FluidTags.WATER)

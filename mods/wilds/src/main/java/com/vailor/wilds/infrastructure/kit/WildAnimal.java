@@ -10,6 +10,7 @@ import com.vailor.wilds.domain.animal.Grab;
 import com.vailor.wilds.domain.animal.Habits;
 import com.vailor.wilds.domain.animal.Trust;
 import com.vailor.wilds.domain.pets.Order;
+import com.vailor.wilds.dryland.infrastructure.Sandstorms;
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.UUID;
@@ -444,9 +445,9 @@ public abstract class WildAnimal extends TamableAnimal implements Saddleable {
 		return jaws;
 	}
 
-	/** Server only. */
+	/** Server only. In a sandstorm no animal of the dry lands goes about its day. */
 	public boolean isActiveNow() {
-		return habits().rhythm().isActiveAt(level().getDefaultClockTime());
+		return habits().rhythm().isActiveAt(level().getDefaultClockTime()) && !Sandstorms.drivesToShelter(level(), blockPosition());
 	}
 
 	/** Server only. */
@@ -491,9 +492,23 @@ public abstract class WildAnimal extends TamableAnimal implements Saddleable {
 	public void walkRightTo(Vec3 spot, double speed) {
 		if (Math.hypot(spot.x - getX(), spot.z - getZ()) < 0.8 && Math.abs(spot.y - getY()) < 1.1) {
 			getNavigation().stop();
-			getMoveControl().setWantedPosition(spot.x, spot.y, spot.z, speed);
+			if (locomotion() == Locomotion.AMPHIBIOUS) {
+				shuffleTo(spot, speed);
+			} else {
+				getMoveControl().setWantedPosition(spot.x, spot.y, spot.z, speed);
+			}
 		} else if (getNavigation().isDone() || tickCount % 15 == 0) {
 			getNavigation().moveTo(spot.x, spot.y, spot.z, 0, speed);
+		}
+	}
+
+	/** The last step, without a path. The move control of those that swim and walk stands still unless there is one. Call it every tick. */
+	public void shuffleTo(Vec3 spot, double speed) {
+		Vec3 gap = new Vec3(spot.x - getX(), 0, spot.z - getZ());
+		double far = gap.length();
+		if (far > 0.05) {
+			addDeltaMovement(gap.scale(Math.min(far, 0.04 * speed) / far));
+			setYRot(Mth.approachDegrees(getYRot(), (float) Math.toDegrees(Math.atan2(gap.z, gap.x)) - 90, 15));
 		}
 	}
 
