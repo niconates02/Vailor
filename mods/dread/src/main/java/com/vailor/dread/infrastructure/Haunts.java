@@ -24,7 +24,9 @@ public final class Haunts {
 	/** The ones that seek a player out leave them this long in peace afterwards: half a day. */
 	private static final long PEACE = 12_000;
 
-	public static final AttachmentType<Long> SOUGHT_OUT_AT = AttachmentRegistry.createPersistent(DreadMod.id("sought_out_at"), Codec.LONG);
+	/** Outlives its player: who was just killed by one has earned the peace most of all. */
+	public static final AttachmentType<Long> SOUGHT_OUT_AT = AttachmentRegistry.create(DreadMod.id("sought_out_at"),
+			builder -> builder.persistent(Codec.LONG).copyOnDeath());
 
 	private Haunts() {
 	}

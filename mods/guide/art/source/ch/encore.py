@@ -18,8 +18,8 @@ page("where_far", "Further away", """*Snowy or stony shore:* penguin.
 *Nether fortress:* wildfire.""")
 page("tuff_golem", "Tuff golem", """Put chiseled tuff on a block of wool. Give the golem a thing, and it shows it. Take it back with an empty hand. Crouch and right-click: it stands still or takes walks. Dye colors its cloak.""", creature=E+"tuff_golem")
 page("glare", "Glare", """Give it glow berries until it is yours. It grumbles where monsters could appear. Hand it torches, then crouch and right-click with an empty hand: now it lights dark places for you.""", creature=E+"glare")
-page("moobloom", "Moobloom", """Use a bowl on it for stew. Wait until a bee has visited it: golden dust falls. Then a bucket gives [golden milk](encore/golden_milk). Shears turn it into a plain cow.""", creature=E+"moobloom")
-page("golden_milk", "Golden milk", """You need a moobloom and a bee. Flowers and a bee nest nearby help. After each bucket a bee must come again.
+page("moobloom", "Moobloom", """Wait until a bee has visited it: golden dust falls. Then use a bowl for stew, or a bucket for [golden milk](encore/golden_milk). One visit fills one of them. Shears turn it into a plain cow.""", creature=E+"moobloom")
+page("golden_milk", "Golden milk", """You need a moobloom and a bee. Flowers and a bee nest nearby help. After each bucket or bowl a bee must come again.
 @vailor_harvest Cook it to golden cheese in the [hearthpot](harvest/hearthpot): two buckets and one salt.
 @vailor_household House elves love that cheese. See [Young elves](household/young).""", items=[E+"golden_milk_bucket"])
 page("rascal", "Rascal", """Follow the giggling, deep below ground. Look at it from close by to find it. It runs and hides again. Find it three times, and it gives you a present. One a day. Never hit it.""", creature=E+"rascal")

@@ -4,12 +4,13 @@
 	"ingredients": [
 		{
 			"fabric:type": "fabric:difference",
-			"base": "#vailor_harvest:ingredients/fish",
+			"base": "#vailor_harvest:ingredients/whole_fish",
 			"subtracted": "#c:foods/food_poisoning"
 		},
 		"#vailor_harvest:ingredients/salt"
 	],
 	"result": {
-		"id": "vailor_harvest:salted_fish"
+		"id": "vailor_harvest:salted_fish",
+		"count": 2
 	}
 }

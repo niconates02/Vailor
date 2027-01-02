@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.vailor.wilds.WildsMod;
+import com.vailor.wilds.dryland.infrastructure.DrylandContent;
 import com.vailor.wilds.plants.infrastructure.WildsPlants;
 import com.vailor.wilds.plants.infrastructure.WildsTrees;
 import java.io.IOException;
@@ -35,6 +36,8 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.LiquidBlockContainer;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.storage.loot.LootTable;
 
@@ -188,6 +191,18 @@ public final class PlantDataTest {
 			}
 		}
 		check(helper, flowers == 9, "expected 9 small flowers, found " + flowers);
+		helper.succeed();
+	}
+
+	/** A plant that neither holds water nor is washed away would stop a flood, or lava, like a wall. */
+	@GameTest
+	public void noPlantDamsWater(GameTestHelper helper) {
+		List<Block> plants = new ArrayList<>(allBlocks().stream().filter(block -> block instanceof FlowerPotBlock || block instanceof VegetationBlock).toList());
+		plants.addAll(WildsPlants.natural());
+		plants.addAll(List.of(DrylandContent.DESERT_LILY, DrylandContent.SAND_VERBENA));
+		for (Block plant : plants) {
+			check(helper, plant instanceof LiquidBlockContainer || plant.defaultBlockState().is(BlockTags.WASHED_AWAY_BY_FLUIDS), name(plant) + " stops water");
+		}
 		helper.succeed();
 	}
 

@@ -8,11 +8,6 @@
 			"base": "#vailor_harvest:ingredients/fish",
 			"subtracted": "#c:foods/food_poisoning"
 		},
-		{
-			"fabric:type": "fabric:difference",
-			"base": "#vailor_harvest:ingredients/fish",
-			"subtracted": "#c:foods/food_poisoning"
-		},
 		"minecraft:potato"
 	],
 	"result": {

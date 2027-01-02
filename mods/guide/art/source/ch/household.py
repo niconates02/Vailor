@@ -32,7 +32,7 @@ A wild elf that you have fed lets you walk up to it.""")
 page("shackles", "Shackles", """With these on, a wild elf is your house elf. It follows you home.""", recipe=H+"shackles")
 page("nook", "Nook", """An elf's bed. Set it up near your elf, and it moves in. It wants a roof, light and free space in front.""", recipe=H+"nook")
 page("food", "Food and mood", """Put meals on the shelf of the nook: right-click it with food. Five kinds fit.
-A new elf is slow and sullen. Good meals, sleep and a good nook make it quick. It never runs away and never starves.
+A new elf is slow and sullen. Good meals, sleep and a good nook make it quick. A hungry one is slow. It never runs away and never starves.
 Right-click it to see how it is, what it carries and what troubles it.""")
 page("slip", "Chore slip", """One slip is one job. Show it the places, then right-click your elf with it.""", recipe=H+"chore_slip")
 page("carry", "Job: carry", """*1.* Right-click a chest with the slip. The elf takes from there.

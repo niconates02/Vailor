@@ -6,8 +6,8 @@ public final class Vigor {
 	public static final int FULL = 10;
 	/** Between two of them, so half a heart takes a second. */
 	public static final int TICKS_A_TOUCH = 20;
-	/** A tired one has its strength back after ten seconds. */
-	public static final int TICKS_TO_REGAIN_ONE = 20;
+	/** A tired one has its strength back after half a minute, so in the long run it heals more slowly than a beacon. */
+	public static final int TICKS_TO_REGAIN_ONE = 60;
 
 	private int left;
 	private boolean tired;

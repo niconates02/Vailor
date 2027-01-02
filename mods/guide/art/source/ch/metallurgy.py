@@ -28,8 +28,8 @@ page("alloys", "The mixtures", """Always three to one:
 page("netherite", "With netherite", """Three to one as well:
 *Netherite bronze:* bronze, netherite.
 *Netherite silver:* sterling silver, netherite.
-*Gilded netherite:* netherite, gold.
-One netherite makes four ingots of the first two. They do not burn in lava.""", items=[M+"netherite_bronze_ingot", M+"netherite_silver_ingot", M+"gilded_netherite_ingot"])
+*Gilded netherite:* gold, netherite.
+One netherite makes four ingots. They do not burn in lava.""", items=[M+"netherite_bronze_ingot", M+"netherite_silver_ingot", M+"gilded_netherite_ingot"])
 page("muddled", "A wrong mixture", """It becomes Muddled Metal, but nothing is lost.
 *Melt it again* and add what is missing.
 *Or* use the lump on a cauldron of water: it cracks into its parts.""", items=[M+"muddled_metal", "minecraft:cauldron"])

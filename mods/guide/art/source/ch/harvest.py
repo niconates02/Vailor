@@ -33,14 +33,15 @@ page("knife", "Knife and board", """Lay food on the board. Right-click it with a
 page("flint_knife", "Flint knife", """Good enough for every dish. An iron knife lasts longer.""", recipe=H+"flint_knife")
 page("cookbook", "Cookbook", """Writes down every dish you cook or taste. For the others it gives a hint. If you lose it, nothing you learned is lost.""", recipe=H+"cookbook")
 page("change", "Eat something else", """If you eat the same dish again and again, it fills you less: down to a quarter.
-The game remembers your last five meals. Change between three or four dishes, and each gives all it has.
-Preserves such as jerky and hardtack never grow dull. Take those on journeys.""", items=[H+"jerky", H+"hardtack", H+"sauerkraut"])
+The game remembers your last five meals. Change between four dishes, and each gives nearly all.
+Preserves such as jerky and hardtack never grow dull. Take those along.""", items=[H+"jerky", H+"hardtack", H+"sauerkraut"])
 page("helping", "Dishes that help", """The label of a dish says it:
 *For the road:* you run faster. Chicken pie, fish cakes.
 *For work:* you dig faster. Omelette, meat pie.
 *Warming:* heals you a little. Soups.
-*Comforting:* takes the edge off a blow.
-@vailor_dread Comforting food also [calms your fear](dread/calm).""")
-page("calm_food", "Food that calms", """Keep some of these for a bad night: apple pie, corn chowder, pancakes, roast mutton or stuffed potato.
-The easiest is a drink. Two dandelions and sugar in the hearthpot give two bottles of tea.""", recipe=H+"hearthpot/dandelion_tea", station=H+"hearthpot")
+*Comforting:* softens blows.
+@vailor_dread It also [calms fear](dread/calm).
+Drinks help less long.""")
+page("calm_food", "Food that calms", """For a bad night: apple pie, corn chowder, pancakes, roast mutton or stuffed potato.
+Or drink tea, one a minute: two dandelions and sugar in the hearthpot give two bottles.""", recipe=H+"hearthpot/dandelion_tea", station=H+"hearthpot")
 page("feasts", "Feasts", """Four great dishes feed six. Set one down like a block. Everybody who right-clicks it gets a helping, and it counts as a meal for each.""", items=[H+"harvest_roast", H+"stuffed_pumpkin", H+"fishers_platter", H+"honey_layer_cake"])

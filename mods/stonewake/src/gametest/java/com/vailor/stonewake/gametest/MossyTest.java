@@ -61,7 +61,7 @@ public final class MossyTest {
 	}
 
 	/** An iron golem has room for more than one healer has to give. */
-	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 900)
+	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 1300)
 	public void itHealsHalfAHeartASecondAndNeedsAPause(GameTestHelper helper) {
 		meadow(helper);
 		MossyGolem golem = spawn(helper, StonewakeContent.MOSSY_GOLEM, 10.5, 1, 12.5);
@@ -77,12 +77,12 @@ public final class MossyTest {
 				check(helper, each.get(100) == 54, "in five seconds it healed " + (59 - each.get(100)));
 				check(helper, golem.isHealing(), "it does not show that it heals");
 			}
-			if (each.size() == 370) {
-				check(helper, each.get(369) == 50, "before its pause was over it healed " + (60 - each.get(369)));
+			if (each.size() == 770) {
+				check(helper, each.get(769) == 50, "before its pause was over it healed " + (60 - each.get(769)));
 				check(helper, golem.isTired() && !golem.isHealing() && Scene.saveAndLoad(helper, golem).isTired(), "it is not tired, or forgets it");
 			}
-			if (each.size() == 480) {
-				check(helper, each.get(479) < 50, "it never went on after its pause");
+			if (each.size() == 880) {
+				check(helper, each.get(879) < 50, "it never went on after its pause");
 				helper.succeed();
 			}
 		});
@@ -140,7 +140,7 @@ public final class MossyTest {
 				});
 	}
 
-	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 900)
+	@GameTest(structure = FIELD, padding = APART, environment = DAY, maxTicks = 1600)
 	public void itHealsFriendsAndFarmAnimalsAndNothingWildOrEvil(GameTestHelper helper) {
 		meadow(helper);
 		TestPlayer somebody = TestPlayer.join(helper, 12.5, 1, 17.5);

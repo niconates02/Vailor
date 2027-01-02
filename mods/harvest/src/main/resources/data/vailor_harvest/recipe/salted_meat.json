@@ -6,6 +6,7 @@
 		"#vailor_harvest:ingredients/salt"
 	],
 	"result": {
-		"id": "vailor_harvest:salted_meat"
+		"id": "vailor_harvest:salted_meat",
+		"count": 2
 	}
 }

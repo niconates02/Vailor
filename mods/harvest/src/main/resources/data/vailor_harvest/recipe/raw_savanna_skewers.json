@@ -8,6 +8,7 @@
 		"minecraft:stick"
 	],
 	"result": {
-		"id": "vailor_harvest:raw_savanna_skewers"
+		"id": "vailor_harvest:raw_savanna_skewers",
+		"count": 2
 	}
 }

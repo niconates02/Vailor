@@ -16,6 +16,7 @@
 		"minecraft:stick"
 	],
 	"result": {
-		"id": "vailor_harvest:raw_fish_skewers"
+		"id": "vailor_harvest:raw_fish_skewers",
+		"count": 2
 	}
 }

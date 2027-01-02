@@ -3,11 +3,11 @@ package com.vailor.stonewake.domain.obsidian;
 /** How much obsidian went into one, and what that makes of it. */
 public enum Bulk {
 	/** One block. The quickest of them, and no match for a crowd. */
-	SMALL(30, 0.23, 4, 0.5, 20, 2, 1.4F, 4, 2.6),
+	SMALL(50, 0.23, 7, 0.5, 20, 1, 1.4F, 4, 2.6),
 	/** Two blocks, one on the other. */
-	MIDDLE(80, 0.21, 10, 0.9, 30, 4, 1, 5, 3.3),
+	MIDDLE(80, 0.21, 10, 0.9, 30, 2, 1, 5, 3.3),
 	/** Four blocks, one of them weeping. Stronger than an iron golem, and slower to strike. */
-	GREAT(160, 0.2, 20, 1, 40, 8, 0.75F, 6.5, 4.3);
+	GREAT(160, 0.2, 20, 1, 40, 4, 0.75F, 6.5, 4.3);
 
 	private final double health;
 	private final double speed;
@@ -54,7 +54,7 @@ public enum Bulk {
 		return blowEvery;
 	}
 
-	/** So many blocks of obsidian make it whole. */
+	/** So many blocks of obsidian make it whole: as many as a new one costs. */
 	public int piecesToMend() {
 		return piecesToMend;
 	}

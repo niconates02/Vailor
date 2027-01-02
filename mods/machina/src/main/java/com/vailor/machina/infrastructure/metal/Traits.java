@@ -102,11 +102,11 @@ final class Traits {
 		double bonus = over ? 0 : digging.momentum.bonus();
 		if (bonus != digging.shown) {
 			digging.shown = bonus;
-			AttributeInstance speed = player.getAttribute(Attributes.BLOCK_BREAK_SPEED);
+			AttributeInstance speed = player.getAttribute(Attributes.MINING_EFFICIENCY);
 			if (speed != null) {
 				speed.removeModifier(MOMENTUM);
 				if (bonus > 0) {
-					speed.addTransientModifier(new AttributeModifier(MOMENTUM, bonus, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+					speed.addTransientModifier(new AttributeModifier(MOMENTUM, bonus, AttributeModifier.Operation.ADD_VALUE));
 				}
 			}
 		}

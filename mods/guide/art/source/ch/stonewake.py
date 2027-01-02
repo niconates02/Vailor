@@ -20,10 +20,10 @@ page("orders", "Golem orders", """Right-click it with an empty hand. Each click 
 A new golem works at once, one of obsidian follows you. It obeys only whoever built it.""")
 page("mending", "Mending a golem", """Hold what it is made of and right-click it. Five pieces make it whole.
 *Hay:* wheat.
-*Clay:* clay balls.
+*Clay:* four clay balls.
 *Mossy:* moss or vines.
 *Amethyst:* amethyst shards.
-*Obsidian:* obsidian. A small one needs two blocks, the next four, a great one eight.""", items=["minecraft:wheat", "minecraft:clay_ball", "minecraft:moss_block", "minecraft:vine", "minecraft:amethyst_shard", "minecraft:obsidian"])
+*Obsidian:* as many blocks as you built it from.""", items=["minecraft:wheat", "minecraft:clay_ball", "minecraft:moss_block", "minecraft:vine", "minecraft:amethyst_shard", "minecraft:obsidian"])
 page("never", "What they never do", """Your golems never hit people, villagers, pets or other golems.
 They never go through a portal alone.
 They never work far from home. To move one, let it *follow* you. At the new place click until it *works* again.
@@ -47,7 +47,7 @@ Following you, it also hits the monster that you hit.
 It does not hunt monsters that leave everybody alone. So you still need light and walls.
 Resting, it guards nobody.""")
 page("mossy_golem", "Mossy golem", """Your healer. It walks to whoever is hurt and lays its hands on them. You come first. Then it goes to whoever is worst off: people, villagers, golems, pets or farm animals.""", creature=G+"mossy_golem")
-page("healing", "How it heals", """Stand still beside it. After a few hearts it is tired and needs a short pause.
+page("healing", "How it heals", """Stand still beside it. After a few hearts it is tired and needs half a minute's rest.
 It stays away from fights and heals nobody close to a monster. *Step back first*, then let it come.
 It never heals monsters.
 In the rain, or standing on moss, it mends itself.""")

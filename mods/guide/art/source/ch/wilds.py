@@ -113,7 +113,7 @@ page("savanna", "Where: savanna", """Elephant, lion, zebra, gazelle, warthog, gi
 page("hot_lands", "Where: hot lands", """*Desert:* jackal, fennec fox, hamster, roadrunner, scorpion, rattlesnake, lizard.
 *Badlands:* coyote, bighorn, roadrunner, scorpion, rattlesnake, tortoise.
 *Jungle:* monkey, macaw, toucan, gorilla, tiger, anaconda, chameleon.""")
-page("coyote", "Coyote", """Badlands. It hunts rabbits at night. One howls, and all the others answer. It keeps away from you, but it eats meat that lies around.""", creature=W+"coyote")
+page("coyote", "Coyote", """Badlands. It hunts rabbits and chickens at night. One howls, and all the others answer. It keeps away from you, but it eats meat that lies around.""", creature=W+"coyote")
 page("jackal", "Jackal", """Deserts, always in pairs. They walk, hunt and sleep together. They follow whoever hunts, and you too, to clean up what is left. When you come near the pups, they snarl.""", creature=W+"jackal")
 page("bighorn", "Desert bighorn", """Slopes of the badlands. It leaps from ledge to ledge and flees uphill. By day the rams knock heads. It eats wheat.""", creature=W+"bighorn")
 page("oasis", "Oases", """A pool under palms in the desert. It is rare, so remember the place. Here you find water, grass, reeds and palm saplings.""", items=["minecraft:water_bucket", W+"palm_sapling"])

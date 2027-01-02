@@ -450,14 +450,14 @@ public final class ObsidianGolemTest {
 	}
 
 	@GameTest(padding = 8)
-	public void aBlockOfObsidianMendsTwenty(GameTestHelper helper) {
+	public void aBlockOfObsidianMendsHalf(GameTestHelper helper) {
 		fill(helper, 0, 0, 0, 7, 0, 7, Blocks.STONE);
 		TestPlayer player = TestPlayer.join(helper, 1.5, 1, 1.5);
 		ObsidianGolem golem = obsidian(helper, player, 3.5, 3.5);
 		golem.setHealth(30);
 		Scene.hold(player, new ItemStack(Items.OBSIDIAN, 2));
 		Scene.use(player, golem);
-		check(helper, golem.getHealth() == 50 && player.getMainHandItem().getCount() == 1, "it has " + golem.getHealth());
+		check(helper, golem.getHealth() == 70 && player.getMainHandItem().getCount() == 1, "it has " + golem.getHealth());
 		finish(helper, player);
 	}
 }

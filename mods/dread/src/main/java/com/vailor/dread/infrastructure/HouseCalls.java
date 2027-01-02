@@ -40,7 +40,9 @@ public final class HouseCalls {
 	private static final int STEEPEST = 6;
 	private static final int DARK_BELOW = 8;
 
-	private static final AttachmentType<Long> CALLED_ON = AttachmentRegistry.createPersistent(DreadMod.id("called_on_night"), Codec.LONG);
+	/** Public for tests. */
+	public static final AttachmentType<Long> CALLED_ON = AttachmentRegistry.create(DreadMod.id("called_on_night"),
+			builder -> builder.persistent(Codec.LONG).copyOnDeath());
 
 	/** Doors being looked for, by player. Nothing here is worth saving. */
 	private final Map<UUID, DoorSearch> searches = new HashMap<>();

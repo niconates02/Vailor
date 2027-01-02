@@ -396,7 +396,7 @@ def joins(name, kind):
     if name == "autumn_fern":
         for rule in ("edible_for_sheep", "replaceable_by_mushrooms"):
             tag(("minecraft", "block/" + rule), me)
-    if name in ("autumn_fern", "cranberry") or name.endswith("_drifting_leaves"):
+    if kind not in ("reed", "submerged"):  # those two hold water themselves; without the tag the others would stop it like a wall
         tag(("minecraft", "block/washed_away_by_fluids"), me)
     if name == "ink_cap":
         tag(("minecraft", "item/mushrooms"), me)

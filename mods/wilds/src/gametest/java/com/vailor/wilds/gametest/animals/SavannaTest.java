@@ -28,6 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -271,5 +272,34 @@ public final class SavannaTest {
 			check(helper, males == 1, males + " males among " + grown + " adults");
 		}
 		helper.succeed();
+	}
+
+	// ---- What they leave ----
+
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = DAY, maxTicks = 100)
+	public void theBigOnesLeaveMeatAndFireCooksIt(GameTestHelper helper) {
+		field(helper);
+		for (int i = 0; i < 3; i++) {
+			for (LivingEntity animal : List.of(spawn(helper, SavannaAnimals.ELEPHANT, 5.5 + 8 * i, 1, 5.5), spawn(helper, SavannaAnimals.RHINO, 5.5 + 8 * i, 1, 11.5),
+					spawn(helper, SavannaAnimals.GIRAFFE, 5.5 + 8 * i, 1, 17.5))) {
+				if (i > 0) {
+					animal.setRemainingFireTicks(200);
+				}
+				animal.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1000);
+			}
+		}
+		helper.startSequence()
+				.thenIdle(5)
+				.thenExecute(() -> {
+					int raw = count(helper, Items.BEEF);
+					int cooked = count(helper, Items.COOKED_BEEF);
+					check(helper, raw >= 2 + 2 + 1 && raw <= 4 + 4 + 3, raw + " raw beef from three");
+					check(helper, cooked >= 2 * (2 + 2 + 1) && cooked <= 2 * (4 + 4 + 3), cooked + " cooked beef from six");
+				})
+				.thenSucceed();
+	}
+
+	private static int count(GameTestHelper helper, Item item) {
+		return helper.getEntities(EntityTypes.ITEM).stream().map(ItemEntity::getItem).filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
 	}
 }

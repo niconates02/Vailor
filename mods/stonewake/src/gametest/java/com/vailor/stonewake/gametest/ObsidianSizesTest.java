@@ -138,7 +138,7 @@ public final class ObsidianSizesTest {
 	@GameTest(padding = 8)
 	public void eachSizeHasItsOwnHealthAndBlowAndPace(GameTestHelper helper) {
 		fill(helper, 0, 0, 0, 7, 0, 7, Blocks.STONE);
-		double[][] should = {{30, 4, 0.23}, {80, 10, 0.21}, {160, 20, 0.2}};
+		double[][] should = {{50, 7, 0.23}, {80, 10, 0.21}, {160, 20, 0.2}};
 		for (int i = 0; i < should.length; i++) {
 			ObsidianGolem golem = spawn(helper, SIZES.get(i), 3.5, 1, 3.5);
 			double[] has = {golem.getMaxHealth(), golem.getAttributeValue(Attributes.ATTACK_DAMAGE), golem.getAttributeValue(Attributes.MOVEMENT_SPEED)};

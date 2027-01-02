@@ -8,6 +8,7 @@
 		"vailor_harvest:chilli"
 	],
 	"result": {
-		"id": "vailor_harvest:chilli_wrap"
+		"id": "vailor_harvest:chilli_wrap",
+		"count": 2
 	}
 }

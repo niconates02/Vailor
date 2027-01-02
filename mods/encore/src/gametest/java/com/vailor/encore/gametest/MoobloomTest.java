@@ -7,7 +7,6 @@ import com.vailor.encore.infrastructure.EncoreContent;
 import com.vailor.encore.infrastructure.moobloom.Moobloom;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
@@ -37,7 +36,7 @@ public final class MoobloomTest {
 	}
 
 	@GameTest
-	public void bucketsAndBowlsAreFilled(GameTestHelper helper) {
+	public void aBucketIsFilledAndABowlWaitsForABee(GameTestHelper helper) {
 		Moobloom moobloom = onGrass(helper);
 		TestPlayer player = TestPlayer.join(helper, 5, 1, 3.5);
 		Scene.hold(player, new ItemStack(Items.BUCKET));
@@ -45,8 +44,7 @@ public final class MoobloomTest {
 		check(helper, player.getMainHandItem().is(Items.MILK_BUCKET), "No milk");
 		Scene.hold(player, new ItemStack(Items.BOWL));
 		Scene.use(player, moobloom);
-		ItemStack stew = player.getMainHandItem();
-		check(helper, stew.is(Items.SUSPICIOUS_STEW) && stew.has(DataComponents.SUSPICIOUS_STEW_EFFECTS), "No flower stew");
+		check(helper, player.getMainHandItem().is(Items.BOWL), "Stew without a bee");
 		player.leave();
 		helper.succeed();
 	}

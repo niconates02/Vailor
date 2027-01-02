@@ -50,7 +50,7 @@ public final class FeastBlock extends Block {
 		if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer diner) {
 			FeastTable table = new FeastTable(state.getValue(TAKEN));
 			diner.getFoodData().eat(PlayerMeals.eat(diner, new ItemStack(this), DishEffects.food(dish)));
-			DishEffects.effect(dish.purpose()).ifPresent(diner::addEffect);
+			DishEffects.effect(dish).ifPresent(diner::addEffect);
 			serverLevel.playSound(null, pos, SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5F, 1.0F);
 			serverLevel.gameEvent(player, GameEvent.EAT, pos);
 			if (table.isLastServing()) {

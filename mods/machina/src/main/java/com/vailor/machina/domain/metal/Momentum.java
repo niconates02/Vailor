@@ -6,8 +6,11 @@ public final class Momentum {
 	public static final int TICKS_TO_MOST = 200;
 	/** Going from one block to the next is no pause. */
 	public static final int PAUSE = 40;
-	/** Added to the speed, as a part of it: 5 becomes 8.5. */
-	public static final double MOST = 0.7;
+	/**
+	 * Added to the speed as Efficiency is, so 5 becomes 8.5. It must not multiply: with Efficiency V that would dig
+	 * stone at a touch, for which the game asks a beacon.
+	 */
+	public static final double MOST = 3.5;
 	private static final int STEP = 10;
 
 	private int dug;

@@ -98,7 +98,7 @@ public final class MetalItems {
 	}
 
 	/** What this brings into a crucible: metal, or old gear at a third of what went into it. Enchanted gear is nobody's scrap. */
-	static Mix melted(ItemStack stack) {
+	public static Mix melted(ItemStack stack) {
 		return stack.isEnchanted() ? of(stack) : Scrap.ALL.getOrDefault(stack.getItem(), of(stack));
 	}
 

@@ -96,6 +96,20 @@ public final class Coats {
 		return plated;
 	}
 
+	/**
+	 * The piece after it became another item on the smithing table, which takes everything along that was written on the
+	 * old one. A coat of nickel writes down the numbers of the metal below it, and those have to be the new ones.
+	 */
+	public static ItemStack renewed(ItemStack gear) {
+		Plating coat = gear.get(PLATING);
+		if (coat == null) {
+			return gear;
+		}
+		ItemStack bare = gear.copy();
+		bare.set(DataComponents.ATTRIBUTE_MODIFIERS, gear.getItem().components().get(DataComponents.ATTRIBUTE_MODIFIERS));
+		return plated(bare, coat);
+	}
+
 	/** How much of this wear a coat of tin lets through. */
 	public static int worn(ItemStack stack, int amount, RandomSource random) {
 		if (amount <= 0 || !has(stack, Plating.TIN)) {

@@ -33,7 +33,9 @@ public final class Processions {
 	private static final int FURTHEST_SIDE = 16;
 
 	private static final long NEVER = Long.MIN_VALUE / 2;
-	private static final AttachmentType<Long> PASSED_ON = AttachmentRegistry.createPersistent(DreadMod.id("cortege_on_night"), Codec.LONG);
+	/** Public for tests. */
+	public static final AttachmentType<Long> PASSED_ON = AttachmentRegistry.create(DreadMod.id("cortege_on_night"),
+			builder -> builder.persistent(Codec.LONG).copyOnDeath());
 
 	private Processions() {
 	}

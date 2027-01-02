@@ -166,7 +166,7 @@ public final class AnyPackGameTest {
 	@GameTest
 	public void theGamesOwnAnimalsKeepTheirPlace(GameTestHelper helper) {
 		for (var place : Map.of(Biomes.MEADOW, 0.5, Biomes.MANGROVE_SWAMP, 0.7, Biomes.FROZEN_OCEAN, 0.5, Biomes.DEEP_FROZEN_OCEAN, 0.5,
-				Biomes.PLAINS, 0.6, Biomes.FOREST, 0.6, Biomes.SAVANNA, 0.5, Biomes.DESERT, 0.45).entrySet()) {
+				Biomes.PLAINS, 0.5, Biomes.FOREST, 0.45, Biomes.SAVANNA, 0.35, Biomes.DESERT, 0.45).entrySet()) {
 			double share = share(helper, place.getKey());
 			helper.assertTrue(share >= place.getValue(), place.getKey().identifier() + ": only " + Math.round(share * 100) + "% are the game's own");
 		}

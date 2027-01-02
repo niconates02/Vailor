@@ -6,7 +6,7 @@
 			"conditions": {
 				"items": [
 					{
-						"items": "#vailor_harvest:ingredients/fish"
+						"items": "#vailor_harvest:ingredients/whole_fish"
 					}
 				]
 			}

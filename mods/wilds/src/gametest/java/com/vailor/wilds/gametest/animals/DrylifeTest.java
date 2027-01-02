@@ -155,6 +155,26 @@ public final class DrylifeTest {
 				.thenSucceed();
 	}
 
+	/** The badlands have no rabbits, so chickens must do. A named one is safe, and counts as one of the two that are left. */
+	@GameTest(structure = FIELD, padding = FAR_APART, environment = NIGHT, maxTicks = 3000)
+	public void aCoyoteTakesAChickenButNeitherANamedOneNorTheLastTwo(GameTestHelper helper) {
+		desert(helper);
+		walls(helper);
+		List<LivingEntity> chickens = new ArrayList<>();
+		for (int i = 0; i < 3; i++) {
+			chickens.add(helper.spawn(EntityTypes.CHICKEN, new Vec3(15.5 + i, 1, 9.5 + 2 * i)));
+		}
+		LivingEntity named = helper.spawn(EntityTypes.CHICKEN, new Vec3(12.5, 1, 11.5));
+		named.setCustomName(Component.literal("Henrietta"));
+		Coyote coyote = spawn(helper, DrylifeAnimals.COYOTE, 5.5, 1, 11.5);
+		helper.startSequence()
+				.thenWaitUntil(() -> check(helper, chickens.stream().filter(LivingEntity::isAlive).count() <= 2, "catches nothing"))
+				.thenExecute(() -> coyote.setAppetite(new Appetite(0)))
+				.thenExecuteFor(600, () -> check(helper, named.isAlive() && chickens.stream().anyMatch(LivingEntity::isAlive),
+						"took the named one or the last ones"))
+				.thenSucceed();
+	}
+
 	@GameTest(structure = FIELD, padding = FAR_APART, environment = NIGHT, maxTicks = 1300)
 	public void petsAndYoungAreNoPrey(GameTestHelper helper) {
 		desert(helper);

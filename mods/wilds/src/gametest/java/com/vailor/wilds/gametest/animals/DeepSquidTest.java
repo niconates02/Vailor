@@ -32,6 +32,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Input;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biomes;
@@ -118,7 +119,7 @@ public final class DeepSquidTest {
 	}
 
 	@GameTest(structure = FIELD, padding = FAR_APART, maxTicks = 100)
-	public void theyLeaveInkAndNothingElse(GameTestHelper helper) {
+	public void theyLeaveInkAndTheColossusGlowingInkToo(GameTestHelper helper) {
 		sea(helper);
 		for (var type : List.of(OpenSeaAnimals.GIANT_SQUID, OpenSeaAnimals.COLOSSAL_SQUID)) {
 			for (int i = 0; i < 8; i++) {
@@ -129,9 +130,12 @@ public final class DeepSquidTest {
 				.thenIdle(5)
 				.thenExecute(() -> {
 					List<ItemEntity> drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(BlockPos.ZERO)).expandTowards(31, 7, 23));
-					int sacs = drops.stream().mapToInt(drop -> drop.getItem().getCount()).sum();
-					check(helper, drops.stream().allMatch(drop -> drop.getItem().is(Items.INK_SAC)), "something else was dropped");
-					check(helper, sacs >= 8 * (3 + 5) && sacs <= 8 * (6 + 9), sacs + " ink sacs");
+					int sacs = drops.stream().map(ItemEntity::getItem).filter(stack -> stack.is(Items.INK_SAC)).mapToInt(ItemStack::getCount).sum();
+					int glowing = drops.stream().map(ItemEntity::getItem).filter(stack -> stack.is(Items.GLOW_INK_SAC)).mapToInt(ItemStack::getCount).sum();
+					check(helper, sacs >= 8 * (3 + 8) && sacs <= 8 * (6 + 12), sacs + " ink sacs");
+					check(helper, glowing >= 8 * 2 && glowing <= 8 * 4, glowing + " glow ink sacs");
+					// The shell is only for a player who won the fight.
+					check(helper, drops.stream().allMatch(drop -> drop.getItem().is(Items.INK_SAC) || drop.getItem().is(Items.GLOW_INK_SAC)), "something else was dropped");
 				})
 				.thenSucceed();
 	}

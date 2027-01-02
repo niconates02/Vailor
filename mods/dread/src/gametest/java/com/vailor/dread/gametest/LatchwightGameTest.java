@@ -10,9 +10,11 @@ import static com.vailor.dread.gametest.SemblantGameTest.protect;
 import com.vailor.dread.domain.VisitStage;
 import com.vailor.dread.infrastructure.DreadContent;
 import com.vailor.dread.infrastructure.DreadItems;
+import com.vailor.dread.infrastructure.Haunts;
 import com.vailor.dread.infrastructure.HouseCalls;
 import com.vailor.dread.infrastructure.Latchwight;
 import com.vailor.dread.infrastructure.PlayerDread;
+import com.vailor.dread.infrastructure.Processions;
 import com.vailor.dread.infrastructure.Tarrier;
 import java.util.function.Consumer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -24,6 +26,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
@@ -181,6 +184,20 @@ public final class LatchwightGameTest {
 			helper.setBlock(DOOR.above().north(), Blocks.LODESTONE);
 		});
 		staysOutAndLeaves(helper, wight, player, 60);
+	}
+
+	/** Whoever was just killed must not be sought out again the same night. */
+	@GameTest
+	public void deathDoesNotEndThePeace(GameTestHelper helper) {
+		ServerPlayer player = playerAt(helper, new Vec3(1.5, 1, 1.5));
+		player.setAttached(Haunts.SOUGHT_OUT_AT, 5L);
+		HouseCalls.calledOn(player, 6);
+		Processions.passedOn(player, 7);
+		ServerPlayer again = helper.getLevel().getServer().getPlayerList().respawn(player, false, Entity.RemovalReason.KILLED);
+		helper.assertValueEqual(again.getAttached(Haunts.SOUGHT_OUT_AT), 5L, "last horror");
+		helper.assertValueEqual(again.getAttached(HouseCalls.CALLED_ON), 6L, "night of the last knock");
+		helper.assertValueEqual(again.getAttached(Processions.PASSED_ON), 7L, "night of the last procession");
+		finish(helper, again);
 	}
 
 	/** Every reason there is not to come, and then the one night there is none. */

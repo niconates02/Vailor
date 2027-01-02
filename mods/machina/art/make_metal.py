@@ -947,7 +947,7 @@ def advancements():
     step("emerald_silver", "silver", "emerald_silver_pickaxe", "Lucky Strike", "Melt three silver with one emerald. Tools of it now and then find one more in an ore or on a creature.", NS + "emerald_silver_ingot")
     step("netherite_alloy", "silicon_iron", "netherite_bronze_ingot", "A Little Goes a Long Way", "Melt one netherite ingot with three bronze or three sterling silver. It takes a fire with strong bellows: two of them, or a fast shaft.",
          NS + "netherite_bronze_ingot", NS + "netherite_silver_ingot", frame="goal")
-    step("gilded_netherite", "netherite_alloy", "gilded_netherite_ingot", "Worth Its Weight", "Melt three netherite ingots with one gold ingot over soul fire and strong bellows.", NS + "gilded_netherite_ingot", frame="challenge")
+    step("gilded_netherite", "netherite_alloy", "gilded_netherite_ingot", "Worth Its Weight", "Melt one netherite ingot with three gold ingots over soul fire and strong bellows.", NS + "gilded_netherite_ingot", frame="challenge")
     step("nickel", "bloomery", "raw_nickel", "The Copper Demon", "Mine nickel with an iron pickaxe, deep down in small veins. It is as hard to melt as iron: a crucible melts it only with bellows blowing into the fire.", NS + "raw_nickel")
 
 

@@ -266,7 +266,7 @@ public final class AlloyGameTest {
 			float half = player.getDestroySpeed(stone);
 			helper.assertTrue(half > slow * 1.2 && half < slow * 1.5, "half warm: " + half + " of " + slow);
 		});
-		helper.runAfterDelay(215, () -> helper.assertTrue(Math.abs(player.getDestroySpeed(stone) - slow * (1 + Momentum.MOST)) < 0.01,
+		helper.runAfterDelay(215, () -> helper.assertTrue(Math.abs(player.getDestroySpeed(stone) - slow * (5 + Momentum.MOST) / 5) < 0.01,
 				"warm: " + player.getDestroySpeed(stone) + " of " + slow));
 		helper.runAfterDelay(290, () -> {
 			helper.assertValueEqual(player.getDestroySpeed(stone), slow, "speed after a pause");

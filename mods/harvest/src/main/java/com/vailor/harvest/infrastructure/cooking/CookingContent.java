@@ -10,6 +10,7 @@ import com.vailor.harvest.domain.cooking.Dish;
 import com.vailor.harvest.domain.cooking.Menu;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.component.UseCooldown;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -147,6 +149,9 @@ public final class CookingContent {
 			return;
 		}
 		properties.food(DishEffects.food(dish), DishEffects.consumable(dish));
+		if (dish.isDrink()) {
+			properties.component(DataComponents.USE_COOLDOWN, new UseCooldown(Dish.SECONDS_BETWEEN_DRINKS, Optional.of(HarvestMod.id("drinks"))));
+		}
 		switch (dish.serving()) {
 			case BOWL -> properties.stacksTo(BOWLS_AND_BOTTLES).usingConvertsTo(Items.BOWL).craftRemainder(Items.BOWL);
 			case BOTTLE -> properties.stacksTo(BOWLS_AND_BOTTLES).usingConvertsTo(Items.GLASS_BOTTLE).craftRemainder(Items.GLASS_BOTTLE);

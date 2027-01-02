@@ -1,6 +1,7 @@
 package com.vailor.wilds;
 
 import com.vailor.wilds.dryland.infrastructure.DrylandContent;
+import com.vailor.wilds.infrastructure.ArrivingHerds;
 import com.vailor.wilds.infrastructure.LevelHerds;
 import com.vailor.wilds.infrastructure.WildAnimals;
 import com.vailor.wilds.infrastructure.WildsEntities;
@@ -22,6 +23,7 @@ public final class WildsMod implements ModInitializer {
 		WildsEntities.register();
 		LevelHerds.register();
 		WildAnimals.register();
+		ArrivingHerds.register();
 		WildsPlants.register();
 		ReefContent.register();
 		DrylandContent.register();

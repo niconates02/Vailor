@@ -382,6 +382,7 @@ def names():
     data.lang["commands.vailor.sandstorm.blowing"] = "A sandstorm blows for another %s seconds"
     for name in FLOWERS:
         data.both("small_flowers", own(name))
+        tag(("minecraft", "block/washed_away_by_fluids"), own(name))
     for name in (*FLOWERS, *BARRELS):
         tag(("minecraft", "block/bee_attractive"), own(name))
         tag(("minecraft", "item/bee_food"), own(name))

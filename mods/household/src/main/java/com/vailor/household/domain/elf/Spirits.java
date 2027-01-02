@@ -57,9 +57,9 @@ public record Spirits(double food, double rest, double home) {
 		return 0.5 * food + 0.25 * rest + 0.25 * home;
 	}
 
-	/** How fast it works and walks. It never stops. */
+	/** How fast it works and walks. It never stops, but no bed is so good that it works well on an empty stomach. */
 	public double pace() {
-		return SLOWEST + (FASTEST - SLOWEST) * Math.min(1, mood() / 0.8);
+		return SLOWEST + (FASTEST - SLOWEST) * Math.min(1, mood() / 0.8) * Math.min(1, food / FEELS_BELOW);
 	}
 
 	/** What to say when asked why it is so slow. */

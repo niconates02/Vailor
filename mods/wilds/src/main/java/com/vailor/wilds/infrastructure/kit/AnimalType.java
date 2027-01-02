@@ -4,7 +4,6 @@ import com.vailor.wilds.WildsMod;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.UnaryOperator;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -105,7 +104,7 @@ public final class AnimalType<T extends WildAnimal> {
 	}
 
 	/**
-	 * Vanilla herds weigh 8 to 12. Dozens of species share these caps, so stay at 1 to 4.
+	 * Vanilla herds weigh 8 to 12. Dozens of species share these caps, so stay at 1 to 4: {@link LandSpawns} doubles it on land.
 	 * Without this call it never spawns by itself.
 	 */
 	public AnimalType<T> spawning(int weight, int fewest, int most) {
@@ -149,7 +148,7 @@ public final class AnimalType<T extends WildAnimal> {
 		CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS).register(output -> output.accept(egg));
 
 		if (weight > 0) {
-			BiomeModifications.addSpawn(BiomeSelectors.tag(biomes(name)), category, type, weight, fewest, most);
+			LandSpawns.add(BiomeSelectors.tag(biomes(name)), category, type, weight, fewest, most);
 		}
 		return type;
 	}

@@ -2,7 +2,6 @@ package com.vailor.harvest.infrastructure.cooking;
 
 import com.vailor.harvest.domain.Nourishment;
 import com.vailor.harvest.domain.cooking.Dish;
-import com.vailor.harvest.domain.cooking.Family;
 import com.vailor.harvest.domain.cooking.Purpose;
 import com.vailor.harvest.domain.cooking.Serving;
 import java.util.ArrayList;
@@ -24,9 +23,9 @@ final class DishEffects {
 	private DishEffects() {
 	}
 
-	static Optional<MobEffectInstance> effect(Purpose purpose) {
-		int ticks = purpose.seconds() * TICKS_PER_SECOND;
-		return Optional.ofNullable(switch (purpose) {
+	static Optional<MobEffectInstance> effect(Dish dish) {
+		int ticks = dish.helpsForSeconds() * TICKS_PER_SECOND;
+		return Optional.ofNullable(switch (dish.purpose()) {
 			case NONE -> null;
 			case TRAVEL -> new MobEffectInstance(MobEffects.SPEED, ticks);
 			case WORK -> new MobEffectInstance(MobEffects.HASTE, ticks);
@@ -38,12 +37,12 @@ final class DishEffects {
 	/** Drinks go down even on a full stomach. */
 	static FoodProperties food(Dish dish) {
 		Nourishment worth = dish.nourishment();
-		return new FoodProperties(worth.hunger(), worth.saturation(), isDrink(dish));
+		return new FoodProperties(worth.hunger(), worth.saturation(), dish.isDrink());
 	}
 
 	static Consumable consumable(Dish dish) {
-		Consumable.Builder builder = isDrink(dish) ? Consumables.defaultDrink() : Consumables.defaultFood();
-		effect(dish.purpose()).ifPresent(effect -> builder.onConsume(new ApplyStatusEffectsConsumeEffect(effect)));
+		Consumable.Builder builder = dish.isDrink() ? Consumables.defaultDrink() : Consumables.defaultFood();
+		effect(dish).ifPresent(effect -> builder.onConsume(new ApplyStatusEffectsConsumeEffect(effect)));
 		return builder.build();
 	}
 
@@ -60,9 +59,5 @@ final class DishEffects {
 			lines.add(Component.translatable("tooltip.vailor_harvest.never_dull"));
 		}
 		return lines;
-	}
-
-	private static boolean isDrink(Dish dish) {
-		return dish.family() == Family.DRINKS && dish.serving() == Serving.BOTTLE;
 	}
 }

@@ -26,6 +26,13 @@ class LifeTest {
 		assertEquals(Spirits.Trouble.HUNGRY, neglected.trouble(true, GOOD));
 	}
 
+	/** Or one that nobody feeds would be as good as one that is fed. */
+	@Test
+	void aGoodBedDoesNotMakeUpForAnEmptyStomach() {
+		assertEquals(new Spirits(0, 0, 0).pace(), new Spirits(0, 1, 1).pace());
+		assertTrue(new Spirits(0.65, 1, 1).pace() > 1.1);
+	}
+
 	@Test
 	void hungerComesSlowlyAndGoesNoLowerThanNothing() {
 		Spirits after = Spirits.NEW_HERE;

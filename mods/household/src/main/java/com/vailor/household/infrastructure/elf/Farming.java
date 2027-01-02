@@ -23,7 +23,8 @@ final class Farming {
 	/** It stops this often on one round, and takes everything within reach each time. */
 	private static final int STOPS = 10;
 	private static final int REACH = 1;
-	private static final int CUTS = 8;
+	/** For each plant. A player takes about as long to break one and sow it again. */
+	private static final int CUTS = 10;
 	/** Stalks stand higher than the ground that was marked. */
 	private static final int STALKS_REACH = 3;
 
@@ -76,7 +77,7 @@ final class Farming {
 		}
 		duty.snag(null);
 		var job = new Job(elf, duty, "farming");
-		stops.forEach(stop -> job.then(new Place(Spots.of(stop), Spots.place(stop, openSide(stop)).side()), CUTS, () -> cutAround(stop)));
+		stops.forEach(stop -> job.then(new Place(Spots.of(stop), Spots.place(stop, openSide(stop)).side()), CUTS * (int) ripe.stream().filter(pos -> isInReach(stop, pos)).count(), () -> cutAround(stop)));
 		return job.then(target, Job.RUMMAGES, () -> job.deliver(target, 0, Job.goingTo(target)));
 	}
 

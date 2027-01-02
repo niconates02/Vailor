@@ -47,7 +47,7 @@ tasks.matching { it.name == 'runGameTest' }.configureEach {
 tasks.named('processGametestResources') {
 	inputs.property 'without', LEFT_OUT.join(',')
 	// The long runs, each asked for by name, are played in a generated Overworld. All other tests need it flat.
-	def GENERATED_LAND = (project.findProperty('tests') ?: '').toString() ==~ /(load|walk|census|restart)_game_test.*/
+	def GENERATED_LAND = (project.findProperty('tests') ?: '').toString() ==~ /(load|walk|census|restart|newcomers)_game_test.*/
 	inputs.property 'generatedLand', GENERATED_LAND
 	doLast {
 		if (GENERATED_LAND) {

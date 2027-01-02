@@ -215,9 +215,10 @@ public final class GolemsTogetherGameTest {
 		Mob guarded = still(animal(helper, EncoreContent.MOOBLOOM, 17.5, 4.5));
 		BlockPos ground = guarded.blockPosition();
 		TogetherGameTest.CLAIMED.add(ground);
-		List<Mob> stay = new ArrayList<>(List.of(guarded, still(elf(helper, 17.5, 12.5)), still(pet(helper, ForestAnimals.DUCK, other, 15.5, 19.5)), still(pet(helper, PetAnimals.SHEEPDOG, other, 13.5, 21.5)),
+		List<Mob> stay = new ArrayList<>(List.of(guarded, still(elf(helper, 17.5, 1.5)), still(pet(helper, ForestAnimals.DUCK, other, 15.5, 19.5)), still(pet(helper, PetAnimals.SHEEPDOG, other, 13.5, 21.5)),
 				still(pet(helper, AnimalContent.OSTRICH, other, 18.5, 18.5)), still(pet(helper, AnimalContent.OSTRICH, owner, 20.5, 15.5)), still(pet(helper, EncoreContent.GLARE, owner, 13.5, 3.5)),
 				still(animal(helper, ForestAnimals.DEER, 20.5, 7.5))));
+		// Nobody who stands still is on the way home: what cannot be pushed aside stops a golem for good.
 		List<Mob> strays = List.of(moobloom, duck);
 		Set<Mob> led = new HashSet<>(), home = new HashSet<>();
 		helper.onEachTick(() -> {
@@ -225,8 +226,9 @@ public final class GolemsTogetherGameTest {
 				if (stray.getLeashHolder() == golem) {
 					led.add(stray);
 				} else if (led.contains(stray) && fromHome(stray, golem) < 9) {
-					// Later it may walk off again.
+					// It would walk off again, and the golem would fetch that one for ever.
 					home.add(stray);
+					stray.discard();
 				}
 			}
 			stay.forEach(one -> helper.assertFalse(one.isLeashed(), "it took " + one + " on a lead"));

@@ -12,6 +12,7 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.JsonOps;
 import com.vailor.harvest.HarvestMod;
 import com.vailor.harvest.domain.cooking.Dish;
+import com.vailor.harvest.domain.cooking.FeastTable;
 import com.vailor.harvest.domain.cooking.Menu;
 import com.vailor.harvest.domain.cooking.Purpose;
 import com.vailor.harvest.infrastructure.PlayerMeals;
@@ -24,6 +25,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -34,6 +36,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -45,6 +48,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -54,6 +58,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
@@ -198,6 +203,95 @@ public final class MenuGameTest {
 		}
 		helper.assertValueEqual(HarvestGameTest.eat(player, ours("meat_pie")), 13, "first pie");
 		helper.assertTrue(HarvestGameTest.eat(player, ours("meat_pie")) < 13, "second pie");
+		helper.succeed();
+	}
+
+	/** Whoever cooks must never be worse off than whoever puts the same things on a campfire or in a pan, one by one, and eats them. */
+	@GameTest
+	public void noDishIsWorthLessThanWhatWentIntoIt(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		Map<Item, Making> makings = new HashMap<>();
+		Map<Item, List<Making>> all = new HashMap<>();
+		for (RecipeHolder<?> holder : level.getServer().getRecipeManager().getRecipes()) {
+			if (holder.id().identifier().getNamespace().equals(HarvestMod.MOD_ID) && holder.value().getType() != CookingContent.CUTTING) {
+				JsonObject json = Recipe.DIRECT_CODEC.encodeStart(level.registryAccess().createSerializationContext(JsonOps.INSTANCE), holder.value())
+						.getOrThrow().getAsJsonObject();
+				List<Item> made = results(level, holder.value());
+				if (made.size() == 1) {
+					JsonObject result = json.getAsJsonObject("result");
+					int many = json.has("portions") ? json.get("portions").getAsInt() : result.has("count") ? result.get("count").getAsInt() : 1;
+					all.computeIfAbsent(made.getFirst(), item -> new ArrayList<>()).add(new Making(holder.value().placementInfo().ingredients(), many));
+				}
+			}
+		}
+		all.forEach((item, ways) -> makings.put(item, ways.getFirst()));
+		List<String> poor = new ArrayList<>();
+		int checked = 0;
+		for (Dish dish : Menu.DISHES) {
+			for (Making way : all.getOrDefault(ours(dish.id()), List.of())) {
+				float worth = (dish.nourishment().hunger() + dish.nourishment().saturation()) * (dish.isFeast() ? FeastTable.SERVINGS : 1);
+				float cost = cost(level, way, makings);
+				checked++;
+				if (worth < cost - 0.01F) {
+					poor.add(dish.id() + " is worth " + worth + " and costs " + cost);
+				}
+			}
+		}
+		helper.assertTrue(poor.isEmpty(), poor.toString());
+		helper.assertTrue(checked >= Menu.DISHES.size() - 1, "only " + checked + " dishes have a recipe");
+		helper.succeed();
+	}
+
+	private record Making(List<Ingredient> ingredients, int many) {
+	}
+
+	/** What goes into one of it, the best that fits each time. Finished dishes count only where nothing plainer will do. */
+	private static float cost(ServerLevel level, Making making, Map<Item, Making> makings) {
+		float sum = 0;
+		for (Ingredient ingredient : making.ingredients) {
+			List<Item> fitting = ingredient.items().map(Holder::value)
+					.filter(item -> Set.of(HarvestMod.MOD_ID, Identifier.DEFAULT_NAMESPACE).contains(BuiltInRegistries.ITEM.getKey(item).getNamespace())).toList();
+			List<Item> plain = fitting.stream().filter(item -> !isDish(item)).toList();
+			sum += (float) (plain.isEmpty() ? fitting : plain).stream().mapToDouble(item -> price(level, item, makings)).max().orElse(0);
+		}
+		return sum / making.many;
+	}
+
+	private static float price(ServerLevel level, Item item, Map<Item, Making> makings) {
+		ItemStack stack = new ItemStack(item);
+		float eaten = worth(stack);
+		if (isDish(item)) {
+			return eaten;
+		}
+		SingleRecipeInput alone = new SingleRecipeInput(stack);
+		var recipes = level.getServer().getRecipeManager();
+		float cooked = Math.max(recipes.getRecipeFor(RecipeType.CAMPFIRE_COOKING, alone, level).map(recipe -> worth(recipe.value().assemble(alone))).orElse(0F),
+				makings.containsKey(item) ? 0 : recipes.getRecipeFor(CookingContent.FRYING, alone, level).map(recipe -> worth(recipe.value().assemble(alone))).orElse(0F));
+		float whole = eaten == 0 && makings.containsKey(item) ? cost(level, makings.get(item), makings) : 0;
+		return Math.max(whole, Math.max(eaten, cooked));
+	}
+
+	private static boolean isDish(Item item) {
+		Identifier id = BuiltInRegistries.ITEM.getKey(item);
+		return id.getNamespace().equals(HarvestMod.MOD_ID) && Menu.find(id.getPath()).isPresent();
+	}
+
+	private static float worth(ItemStack stack) {
+		FoodProperties food = stack.get(DataComponents.FOOD);
+		return food == null ? 0 : food.nutrition() + food.saturation();
+	}
+
+	/** Or a few flowers would be as good as a golden apple, and a melon as a beacon. */
+	@GameTest
+	public void afterOneDrinkTheNextHasToWait(GameTestHelper helper) {
+		ServerPlayer player = survivor(helper);
+		ItemStack tea = new ItemStack(ours("dandelion_tea"), 2);
+		tea.finishUsingItem(helper.getLevel(), player);
+		for (Dish dish : Menu.DISHES) {
+			boolean waits = player.getCooldowns().isOnCooldown(new ItemStack(ours(dish.id())));
+			helper.assertTrue(waits == dish.isDrink(), dish.id() + (waits ? " waits" : " does not wait"));
+			helper.assertTrue(!dish.isDrink() || dish.helpsForSeconds() < Dish.SECONDS_BETWEEN_DRINKS, dish.id() + " helps all the time");
+		}
 		helper.succeed();
 	}
 

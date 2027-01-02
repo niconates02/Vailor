@@ -1,7 +1,7 @@
 package com.vailor.wilds.infrastructure;
 
 import com.vailor.wilds.WildsMod;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import com.vailor.wilds.infrastructure.kit.LandSpawns;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -44,12 +44,12 @@ public final class WildsEntities {
 		SpawnPlacements.register(THRUMHORN, SpawnPlacementTypes.ON_GROUND,
 				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
 		// Open country where a herd can be seen, and heard, from a distance.
-		BiomeModifications.addSpawn(
+		LandSpawns.add(
 				BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU,
 						Biomes.WINDSWEPT_HILLS),
 				MobCategory.CREATURE, THRUMHORN, 4, 3, 5);
 		// Few other animals live in meadows, so at the usual weight herds crowd them.
-		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.MEADOW), MobCategory.CREATURE, THRUMHORN, 2, 3, 5);
+		LandSpawns.add(BiomeSelectors.includeByKey(Biomes.MEADOW), MobCategory.CREATURE, THRUMHORN, 2, 3, 5);
 		CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS).register(output -> output.accept(THRUMHORN_SPAWN_EGG));
 	}
 

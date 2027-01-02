@@ -38,7 +38,7 @@ def ingredient(name):
 
 
 # Words for the cookbook. Anything missing is spelled from its id.
-WORDS = {"@fish": "fish", "@meat": "raw meat", "#c:foods/bread": "bread", "#c:eggs": "egg", "#c:mushrooms": "mushroom",
+WORDS = {"@fish": "fish", "@whole_fish": "fish", "@meat": "raw meat", "#c:foods/bread": "bread", "#c:eggs": "egg", "#c:mushrooms": "mushroom",
          "#c:buckets/milk": "milk", "#c:buckets/water": "water", "#c:foods/raw_meat": "raw meat", "#c:seeds": "seeds",
          "#c:foods/cooked_meat": "cooked meat", "#c:flours/wheat": "flour", "#c:foods/berry": "berries",
          "@cranberry": "cranberries", "@bird": "raw poultry",
@@ -102,7 +102,7 @@ BAKE = {
     "roast_mutton": ("raw_mutton_joint", 1), "mushroom_rabbit": ("raw_mushroom_rabbit", 1),
     "chilli_chicken": ("raw_chilli_chicken", 1), "stuffed_cabbage": ("raw_stuffed_cabbage", 1),
     "stuffed_potato": ("raw_stuffed_potato", 1), "roast_vegetables": ("raw_vegetable_tray", 1),
-    "honey_biscuits": ("unbaked_honey_biscuits", 4), "carrot_cake": ("unbaked_carrot_cake", 1),
+    "honey_biscuits": ("unbaked_honey_biscuits", 4), "carrot_cake": ("unbaked_carrot_cake", 2),
     "jerky": ("salted_meat", 1), "salt_fish": ("salted_fish", 1), "dried_tomatoes": ("tomato_slices", 1),
     "hardtack": ("unbaked_hardtack", 2),
     "savanna_skewers": ("raw_savanna_skewers", 1), "melon_glazed_roast": ("raw_melon_roast", 1),
@@ -126,10 +126,10 @@ CRAFT = {
     # An apple tells it from the berry pie, which takes cranberries like any other berry.
     # The cranberries come first because the first ingredient unlocks the recipe: without the mod that grows them, nothing does.
     "unbaked_cranberry_pie": (["@cranberry", "@cranberry", "pie_crust", "mc:apple", "mc:sugar"], 1),
-    "unbaked_meat_pie": (["pie_crust", "@meat", "@meat", "@onion"], 1),
+    "unbaked_meat_pie": (["pie_crust", "@meat", "@onion"], 1),
     "unbaked_chicken_pie": (["pie_crust", "mc:chicken", "mc:carrot", BUTTER], 1),
     "unbaked_cheese_and_onion_pie": (["pie_crust", CHEESE, "@onion", EGG], 1),
-    "unbaked_fishermans_pie": (["pie_crust", "@fish", "@fish", "mc:potato"], 1),
+    "unbaked_fishermans_pie": (["pie_crust", "@fish", "mc:potato"], 1),
     "raw_honey_ham": (["mc:porkchop", "mc:honey_bottle", SALT], 1),
     "raw_mutton_joint": (["mc:mutton", "@onion", "mc:beetroot"], 1),
     "raw_mushroom_rabbit": (["mc:rabbit", "#c:mushrooms", BUTTER], 1),
@@ -137,20 +137,20 @@ CRAFT = {
     "raw_stuffed_cabbage": (["@cabbage", "rice", "@meat"], 1),
     "raw_stuffed_potato": (["mc:potato", CHEESE, BUTTER], 1),
     "raw_vegetable_tray": (["mc:carrot", "mc:potato", "@onion", OIL, "mc:bowl"], 1),
-    "omelette_mix": ([EGG, EGG, CHEESE, "@onion"], 1), "fritter_mix": (["@corn", "@corn", EGG, FLOUR], 1),
-    "raw_fish_cakes": (["@fish", "mc:potato", FLOUR], 1), "unbaked_honey_biscuits": ([FLOUR, BUTTER, "mc:honey_bottle"], 1),
+    "omelette_mix": ([EGG, EGG, CHEESE, "@onion"], 1), "fritter_mix": (["@corn", "@corn", EGG, FLOUR], 2),
+    "raw_fish_cakes": (["@fish", "mc:potato", FLOUR], 2), "unbaked_honey_biscuits": ([FLOUR, BUTTER, "mc:honey_bottle"], 1),
     "unbaked_carrot_cake": ([FLOUR, "mc:carrot", "mc:carrot", "mc:sugar", EGG], 1),
-    "salted_meat": (["#c:foods/raw_meat", SALT], 1), "salted_fish": (["@fish", SALT], 1),
+    "salted_meat": (["#c:foods/raw_meat", SALT], 2), "salted_fish": (["@whole_fish", SALT], 2),
     "unbaked_hardtack": ([FLOUR, FLOUR, SALT], 1),
-    "raw_savanna_skewers": (["@meat", "@meat", "#c:crops/carrot", "mc:stick"], 1),
+    "raw_savanna_skewers": (["@meat", "@meat", "#c:crops/carrot", "mc:stick"], 2),
     "scramble_mix": ([EGG, EGG, "#c:mushrooms", "#c:crops/potato"], 1),
     "unbaked_eggs": ([EGG, EGG, "#c:crops/beetroot", MILK, "mc:bowl"], 1),
     "raw_melon_roast": (["@meat", "mc:melon_slice", "mc:melon_slice", "mc:sugar"], 1),
     "raw_cranberry_glazed_bird": (["cranberry_sauce", "@bird", BUTTER], 1),
     "raw_leaf_wrapped_fish": (["@fish", "#minecraft:leaves", BERRY], 1),
-    "raw_fish_skewers": (["@fish", "@fish", "#c:crops/beetroot", "mc:stick"], 1),
+    "raw_fish_skewers": (["@fish", "@fish", "#c:crops/beetroot", "mc:stick"], 2),
     "raw_kelp_crusted_fish": (["@fish", "mc:dried_kelp", "mc:dried_kelp", EGG], 1),
-    "chilli_wrap": (["flatbread", "#c:foods/cooked_meat", "@tomato", "chilli"], 1),
+    "chilli_wrap": (["flatbread", "#c:foods/cooked_meat", "@tomato", "chilli"], 2),
     "egg_sandwich": (["bread_slice", "bread_slice", "fried_egg", "@tomato"], 1),
     "full_breakfast": (["fried_egg", "fried_bacon", "hash_browns", BREAD, "mc:bowl"], 1),
     "kelp_rolls": (["mc:dried_kelp", "mc:dried_kelp", "boiled_rice", "@fish"], 2),
@@ -238,6 +238,10 @@ def recipes():
     crafting("cooking_oil_from_seeds", "cooking_oil", ["mc:pumpkin_seeds"], {
         "type": M + "crafting_shapeless", "category": "misc", "ingredients": [M + "pumpkin_seeds"] * 4 + [M + "glass_bottle"],
         "result": {"id": V + "cooking_oil"}})
+    # Half a fish keeps as half as much.
+    crafting("salted_fish_from_fillet", "salted_fish", ["fish_fillet"], {
+        "type": M + "crafting_shapeless", "category": "misc", "ingredients": [V + "fish_fillet", ingredient(SALT)],
+        "result": {"id": V + "salted_fish"}})
     for name, (pattern, key) in SHAPED.items():
         crafting(name, name, list(key.values()), {"type": M + "crafting_shaped", "category": "misc",
                                                   "key": {k: full(v) for k, v in key.items()}, "pattern": pattern,

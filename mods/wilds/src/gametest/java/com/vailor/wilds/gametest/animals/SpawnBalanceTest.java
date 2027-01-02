@@ -21,24 +21,24 @@ import net.minecraft.world.level.biome.MobSpawnSettings;
  * decision, not an accident: count again with {@link SurveyTest} first.
  */
 public final class SpawnBalanceTest {
-	private static final String BIRCH_FOREST = "boar 3, deer 4, duck 4, owl 2, raccoon 2, skunk 2, snake 2, squirrel 2, woodpecker 2";
-	private static final String SAVANNA = "elephant 3, gazelle 6, giraffe 4, hyena 2, lion 3, rhino 1, warthog 4, zebra 8";
-	private static final String OLD_GROWTH = "bear 2, deer 6, moose 2, owl 2";
+	private static final String BIRCH_FOREST = "boar 6, deer 8, duck 8, owl 4, raccoon 4, skunk 4, snake 4, squirrel 4, woodpecker 4";
+	private static final String SAVANNA = "elephant 6, gazelle 12, giraffe 8, hyena 4, lion 6, rhino 2, warthog 8, zebra 16";
+	private static final String OLD_GROWTH = "bear 4, deer 12, moose 4, owl 4";
 
 	/** Other groups may add animals of their own; these have to be there with these weights. */
 	@GameTest
 	public void balancedBiomesKeepTheirAnimals(GameTestHelper helper) {
-		expect(helper, "bison 4", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
-		expect(helper, "thrumhorn 4", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.WINDSWEPT_HILLS, Biomes.SAVANNA,
+		expect(helper, "bison 8", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+		expect(helper, "thrumhorn 8", Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.WINDSWEPT_HILLS, Biomes.SAVANNA,
 				Biomes.SAVANNA_PLATEAU);
 		expect(helper, "deer 1, duck 0, eagle 1, ferret 1, hedgehog 0, snake 0, thrumhorn 2", Biomes.MEADOW);
 		expect(helper, SAVANNA, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA);
 		expect(helper, "alligator 2, anaconda 1, capybara 1, gecko 1, heron 1", Biomes.MANGROVE_SWAMP);
 		expect(helper, "seal 1, walrus 1", Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN);
-		expect(helper, "anaconda 2", Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE);
+		expect(helper, "anaconda 4", Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE);
 		expect(helper, OLD_GROWTH, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
-		expect(helper, "moose 3, owl 3", Biomes.SNOWY_TAIGA);
-		expect(helper, "bear 2, deer 4", Biomes.WINDSWEPT_FOREST);
+		expect(helper, "moose 6, owl 6", Biomes.SNOWY_TAIGA);
+		expect(helper, "bear 4, deer 8", Biomes.WINDSWEPT_FOREST);
 		expect(helper, BIRCH_FOREST, Biomes.BIRCH_FOREST, Biomes.DAPPLED_FOREST);
 		expect(helper, "deer 1, owl 1", Biomes.CHERRY_GROVE);
 		for (ResourceKey<Biome> ice : List.of(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN)) {

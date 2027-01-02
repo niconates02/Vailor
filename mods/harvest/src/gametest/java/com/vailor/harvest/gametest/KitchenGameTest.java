@@ -362,7 +362,7 @@ public final class KitchenGameTest {
 		helper.assertTrue(craft(level, TestFoods.MEAT, TestFoods.MEAT, Items.CARROT, Items.STICK).is(ours("raw_savanna_skewers")), "skewers");
 		helper.assertTrue(craft(level, TestFoods.FISH, TestFoods.FISH, Items.BEETROOT, Items.STICK).is(ours("raw_fish_skewers")), "fish skewers");
 		helper.assertTrue(craft(level, TestFoods.EGG, TestFoods.EGG, Items.BROWN_MUSHROOM, Items.POTATO).is(ours("scramble_mix")), "eggs");
-		helper.assertTrue(craft(level, ours("pie_crust"), TestFoods.MEAT, TestFoods.MEAT, CropContent.ONION).is(ours("unbaked_meat_pie")), "pie");
+		helper.assertTrue(craft(level, ours("pie_crust"), TestFoods.MEAT, CropContent.ONION).is(ours("unbaked_meat_pie")), "pie");
 
 		helper.runAfterDelay(POT_DONE, () -> {
 			helper.assertTrue(pot(helper).portion().is(ours("drovers_stew")), "stew, but got " + pot(helper).portion());

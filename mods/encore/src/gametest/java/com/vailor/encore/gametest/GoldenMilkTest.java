@@ -7,6 +7,7 @@ import com.vailor.encore.infrastructure.moobloom.GoldenMilk;
 import com.vailor.encore.infrastructure.moobloom.Moobloom;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.ProblemReporter;
@@ -74,12 +75,17 @@ public final class GoldenMilkTest {
 	}
 
 	@GameTest
-	public void theBowlLeavesThePollenAndTheYoungHaveNone(GameTestHelper helper) {
+	public void aBowlTakesThePollenAndTheYoungHaveNone(GameTestHelper helper) {
 		Moobloom moobloom = moobloom(helper, true);
 		TestPlayer player = TestPlayer.join(helper, 5, 1, 3.5);
 		Scene.hold(player, new ItemStack(Items.BOWL));
 		Scene.use(player, moobloom);
-		check(helper, player.getMainHandItem().is(Items.SUSPICIOUS_STEW) && moobloom.isPollinated(), "The bowl took the golden milk");
+		ItemStack stew = player.getMainHandItem();
+		check(helper, stew.is(Items.SUSPICIOUS_STEW) && stew.has(DataComponents.SUSPICIOUS_STEW_EFFECTS) && !moobloom.isPollinated(), "No flower stew, or a free one");
+		Scene.hold(player, new ItemStack(Items.BOWL));
+		Scene.use(player, moobloom);
+		check(helper, player.getMainHandItem().is(Items.BOWL), "A second stew without a bee");
+		pollinate(helper, moobloom);
 		moobloom.setBaby(true);
 		Scene.hold(player, new ItemStack(Items.BUCKET));
 		Scene.use(player, moobloom);

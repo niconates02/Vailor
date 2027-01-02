@@ -4,6 +4,6 @@
 	"version": "1.0.0",
 	"name": "Vailor: Machina tests",
 	"environment": "*",
-	"entrypoints": { "fabric-gametest": ["com.vailor.machina.gametest.MachinaGameTest", "com.vailor.machina.gametest.DriveGameTest", "com.vailor.machina.gametest.WorksGameTest", "com.vailor.machina.gametest.RopeGameTest", "com.vailor.machina.gametest.RideGameTest", "com.vailor.machina.gametest.GuidanceGameTest", "com.vailor.machina.gametest.BuiltMillGameTest", "com.vailor.machina.gametest.MetallurgyGameTest", "com.vailor.machina.gametest.AlloyGameTest", "com.vailor.machina.gametest.OreCountGameTest", "com.vailor.machina.gametest.SteelGameTest", "com.vailor.machina.gametest.GremlinGameTest", "com.vailor.machina.gametest.PartsGameTest", "com.vailor.machina.gametest.PlatingGameTest"] },
+	"entrypoints": { "fabric-gametest": ["com.vailor.machina.gametest.MachinaGameTest", "com.vailor.machina.gametest.DriveGameTest", "com.vailor.machina.gametest.WorksGameTest", "com.vailor.machina.gametest.RopeGameTest", "com.vailor.machina.gametest.RideGameTest", "com.vailor.machina.gametest.GuidanceGameTest", "com.vailor.machina.gametest.BuiltMillGameTest", "com.vailor.machina.gametest.MetallurgyGameTest", "com.vailor.machina.gametest.AlloyGameTest", "com.vailor.machina.gametest.OreCountGameTest", "com.vailor.machina.gametest.SteelGameTest", "com.vailor.machina.gametest.GremlinGameTest", "com.vailor.machina.gametest.PartsGameTest", "com.vailor.machina.gametest.PlatingGameTest", "com.vailor.machina.gametest.NoGainGameTest"] },
 	"depends": { "vailor_machina": "*" }
 }

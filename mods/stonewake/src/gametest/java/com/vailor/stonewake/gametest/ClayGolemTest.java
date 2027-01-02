@@ -13,6 +13,7 @@ import static com.vailor.stonewake.gametest.Scene.meadow;
 import static com.vailor.stonewake.gametest.Scene.spawn;
 
 import com.vailor.stonewake.domain.Order;
+import com.vailor.stonewake.domain.obsidian.Bulk;
 import com.vailor.stonewake.infrastructure.StonewakeContent;
 import com.vailor.stonewake.infrastructure.clay.ClayGolem;
 import com.vailor.stonewake.infrastructure.hay.HayGolem;
@@ -579,13 +580,13 @@ public final class ClayGolemTest {
 	}
 
 	@GameTest(padding = 8)
-	public void itIsStrongerThanAStoneSwordAndWeakerThanIron(GameTestHelper helper) {
+	public void itIsNoMatchForTheSmallestOfObsidianNorForIron(GameTestHelper helper) {
 		fill(helper, 0, 0, 0, 7, 0, 7, Blocks.STONE);
 		ClayGolem golem = clay(helper, 3.5, 3.5);
 		var iron = spawn(helper, EntityTypes.IRON_GOLEM, 6.5, 1, 6.5);
-		// A stone sword does 5.
 		double hits = golem.getAttributeValue(Attributes.ATTACK_DAMAGE);
-		check(helper, hits > 5 && hits < iron.getAttributeValue(Attributes.ATTACK_DAMAGE) && golem.getMaxHealth() < iron.getMaxHealth(), "it hits for " + hits);
+		check(helper, hits <= Bulk.SMALL.blow() && golem.getMaxHealth() < Bulk.SMALL.health()
+				&& hits < iron.getAttributeValue(Attributes.ATTACK_DAMAGE) && golem.getMaxHealth() < iron.getMaxHealth(), "it hits for " + hits);
 		helper.succeed();
 	}
 }

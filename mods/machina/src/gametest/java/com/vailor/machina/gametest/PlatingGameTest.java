@@ -27,6 +27,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
@@ -189,6 +191,20 @@ public final class PlatingGameTest {
 			helper.assertValueEqual(zombie.getAttributeValue(Attributes.ARMOR_TOUGHNESS), 4.0, "toughness of four nickel-plated pieces");
 			helper.succeed();
 		});
+	}
+
+	/** On the smithing table plated diamond becomes plated netherite, with all that netherite has. */
+	@GameTest
+	public void platedDiamondBecomesPlatedNetherite(GameTestHelper helper) {
+		for (Plating plating : Plating.values()) {
+			for (Item[] pair : new Item[][] {{Items.DIAMOND_SWORD, Items.NETHERITE_SWORD}, {Items.DIAMOND_CHESTPLATE, Items.NETHERITE_CHESTPLATE}}) {
+				var input = new SmithingRecipeInput(new ItemStack(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Coats.plated(new ItemStack(pair[0]), plating),
+						new ItemStack(Items.NETHERITE_INGOT));
+				ItemStack made = helper.getLevel().recipeAccess().getRecipeFor(RecipeType.SMITHING, input, helper.getLevel()).orElseThrow().value().assemble(input);
+				helper.assertTrue(ItemStack.matches(made, Coats.plated(new ItemStack(pair[1]), plating)), plating + ": " + made.getComponentsPatch());
+			}
+		}
+		helper.succeed();
 	}
 
 	private static double damage(ItemStack stack) {

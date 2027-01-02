@@ -77,8 +77,15 @@ public final class ClayGolem extends GuardGolem {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return createAttributes(50, 0.22)
-				.add(Attributes.ATTACK_DAMAGE, 7);
+		// With a blow of 5 a zombie keeps a third of a point after four of them, and two zombies are too many for it.
+		return createAttributes(40, 0.22)
+				.add(Attributes.ATTACK_DAMAGE, 6);
+	}
+
+	/** No more than the clay it was built from. */
+	@Override
+	protected int piecesToMend() {
+		return 4;
 	}
 
 	@Override

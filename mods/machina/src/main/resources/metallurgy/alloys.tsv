@@ -8,7 +8,7 @@ silicon_iron	1420	iron:3 quartz:1	1c2428 323f45 4c5e66 6b818a 93aab2 cfe0e4
 emerald_silver	980	silver:3 emerald:1	10332a 215648 3d846c 69b194 a2d9bd ecfff4
 netherite_bronze	1700	bronze:3 netherite:1	150c0b 2a1917 42271f 5c392c 7f503a bd8a62
 netherite_silver	1750	sterling_silver:3 netherite:1	15121d 272236 3a3350 50476d 736896 b9aed6
-gilded_netherite	1950	netherite:3 gold:1	110d0e 221c1e 342c2f 473d40 5f5254 f2c544
+gilded_netherite	1950	netherite:1 gold:3	110d0e 221c1e 342c2f 473d40 5f5254 f2c544
 carbon_steel	1480	steel:3 coke:1	0f0f10 232324 393938 53524f 7d7b75 c6c3b8
 diamond_steel	1560	steel:3 diamond:1	14242e 25475a 3a7086 5aa3b4 92dbe0 e6ffff
 netherite_steel	1800	steel:3 netherite:1	0d0e13 191c25 282d3a 3b4354 5f6b82 a9b8d6

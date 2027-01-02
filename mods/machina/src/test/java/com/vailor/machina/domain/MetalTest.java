@@ -244,6 +244,42 @@ class MetalTest {
 		assertTrue(momentum.atRest() && momentum.bonus() == 0);
 	}
 
+	/** Gear of it takes a third more netherite than the game's own armor, but no diamonds and no template. */
+	@Test
+	void oneNetheriteMakesFourIngotsOfAnyAlloy() {
+		for (Alloy alloy : BOOK.alloys()) {
+			if (BOOK.holds(alloy.id(), "netherite")) {
+				assertEquals(Worth.INGOT / 4, BOOK.made(alloy.id(), Worth.INGOT).of("netherite"), alloy.id());
+			}
+		}
+	}
+
+	@Test
+	void noAlloyOfNetheriteIsSimplyWorseThanAnother() {
+		List<Gear> dear = Metallurgy.GEAR.stream().filter(gear -> BOOK.holds(gear.id(), "netherite")).toList();
+		assertEquals(4, dear.size());
+		for (Gear one : dear) {
+			for (Gear other : dear) {
+				assertTrue(one == other || strengths(one).entrySet().stream().anyMatch(s -> s.getValue() > strengths(other).get(s.getKey())),
+						one.id() + " has nothing over " + other.id());
+			}
+		}
+	}
+
+	private static Map<String, Double> strengths(Gear gear) {
+		return Map.of("lasts", (double) gear.tool().durability(), "digs", (double) gear.tool().speed(), "hurts", (double) gear.tool().damage(),
+				"takes enchantments", (double) gear.tool().enchant(), "guards", (double) gear.armor().stream().limit(4).mapToInt(Integer::intValue).sum(),
+				"tough", (double) gear.worn().toughness(), "bites", (double) gear.trait().bite());
+	}
+
+	/** Stone of hardness 1.5 breaks at a touch from a speed of 45. The game asks Efficiency V and a beacon for that. */
+	@Test
+	void warmRedCopperNeedsABeaconToo() {
+		Gear copper = Metallurgy.GEAR.stream().filter(gear -> gear.trait() == Trait.MOMENTUM).findFirst().orElseThrow();
+		double efficiencyFive = 5 * 5 + 1;
+		assertTrue(copper.tool().speed() + efficiencyFive + Momentum.MOST < 45);
+	}
+
 	@Test
 	void traitsCount() {
 		assertEquals(3, Trait.moreExperience(5));

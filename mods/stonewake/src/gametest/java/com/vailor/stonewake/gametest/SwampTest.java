@@ -299,7 +299,7 @@ public final class SwampTest {
 	public void byNightItComesUpInMudAndShallowsOnly(GameTestHelper helper) {
 		swamp(helper);
 		helper.startSequence().thenIdle(60).thenWaitUntil(() -> torchShines(helper)).thenExecute(() -> {
-			check(helper, chances(helper, 25, 4, 18) > 20, "not on mud");
+			check(helper, chances(helper, 25, 4, 18) > 20, "not on mud" + sky(helper) + ", others near " + helper.getLevel().getEntitiesOfClass(SwampGolem.class, new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(25, 4, 18))).inflate(80)).size());
 			check(helper, chances(helper, 7, 3, 3) > 20, "not in water a block deep");
 			check(helper, chances(helper, 13, 2, 3) > 20, "not in water two blocks deep");
 			check(helper, chances(helper, 19, 1, 3) == 0, "in deep water");

@@ -1,6 +1,6 @@
 package com.vailor.wilds.infrastructure.behaviour;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import com.vailor.wilds.infrastructure.kit.LandSpawns;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -16,6 +16,6 @@ public final class ExtraSpawns {
 
 	@SafeVarargs
 	public static void add(EntityType<?> type, int weight, int fewest, int most, ResourceKey<Biome>... biomes) {
-		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(biomes), type.getCategory(), type, weight, fewest, most);
+		LandSpawns.add(BiomeSelectors.includeByKey(biomes), type.getCategory(), type, weight, fewest, most);
 	}
 }

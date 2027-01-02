@@ -90,7 +90,7 @@ public final class Moobloom extends AbstractCow implements Shearable {
 		data.define(DATA_POLLINATED, false);
 	}
 
-	/** A bee has been here: the next bucket is golden. */
+	/** A bee has been here: the next bucket is golden, or the next bowl is full. */
 	public boolean isPollinated() {
 		return entityData.get(DATA_POLLINATED);
 	}
@@ -101,7 +101,7 @@ public final class Moobloom extends AbstractCow implements Shearable {
 		}
 	}
 
-	/** Pollen drifts down past its sides for as long as the golden milk waits. */
+	/** Pollen drifts down past its sides for as long as the golden milk or the stew waits. */
 	@Override
 	public void aiStep() {
 		super.aiStep();
@@ -158,7 +158,8 @@ public final class Moobloom extends AbstractCow implements Shearable {
 	@Override
 	public InteractionResult mobInteract(Player player, InteractionHand hand) {
 		ItemStack held = player.getItemInHand(hand);
-		if (held.is(Items.BOWL) && !isBaby()) {
+		// A brown mooshroom wants a flower for each bowl. Here a bee brings it.
+		if (held.is(Items.BOWL) && !isBaby() && isPollinated()) {
 			ItemStack stew = new ItemStack(Items.SUSPICIOUS_STEW);
 			SuspiciousEffectHolder flower = SuspiciousEffectHolder.tryGet(Items.DANDELION);
 			if (flower != null) {
@@ -166,6 +167,9 @@ public final class Moobloom extends AbstractCow implements Shearable {
 			}
 			player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, stew, false));
 			playSound(SoundEvents.MOOSHROOM_MILK_SUSPICIOUSLY, 1, 1.2F);
+			if (!level().isClientSide()) {
+				entityData.set(DATA_POLLINATED, false);
+			}
 			return InteractionResult.SUCCESS;
 		}
 		if (held.is(Items.BUCKET) && !isBaby() && isPollinated()) {
